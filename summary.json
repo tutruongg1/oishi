@@ -1,20 +1,20 @@
 {
- "generated": "2026-11-20T18:30",
- "excel_saved": "2026-11-18T21:46",
- "carat": 80002,
- "ticket_uma": 7,
- "ticket_sup": 62,
+ "generated": "2026-12-01T22:59",
+ "excel_saved": null,
+ "carat": 92524,
+ "ticket_uma": 13,
+ "ticket_sup": 68,
  "uma_owned": 51,
- "uma_global": 115,
- "uma_5star": 1,
- "sup_total": 75,
- "sup_mlb": 36,
+ "uma_global": 116,
+ "uma_5star": 2,
+ "sup_total": 69,
+ "sup_mlb": 30,
  "ssr_total": 69,
  "ssr_mlb": 30,
- "neg_day": "2029-01-03",
+ "neg_day": "2029-01-05",
  "low6": {
-  "day": "2027-01-27",
-  "bal": 6651
+  "day": "2027-01-29",
+  "bal": 7234
  },
  "ranks": {
   "CM": "Second",
@@ -26,44 +26,17 @@
   "start": "2026-12-02",
   "end": "2026-12-26",
   "type": "Support",
-  "cards": "Mejiro Ramonu",
+  "cards": "Mejiro Ramonu + Progenitors & Guides",
   "pull": true,
-  "pulls": 400,
+  "pulls": 600,
   "ids": [
-   30134
+   30134,
+   30137
   ],
   "g": 30151,
   "est": false
  },
  "banners": [
-  {
-   "start": "2026-11-10",
-   "end": "2026-11-24",
-   "type": "Uma",
-   "cards": "Mejiro Ryan (Valentine) + Ines Fujin (Valentine)",
-   "pull": false,
-   "pulls": 0,
-   "ids": [
-    102702,
-    103102
-   ],
-   "g": 30146,
-   "est": false
-  },
-  {
-   "start": "2026-11-10",
-   "end": "2026-11-24",
-   "type": "Support",
-   "cards": "Marvelous Sunday + Biko Pegasus",
-   "pull": false,
-   "pulls": 0,
-   "ids": [
-    30131,
-    30132
-   ],
-   "g": 30147,
-   "est": false
-  },
   {
    "start": "2026-11-22",
    "end": "2026-12-03",
@@ -81,12 +54,12 @@
    "start": "2026-11-22",
    "end": "2026-12-03",
    "type": "Support",
-   "cards": "Maruzensky + Nishino Flower",
+   "cards": "Nishino Flower + Maruzensky",
    "pull": false,
    "pulls": 0,
    "ids": [
-    30107,
-    30082
+    30082,
+    30107
    ],
    "g": 30149,
    "est": false
@@ -109,18 +82,19 @@
    "start": "2026-12-02",
    "end": "2026-12-26",
    "type": "Support",
-   "cards": "Mejiro Ramonu",
+   "cards": "Mejiro Ramonu + Progenitors & Guides",
    "pull": true,
-   "pulls": 400,
+   "pulls": 600,
    "ids": [
-    30134
+    30134,
+    30137
    ],
    "g": 30151,
    "est": false
   },
   {
-   "start": "2026-12-16",
-   "end": "2026-12-26",
+   "start": "2026-12-15",
+   "end": "2026-12-25",
    "type": "Uma",
    "cards": "Daiichi Ruby",
    "pull": false,
@@ -132,173 +106,192 @@
    "est": false
   },
   {
-   "start": "2026-12-16",
-   "end": "2026-12-26",
+   "start": "2026-12-15",
+   "end": "2026-12-25",
    "type": "Support",
-   "cards": "Sirius Symboli + Oguri Cap",
+   "cards": "Oguri Cap + Sirius Symboli",
    "pull": false,
    "pulls": 0,
    "ids": [
-    30091,
-    30146
+    30146,
+    30091
    ],
    "g": 30153,
+   "est": false
+  },
+  {
+   "start": "2026-12-21",
+   "end": "2026-12-30",
+   "type": "Uma",
+   "cards": "Symboli Kris S",
+   "pull": false,
+   "pulls": 0,
+   "ids": [
+    108301
+   ],
+   "g": 30154,
+   "est": false
+  },
+  {
+   "start": "2026-12-28",
+   "end": "2027-01-09",
+   "type": "Uma",
+   "cards": "Mejiro Ardan (Ballroom) + Sakura Chiyono O (Ballroom)",
+   "pull": false,
+   "pulls": 0,
+   "ids": [
+    107102,
+    106902
+   ],
+   "g": 30156,
    "est": false
   }
  ],
  "goals": [
   {
-   "name": "Progenitors & Guides – Pal #30137",
-   "type": "Support",
-   "id": 30137,
-   "pull": "2026-12-30",
-   "left": 56354,
-   "status": "Đủ"
-  },
-  {
-   "name": "Mihono Bourbon – Wit #30141",
-   "type": "Support",
-   "id": 30141,
-   "pull": "2027-01-27",
-   "left": 6651,
+   "name": "Sakura Laurel [Saisir le rêve]",
+   "type": "Uma",
+   "id": 107601,
+   "pull": "2027-01-14",
+   "left": 37807,
    "status": "Đủ"
   }
  ],
  "pvp": [
   {
    "kind": "CM",
-   "no": 22,
-   "name": "Aquarius Cup",
-   "track": "Tokyo · Dirt · 1600m",
-   "start": "2026-11-22",
-   "end": "2026-11-28"
-  },
-  {
-   "kind": "CM",
    "no": 23,
    "name": "Pisces Cup",
    "track": "Nakayama · Turf · 2000m",
-   "start": "2026-12-16",
-   "end": "2026-12-22"
+   "start": "2026-12-19",
+   "end": "2026-12-25"
+  },
+  {
+   "kind": "CM",
+   "no": 24,
+   "name": "Aries Cup",
+   "track": "Kyoto · Turf · 3200m",
+   "start": "2027-01-08",
+   "end": "2027-01-14"
   },
   {
    "kind": "LoH",
    "no": 1,
    "name": "League of Heroes",
    "track": "Tokyo · Turf · 2400m",
-   "start": "2027-01-26",
-   "end": "2027-02-04"
+   "start": "2027-01-24",
+   "end": "2027-02-02"
   }
  ],
  "new_items": [],
  "series": [
   [
-   "2026-11-20",
-   80002
+   "2026-12-01",
+   92524
   ],
   [
-   "2026-11-27",
-   85467
+   "2026-12-08",
+   98915
   ],
   [
-   "2026-12-04",
-   97087
+   "2026-12-15",
+   102296
   ],
   [
-   "2026-12-11",
-   99893
+   "2026-12-22",
+   108090
   ],
   [
-   "2026-12-18",
-   104254
+   "2026-12-29",
+   54069
   ],
   [
-   "2026-12-25",
-   111768
+   "2027-01-05",
+   62251
   ],
   [
-   "2027-01-01",
-   62364
+   "2027-01-12",
+   65352
   ],
   [
-   "2027-01-08",
-   65708
+   "2027-01-19",
+   70544
   ],
   [
-   "2027-01-15",
-   70376
+   "2027-01-26",
+   50949
   ],
   [
-   "2027-01-22",
-   50044
+   "2027-02-02",
+   14909
   ],
   [
-   "2027-01-29",
-   9063
+   "2027-02-09",
+   17099
   ],
   [
-   "2027-02-05",
-   16814
+   "2027-02-16",
+   20289
   ],
   [
-   "2027-02-12",
-   19464
+   "2027-02-23",
+   24539
   ],
   [
-   "2027-02-19",
-   24504
+   "2027-03-02",
+   33049
   ],
   [
-   "2027-02-26",
-   27224
+   "2027-03-09",
+   38292
   ],
   [
-   "2027-03-05",
-   35531
+   "2027-03-16",
+   41709
   ],
   [
-   "2027-03-12",
-   40929
+   "2027-03-23",
+   44285
   ],
   [
-   "2027-03-19",
-   44197
+   "2027-03-30",
+   47545
   ],
   [
-   "2027-03-26",
-   46827
+   "2027-04-06",
+   61527
   ],
   [
-   "2027-04-02",
-   58094
+   "2027-04-13",
+   64436
   ],
   [
-   "2027-04-09",
-   63908
+   "2027-04-20",
+   69003
   ],
   [
-   "2027-04-16",
-   67748
+   "2027-04-27",
+   36969
   ],
   [
-   "2027-04-23",
-   33514
+   "2027-05-04",
+   44651
   ],
   [
-   "2027-04-30",
-   38777
+   "2027-05-11",
+   47619
   ],
   [
-   "2027-05-07",
-   47098
+   "2027-05-18",
+   52633
   ],
   [
-   "2027-05-14",
-   52640
+   "2027-05-25",
+   56249
   ],
   [
-   "2027-05-21",
-   55581
+   "2027-06-01",
+   68033
   ]
  ],
  "types": {
@@ -419,6 +412,12 @@
   {
    "id": 21,
    "cup": "Capricorn Cup",
+   "g": "A",
+   "r": 2
+  },
+  {
+   "id": 22,
+   "cup": "Aquarius Cup",
    "g": "A",
    "r": 2
   }
