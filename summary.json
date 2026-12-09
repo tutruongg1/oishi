@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-01T22:59",
- "excel_saved": null,
- "carat": 92524,
- "ticket_uma": 13,
- "ticket_sup": 68,
- "uma_owned": 51,
- "uma_global": 116,
- "uma_5star": 2,
- "sup_total": 69,
- "sup_mlb": 30,
- "ssr_total": 69,
- "ssr_mlb": 30,
- "neg_day": "2029-01-05",
+ "generated": "2026-12-09T06:59",
+ "excel_saved": "2026-12-09T04:15",
+ "carat": 42163,
+ "ticket_uma": 22,
+ "ticket_sup": 0,
+ "uma_owned": 53,
+ "uma_global": 118,
+ "uma_5star": 3,
+ "sup_total": 74,
+ "sup_mlb": 31,
+ "ssr_total": 74,
+ "ssr_mlb": 31,
+ "neg_day": "2028-12-01",
  "low6": {
-  "day": "2027-01-29",
-  "bal": 7234
+  "day": "2027-01-19",
+  "bal": 1628
  },
  "ranks": {
   "CM": "Second",
@@ -34,36 +34,13 @@
    30137
   ],
   "g": 30151,
-  "est": false
+  "est": false,
+  "dot": "2nd Anniversary",
+  "kb": "Grand Masters",
+  "sure": 3,
+  "mlb": 0.9395566103813981
  },
  "banners": [
-  {
-   "start": "2026-11-22",
-   "end": "2026-12-03",
-   "type": "Uma",
-   "cards": "Shinko Windy",
-   "pull": false,
-   "pulls": 0,
-   "ids": [
-    104301
-   ],
-   "g": 30148,
-   "est": false
-  },
-  {
-   "start": "2026-11-22",
-   "end": "2026-12-03",
-   "type": "Support",
-   "cards": "Nishino Flower + Maruzensky",
-   "pull": false,
-   "pulls": 0,
-   "ids": [
-    30082,
-    30107
-   ],
-   "g": 30149,
-   "est": false
-  },
   {
    "start": "2026-12-02",
    "end": "2026-12-26",
@@ -76,7 +53,11 @@
     106601
    ],
    "g": 30150,
-   "est": false
+   "est": false,
+   "dot": "2nd Anniversary",
+   "kb": "Grand Masters",
+   "sure": null,
+   "mlb": null
   },
   {
    "start": "2026-12-02",
@@ -90,7 +71,11 @@
     30137
    ],
    "g": 30151,
-   "est": false
+   "est": false,
+   "dot": "2nd Anniversary",
+   "kb": "Grand Masters",
+   "sure": 3,
+   "mlb": 0.9395566103813981
   },
   {
    "start": "2026-12-15",
@@ -103,7 +88,11 @@
     108501
    ],
    "g": 30152,
-   "est": false
+   "est": false,
+   "dot": "2nd Anniversary",
+   "kb": "Grand Masters",
+   "sure": null,
+   "mlb": null
   },
   {
    "start": "2026-12-15",
@@ -117,7 +106,11 @@
     30091
    ],
    "g": 30153,
-   "est": false
+   "est": false,
+   "dot": "2nd Anniversary",
+   "kb": "Grand Masters",
+   "sure": null,
+   "mlb": null
   },
   {
    "start": "2026-12-21",
@@ -130,7 +123,11 @@
     108301
    ],
    "g": 30154,
-   "est": false
+   "est": false,
+   "dot": "2nd Anniversary",
+   "kb": "Grand Masters",
+   "sure": null,
+   "mlb": null
   },
   {
    "start": "2026-12-28",
@@ -144,7 +141,46 @@
     106902
    ],
    "g": 30156,
-   "est": false
+   "est": false,
+   "dot": "2nd Anniversary",
+   "kb": "Grand Masters",
+   "sure": null,
+   "mlb": null
+  },
+  {
+   "start": "2026-12-28",
+   "end": "2027-01-09",
+   "type": "Support",
+   "cards": "Nice Nature + Mejiro McQueen",
+   "pull": false,
+   "pulls": 0,
+   "ids": [
+    30138,
+    30139
+   ],
+   "g": 30157,
+   "est": false,
+   "dot": "2nd Anniversary",
+   "kb": "Grand Masters",
+   "sure": null,
+   "mlb": null
+  },
+  {
+   "start": "2027-01-05",
+   "end": "2027-01-14",
+   "type": "Uma",
+   "cards": "Sakura Laurel",
+   "pull": false,
+   "pulls": 0,
+   "ids": [
+    107601
+   ],
+   "g": 30158,
+   "est": true,
+   "dot": "",
+   "kb": "Grand Masters",
+   "sure": null,
+   "mlb": null
   }
  ],
  "goals": [
@@ -152,8 +188,8 @@
    "name": "Sakura Laurel [Saisir le rêve]",
    "type": "Uma",
    "id": 107601,
-   "pull": "2027-01-14",
-   "left": 37807,
+   "pull": "2027-01-05",
+   "left": 31238,
    "status": "Đủ"
   }
  ],
@@ -164,7 +200,29 @@
    "name": "Pisces Cup",
    "track": "Nakayama · Turf · 2000m",
    "start": "2026-12-19",
-   "end": "2026-12-25"
+   "end": "2026-12-25",
+   "sched": [
+    [
+     "Registration",
+     "2026-12-16T05:00"
+    ],
+    [
+     "Round 1",
+     "2026-12-19T05:00"
+    ],
+    [
+     "Round 2",
+     "2026-12-21T05:00"
+    ],
+    [
+     "Finals reg. closes",
+     "2026-12-23T17:00"
+    ],
+    [
+     "Finals",
+     "2026-12-24T05:00"
+    ]
+   ]
   },
   {
    "kind": "CM",
@@ -172,7 +230,29 @@
    "name": "Aries Cup",
    "track": "Kyoto · Turf · 3200m",
    "start": "2027-01-08",
-   "end": "2027-01-14"
+   "end": "2027-01-14",
+   "sched": [
+    [
+     "Registration",
+     "2027-01-05T05:00"
+    ],
+    [
+     "Round 1",
+     "2027-01-08T05:00"
+    ],
+    [
+     "Round 2",
+     "2027-01-10T05:00"
+    ],
+    [
+     "Finals reg. closes",
+     "2027-01-12T17:00"
+    ],
+    [
+     "Finals",
+     "2027-01-13T05:00"
+    ]
+   ]
   },
   {
    "kind": "LoH",
@@ -186,138 +266,138 @@
  "new_items": [],
  "series": [
   [
-   "2026-12-01",
-   92524
+   "2026-12-09",
+   42163
   ],
   [
-   "2026-12-08",
-   98915
+   "2026-12-16",
+   46343
   ],
   [
-   "2026-12-15",
-   102296
+   "2026-12-23",
+   49423
   ],
   [
-   "2026-12-22",
-   108090
+   "2026-12-30",
+   54583
   ],
   [
-   "2026-12-29",
-   54069
+   "2027-01-06",
+   61313
   ],
   [
-   "2027-01-05",
-   62251
+   "2027-01-13",
+   42943
   ],
   [
-   "2027-01-12",
-   65352
+   "2027-01-20",
+   2003
   ],
   [
-   "2027-01-19",
-   70544
+   "2027-01-27",
+   5223
   ],
   [
-   "2027-01-26",
-   50949
+   "2027-02-03",
+   13763
   ],
   [
-   "2027-02-02",
-   14909
+   "2027-02-10",
+   16973
   ],
   [
-   "2027-02-09",
-   17099
+   "2027-02-17",
+   19023
   ],
   [
-   "2027-02-16",
-   20289
+   "2027-02-24",
+   21953
   ],
   [
-   "2027-02-23",
-   24539
+   "2027-03-03",
+   32713
   ],
   [
-   "2027-03-02",
-   33049
+   "2027-03-10",
+   35633
   ],
   [
-   "2027-03-09",
-   38292
+   "2027-03-17",
+   39423
   ],
   [
-   "2027-03-16",
-   41709
+   "2027-03-24",
+   44133
   ],
   [
-   "2027-03-23",
-   44285
+   "2027-03-31",
+   45683
   ],
   [
-   "2027-03-30",
-   47545
+   "2027-04-07",
+   54783
   ],
   [
-   "2027-04-06",
-   61527
+   "2027-04-14",
+   25363
   ],
   [
-   "2027-04-13",
-   64436
+   "2027-04-21",
+   28863
   ],
   [
-   "2027-04-20",
-   69003
+   "2027-04-28",
+   33603
   ],
   [
-   "2027-04-27",
-   36969
+   "2027-05-05",
+   43653
   ],
   [
-   "2027-05-04",
-   44651
+   "2027-05-12",
+   46003
   ],
   [
-   "2027-05-11",
-   47619
+   "2027-05-19",
+   49933
   ],
   [
-   "2027-05-18",
-   52633
+   "2027-05-26",
+   56093
   ],
   [
-   "2027-05-25",
-   56249
+   "2027-06-02",
+   66033
   ],
   [
-   "2027-06-01",
-   68033
+   "2027-06-09",
+   45473
   ]
  ],
  "types": {
   "Guts": [
-   11,
-   22
+   12,
+   23
   ],
   "Speed": [
-   16,
-   29
+   17,
+   30
   ],
   "Stamina": [
    15,
    24
   ],
   "Power": [
-   12,
+   13,
    24
   ],
   "Wit": [
-   12,
-   21
+   13,
+   22
   ],
   "Pal": [
-   2,
-   5
+   3,
+   6
   ],
   "Group": [
    1,
@@ -420,6 +500,118 @@
    "cup": "Aquarius Cup",
    "g": "A",
    "r": 2
+  }
+ ],
+ "v": 3,
+ "today": "2026-12-09",
+ "np": {
+  "name": "Neo Universe",
+  "type": "Uma",
+  "start": "2027-01-11",
+  "end": "2027-01-20",
+  "days": [
+   "2027-01-11"
+  ],
+  "pulls": 200,
+  "free": 0,
+  "cost": 24450,
+  "before": 64893,
+  "after": 40443,
+  "ids": [
+   110501
+  ],
+  "g": 30160,
+  "sure": 1,
+  "mlb": null
+ },
+ "events": [
+  {
+   "day": "2026-12-13",
+   "name": "Umayuru",
+   "carat": 150,
+   "tu": 0,
+   "ts": 0,
+   "est": false
+  },
+  {
+   "day": "2026-12-15",
+   "name": "2nd Anniversary Login Bonus Part 2",
+   "carat": 2250,
+   "tu": 0,
+   "ts": 0,
+   "est": false
+  },
+  {
+   "day": "2026-12-15",
+   "name": "2nd Anniversary Celebration Missions Part 3",
+   "carat": 500,
+   "tu": 1,
+   "ts": 1,
+   "est": false
+  },
+  {
+   "day": "2026-12-15",
+   "name": "Daiichi Ruby",
+   "carat": 80,
+   "tu": 0,
+   "ts": 0,
+   "est": false
+  },
+  {
+   "day": "2026-12-15",
+   "name": "2nd Anniversary Shop Part 3",
+   "carat": 0,
+   "tu": 1,
+   "ts": 1,
+   "est": false
+  },
+  {
+   "day": "2026-12-16",
+   "name": "Umayuru",
+   "carat": 150,
+   "tu": 0,
+   "ts": 0,
+   "est": false
+  },
+  {
+   "day": "2026-12-18",
+   "name": "Spring G1 Celebration Missions Part 1 (Takamatsunomiya Kinen)",
+   "carat": 150,
+   "tu": 0,
+   "ts": 0,
+   "est": true
+  },
+  {
+   "day": "2026-12-21",
+   "name": "Agnes Tachyon Factor Study",
+   "carat": 900,
+   "tu": 0,
+   "ts": 0,
+   "est": false
+  },
+  {
+   "day": "2026-12-21",
+   "name": "Symboli Kris S",
+   "carat": 80,
+   "tu": 0,
+   "ts": 0,
+   "est": false
+  },
+  {
+   "day": "2026-12-22",
+   "name": "Spring G1 Celebration Missions Part 1 (Osaka Hai)",
+   "carat": 150,
+   "tu": 0,
+   "ts": 0,
+   "est": true
+  },
+  {
+   "day": "2026-12-23",
+   "name": "Umayuru",
+   "carat": 150,
+   "tu": 0,
+   "ts": 0,
+   "est": false
   }
  ]
 }
