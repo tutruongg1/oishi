@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-10T11:10",
- "excel_saved": null,
- "carat": 102688,
+ "generated": "2026-12-10T13:37",
+ "excel_saved": "2026-12-10T13:35",
+ "carat": 42238,
  "ticket_uma": 22,
- "ticket_sup": 77,
+ "ticket_sup": 0,
  "uma_owned": 53,
  "uma_global": 118,
  "uma_5star": 3,
@@ -11,10 +11,10 @@
  "sup_mlb": 31,
  "ssr_total": 74,
  "ssr_mlb": 31,
- "neg_day": "2029-02-14",
+ "neg_day": "2028-12-01",
  "low6": {
-  "day": "2027-01-31",
-  "bal": 7473
+  "day": "2027-01-19",
+  "bal": 1628
  },
  "ranks": {
   "CM": "Second",
@@ -183,6 +183,2481 @@
    "mlb": null
   }
  ],
+ "log": {
+  "bal": [
+   [
+    "2026-11-26",
+    83798
+   ],
+   [
+    "2026-11-27",
+    85673
+   ],
+   [
+    "2026-11-28",
+    85748
+   ],
+   [
+    "2026-11-29",
+    85973
+   ],
+   [
+    "2026-11-30",
+    86573
+   ],
+   [
+    "2026-12-01",
+    92098
+   ],
+   [
+    "2026-12-02",
+    40963
+   ],
+   [
+    "2026-12-03",
+    41038
+   ],
+   [
+    "2026-12-04",
+    41113
+   ],
+   [
+    "2026-12-05",
+    41188
+   ],
+   [
+    "2026-12-06",
+    41413
+   ],
+   [
+    "2026-12-07",
+    42013
+   ],
+   [
+    "2026-12-08",
+    42088
+   ],
+   [
+    "2026-12-09",
+    42163
+   ],
+   [
+    "2026-12-10",
+    42238
+   ],
+   [
+    "2026-12-11",
+    42313
+   ],
+   [
+    "2026-12-12",
+    42388
+   ],
+   [
+    "2026-12-13",
+    42613
+   ],
+   [
+    "2026-12-14",
+    43213
+   ],
+   [
+    "2026-12-15",
+    46118
+   ],
+   [
+    "2026-12-16",
+    46343
+   ],
+   [
+    "2026-12-17",
+    46418
+   ],
+   [
+    "2026-12-18",
+    46643
+   ],
+   [
+    "2026-12-19",
+    46848
+   ],
+   [
+    "2026-12-20",
+    47053
+   ],
+   [
+    "2026-12-21",
+    48803
+   ],
+   [
+    "2026-12-22",
+    49198
+   ],
+   [
+    "2026-12-23",
+    49423
+   ],
+   [
+    "2026-12-24",
+    51298
+   ],
+   [
+    "2026-12-25",
+    51373
+   ],
+   [
+    "2026-12-26",
+    51448
+   ],
+   [
+    "2026-12-27",
+    51673
+   ],
+   [
+    "2026-12-28",
+    54433
+   ],
+   [
+    "2026-12-29",
+    54508
+   ],
+   [
+    "2026-12-30",
+    54583
+   ],
+   [
+    "2026-12-31",
+    54808
+   ]
+  ],
+  "paid": null,
+  "ranks": {
+   "CM": [
+    "Champion",
+    "Second",
+    "Third",
+    "Group B 1st",
+    "Group B 2nd",
+    "Group B 3rd",
+    "Open League 1st",
+    "Open League 2nd",
+    "Open League 3rd",
+    "Không tham gia"
+   ],
+   "LoH": [
+    "Platinum 4",
+    "Platinum 3",
+    "Platinum 2",
+    "Platinum 1",
+    "Gold 4",
+    "Gold 3",
+    "Gold 2",
+    "Gold 1",
+    "Silver 4",
+    "Platinum 4+"
+   ]
+  },
+  "umaMe": [
+   "Agnes Digital [Fanatic♡Jiangshi]",
+   "Agnes Digital [Full-Color Fangirling]",
+   "Agnes Tachyon [tach-nology]",
+   "Air Groove [Empress Road]",
+   "Air Shakur [unsigned]",
+   "Daiwa Scarlet [Peak Blue]",
+   "Eishin Flash [Meisterschaft]",
+   "El Condor Pasa [El☆Número 1]",
+   "El Condor Pasa [Kukulkan Warrior]",
+   "Fine Motion [Noble Seamair]",
+   "Gold City [Autumn Cosmos]",
+   "Gold Ship [Red Strife]",
+   "Grass Wonder [Stone-Piercing Blue]",
+   "Haru Urara [Bestest Prize ♪]",
+   "Haru Urara [New Year ♪ New Urara!]",
+   "Ines Fujin [Always Electrifying]",
+   "Ines Fujin [Melt Your Heart]",
+   "King Halo [King of Emeralds]",
+   "Kitasan Black [Crane's Ambition]",
+   "Maruzensky [Formula R]",
+   "Matikanefukukitaru [Lucky Tidings]",
+   "Matikanefukukitaru [Rising☆Fortune]",
+   "Matikanetannhauser [Clippety-Tippety-Clop]",
+   "Mayano Top Gun [Scramble☆Zone]",
+   "Mejiro Dober [Off the Line]",
+   "Mejiro Dober [Sapphire Sojourn]",
+   "Mejiro McQueen [End of the Skies]",
+   "Mejiro McQueen [Fair Lady of the Waves]",
+   "Mejiro McQueen [Frontline Elegance]",
+   "Mejiro Ryan [Down the Line]",
+   "Mejiro Ryan [Marguerite Latte]",
+   "Mihono Bourbon [CODE: ICING]",
+   "Narita Brian [Maverick]",
+   "Nice Nature [Poinsettia Ribbon]",
+   "Nice Nature [Run & Win]",
+   "Nishino Flower [Layered Petals]",
+   "Oguri Cap [Ashen Miracle]",
+   "Sakura Bakushin O [Blossom in Learning]",
+   "Seiun Sky [Reeling in the Big One]",
+   "Silence Suzuka [Innocent Silence]",
+   "Smart Falcon [LOVE☆4EVER]",
+   "Special Week [Ruler of Japan]",
+   "Super Creek [Chiffon-Wrapped Mummy]",
+   "Super Creek [Murmuring Stream]",
+   "Symboli Rudolf [Emperor's Path]",
+   "TM Opera O [New Year, Same Radiance!]",
+   "Taiki Shuttle [Bubblegum☆Memories]",
+   "Taiki Shuttle [Wild Frontier]",
+   "Tokai Teio [Peak Joy]",
+   "Tosen Jordan [Jokester ☆ Vibes]",
+   "Vodka [Wild Top Gear]",
+   "Winning Ticket [Get to Winning!]",
+   "Wonder Acute [Butterfly Sting]"
+  ],
+  "umaAll": [
+   "Admire Vega [Starry Nocturne]",
+   "Agnes Digital [Fanatic♡Jiangshi]",
+   "Agnes Digital [Full-Color Fangirling]",
+   "Agnes Tachyon [tach-nology]",
+   "Air Groove [Empress Road]",
+   "Air Groove [Quercus Civilis]",
+   "Air Shakur [unsigned]",
+   "Aston Machan [Flare]",
+   "Bamboo Memory [Iron Ambition]",
+   "Biwa Hayahide [Rouge Caroler]",
+   "Biwa Hayahide [pf. Winning Equation...]",
+   "Copano Rickey [Eightfold☆Fortune]",
+   "Curren Chan [Fille Éclair]",
+   "Curren Chan [Ma Chérie of the New Moon]",
+   "Daitaku Helios [Fun☆Fun☆Party Night]",
+   "Daiwa Scarlet [Nuit Étoilée de Scarlet]",
+   "Daiwa Scarlet [Peak Blue]",
+   "Eishin Flash [Meisterschaft]",
+   "Eishin Flash [Precise Chocolatier]",
+   "El Condor Pasa [El☆Número 1]",
+   "El Condor Pasa [Kukulkan Warrior]",
+   "Fine Motion [Noble Seamair]",
+   "Fine Motion [Titania]",
+   "Fuji Kiseki [Shooting Star Revue]",
+   "Fuji Kiseki [Succès Étoilé]",
+   "Gold City [Authentic / 1928]",
+   "Gold City [Autumn Cosmos]",
+   "Gold Ship [RUN! RUIN! LAUNCHER!]",
+   "Gold Ship [Red Strife]",
+   "Grass Wonder [Saintly Jade Cleric]",
+   "Grass Wonder [Stone-Piercing Blue]",
+   "Haru Urara [Bestest Prize ♪]",
+   "Haru Urara [New Year ♪ New Urara!]",
+   "Hishi Akebono [Buono ☆ Alla Moda]",
+   "Hishi Amazon [Azure Amazon]",
+   "Hokko Tarumae [Starry Lightship]",
+   "Inari One [Edomurasaki]",
+   "Inari One [Golden Dream]",
+   "Ines Fujin [Always Electrifying]",
+   "Ines Fujin [Melt Your Heart]",
+   "Kawakami Princess [Princess of Pink]",
+   "King Halo [Cheerleader in Noble White]",
+   "King Halo [King of Emeralds]",
+   "Kitasan Black [Crane's Ambition]",
+   "Kitasan Black [Gilded Shrine to Glory]",
+   "Manhattan Cafe [Creeping Shadow]",
+   "Maruzensky [Formula R]",
+   "Maruzensky [Hot☆Summer Night]",
+   "Matikanefukukitaru [Lucky Tidings]",
+   "Matikanefukukitaru [Rising☆Fortune]",
+   "Matikanetannhauser [Clippety-Tippety-Clop]",
+   "Mayano Top Gun [Scramble☆Zone]",
+   "Mayano Top Gun [Sunlight Bouquet]",
+   "Meisho Doto [Dot-o'-Lantern]",
+   "Meisho Doto [Turbulent Blue]",
+   "Mejiro Ardan [Crystalline]",
+   "Mejiro Bright [Brunissage Line]",
+   "Mejiro Dober [Off the Line]",
+   "Mejiro Dober [Sapphire Sojourn]",
+   "Mejiro McQueen [End of the Skies]",
+   "Mejiro McQueen [Fair Lady of the Waves]",
+   "Mejiro McQueen [Frontline Elegance]",
+   "Mejiro Palmer [Line Breakthrough]",
+   "Mejiro Ryan [Down the Line]",
+   "Mejiro Ryan [Marguerite Latte]",
+   "Mihono Bourbon [CODE: ICING]",
+   "Mihono Bourbon [MB-19890425]",
+   "Mr. C.B. [Clear Bliss]",
+   "Nakayama Festa [Desperate Measures]",
+   "Narita Brian [Maverick]",
+   "Narita Brian [Ravenous Wolf]",
+   "Narita Taishin [Difference Engineer]",
+   "Narita Taishin [Nevertheless]",
+   "Nice Nature [Poinsettia Ribbon]",
+   "Nice Nature [Run & Win]",
+   "Nishino Flower [Layered Petals]",
+   "Oguri Cap [Ashen Miracle]",
+   "Oguri Cap [Starlight Beat]",
+   "Rice Shower [Rosy Dreams]",
+   "Rice Shower [Vampire Makeover!]",
+   "Sakura Bakushin O [Blossom in Learning]",
+   "Sakura Chiyono O [Strength in Full Bloom]",
+   "Satono Diamond [Jade's Prosperity]",
+   "Satono Diamond [Natural Brilliance]",
+   "Seeking the Pearl [Rocket☆Star]",
+   "Seiun Sky [Reeling in the Big One]",
+   "Seiun Sky [Soirée des Chatons]",
+   "Shinko Windy [Wicked Punk]",
+   "Silence Suzuka [Innocent Silence]",
+   "Smart Falcon [LOVE☆4EVER]",
+   "Smart Falcon [Twilight Triumph]",
+   "Special Week [Hopp'n♪Happy Heart]",
+   "Special Week [Ruler of Japan]",
+   "Special Week [Special Dreamer]",
+   "Super Creek [Chiffon-Wrapped Mummy]",
+   "Super Creek [Murmuring Stream]",
+   "Sweep Tosho [Platanus Witch]",
+   "Symboli Rudolf [Archer by Moonlight]",
+   "Symboli Rudolf [Emperor's Path]",
+   "TM Opera O [New Year, Same Radiance!]",
+   "TM Opera O [O Sole Suo!]",
+   "Taiki Shuttle [Bubblegum☆Memories]",
+   "Taiki Shuttle [Wild Frontier]",
+   "Tamamo Cross [Fast as Lightning]",
+   "Tamamo Cross [Raging Thunder]",
+   "Tokai Teio [Beyond the Horizon]",
+   "Tokai Teio [Peak Joy]",
+   "Tosen Jordan [Jokester ☆ Vibes]",
+   "Twin Turbo [Turbo Engine! Full Throttle!]",
+   "Vodka [Fiery Aqua Vitae]",
+   "Vodka [Wild Top Gear]",
+   "Winning Ticket [Dream Deliverer]",
+   "Winning Ticket [Get to Winning!]",
+   "Wonder Acute [Butterfly Sting]",
+   "Yaeno Muteki [Blazed Head, Covered Fists]",
+   "Yamanin Zephyr [Fluttertail Spirit]",
+   "Yukino Bijin [Darl'n Snowflake]",
+   "Zenno Rob Roy [Heroic Author]"
+  ],
+  "pvp": [
+   {
+    "k": "CM-23",
+    "loai": "CM",
+    "title": "CM 23 · Pisces Cup",
+    "e": "2026-12-25",
+    "rank": "",
+    "me": "",
+    "opp": "",
+    "w": null,
+    "n": null,
+    "team": []
+   },
+   {
+    "k": "CM-22",
+    "loai": "CM",
+    "title": "CM 22 · Aquarius Cup",
+    "e": "2026-11-28",
+    "rank": "Second",
+    "me": "Agnes Digital [Full-Color Fangirling]",
+    "opp": "",
+    "w": null,
+    "n": null,
+    "team": [
+     [
+      "Agnes Digital [Full-Color Fangirling]",
+      "End"
+     ]
+    ]
+   },
+   {
+    "k": "CM-21",
+    "loai": "CM",
+    "title": "CM 21 · Capricorn Cup",
+    "e": "2026-11-07",
+    "rank": "Second",
+    "me": "Nishino Flower [Layered Petals]",
+    "opp": "Seeking the Pearl [Rocket☆Star]",
+    "w": null,
+    "n": null,
+    "team": [
+     [
+      "Nishino Flower [Layered Petals]",
+      "Pace"
+     ]
+    ]
+   }
+  ],
+  "sel": [
+   {
+    "k": "A4-18",
+    "name": "$21 Uma Selector",
+    "dot": "2nd Anniversary",
+    "loai": "Uma Selector trả phí",
+    "the": "Uma",
+    "s": "2026-11-22",
+    "e": "2026-12-30",
+    "usd": 21,
+    "pc": 1500,
+    "steps": null,
+    "est": false,
+    "buy": "Không",
+    "card": "",
+    "pool": [
+     [
+      "Admire Vega [Starry Nocturne]",
+      "missing"
+     ],
+     [
+      "Air Groove [Quercus Civilis]",
+      "missing"
+     ],
+     [
+      "Aston Machan [Flare]",
+      "missing"
+     ],
+     [
+      "Bamboo Memory [Iron Ambition]",
+      "missing"
+     ],
+     [
+      "Biwa Hayahide [pf. Winning Equation...]",
+      "missing"
+     ],
+     [
+      "Biwa Hayahide [Rouge Caroler]",
+      "missing"
+     ],
+     [
+      "Copano Rickey [Eightfold☆Fortune]",
+      "missing"
+     ],
+     [
+      "Curren Chan [Fille Éclair]",
+      "missing"
+     ],
+     [
+      "Curren Chan [Ma Chérie of the New Moon]",
+      "missing"
+     ],
+     [
+      "Daiwa Scarlet [Nuit Étoilée de Scarlet]",
+      "missing"
+     ],
+     [
+      "Eishin Flash [Precise Chocolatier]",
+      "missing"
+     ],
+     [
+      "Fine Motion [Titania]",
+      "missing"
+     ],
+     [
+      "Fuji Kiseki [Shooting Star Revue]",
+      "missing"
+     ],
+     [
+      "Fuji Kiseki [Succès Étoilé]",
+      "missing"
+     ],
+     [
+      "Gold City [Authentic / 1928]",
+      "missing"
+     ],
+     [
+      "Gold Ship [RUN! RUIN! LAUNCHER!]",
+      "missing"
+     ],
+     [
+      "Grass Wonder [Saintly Jade Cleric]",
+      "missing"
+     ],
+     [
+      "Hishi Akebono [Buono ☆ Alla Moda]",
+      "missing"
+     ],
+     [
+      "Hishi Amazon [Azure Amazon]",
+      "missing"
+     ],
+     [
+      "Inari One [Edomurasaki]",
+      "missing"
+     ],
+     [
+      "Inari One [Golden Dream]",
+      "missing"
+     ],
+     [
+      "Kawakami Princess [Princess of Pink]",
+      "missing"
+     ],
+     [
+      "King Halo [Cheerleader in Noble White]",
+      "missing"
+     ],
+     [
+      "Kitasan Black [Gilded Shrine to Glory]",
+      "missing"
+     ],
+     [
+      "Manhattan Cafe [Creeping Shadow]",
+      "missing"
+     ],
+     [
+      "Maruzensky [Hot☆Summer Night]",
+      "missing"
+     ],
+     [
+      "Mayano Top Gun [Sunlight Bouquet]",
+      "missing"
+     ],
+     [
+      "Meisho Doto [Dot-o'-Lantern]",
+      "missing"
+     ],
+     [
+      "Meisho Doto [Turbulent Blue]",
+      "missing"
+     ],
+     [
+      "Mejiro Ardan [Crystalline]",
+      "missing"
+     ],
+     [
+      "Mejiro Bright [Brunissage Line]",
+      "missing"
+     ],
+     [
+      "Mejiro Palmer [Line Breakthrough]",
+      "missing"
+     ],
+     [
+      "Mihono Bourbon [MB-19890425]",
+      "missing"
+     ],
+     [
+      "Nakayama Festa [Desperate Measures]",
+      "missing"
+     ],
+     [
+      "Narita Brian [Ravenous Wolf]",
+      "missing"
+     ],
+     [
+      "Narita Taishin [Difference Engineer]",
+      "missing"
+     ],
+     [
+      "Narita Taishin [Nevertheless]",
+      "missing"
+     ],
+     [
+      "Oguri Cap [Starlight Beat]",
+      "missing"
+     ],
+     [
+      "Rice Shower [Rosy Dreams]",
+      "missing"
+     ],
+     [
+      "Rice Shower [Vampire Makeover!]",
+      "missing"
+     ],
+     [
+      "Sakura Chiyono O [Strength in Full Bloom]",
+      "missing"
+     ],
+     [
+      "Satono Diamond [Jade's Prosperity]",
+      "missing"
+     ],
+     [
+      "Satono Diamond [Natural Brilliance]",
+      "missing"
+     ],
+     [
+      "Seeking the Pearl [Rocket☆Star]",
+      "missing"
+     ],
+     [
+      "Seiun Sky [Soirée des Chatons]",
+      "missing"
+     ],
+     [
+      "Smart Falcon [Twilight Triumph]",
+      "missing"
+     ],
+     [
+      "Special Week [Hopp'n♪Happy Heart]",
+      "missing"
+     ],
+     [
+      "Special Week [Special Dreamer]",
+      "missing"
+     ],
+     [
+      "Sweep Tosho [Platanus Witch]",
+      "missing"
+     ],
+     [
+      "Symboli Rudolf [Archer by Moonlight]",
+      "missing"
+     ],
+     [
+      "Tamamo Cross [Fast as Lightning]",
+      "missing"
+     ],
+     [
+      "Tamamo Cross [Raging Thunder]",
+      "missing"
+     ],
+     [
+      "TM Opera O [O Sole Suo!]",
+      "missing"
+     ],
+     [
+      "Tokai Teio [Beyond the Horizon]",
+      "missing"
+     ],
+     [
+      "Vodka [Fiery Aqua Vitae]",
+      "missing"
+     ],
+     [
+      "Winning Ticket [Dream Deliverer]",
+      "missing"
+     ],
+     [
+      "Yaeno Muteki [Blazed Head, Covered Fists]",
+      "missing"
+     ],
+     [
+      "Yamanin Zephyr [Fluttertail Spirit]",
+      "missing"
+     ],
+     [
+      "Yukino Bijin [Darl'n Snowflake]",
+      "missing"
+     ],
+     [
+      "Zenno Rob Roy [Heroic Author]",
+      "missing"
+     ],
+     [
+      "Agnes Digital [Fanatic♡Jiangshi]",
+      "owned"
+     ],
+     [
+      "Agnes Digital [Full-Color Fangirling]",
+      "owned"
+     ],
+     [
+      "Air Shakur [unsigned]",
+      "owned"
+     ],
+     [
+      "Eishin Flash [Meisterschaft]",
+      "owned"
+     ],
+     [
+      "El Condor Pasa [Kukulkan Warrior]",
+      "owned"
+     ],
+     [
+      "Fine Motion [Noble Seamair]",
+      "owned"
+     ],
+     [
+      "Gold City [Autumn Cosmos]",
+      "owned"
+     ],
+     [
+      "Haru Urara [New Year ♪ New Urara!]",
+      "owned"
+     ],
+     [
+      "Ines Fujin [Always Electrifying]",
+      "owned"
+     ],
+     [
+      "Kitasan Black [Crane's Ambition]",
+      "owned"
+     ],
+     [
+      "Maruzensky [Formula R]",
+      "owned"
+     ],
+     [
+      "Matikanefukukitaru [Lucky Tidings]",
+      "owned"
+     ],
+     [
+      "Mejiro Dober [Off the Line]",
+      "owned"
+     ],
+     [
+      "Mejiro Dober [Sapphire Sojourn]",
+      "owned"
+     ],
+     [
+      "Mejiro McQueen [End of the Skies]",
+      "owned"
+     ],
+     [
+      "Mejiro McQueen [Fair Lady of the Waves]",
+      "owned"
+     ],
+     [
+      "Mejiro McQueen [Frontline Elegance]",
+      "owned"
+     ],
+     [
+      "Mihono Bourbon [CODE: ICING]",
+      "owned"
+     ],
+     [
+      "Narita Brian [Maverick]",
+      "owned"
+     ],
+     [
+      "Nice Nature [Run & Win]",
+      "owned"
+     ],
+     [
+      "Nishino Flower [Layered Petals]",
+      "owned"
+     ],
+     [
+      "Oguri Cap [Ashen Miracle]",
+      "owned"
+     ],
+     [
+      "Seiun Sky [Reeling in the Big One]",
+      "owned"
+     ],
+     [
+      "Silence Suzuka [Innocent Silence]",
+      "owned"
+     ],
+     [
+      "Smart Falcon [LOVE☆4EVER]",
+      "owned"
+     ],
+     [
+      "Super Creek [Chiffon-Wrapped Mummy]",
+      "owned"
+     ],
+     [
+      "Symboli Rudolf [Emperor's Path]",
+      "owned"
+     ],
+     [
+      "Taiki Shuttle [Bubblegum☆Memories]",
+      "owned"
+     ],
+     [
+      "Taiki Shuttle [Wild Frontier]",
+      "owned"
+     ],
+     [
+      "TM Opera O [New Year, Same Radiance!]",
+      "owned"
+     ],
+     [
+      "Tokai Teio [Peak Joy]",
+      "owned"
+     ],
+     [
+      "Tosen Jordan [Jokester ☆ Vibes]",
+      "owned"
+     ],
+     [
+      "Wonder Acute [Butterfly Sting]",
+      "owned"
+     ]
+    ]
+   },
+   {
+    "k": "A4-19",
+    "name": "$70 Uma Selector",
+    "dot": "2nd Anniversary",
+    "loai": "Uma Selector trả phí",
+    "the": "Uma",
+    "s": "2026-11-22",
+    "e": "2026-12-30",
+    "usd": 70,
+    "pc": 5000,
+    "steps": null,
+    "est": false,
+    "buy": "Không",
+    "card": "",
+    "pool": [
+     [
+      "Admire Vega [Starry Nocturne]",
+      "missing"
+     ],
+     [
+      "Air Groove [Quercus Civilis]",
+      "missing"
+     ],
+     [
+      "Aston Machan [Flare]",
+      "missing"
+     ],
+     [
+      "Bamboo Memory [Iron Ambition]",
+      "missing"
+     ],
+     [
+      "Biwa Hayahide [pf. Winning Equation...]",
+      "missing"
+     ],
+     [
+      "Biwa Hayahide [Rouge Caroler]",
+      "missing"
+     ],
+     [
+      "Copano Rickey [Eightfold☆Fortune]",
+      "missing"
+     ],
+     [
+      "Curren Chan [Fille Éclair]",
+      "missing"
+     ],
+     [
+      "Curren Chan [Ma Chérie of the New Moon]",
+      "missing"
+     ],
+     [
+      "Daiwa Scarlet [Nuit Étoilée de Scarlet]",
+      "missing"
+     ],
+     [
+      "Eishin Flash [Precise Chocolatier]",
+      "missing"
+     ],
+     [
+      "Fine Motion [Titania]",
+      "missing"
+     ],
+     [
+      "Fuji Kiseki [Shooting Star Revue]",
+      "missing"
+     ],
+     [
+      "Fuji Kiseki [Succès Étoilé]",
+      "missing"
+     ],
+     [
+      "Gold City [Authentic / 1928]",
+      "missing"
+     ],
+     [
+      "Gold Ship [RUN! RUIN! LAUNCHER!]",
+      "missing"
+     ],
+     [
+      "Grass Wonder [Saintly Jade Cleric]",
+      "missing"
+     ],
+     [
+      "Hishi Akebono [Buono ☆ Alla Moda]",
+      "missing"
+     ],
+     [
+      "Hishi Amazon [Azure Amazon]",
+      "missing"
+     ],
+     [
+      "Inari One [Edomurasaki]",
+      "missing"
+     ],
+     [
+      "Inari One [Golden Dream]",
+      "missing"
+     ],
+     [
+      "Kawakami Princess [Princess of Pink]",
+      "missing"
+     ],
+     [
+      "King Halo [Cheerleader in Noble White]",
+      "missing"
+     ],
+     [
+      "Kitasan Black [Gilded Shrine to Glory]",
+      "missing"
+     ],
+     [
+      "Manhattan Cafe [Creeping Shadow]",
+      "missing"
+     ],
+     [
+      "Maruzensky [Hot☆Summer Night]",
+      "missing"
+     ],
+     [
+      "Mayano Top Gun [Sunlight Bouquet]",
+      "missing"
+     ],
+     [
+      "Meisho Doto [Dot-o'-Lantern]",
+      "missing"
+     ],
+     [
+      "Meisho Doto [Turbulent Blue]",
+      "missing"
+     ],
+     [
+      "Mejiro Ardan [Crystalline]",
+      "missing"
+     ],
+     [
+      "Mejiro Bright [Brunissage Line]",
+      "missing"
+     ],
+     [
+      "Mejiro Palmer [Line Breakthrough]",
+      "missing"
+     ],
+     [
+      "Mihono Bourbon [MB-19890425]",
+      "missing"
+     ],
+     [
+      "Nakayama Festa [Desperate Measures]",
+      "missing"
+     ],
+     [
+      "Narita Brian [Ravenous Wolf]",
+      "missing"
+     ],
+     [
+      "Narita Taishin [Difference Engineer]",
+      "missing"
+     ],
+     [
+      "Narita Taishin [Nevertheless]",
+      "missing"
+     ],
+     [
+      "Oguri Cap [Starlight Beat]",
+      "missing"
+     ],
+     [
+      "Rice Shower [Rosy Dreams]",
+      "missing"
+     ],
+     [
+      "Rice Shower [Vampire Makeover!]",
+      "missing"
+     ],
+     [
+      "Sakura Chiyono O [Strength in Full Bloom]",
+      "missing"
+     ],
+     [
+      "Satono Diamond [Jade's Prosperity]",
+      "missing"
+     ],
+     [
+      "Satono Diamond [Natural Brilliance]",
+      "missing"
+     ],
+     [
+      "Seeking the Pearl [Rocket☆Star]",
+      "missing"
+     ],
+     [
+      "Seiun Sky [Soirée des Chatons]",
+      "missing"
+     ],
+     [
+      "Smart Falcon [Twilight Triumph]",
+      "missing"
+     ],
+     [
+      "Special Week [Hopp'n♪Happy Heart]",
+      "missing"
+     ],
+     [
+      "Special Week [Special Dreamer]",
+      "missing"
+     ],
+     [
+      "Sweep Tosho [Platanus Witch]",
+      "missing"
+     ],
+     [
+      "Symboli Rudolf [Archer by Moonlight]",
+      "missing"
+     ],
+     [
+      "Tamamo Cross [Fast as Lightning]",
+      "missing"
+     ],
+     [
+      "Tamamo Cross [Raging Thunder]",
+      "missing"
+     ],
+     [
+      "TM Opera O [O Sole Suo!]",
+      "missing"
+     ],
+     [
+      "Tokai Teio [Beyond the Horizon]",
+      "missing"
+     ],
+     [
+      "Vodka [Fiery Aqua Vitae]",
+      "missing"
+     ],
+     [
+      "Winning Ticket [Dream Deliverer]",
+      "missing"
+     ],
+     [
+      "Yaeno Muteki [Blazed Head, Covered Fists]",
+      "missing"
+     ],
+     [
+      "Yamanin Zephyr [Fluttertail Spirit]",
+      "missing"
+     ],
+     [
+      "Yukino Bijin [Darl'n Snowflake]",
+      "missing"
+     ],
+     [
+      "Zenno Rob Roy [Heroic Author]",
+      "missing"
+     ],
+     [
+      "Agnes Digital [Fanatic♡Jiangshi]",
+      "owned"
+     ],
+     [
+      "Agnes Digital [Full-Color Fangirling]",
+      "owned"
+     ],
+     [
+      "Air Shakur [unsigned]",
+      "owned"
+     ],
+     [
+      "Eishin Flash [Meisterschaft]",
+      "owned"
+     ],
+     [
+      "El Condor Pasa [Kukulkan Warrior]",
+      "owned"
+     ],
+     [
+      "Fine Motion [Noble Seamair]",
+      "owned"
+     ],
+     [
+      "Gold City [Autumn Cosmos]",
+      "owned"
+     ],
+     [
+      "Haru Urara [New Year ♪ New Urara!]",
+      "owned"
+     ],
+     [
+      "Ines Fujin [Always Electrifying]",
+      "owned"
+     ],
+     [
+      "Kitasan Black [Crane's Ambition]",
+      "owned"
+     ],
+     [
+      "Maruzensky [Formula R]",
+      "owned"
+     ],
+     [
+      "Matikanefukukitaru [Lucky Tidings]",
+      "owned"
+     ],
+     [
+      "Mejiro Dober [Off the Line]",
+      "owned"
+     ],
+     [
+      "Mejiro Dober [Sapphire Sojourn]",
+      "owned"
+     ],
+     [
+      "Mejiro McQueen [End of the Skies]",
+      "owned"
+     ],
+     [
+      "Mejiro McQueen [Fair Lady of the Waves]",
+      "owned"
+     ],
+     [
+      "Mejiro McQueen [Frontline Elegance]",
+      "owned"
+     ],
+     [
+      "Mihono Bourbon [CODE: ICING]",
+      "owned"
+     ],
+     [
+      "Narita Brian [Maverick]",
+      "owned"
+     ],
+     [
+      "Nice Nature [Run & Win]",
+      "owned"
+     ],
+     [
+      "Nishino Flower [Layered Petals]",
+      "owned"
+     ],
+     [
+      "Oguri Cap [Ashen Miracle]",
+      "owned"
+     ],
+     [
+      "Seiun Sky [Reeling in the Big One]",
+      "owned"
+     ],
+     [
+      "Silence Suzuka [Innocent Silence]",
+      "owned"
+     ],
+     [
+      "Smart Falcon [LOVE☆4EVER]",
+      "owned"
+     ],
+     [
+      "Super Creek [Chiffon-Wrapped Mummy]",
+      "owned"
+     ],
+     [
+      "Symboli Rudolf [Emperor's Path]",
+      "owned"
+     ],
+     [
+      "Taiki Shuttle [Bubblegum☆Memories]",
+      "owned"
+     ],
+     [
+      "Taiki Shuttle [Wild Frontier]",
+      "owned"
+     ],
+     [
+      "TM Opera O [New Year, Same Radiance!]",
+      "owned"
+     ],
+     [
+      "Tokai Teio [Peak Joy]",
+      "owned"
+     ],
+     [
+      "Tosen Jordan [Jokester ☆ Vibes]",
+      "owned"
+     ],
+     [
+      "Wonder Acute [Butterfly Sting]",
+      "owned"
+     ]
+    ]
+   },
+   {
+    "k": "A4-20",
+    "name": "Free SSR Selector",
+    "dot": "2nd Anniversary",
+    "loai": "Free SSR Selector",
+    "the": "Support",
+    "s": "2026-11-22",
+    "e": "2026-12-30",
+    "usd": 0,
+    "pc": 0,
+    "steps": null,
+    "est": false,
+    "buy": "Có",
+    "card": "Maruzensky – Speed #30107",
+    "pool": [
+     [
+      "Agnes Digital – Power #30085",
+      "missing"
+     ],
+     [
+      "Air Groove – Power #30106",
+      "missing"
+     ],
+     [
+      "Air Groove – Wit #30124",
+      "missing"
+     ],
+     [
+      "Bamboo Memory – Guts #30094",
+      "missing"
+     ],
+     [
+      "Biko Pegasus – Speed #30020",
+      "missing"
+     ],
+     [
+      "Daiichi Ruby – Power #30114",
+      "missing"
+     ],
+     [
+      "Daitaku Helios – Power #30071",
+      "missing"
+     ],
+     [
+      "Daitaku Helios – Speed #30116",
+      "missing"
+     ],
+     [
+      "Eishin Flash – Speed #30122",
+      "missing"
+     ],
+     [
+      "El Condor Pasa – Guts #30102",
+      "missing"
+     ],
+     [
+      "Gold City – Speed #30014",
+      "missing"
+     ],
+     [
+      "Gold Ship – Stamina #30004",
+      "missing"
+     ],
+     [
+      "Haru Urara – Power #30098",
+      "missing"
+     ],
+     [
+      "Heirs to the Throne – Pal #30067",
+      "missing"
+     ],
+     [
+      "Hishi Akebono – Guts #30040",
+      "missing"
+     ],
+     [
+      "Ikuno Dictus – Guts #30063",
+      "missing"
+     ],
+     [
+      "Ikuno Dictus – Stamina #30099",
+      "missing"
+     ],
+     [
+      "King Halo – Power #30056",
+      "missing"
+     ],
+     [
+      "Manhattan Cafe – Stamina #30110",
+      "missing"
+     ],
+     [
+      "Matikanetannhauser – Wit #30103",
+      "missing"
+     ],
+     [
+      "Mejiro Palmer – Stamina #30115",
+      "missing"
+     ],
+     [
+      "Mejiro Ryan – Guts #30048",
+      "missing"
+     ],
+     [
+      "Nakayama Festa – Stamina #30043",
+      "missing"
+     ],
+     [
+      "Narita Brian – Power #30123",
+      "missing"
+     ],
+     [
+      "Narita Top Road – Speed #30086",
+      "missing"
+     ],
+     [
+      "Nishino Flower – Speed #30018",
+      "missing"
+     ],
+     [
+      "Nishino Flower – Wit #30082",
+      "missing"
+     ],
+     [
+      "Oguri Cap – Power #30024",
+      "missing"
+     ],
+     [
+      "Oguri Cap – Wit #30146",
+      "missing"
+     ],
+     [
+      "Sakura Bakushin O – Guts #30083",
+      "missing"
+     ],
+     [
+      "Sasami Anshinzawa – Pal #30080",
+      "missing"
+     ],
+     [
+      "Satono Diamond – Stamina #30029",
+      "missing"
+     ],
+     [
+      "Seiun Sky – Wit #30055",
+      "missing"
+     ],
+     [
+      "Sweep Tosho – Speed #30045",
+      "missing"
+     ],
+     [
+      "Sweep Tosho – Wit #30128",
+      "missing"
+     ],
+     [
+      "Symboli Kris S – Stamina #30118",
+      "missing"
+     ],
+     [
+      "Symboli Rudolf – Stamina #30090",
+      "missing"
+     ],
+     [
+      "Taiki Shuttle – Speed #30053",
+      "missing"
+     ],
+     [
+      "Tazuna Hayakawa – Pal #30021",
+      "missing"
+     ],
+     [
+      "Tokai Teio – Wit #30111",
+      "missing"
+     ],
+     [
+      "Twin Turbo – Guts #30112",
+      "missing"
+     ],
+     [
+      "Twin Turbo – Speed #30026",
+      "missing"
+     ],
+     [
+      "Vodka – Power #30005",
+      "missing"
+     ],
+     [
+      "Winning Ticket – Stamina #30046",
+      "missing"
+     ],
+     [
+      "Yaeno Muteki – Guts #30120",
+      "missing"
+     ],
+     [
+      "Yamanin Zephyr – Guts #30126",
+      "missing"
+     ],
+     [
+      "Yukino Bijin – Wit #30031",
+      "missing"
+     ],
+     [
+      "Zenno Rob Roy – Speed #30065",
+      "missing"
+     ],
+     [
+      "Admire Vega – Power #30077",
+      "LB0"
+     ],
+     [
+      "Bamboo Memory – Power #30042",
+      "LB0"
+     ],
+     [
+      "Curren Chan – Wit #30068",
+      "LB0"
+     ],
+     [
+      "Daiwa Scarlet – Power #30093",
+      "LB0"
+     ],
+     [
+      "El Condor Pasa – Power #30007",
+      "LB0"
+     ],
+     [
+      "Grass Wonder – Guts #30006",
+      "LB0"
+     ],
+     [
+      "Ines Fujin – Guts #30011",
+      "LB0"
+     ],
+     [
+      "Manhattan Cafe – Stamina #30075",
+      "LB0"
+     ],
+     [
+      "Marvelous Sunday – Guts #30089",
+      "LB0"
+     ],
+     [
+      "Matikanefukukitaru – Speed #30078",
+      "LB0"
+     ],
+     [
+      "Mayano Top Gun – Speed #30072",
+      "LB0"
+     ],
+     [
+      "Narita Taishin – Wit #30073",
+      "LB0"
+     ],
+     [
+      "Rice Shower – Power #30034",
+      "LB0"
+     ],
+     [
+      "Riko Kashimoto – Pal #30036",
+      "LB0"
+     ],
+     [
+      "Sakura Bakushin O – Speed #30015",
+      "LB0"
+     ],
+     [
+      "Sakura Chiyono O – Stamina #30038",
+      "LB0"
+     ],
+     [
+      "Seeking the Pearl – Speed #30095",
+      "LB0"
+     ],
+     [
+      "Seiun Sky – Stamina #30008",
+      "LB0"
+     ],
+     [
+      "Sirius Symboli – Wit #30091",
+      "LB0"
+     ],
+     [
+      "Smart Falcon – Power #30017",
+      "LB0"
+     ],
+     [
+      "Special Week – Stamina #30127",
+      "LB0"
+     ],
+     [
+      "Tamamo Cross – Power #30064",
+      "LB0"
+     ],
+     [
+      "Tamamo Cross – Stamina #30009",
+      "LB0"
+     ],
+     [
+      "Winning Ticket – Guts #30012",
+      "LB0"
+     ],
+     [
+      "Yaeno Muteki – Power #30032",
+      "LB0"
+     ],
+     [
+      "Air Shakur – Wit #30013",
+      "LB1"
+     ],
+     [
+      "Kawakami Princess – Speed #30039",
+      "LB1"
+     ],
+     [
+      "Maruzensky – Speed #30107",
+      "LB1"
+     ],
+     [
+      "Mejiro Palmer – Guts #30027",
+      "LB1"
+     ],
+     [
+      "Mr. C.B. – Wit #30097",
+      "LB1"
+     ],
+     [
+      "Narita Brian – Stamina #30069",
+      "LB1"
+     ],
+     [
+      "Nice Nature – Wit #30054",
+      "LB1"
+     ],
+     [
+      "Silence Suzuka – Speed #30002",
+      "LB1"
+     ],
+     [
+      "Tokai Teio – Speed #30003",
+      "LB1"
+     ],
+     [
+      "Special Week – Guts #30001",
+      "LB2"
+     ],
+     [
+      "Nakayama Festa – Wit #30108",
+      "LB3"
+     ],
+     [
+      "Agnes Tachyon – Speed #30101",
+      "MLB"
+     ],
+     [
+      "Fine Motion – Wit #30010",
+      "MLB"
+     ],
+     [
+      "Kitasan Black – Speed #30028",
+      "MLB"
+     ],
+     [
+      "Light Hello – Pal #30052",
+      "MLB"
+     ],
+     [
+      "Super Creek – Stamina #30016",
+      "MLB"
+     ]
+    ]
+   },
+   {
+    "k": "A4-21",
+    "name": "$21 SSR Selector",
+    "dot": "2nd Anniversary",
+    "loai": "SSR Selector trả phí",
+    "the": "Support",
+    "s": "2026-11-22",
+    "e": "2026-12-30",
+    "usd": 21,
+    "pc": 1500,
+    "steps": null,
+    "est": false,
+    "buy": "Không",
+    "card": "",
+    "pool": [
+     [
+      "Agnes Digital – Power #30085",
+      "missing"
+     ],
+     [
+      "Air Groove – Power #30106",
+      "missing"
+     ],
+     [
+      "Air Groove – Wit #30124",
+      "missing"
+     ],
+     [
+      "Bamboo Memory – Guts #30094",
+      "missing"
+     ],
+     [
+      "Biko Pegasus – Speed #30020",
+      "missing"
+     ],
+     [
+      "Daiichi Ruby – Power #30114",
+      "missing"
+     ],
+     [
+      "Daitaku Helios – Power #30071",
+      "missing"
+     ],
+     [
+      "Daitaku Helios – Speed #30116",
+      "missing"
+     ],
+     [
+      "Eishin Flash – Speed #30122",
+      "missing"
+     ],
+     [
+      "El Condor Pasa – Guts #30102",
+      "missing"
+     ],
+     [
+      "Gold City – Speed #30014",
+      "missing"
+     ],
+     [
+      "Gold Ship – Stamina #30004",
+      "missing"
+     ],
+     [
+      "Haru Urara – Power #30098",
+      "missing"
+     ],
+     [
+      "Heirs to the Throne – Pal #30067",
+      "missing"
+     ],
+     [
+      "Hishi Akebono – Guts #30040",
+      "missing"
+     ],
+     [
+      "Ikuno Dictus – Guts #30063",
+      "missing"
+     ],
+     [
+      "Ikuno Dictus – Stamina #30099",
+      "missing"
+     ],
+     [
+      "King Halo – Power #30056",
+      "missing"
+     ],
+     [
+      "Manhattan Cafe – Stamina #30110",
+      "missing"
+     ],
+     [
+      "Matikanetannhauser – Wit #30103",
+      "missing"
+     ],
+     [
+      "Mejiro Palmer – Stamina #30115",
+      "missing"
+     ],
+     [
+      "Mejiro Ryan – Guts #30048",
+      "missing"
+     ],
+     [
+      "Nakayama Festa – Stamina #30043",
+      "missing"
+     ],
+     [
+      "Narita Brian – Power #30123",
+      "missing"
+     ],
+     [
+      "Narita Top Road – Speed #30086",
+      "missing"
+     ],
+     [
+      "Nishino Flower – Speed #30018",
+      "missing"
+     ],
+     [
+      "Nishino Flower – Wit #30082",
+      "missing"
+     ],
+     [
+      "Oguri Cap – Power #30024",
+      "missing"
+     ],
+     [
+      "Oguri Cap – Wit #30146",
+      "missing"
+     ],
+     [
+      "Sakura Bakushin O – Guts #30083",
+      "missing"
+     ],
+     [
+      "Sasami Anshinzawa – Pal #30080",
+      "missing"
+     ],
+     [
+      "Satono Diamond – Stamina #30029",
+      "missing"
+     ],
+     [
+      "Seiun Sky – Wit #30055",
+      "missing"
+     ],
+     [
+      "Sweep Tosho – Speed #30045",
+      "missing"
+     ],
+     [
+      "Sweep Tosho – Wit #30128",
+      "missing"
+     ],
+     [
+      "Symboli Kris S – Stamina #30118",
+      "missing"
+     ],
+     [
+      "Symboli Rudolf – Stamina #30090",
+      "missing"
+     ],
+     [
+      "Taiki Shuttle – Speed #30053",
+      "missing"
+     ],
+     [
+      "Tazuna Hayakawa – Pal #30021",
+      "missing"
+     ],
+     [
+      "Tokai Teio – Wit #30111",
+      "missing"
+     ],
+     [
+      "Twin Turbo – Guts #30112",
+      "missing"
+     ],
+     [
+      "Twin Turbo – Speed #30026",
+      "missing"
+     ],
+     [
+      "Vodka – Power #30005",
+      "missing"
+     ],
+     [
+      "Winning Ticket – Stamina #30046",
+      "missing"
+     ],
+     [
+      "Yaeno Muteki – Guts #30120",
+      "missing"
+     ],
+     [
+      "Yamanin Zephyr – Guts #30126",
+      "missing"
+     ],
+     [
+      "Yukino Bijin – Wit #30031",
+      "missing"
+     ],
+     [
+      "Zenno Rob Roy – Speed #30065",
+      "missing"
+     ],
+     [
+      "Admire Vega – Power #30077",
+      "LB0"
+     ],
+     [
+      "Bamboo Memory – Power #30042",
+      "LB0"
+     ],
+     [
+      "Curren Chan – Wit #30068",
+      "LB0"
+     ],
+     [
+      "Daiwa Scarlet – Power #30093",
+      "LB0"
+     ],
+     [
+      "El Condor Pasa – Power #30007",
+      "LB0"
+     ],
+     [
+      "Grass Wonder – Guts #30006",
+      "LB0"
+     ],
+     [
+      "Ines Fujin – Guts #30011",
+      "LB0"
+     ],
+     [
+      "Manhattan Cafe – Stamina #30075",
+      "LB0"
+     ],
+     [
+      "Marvelous Sunday – Guts #30089",
+      "LB0"
+     ],
+     [
+      "Matikanefukukitaru – Speed #30078",
+      "LB0"
+     ],
+     [
+      "Mayano Top Gun – Speed #30072",
+      "LB0"
+     ],
+     [
+      "Narita Taishin – Wit #30073",
+      "LB0"
+     ],
+     [
+      "Rice Shower – Power #30034",
+      "LB0"
+     ],
+     [
+      "Riko Kashimoto – Pal #30036",
+      "LB0"
+     ],
+     [
+      "Sakura Bakushin O – Speed #30015",
+      "LB0"
+     ],
+     [
+      "Sakura Chiyono O – Stamina #30038",
+      "LB0"
+     ],
+     [
+      "Seeking the Pearl – Speed #30095",
+      "LB0"
+     ],
+     [
+      "Seiun Sky – Stamina #30008",
+      "LB0"
+     ],
+     [
+      "Sirius Symboli – Wit #30091",
+      "LB0"
+     ],
+     [
+      "Smart Falcon – Power #30017",
+      "LB0"
+     ],
+     [
+      "Special Week – Stamina #30127",
+      "LB0"
+     ],
+     [
+      "Tamamo Cross – Power #30064",
+      "LB0"
+     ],
+     [
+      "Tamamo Cross – Stamina #30009",
+      "LB0"
+     ],
+     [
+      "Winning Ticket – Guts #30012",
+      "LB0"
+     ],
+     [
+      "Yaeno Muteki – Power #30032",
+      "LB0"
+     ],
+     [
+      "Air Shakur – Wit #30013",
+      "LB1"
+     ],
+     [
+      "Kawakami Princess – Speed #30039",
+      "LB1"
+     ],
+     [
+      "Maruzensky – Speed #30107",
+      "LB1"
+     ],
+     [
+      "Mejiro Palmer – Guts #30027",
+      "LB1"
+     ],
+     [
+      "Mr. C.B. – Wit #30097",
+      "LB1"
+     ],
+     [
+      "Narita Brian – Stamina #30069",
+      "LB1"
+     ],
+     [
+      "Nice Nature – Wit #30054",
+      "LB1"
+     ],
+     [
+      "Silence Suzuka – Speed #30002",
+      "LB1"
+     ],
+     [
+      "Tokai Teio – Speed #30003",
+      "LB1"
+     ],
+     [
+      "Special Week – Guts #30001",
+      "LB2"
+     ],
+     [
+      "Nakayama Festa – Wit #30108",
+      "LB3"
+     ],
+     [
+      "Agnes Tachyon – Speed #30101",
+      "MLB"
+     ],
+     [
+      "Fine Motion – Wit #30010",
+      "MLB"
+     ],
+     [
+      "Kitasan Black – Speed #30028",
+      "MLB"
+     ],
+     [
+      "Light Hello – Pal #30052",
+      "MLB"
+     ],
+     [
+      "Super Creek – Stamina #30016",
+      "MLB"
+     ]
+    ]
+   },
+   {
+    "k": "A4-22",
+    "name": "$70 SSR Selector",
+    "dot": "2nd Anniversary",
+    "loai": "SSR Selector trả phí",
+    "the": "Support",
+    "s": "2026-11-22",
+    "e": "2026-12-30",
+    "usd": 70,
+    "pc": 5000,
+    "steps": null,
+    "est": false,
+    "buy": "Không",
+    "card": "",
+    "pool": [
+     [
+      "Agnes Digital – Power #30085",
+      "missing"
+     ],
+     [
+      "Air Groove – Power #30106",
+      "missing"
+     ],
+     [
+      "Air Groove – Wit #30124",
+      "missing"
+     ],
+     [
+      "Bamboo Memory – Guts #30094",
+      "missing"
+     ],
+     [
+      "Biko Pegasus – Speed #30020",
+      "missing"
+     ],
+     [
+      "Daiichi Ruby – Power #30114",
+      "missing"
+     ],
+     [
+      "Daitaku Helios – Power #30071",
+      "missing"
+     ],
+     [
+      "Daitaku Helios – Speed #30116",
+      "missing"
+     ],
+     [
+      "Eishin Flash – Speed #30122",
+      "missing"
+     ],
+     [
+      "El Condor Pasa – Guts #30102",
+      "missing"
+     ],
+     [
+      "Gold City – Speed #30014",
+      "missing"
+     ],
+     [
+      "Gold Ship – Stamina #30004",
+      "missing"
+     ],
+     [
+      "Haru Urara – Power #30098",
+      "missing"
+     ],
+     [
+      "Heirs to the Throne – Pal #30067",
+      "missing"
+     ],
+     [
+      "Hishi Akebono – Guts #30040",
+      "missing"
+     ],
+     [
+      "Ikuno Dictus – Guts #30063",
+      "missing"
+     ],
+     [
+      "Ikuno Dictus – Stamina #30099",
+      "missing"
+     ],
+     [
+      "King Halo – Power #30056",
+      "missing"
+     ],
+     [
+      "Manhattan Cafe – Stamina #30110",
+      "missing"
+     ],
+     [
+      "Matikanetannhauser – Wit #30103",
+      "missing"
+     ],
+     [
+      "Mejiro Palmer – Stamina #30115",
+      "missing"
+     ],
+     [
+      "Mejiro Ryan – Guts #30048",
+      "missing"
+     ],
+     [
+      "Nakayama Festa – Stamina #30043",
+      "missing"
+     ],
+     [
+      "Narita Brian – Power #30123",
+      "missing"
+     ],
+     [
+      "Narita Top Road – Speed #30086",
+      "missing"
+     ],
+     [
+      "Nishino Flower – Speed #30018",
+      "missing"
+     ],
+     [
+      "Nishino Flower – Wit #30082",
+      "missing"
+     ],
+     [
+      "Oguri Cap – Power #30024",
+      "missing"
+     ],
+     [
+      "Oguri Cap – Wit #30146",
+      "missing"
+     ],
+     [
+      "Sakura Bakushin O – Guts #30083",
+      "missing"
+     ],
+     [
+      "Sasami Anshinzawa – Pal #30080",
+      "missing"
+     ],
+     [
+      "Satono Diamond – Stamina #30029",
+      "missing"
+     ],
+     [
+      "Seiun Sky – Wit #30055",
+      "missing"
+     ],
+     [
+      "Sweep Tosho – Speed #30045",
+      "missing"
+     ],
+     [
+      "Sweep Tosho – Wit #30128",
+      "missing"
+     ],
+     [
+      "Symboli Kris S – Stamina #30118",
+      "missing"
+     ],
+     [
+      "Symboli Rudolf – Stamina #30090",
+      "missing"
+     ],
+     [
+      "Taiki Shuttle – Speed #30053",
+      "missing"
+     ],
+     [
+      "Tazuna Hayakawa – Pal #30021",
+      "missing"
+     ],
+     [
+      "Tokai Teio – Wit #30111",
+      "missing"
+     ],
+     [
+      "Twin Turbo – Guts #30112",
+      "missing"
+     ],
+     [
+      "Twin Turbo – Speed #30026",
+      "missing"
+     ],
+     [
+      "Vodka – Power #30005",
+      "missing"
+     ],
+     [
+      "Winning Ticket – Stamina #30046",
+      "missing"
+     ],
+     [
+      "Yaeno Muteki – Guts #30120",
+      "missing"
+     ],
+     [
+      "Yamanin Zephyr – Guts #30126",
+      "missing"
+     ],
+     [
+      "Yukino Bijin – Wit #30031",
+      "missing"
+     ],
+     [
+      "Zenno Rob Roy – Speed #30065",
+      "missing"
+     ],
+     [
+      "Admire Vega – Power #30077",
+      "LB0"
+     ],
+     [
+      "Bamboo Memory – Power #30042",
+      "LB0"
+     ],
+     [
+      "Curren Chan – Wit #30068",
+      "LB0"
+     ],
+     [
+      "Daiwa Scarlet – Power #30093",
+      "LB0"
+     ],
+     [
+      "El Condor Pasa – Power #30007",
+      "LB0"
+     ],
+     [
+      "Grass Wonder – Guts #30006",
+      "LB0"
+     ],
+     [
+      "Ines Fujin – Guts #30011",
+      "LB0"
+     ],
+     [
+      "Manhattan Cafe – Stamina #30075",
+      "LB0"
+     ],
+     [
+      "Marvelous Sunday – Guts #30089",
+      "LB0"
+     ],
+     [
+      "Matikanefukukitaru – Speed #30078",
+      "LB0"
+     ],
+     [
+      "Mayano Top Gun – Speed #30072",
+      "LB0"
+     ],
+     [
+      "Narita Taishin – Wit #30073",
+      "LB0"
+     ],
+     [
+      "Rice Shower – Power #30034",
+      "LB0"
+     ],
+     [
+      "Riko Kashimoto – Pal #30036",
+      "LB0"
+     ],
+     [
+      "Sakura Bakushin O – Speed #30015",
+      "LB0"
+     ],
+     [
+      "Sakura Chiyono O – Stamina #30038",
+      "LB0"
+     ],
+     [
+      "Seeking the Pearl – Speed #30095",
+      "LB0"
+     ],
+     [
+      "Seiun Sky – Stamina #30008",
+      "LB0"
+     ],
+     [
+      "Sirius Symboli – Wit #30091",
+      "LB0"
+     ],
+     [
+      "Smart Falcon – Power #30017",
+      "LB0"
+     ],
+     [
+      "Special Week – Stamina #30127",
+      "LB0"
+     ],
+     [
+      "Tamamo Cross – Power #30064",
+      "LB0"
+     ],
+     [
+      "Tamamo Cross – Stamina #30009",
+      "LB0"
+     ],
+     [
+      "Winning Ticket – Guts #30012",
+      "LB0"
+     ],
+     [
+      "Yaeno Muteki – Power #30032",
+      "LB0"
+     ],
+     [
+      "Air Shakur – Wit #30013",
+      "LB1"
+     ],
+     [
+      "Kawakami Princess – Speed #30039",
+      "LB1"
+     ],
+     [
+      "Maruzensky – Speed #30107",
+      "LB1"
+     ],
+     [
+      "Mejiro Palmer – Guts #30027",
+      "LB1"
+     ],
+     [
+      "Mr. C.B. – Wit #30097",
+      "LB1"
+     ],
+     [
+      "Narita Brian – Stamina #30069",
+      "LB1"
+     ],
+     [
+      "Nice Nature – Wit #30054",
+      "LB1"
+     ],
+     [
+      "Silence Suzuka – Speed #30002",
+      "LB1"
+     ],
+     [
+      "Tokai Teio – Speed #30003",
+      "LB1"
+     ],
+     [
+      "Special Week – Guts #30001",
+      "LB2"
+     ],
+     [
+      "Nakayama Festa – Wit #30108",
+      "LB3"
+     ],
+     [
+      "Agnes Tachyon – Speed #30101",
+      "MLB"
+     ],
+     [
+      "Fine Motion – Wit #30010",
+      "MLB"
+     ],
+     [
+      "Kitasan Black – Speed #30028",
+      "MLB"
+     ],
+     [
+      "Light Hello – Pal #30052",
+      "MLB"
+     ],
+     [
+      "Super Creek – Stamina #30016",
+      "MLB"
+     ]
+    ]
+   }
+  ],
+  "banners": [
+   {
+    "id": 150,
+    "loai": "Uma",
+    "name": "Shinko Windy",
+    "start": "2026-11-22",
+    "end": "2026-12-03",
+    "pull": "Không",
+    "n": null,
+    "lp": 0,
+    "free": 5
+   },
+   {
+    "id": 150,
+    "loai": "Support",
+    "name": "Nishino Flower · Maruzensky",
+    "start": "2026-11-22",
+    "end": "2026-12-03",
+    "pull": "Không",
+    "n": null,
+    "lp": 0,
+    "free": 6
+   },
+   {
+    "id": 73,
+    "loai": "Uma",
+    "name": "Mr. C.B. · Twin Turbo",
+    "start": "2026-12-02",
+    "end": "2026-12-26",
+    "pull": "Không",
+    "n": null,
+    "lp": 0,
+    "free": null
+   },
+   {
+    "id": 73,
+    "loai": "Support",
+    "name": "Mejiro Ramonu · Progenitors & Guides",
+    "start": "2026-12-02",
+    "end": "2026-12-26",
+    "pull": "Pull",
+    "n": null,
+    "lp": 600,
+    "free": 120
+   },
+   {
+    "id": 74,
+    "loai": "Uma",
+    "name": "Daiichi Ruby",
+    "start": "2026-12-15",
+    "end": "2026-12-25",
+    "pull": "Không",
+    "n": null,
+    "lp": 0,
+    "free": 11
+   },
+   {
+    "id": 74,
+    "loai": "Support",
+    "name": "Oguri Cap · Sirius Symboli",
+    "start": "2026-12-15",
+    "end": "2026-12-25",
+    "pull": "Không",
+    "n": null,
+    "lp": 0,
+    "free": null
+   },
+   {
+    "id": 75,
+    "loai": "Uma",
+    "name": "Symboli Kris S",
+    "start": "2026-12-21",
+    "end": "2026-12-30",
+    "pull": "Không",
+    "n": null,
+    "lp": 0,
+    "free": null
+   },
+   {
+    "id": 76,
+    "loai": "Uma",
+    "name": "Mejiro Ardan (Ballroom) · Sakura Chiyono O (Ballroom)",
+    "start": "2026-12-28",
+    "end": "2027-01-09",
+    "pull": "Không",
+    "n": null,
+    "lp": 0,
+    "free": null
+   },
+   {
+    "id": 76,
+    "loai": "Support",
+    "name": "Nice Nature · Mejiro McQueen",
+    "start": "2026-12-28",
+    "end": "2027-01-09",
+    "pull": "Không",
+    "n": null,
+    "lp": 0,
+    "free": null
+   },
+   {
+    "id": 77,
+    "loai": "Uma",
+    "name": "Sakura Laurel",
+    "start": "2027-01-05",
+    "end": "2027-01-14",
+    "pull": "Không",
+    "n": null,
+    "lp": 0,
+    "free": null
+   },
+   {
+    "id": 77,
+    "loai": "Support",
+    "name": "Eishin Flash · Air Groove",
+    "start": "2027-01-05",
+    "end": "2027-01-14",
+    "pull": "Không",
+    "n": null,
+    "lp": 0,
+    "free": null
+   },
+   {
+    "id": 78,
+    "loai": "Uma",
+    "name": "Neo Universe",
+    "start": "2027-01-11",
+    "end": "2027-01-20",
+    "pull": "Pull",
+    "n": null,
+    "lp": 200,
+    "free": null
+   },
+   {
+    "id": 78,
+    "loai": "Support",
+    "name": "Symboli Rudolf",
+    "start": "2027-01-11",
+    "end": "2027-01-20",
+    "pull": "Không",
+    "n": null,
+    "lp": 0,
+    "free": null
+   },
+   {
+    "id": 151,
+    "loai": "Uma",
+    "name": "Gold City · Tosen Jordan",
+    "start": "2027-01-19",
+    "end": "2027-01-31",
+    "pull": "Không",
+    "n": null,
+    "lp": 0,
+    "free": null
+   },
+   {
+    "id": 79,
+    "loai": "Uma",
+    "name": "Matikanetannhauser (Sports Festival) · Sakura Bakushin O (Sports Festival)",
+    "start": "2027-01-19",
+    "end": "2027-01-31",
+    "pull": "Không",
+    "n": null,
+    "lp": 0,
+    "free": null
+   },
+   {
+    "id": 79,
+    "loai": "Support",
+    "name": "Mihono Bourbon · Sakura Laurel",
+    "start": "2027-01-19",
+    "end": "2027-01-31",
+    "pull": "Pull",
+    "n": null,
+    "lp": 400,
+    "free": 80
+   }
+  ]
+ },
  "goals": [],
  "pvp": [
   {
@@ -258,111 +2733,111 @@
  "series": [
   [
    "2026-12-10",
-   102688
+   42238
   ],
   [
    "2026-12-17",
-   106868
+   46418
   ],
   [
    "2026-12-24",
-   111748
+   51298
   ],
   [
    "2026-12-31",
-   55708
+   54808
   ],
   [
    "2027-01-07",
-   62438
+   61538
   ],
   [
    "2027-01-14",
-   68518
+   43168
   ],
   [
    "2027-01-21",
-   48728
+   2078
   ],
   [
    "2027-01-28",
-   52148
+   5498
   ],
   [
    "2027-02-04",
-   15038
+   13838
   ],
   [
    "2027-02-11",
-   18248
+   17048
   ],
   [
    "2027-02-18",
-   20448
+   19248
   ],
   [
    "2027-02-25",
-   25028
+   23828
   ],
   [
    "2027-03-04",
-   33988
+   32788
   ],
   [
    "2027-03-11",
-   37908
+   36708
   ],
   [
    "2027-03-18",
-   42198
+   40998
   ],
   [
    "2027-03-25",
-   45408
+   44208
   ],
   [
    "2027-04-01",
-   54408
+   53208
   ],
   [
    "2027-04-08",
-   56058
+   54858
   ],
   [
    "2027-04-15",
-   65788
+   25438
   ],
   [
    "2027-04-22",
-   69678
+   29328
   ],
   [
    "2027-04-29",
-   35728
+   33778
   ],
   [
    "2027-05-06",
-   45678
+   43728
   ],
   [
    "2027-05-13",
-   48528
+   46578
   ],
   [
    "2027-05-20",
-   53758
+   51808
   ],
   [
    "2027-05-27",
-   58118
+   56168
   ],
   [
    "2027-06-03",
-   68708
+   66758
   ],
   [
    "2027-06-10",
-   73298
+   45548
   ]
  ],
  "types": {
@@ -537,25 +3012,925 @@
  "v": 3,
  "today": "2026-12-10",
  "np": {
-  "name": "Mejiro Ramonu + Progenitors & Guides",
-  "type": "Support",
-  "start": "2026-12-02",
-  "end": "2026-12-26",
+  "name": "Neo Universe",
+  "type": "Uma",
+  "start": "2027-01-11",
+  "end": "2027-01-20",
   "days": [
-   "2026-12-26"
+   "2027-01-11"
   ],
-  "pulls": 600,
-  "free": 120,
-  "cost": 59550,
-  "before": 111898,
-  "after": 52348,
+  "pulls": 200,
+  "free": 0,
+  "cost": 24450,
+  "before": 64893,
+  "after": 40443,
   "ids": [
-   30134,
-   30137
+   110501
   ],
-  "g": 30151,
-  "sure": 3,
-  "mlb": 0.9395566103813981
+  "g": 30160,
+  "sure": 1,
+  "mlb": null
  },
- "events": []
+ "events": [
+  {
+   "day": "2026-12-13",
+   "name": "Umayuru",
+   "carat": 150,
+   "tu": 0,
+   "ts": 0,
+   "est": false
+  },
+  {
+   "day": "2026-12-15",
+   "name": "2nd Anniversary Login Bonus Part 2",
+   "carat": 2250,
+   "tu": 0,
+   "ts": 0,
+   "est": false
+  },
+  {
+   "day": "2026-12-15",
+   "name": "2nd Anniversary Celebration Missions Part 3",
+   "carat": 500,
+   "tu": 1,
+   "ts": 1,
+   "est": false
+  },
+  {
+   "day": "2026-12-15",
+   "name": "Daiichi Ruby",
+   "carat": 80,
+   "tu": 0,
+   "ts": 0,
+   "est": false
+  },
+  {
+   "day": "2026-12-15",
+   "name": "2nd Anniversary Shop Part 3",
+   "carat": 0,
+   "tu": 1,
+   "ts": 1,
+   "est": false
+  },
+  {
+   "day": "2026-12-16",
+   "name": "Umayuru",
+   "carat": 150,
+   "tu": 0,
+   "ts": 0,
+   "est": false
+  },
+  {
+   "day": "2026-12-18",
+   "name": "Spring G1 Celebration Missions Part 1 (Takamatsunomiya Kinen)",
+   "carat": 150,
+   "tu": 0,
+   "ts": 0,
+   "est": true
+  },
+  {
+   "day": "2026-12-21",
+   "name": "Agnes Tachyon Factor Study",
+   "carat": 900,
+   "tu": 0,
+   "ts": 0,
+   "est": false
+  },
+  {
+   "day": "2026-12-21",
+   "name": "Symboli Kris S",
+   "carat": 80,
+   "tu": 0,
+   "ts": 0,
+   "est": false
+  },
+  {
+   "day": "2026-12-22",
+   "name": "Spring G1 Celebration Missions Part 1 (Osaka Hai)",
+   "carat": 150,
+   "tu": 0,
+   "ts": 0,
+   "est": true
+  },
+  {
+   "day": "2026-12-23",
+   "name": "Umayuru",
+   "carat": 150,
+   "tu": 0,
+   "ts": 0,
+   "est": false
+  }
+ ],
+ "x": {
+  "banners": [
+   {
+    "s": "2026-12-02",
+    "e": "2026-12-26",
+    "art": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/banner_timelines/HYfEkNTaoAAxXbi.jfif",
+    "items": [
+     {
+      "t": "U",
+      "pull": 0,
+      "lp": 0,
+      "cost": 0,
+      "free": 0,
+      "sure": null,
+      "mlb": null,
+      "nr": "Mới",
+      "est": 0,
+      "main": [
+       {
+        "id": 105701,
+        "n": "Mr. C.B.",
+        "t": "U",
+        "r": "u",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/base/105701-Mr.-C.B.webp",
+        "fg": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/foreground/105701-Mr.-C.B.webp",
+        "fb": "https://gametora.com/images/umamusume/characters/chara_stand_1057_105701.png"
+       },
+       {
+        "id": 106601,
+        "n": "Twin Turbo",
+        "t": "U",
+        "r": "u",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/base/106601-Twin-Turbo.webp",
+        "fg": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/foreground/106601-Twin-Turbo.webp",
+        "fb": "https://gametora.com/images/umamusume/characters/chara_stand_1066_106601.png"
+       }
+      ],
+      "also": []
+     },
+     {
+      "t": "S",
+      "pull": 1,
+      "lp": 600,
+      "cost": 72000,
+      "free": 120,
+      "sure": 3,
+      "mlb": 0.9395566103813981,
+      "nr": "Mới",
+      "est": 0,
+      "main": [
+       {
+        "id": 30134,
+        "n": "Mejiro Ramonu",
+        "t": "S",
+        "r": "ssr",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/support_cards_borderless/30134-Mejiro-Ramonu-wts.webp",
+        "fb": "https://gametora.com/images/umamusume/supports/tex_support_card_30134.png",
+        "ty": 4,
+        "lb": 1
+       },
+       {
+        "id": 30137,
+        "n": "Progenitors & Guides",
+        "t": "S",
+        "r": "ssr",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/support_cards_borderless/30137-Ancestors-Guides-grp.webp",
+        "fb": "https://gametora.com/images/umamusume/supports/tex_support_card_30137.png",
+        "ty": 5,
+        "lb": 1
+       }
+      ],
+      "also": []
+     }
+    ]
+   },
+   {
+    "s": "2026-12-15",
+    "e": "2026-12-25",
+    "art": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/banner_timelines/Daiichi%20Ruby.png",
+    "items": [
+     {
+      "t": "U",
+      "pull": 0,
+      "lp": 0,
+      "cost": 0,
+      "free": 11,
+      "sure": null,
+      "mlb": null,
+      "nr": "Mới",
+      "est": 0,
+      "main": [
+       {
+        "id": 108501,
+        "n": "Daiichi Ruby",
+        "t": "U",
+        "r": "u",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/base/108501-Daiichi-Ruby.webp",
+        "fg": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/foreground/108501-Daiichi-Ruby.webp",
+        "fb": "https://gametora.com/images/umamusume/characters/chara_stand_1085_108501.png"
+       }
+      ],
+      "also": []
+     },
+     {
+      "t": "S",
+      "pull": 0,
+      "lp": 0,
+      "cost": 0,
+      "free": 0,
+      "sure": null,
+      "mlb": null,
+      "nr": "Rerun",
+      "est": 0,
+      "main": [
+       {
+        "id": 30146,
+        "n": "Oguri Cap",
+        "t": "S",
+        "r": "ssr",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/support_cards_borderless/30146-Oguri-Cap-wts.webp",
+        "fb": "https://gametora.com/images/umamusume/supports/tex_support_card_30146.png",
+        "ty": 4
+       },
+       {
+        "id": 30091,
+        "n": "Sirius Symboli",
+        "t": "S",
+        "r": "ssr",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/support_cards_borderless/30091-Sirius-Symboli-wts.webp",
+        "fb": "https://gametora.com/images/umamusume/supports/tex_support_card_30091.png",
+        "ty": 4,
+        "lb": 0
+       }
+      ],
+      "also": []
+     }
+    ]
+   },
+   {
+    "s": "2026-12-21",
+    "e": "2026-12-30",
+    "art": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/banner_timelines/Symboli%20Kris%20S.png",
+    "items": [
+     {
+      "t": "U",
+      "pull": 0,
+      "lp": 0,
+      "cost": 0,
+      "free": 0,
+      "sure": null,
+      "mlb": null,
+      "nr": "Mới",
+      "est": 0,
+      "main": [
+       {
+        "id": 108301,
+        "n": "Symboli Kris S",
+        "t": "U",
+        "r": "u",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/base/108301-Symboli-Kris-S.webp",
+        "fg": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/foreground/108301-Symboli-Kris-S.webp",
+        "fb": "https://gametora.com/images/umamusume/characters/chara_stand_1083_108301.png"
+       }
+      ],
+      "also": []
+     }
+    ]
+   },
+   {
+    "s": "2026-12-28",
+    "e": "2027-01-09",
+    "art": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/banner_timelines/Mejiro%20Ardan%20(Ballroom)%20%2B%20Sakura%20Chiyono%20O%20(Ballroom).png",
+    "items": [
+     {
+      "t": "U",
+      "pull": 0,
+      "lp": 0,
+      "cost": 0,
+      "free": 0,
+      "sure": null,
+      "mlb": null,
+      "nr": "Mới",
+      "est": 0,
+      "main": [
+       {
+        "id": 107102,
+        "n": "Mejiro Ardan (Ballroom)",
+        "t": "U",
+        "r": "u",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/base/107102-Mejiro-Ardan-Ballroom.webp",
+        "fg": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/foreground/107102-Mejiro-Ardan-Ballroom.webp",
+        "fb": "https://gametora.com/images/umamusume/characters/chara_stand_1071_107102.png"
+       },
+       {
+        "id": 106902,
+        "n": "Sakura Chiyono O (Ballroom)",
+        "t": "U",
+        "r": "u",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/base/106902-Sakura-Chiyono-O-Ballroom.webp",
+        "fg": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/foreground/106902-Sakura-Chiyono-O-Ballroom.webp",
+        "fb": "https://gametora.com/images/umamusume/characters/chara_stand_1069_106902.png"
+       }
+      ],
+      "also": []
+     },
+     {
+      "t": "S",
+      "pull": 0,
+      "lp": 0,
+      "cost": 0,
+      "free": 0,
+      "sure": null,
+      "mlb": null,
+      "nr": "Mới",
+      "est": 0,
+      "main": [
+       {
+        "id": 30138,
+        "n": "Nice Nature",
+        "t": "S",
+        "r": "ssr",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/support_cards_borderless/30138-Nice-Nature-pwr.webp",
+        "fb": "https://gametora.com/images/umamusume/supports/tex_support_card_30138.png"
+       },
+       {
+        "id": 30139,
+        "n": "Mejiro McQueen",
+        "t": "S",
+        "r": "ssr",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/support_cards_borderless/30139-Mejiro-McQueen-stm.webp",
+        "fb": "https://gametora.com/images/umamusume/supports/tex_support_card_30139.png"
+       }
+      ],
+      "also": []
+     }
+    ]
+   },
+   {
+    "s": "2027-01-05",
+    "e": "2027-01-14",
+    "art": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/banner_timelines/Sakura%20Laurel.png",
+    "items": [
+     {
+      "t": "U",
+      "pull": 0,
+      "lp": 0,
+      "cost": 0,
+      "free": 0,
+      "sure": null,
+      "mlb": null,
+      "nr": "Mới",
+      "est": 1,
+      "main": [
+       {
+        "id": 107601,
+        "n": "Sakura Laurel",
+        "t": "U",
+        "r": "u",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/base/107601-Sakura-Laurel.webp",
+        "fg": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/foreground/107601-Sakura-Laurel.webp",
+        "fb": "https://gametora.com/images/umamusume/characters/chara_stand_1076_107601.png"
+       }
+      ],
+      "also": []
+     },
+     {
+      "t": "S",
+      "pull": 0,
+      "lp": 0,
+      "cost": 0,
+      "free": 0,
+      "sure": null,
+      "mlb": null,
+      "nr": "Rerun",
+      "est": 1,
+      "main": [
+       {
+        "id": 30122,
+        "n": "Eishin Flash",
+        "t": "S",
+        "r": "ssr",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/support_cards_borderless/30122-Eishin-Flash-spd.webp",
+        "fb": "https://gametora.com/images/umamusume/supports/tex_support_card_30122.png",
+        "ty": 0
+       },
+       {
+        "id": 30124,
+        "n": "Air Groove",
+        "t": "S",
+        "r": "ssr",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/support_cards_borderless/30124-Air-Groove-wts.webp",
+        "fb": "https://gametora.com/images/umamusume/supports/tex_support_card_30124.png",
+        "ty": 4
+       }
+      ],
+      "also": []
+     }
+    ]
+   },
+   {
+    "s": "2027-01-11",
+    "e": "2027-01-20",
+    "art": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/banner_timelines/Neo%20Universe.png",
+    "items": [
+     {
+      "t": "U",
+      "pull": 1,
+      "lp": 200,
+      "cost": 30000,
+      "free": 0,
+      "sure": 1,
+      "mlb": null,
+      "nr": "Mới",
+      "est": 1,
+      "main": [
+       {
+        "id": 110501,
+        "n": "Neo Universe",
+        "t": "U",
+        "r": "u",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/base/110501-Neo-Universe.webp",
+        "fg": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/foreground/110501-Neo-Universe.webp",
+        "fb": "https://gametora.com/images/umamusume/characters/chara_stand_1105_110501.png"
+       }
+      ],
+      "also": []
+     },
+     {
+      "t": "S",
+      "pull": 0,
+      "lp": 0,
+      "cost": 0,
+      "free": 0,
+      "sure": null,
+      "mlb": null,
+      "nr": "Mới",
+      "est": 1,
+      "main": [
+       {
+        "id": 30037,
+        "n": "Symboli Rudolf",
+        "t": "S",
+        "r": "ssr",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/support_cards_borderless/30037-Symboli-Rudolf-gts.webp",
+        "fb": "https://gametora.com/images/umamusume/supports/tex_support_card_30037.png"
+       }
+      ],
+      "also": []
+     }
+    ]
+   },
+   {
+    "s": "2027-01-19",
+    "e": "2027-01-31",
+    "art": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/banner_timelines/Matikanetannhauser%20(Sports%20Festival)%20%2B%20Sakura%20Bakushin%20O%20(Sports%20Festival).png",
+    "items": [
+     {
+      "t": "U",
+      "pull": 0,
+      "lp": 0,
+      "cost": 0,
+      "free": 0,
+      "sure": null,
+      "mlb": null,
+      "nr": "Mới",
+      "est": 1,
+      "main": [
+       {
+        "id": 106202,
+        "n": "Matikanetannhauser (Sports Festival)",
+        "t": "U",
+        "r": "u",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/base/106202-Matikanetannhauser-Sports-Festival.webp",
+        "fg": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/foreground/106202-Matikanetannhauser-Sports-Festival.webp",
+        "fb": "https://gametora.com/images/umamusume/characters/chara_stand_1062_106202.png"
+       },
+       {
+        "id": 104102,
+        "n": "Sakura Bakushin O (Sports Festival)",
+        "t": "U",
+        "r": "u",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/base/104102-Sakura-Bakushin-O-Sports-Festival.webp",
+        "fg": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/foreground/104102-Sakura-Bakushin-O-Sports-Festival.webp",
+        "fb": "https://gametora.com/images/umamusume/characters/chara_stand_1041_104102.png"
+       }
+      ],
+      "also": []
+     },
+     {
+      "t": "U",
+      "pull": 0,
+      "lp": 0,
+      "cost": 0,
+      "free": 0,
+      "sure": null,
+      "mlb": null,
+      "nr": "Rerun",
+      "est": 1,
+      "main": [
+       {
+        "id": 104001,
+        "n": "Gold City",
+        "t": "U",
+        "r": "u",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/base/104001-Gold-City.webp",
+        "fg": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/foreground/104001-Gold-City.webp",
+        "fb": "https://gametora.com/images/umamusume/characters/chara_stand_1040_104001.png"
+       },
+       {
+        "id": 104801,
+        "n": "Tosen Jordan",
+        "t": "U",
+        "r": "u",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/base/104801-Tosen-Jordan.webp",
+        "fg": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/foreground/104801-Tosen-Jordan.webp",
+        "fb": "https://gametora.com/images/umamusume/characters/chara_stand_1048_104801.png"
+       },
+       {
+        "id": 106401,
+        "n": "Mejiro Palmer",
+        "t": "U",
+        "r": "u",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/base/106401-Mejiro-Palmer.webp",
+        "fg": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/foreground/106401-Mejiro-Palmer.webp",
+        "fb": "https://gametora.com/images/umamusume/characters/chara_stand_1064_106401.png"
+       }
+      ],
+      "also": [
+       "Daitaku Helios"
+      ]
+     },
+     {
+      "t": "S",
+      "pull": 1,
+      "lp": 400,
+      "cost": 48000,
+      "free": 80,
+      "sure": 2,
+      "mlb": 0.5776534190976389,
+      "nr": "Mới",
+      "est": 1,
+      "main": [
+       {
+        "id": 30141,
+        "n": "Mihono Bourbon",
+        "t": "S",
+        "r": "ssr",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/support_cards_borderless/30141-Mihono-Bourbon-wts.webp",
+        "fb": "https://gametora.com/images/umamusume/supports/tex_support_card_30141.png"
+       },
+       {
+        "id": 30142,
+        "n": "Sakura Laurel",
+        "t": "S",
+        "r": "ssr",
+        "own": 0,
+        "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/support_cards_borderless/30142-Sakura-Laurel-stm.webp",
+        "fb": "https://gametora.com/images/umamusume/supports/tex_support_card_30142.png"
+       }
+      ],
+      "also": []
+     }
+    ]
+   }
+  ],
+  "np": {
+   "art": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/banner_timelines/Neo%20Universe.png",
+   "main": [
+    {
+     "id": 110501,
+     "n": "Neo Universe",
+     "t": "U",
+     "r": "u",
+     "own": 0,
+     "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/base/110501-Neo-Universe.webp",
+     "fg": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/umas_layered/foreground/110501-Neo-Universe.webp",
+     "fb": "https://gametora.com/images/umamusume/characters/chara_stand_1105_110501.png"
+    }
+   ]
+  },
+  "events": [
+   {
+    "day": "2026-12-13",
+    "name": "Umayuru",
+    "carat": 150,
+    "tu": 0,
+    "ts": 0,
+    "est": 0
+   },
+   {
+    "day": "2026-12-15",
+    "name": "2nd Anniversary Login Bonus Part 2",
+    "carat": 2250,
+    "tu": 0,
+    "ts": 0,
+    "est": 0
+   },
+   {
+    "day": "2026-12-15",
+    "name": "2nd Anniversary Celebration Missions Part 3",
+    "carat": 500,
+    "tu": 1,
+    "ts": 1,
+    "est": 0,
+    "logo": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/story_events/tex_campaign_mission_logo_00303__1240240755107081471.png"
+   },
+   {
+    "day": "2026-12-15",
+    "name": "Daiichi Ruby",
+    "carat": 80,
+    "tu": 0,
+    "ts": 0,
+    "est": 0
+   },
+   {
+    "day": "2026-12-15",
+    "name": "2nd Anniversary Shop Part 3",
+    "carat": 0,
+    "tu": 1,
+    "ts": 1,
+    "est": 0,
+    "logo": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/story_events/anniversary-badge-2.webp"
+   },
+   {
+    "day": "2026-12-16",
+    "name": "Umayuru",
+    "carat": 150,
+    "tu": 0,
+    "ts": 0,
+    "est": 0
+   },
+   {
+    "day": "2026-12-18",
+    "name": "Spring G1 Celebration Missions Part 1 (Takamatsunomiya Kinen)",
+    "carat": 150,
+    "tu": 0,
+    "ts": 0,
+    "est": 1
+   },
+   {
+    "day": "2026-12-21",
+    "name": "Agnes Tachyon Factor Study",
+    "carat": 900,
+    "tu": 0,
+    "ts": 0,
+    "est": 0,
+    "logo": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/event_kinds/agnes_tachyon.webp"
+   },
+   {
+    "day": "2026-12-21",
+    "name": "Symboli Kris S",
+    "carat": 80,
+    "tu": 0,
+    "ts": 0,
+    "est": 0
+   },
+   {
+    "day": "2026-12-22",
+    "name": "Spring G1 Celebration Missions Part 1 (Osaka Hai)",
+    "carat": 150,
+    "tu": 0,
+    "ts": 0,
+    "est": 1
+   },
+   {
+    "day": "2026-12-23",
+    "name": "Umayuru",
+    "carat": 150,
+    "tu": 0,
+    "ts": 0,
+    "est": 0
+   }
+  ],
+  "plan": [
+   {
+    "k": "46398|U|Neo Universe",
+    "name": "Neo Universe",
+    "t": "U",
+    "days": [
+     "2027-01-11"
+    ],
+    "cost": 24450,
+    "after": 40443,
+    "img": "https://gametora.com/images/umamusume/characters/chara_stand_1105_110501.png"
+   },
+   {
+    "k": "46406|S|Mihono Bourbon · Sakura Laurel",
+    "name": "Mihono Bourbon · Sakura Laurel",
+    "t": "S",
+    "days": [
+     "2027-01-19"
+    ],
+    "cost": 44850,
+    "after": 1628,
+    "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/support_cards_borderless/30141-Mihono-Bourbon-wts.webp"
+   },
+   {
+    "k": "46487|S|Mei Satake · El Condor Pasa",
+    "name": "Mei Satake · El Condor Pasa",
+    "t": "S",
+    "days": [
+     "2027-04-10"
+    ],
+    "cost": 39150,
+    "after": 24538,
+    "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/support_cards_borderless/30160-Mei-Satake-pls.webp"
+   },
+   {
+    "k": "46546|S|Sounds of Earth",
+    "name": "Sounds of Earth",
+    "t": "S",
+    "days": [
+     "2027-06-08"
+    ],
+    "cost": 25800,
+    "after": 43898,
+    "img": "https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/support_cards_borderless/30173-Sounds-of-Earth-stm.webp"
+   }
+  ],
+  "other": [
+   {
+    "k": "46371|U|Daiichi Ruby",
+    "name": "Daiichi Ruby",
+    "t": "U",
+    "day": "2026-12-15",
+    "est": 28350
+   },
+   {
+    "k": "46371|S|Oguri Cap · Sirius Symboli",
+    "name": "Oguri Cap · Sirius Symboli",
+    "t": "S",
+    "day": "2026-12-15",
+    "est": 30000
+   },
+   {
+    "k": "46377|U|Symboli Kris S",
+    "name": "Symboli Kris S",
+    "t": "U",
+    "day": "2026-12-21",
+    "est": 30000
+   },
+   {
+    "k": "46384|U|Mejiro Ardan (Ballroom) · Sakura Chiyono O (Ballroom)",
+    "name": "Mejiro Ardan (Ballroom) · Sakura Chiyono O (Ballroom)",
+    "t": "U",
+    "day": "2026-12-28",
+    "est": 30000
+   },
+   {
+    "k": "46384|S|Nice Nature · Mejiro McQueen",
+    "name": "Nice Nature · Mejiro McQueen",
+    "t": "S",
+    "day": "2026-12-28",
+    "est": 30000
+   },
+   {
+    "k": "46392|U|Sakura Laurel",
+    "name": "Sakura Laurel",
+    "t": "U",
+    "day": "2027-01-05",
+    "est": 30000
+   },
+   {
+    "k": "46392|S|Eishin Flash · Air Groove",
+    "name": "Eishin Flash · Air Groove",
+    "t": "S",
+    "day": "2027-01-05",
+    "est": 30000
+   },
+   {
+    "k": "46398|S|Symboli Rudolf",
+    "name": "Symboli Rudolf",
+    "t": "S",
+    "day": "2027-01-11",
+    "est": 30000
+   },
+   {
+    "k": "46406|U|Gold City · Tosen Jordan · Mejiro Palmer · Daitaku Helios",
+    "name": "Gold City · Tosen Jordan · Mejiro Palmer · Daitaku Helios",
+    "t": "U",
+    "day": "2027-01-19",
+    "est": 30000
+   },
+   {
+    "k": "46406|U|Matikanetannhauser (Sports Festival) · Sakura Bakushin O (Sports Festival)",
+    "name": "Matikanetannhauser (Sports Festival) · Sakura Bakushin O (Sports Festival)",
+    "t": "U",
+    "day": "2027-01-19",
+    "est": 30000
+   }
+  ],
+  "monthly": [
+   [
+    "2026-12-01",
+    28685,
+    60450
+   ],
+   [
+    "2027-01-01",
+    20765,
+    69300
+   ],
+   [
+    "2027-02-01",
+    17930,
+    0
+   ],
+   [
+    "2027-03-01",
+    21480,
+    0
+   ],
+   [
+    "2027-04-01",
+    27460,
+    39150
+   ],
+   [
+    "2027-05-01",
+    24590,
+    0
+   ],
+   [
+    "2027-06-01",
+    25460,
+    25800
+   ],
+   [
+    "2027-07-01",
+    27895,
+    42450
+   ],
+   [
+    "2027-08-01",
+    29320,
+    38700
+   ],
+   [
+    "2027-09-01",
+    30560,
+    0
+   ],
+   [
+    "2027-10-01",
+    21775,
+    0
+   ],
+   [
+    "2027-11-01",
+    32465,
+    42450
+   ]
+  ],
+  "an": {
+   "n": 12,
+   "won": 4,
+   "gap": 0.32,
+   "sty": [
+    [
+     "Front Runner",
+     11,
+     3,
+     4,
+     5
+    ],
+    [
+     "Pace Chaser",
+     7,
+     1,
+     5,
+     3.6
+    ],
+    [
+     "Late Surger",
+     12,
+     0,
+     1,
+     6.4
+    ],
+    [
+     "End Closer",
+     6,
+     0,
+     3,
+     4.2
+    ]
+   ]
+  }
+ }
 }
