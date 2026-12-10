@@ -28,14 +28,14 @@ h2 .ic{width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:
 .mut{color:var(--t3);font-size:12.5px}
 /* hero */
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(230,210,138,.16),rgba(21,26,33,.95) 55%),rgba(21,26,33,.92)}
-.hero .ag{position:absolute;right:-6px;bottom:-8px;height:132px;pointer-events:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.hero .ag{position:absolute;right:-4px;top:8px;height:112px;pointer-events:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
 .hero .v{font:800 40px/1.05 var(--h);font-variant-numeric:tabular-nums;margin:4px 0 2px}.hero .v small{font-size:15px;color:var(--t2);font-weight:600;margin-left:4px}
 .hero .s{color:var(--t2);font-size:13px;max-width:64%}
 .grade{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;font:800 14px var(--h);vertical-align:6px;margin-left:8px}
 .g-s{background:var(--au);color:var(--au2)}.g-a{background:#3fd17a;color:#06210f}.g-b{background:#5ab4ff;color:#04182b}.g-c{background:#ffc83d;color:#2a1d00}.g-d{background:#ff5d5d;color:#2b0505}
 .spark{margin-top:12px;max-width:72%}.spark .t{display:flex;justify-content:space-between;font-size:11.5px;color:var(--t2);gap:8px}
 .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--au))}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chips{position:relative;z-index:1;display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--c2);color:var(--t2)}.chip b{color:var(--tx)}
 .chip.u{background:rgba(255,106,169,.14);color:#ff9cc6}.chip.s{background:rgba(90,180,255,.14);color:#8ccbff}
 /* next pull */
@@ -71,14 +71,19 @@ h2 .ic{width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:
 /* chart */
 .ch{position:relative}.ch svg{display:block;width:100%;height:auto;overflow:visible}.ch text{fill:#6f7886;font-size:10px}
 .ch .tip{position:absolute;top:0;pointer-events:none;background:#0b0e12;border:1px solid var(--ln);border-radius:8px;padding:4px 8px;font-size:11.5px;white-space:nowrap;transform:translateX(-50%)}
-/* goals + misc */
-.gl{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--ln)}.gl:first-of-type{border-top:0}
-.gl img{width:36px;height:36px;border-radius:10px;object-fit:cover;object-position:top;background:#252a34}.gl .nm{flex:1;min-width:0;font-size:13px}.gl .nm small{display:block;color:var(--t3);font-size:11.5px}
-.st{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px}.st.ok{background:rgba(63,209,122,.14)}.st.bad{background:rgba(255,93,93,.14)}
-.tro{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
-.tro div{background:var(--c2);border-radius:12px;padding:8px 4px}.tro b{display:block;font:800 20px var(--h)}.tro small{font-size:10.5px;color:var(--t3);font-weight:700}
-.tro .p b{color:#cfe6ff}.tro .g b{color:#ffd35a}.tro .sv b{color:#d7dde5}.tro .bz b{color:#e09a63}
-.last{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.last span{font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--c2);color:var(--t2)}.last b{color:var(--tx)}
+.tro{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tro div{background:var(--c2);border-radius:12px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px}.tro b{font:800 20px var(--h)}
+.ttl{--tc:#6d3fb5;display:flex;align-items:center;height:30px;margin-left:16px;padding:0 14px 0 0;border-radius:999px;box-shadow:0 0 0 1px var(--tc),inset 0 1px 0 rgba(255,255,255,.7);border:2px solid rgba(255,255,255,.75);width:max-content;max-width:calc(100% - 16px);min-width:0}
+.ttl .md{width:44px;height:44px;margin:0 4px 0 -22px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.ttl span.md{border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe9a0,#d79b1c)}
+.ttl .tx{font-weight:800;font-size:13.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 var(--tc),1px 0 0 var(--tc),-1px 0 0 var(--tc),0 -1px 0 var(--tc),1px 1px 0 var(--tc),-1px -1px 0 var(--tc),1px -1px 0 var(--tc),-1px 1px 0 var(--tc)}
+.ttl.t-plat{--tc:#7445c2;background:linear-gradient(180deg,#f3e6ff 0,#d4aef7 42%,#ac78ea 58%,#dcbcff 100%)}
+.ttl.t-gold{--tc:#9a6400;background:linear-gradient(180deg,#fff4b0 0,#f7d24c 42%,#dc9c18 58%,#f8d85e 100%)}
+.ttl.t-silver{--tc:#565c95;background:linear-gradient(180deg,#f6f7ff 0,#d5d9f4 42%,#a1a6d8 58%,#e0e3f8 100%)}
+.ttl.t-bronze{--tc:#74412a;background:linear-gradient(180deg,#f8d8c4 0,#dfa98c 42%,#b3795b 58%,#e3b297 100%)}
+.ttl.chip{height:24px;margin-left:0;padding:0 12px}.ttl.chip .tx{font-size:12px}
+.lt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px 14px;margin-bottom:10px;background:var(--c2);border-radius:12px}.lt small{font-size:12px;color:var(--t2)}.lt .ttl{margin-left:22px}
+.last{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.last span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--c2);color:var(--t2)}.last b{color:var(--tx)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stats div{background:var(--c2);border-radius:12px;padding:8px 10px}.stats b{display:block;font:700 18px var(--h)}.stats small{font-size:11px;color:var(--t3)}
 .stats .bar{height:5px;margin-top:6px}.stats .bar i{background:var(--au)}
@@ -104,8 +109,8 @@ function fdy(s) { return fd(s) + ', ' + s.slice(0, 4); }
 function vnNow() { return Date.now() + 7 * 36e5; }
 function todayN() { return Math.floor(vnNow() / 864e5); }
 function inDays(n) { return n <= 0 ? 'Today' : n == 1 ? 'Tomorrow' : 'In ' + n + ' days'; }
-function grade(v) { return v == null ? ['g-c', '?'] : v >= 30000 ? ['g-s', 'S'] : v >= 20000 ? ['g-a', 'A'] : v >= 10000 ? ['g-b', 'B'] : v >= 0 ? ['g-c', 'C'] : ['g-d', 'D']; }
-function gb(v) { var g = grade(v); return '<span class="grade ' + g[0] + '" title="Safety grade: S ≥ 30k, A ≥ 20k, B ≥ 10k">' + g[1] + '</span>'; }
+function grade(v) { return v == null ? ['g-c', '?'] : v >= 90000 ? ['g-s', 'S'] : v >= 60000 ? ['g-a', 'A'] : v >= 30000 ? ['g-b', 'B'] : v >= 0 ? ['g-c', 'C'] : ['g-d', 'D']; }
+function gb(v) { var g = grade(v); return '<span class="grade ' + g[0] + '" title="Safety grade: S ≥ 90k, A ≥ 60k, B ≥ 30k">' + g[1] + '</span>'; }
 function img(id) { if (!id) return ''; var u = id >= 100000 ? GT + 'characters/chara_stand_' + String(id).slice(0, 4) + '_' + id + '.png' : GT + 'supports/support_card_s_' + id + '.png'; return u; }
 function av(id, cls) { return id ? '<img class="' + (cls || 'av') + '" loading="lazy" alt="" src="' + img(id) + '" onerror="this.style.visibility=\'hidden\'">' : ''; }
 function clean(n) { return String(n || '').replace(/\s*\[[^\]]*\]/g, ''); }
@@ -120,7 +125,7 @@ function hero(d) {
 function nextPull(d, T) {
   var p = d.np; if (!p) return '<section class="card"><h2><span class="ic">🎯</span>Next pull</h2><p class="mut">No planned pull ahead. Mark a banner "Pull" in Excel.</p></section>';
   var dd = p.days.filter(Boolean), d0 = dd[0] || p.start, left = dn(d0) - T;
-  var art = p.g ? '<img class="b" alt="" src="' + GT + 'en/gacha/img_bnr_gacha_' + p.g + '.png" onerror="this.outerHTML=window.__th">' : '';
+  var art = p.g ? '<img class="b" alt="" src="' + GT + 'en/gacha/img_bnr_gacha_' + p.g + '.png" onerror="if(this.src.indexOf(\'/en/\')>0){this.src=this.src.replace(\'/en/gacha/\',\'/gacha/\')}else{this.outerHTML=window.__th}">' : '';
   window.__th = p.ids.map(function (i) { return av(i, 'th'); }).join('');
   return '<section class="card np"><div class="art">' + (art || window.__th) + '<span class="bd">NEXT PULL</span><span class="cd">' + inDays(left) + '</span></div>' +
     '<div class="lab">' + (p.type == 'Uma' ? 'Featured Umamusume' : 'Featured Support Cards') + '</div><div class="tt">' + esc(clean(p.name)) + '</div>' +
@@ -175,17 +180,19 @@ function chartTouch() {
     tip.hidden = false; tip.innerHTML = fdy(S[i][0]) + ' · <b>' + N(S[i][1]) + '</b>'; tip.style.left = Math.max(60, Math.min(r.width - 60, pl[0] / G[2] * r.width)) + 'px'; }
   ch.addEventListener('pointermove', show); ch.addEventListener('pointerdown', show); ch.addEventListener('touchmove', show, { passive: true });
 }
-function goals(d) {
-  var G = d.goals || []; if (!G.length) return '';
-  return '<section class="card"><h2><span class="ic">⭐</span>Goals</h2>' + G.map(function (g) { var s = String(g.status || ''), ok = /^Đủ/.test(s), bad = /^Thiếu/.test(s), lab = ok ? 'Covered' : bad ? s.replace(/^Thiếu\s*/, 'Short ') : (s || '—');
-    return '<div class="gl">' + av(g.id, '') + '<div class="nm">' + esc(clean(g.name)) + '<small>' + (g.pull ? 'Pull ' + fdy(g.pull) : 'No pull date') + (g.left != null ? ' · ' + N(g.left) + ' carats left after' : '') + '</small></div><span class="st ' + (ok ? 'ok' : bad ? 'bad' : '') + '">' + esc(lab) + '</span></div>'; }).join('') + '</section>';
-}
 function trophies(d) {
   var C = d.cm || []; if (!C.length) return '';
-  var t = function (c) { return c.g == 'A' && c.r == 1 ? 'p' : c.r == 1 ? 'g' : c.r == 2 ? 'sv' : c.r == 3 ? 'bz' : ''; }, n = { p: 0, g: 0, sv: 0, bz: 0 }; C.forEach(function (c) { var k = t(c); if (k) n[k]++; });
+  /* Title tiers follow the game's finals rewards: A 1/2/3 = Plat/Gold/Silver, B 1/2/3 = Gold/Silver/Bronze, Open 1 = Silver, 2-3 = Bronze */
+  var tier = function (c) { if (c.t) return c.t; var r = +c.r; if (c.g == 'A') return ['plat', 'gold', 'silver'][r - 1] || 'part'; if (c.g == 'B') return ['gold', 'silver', 'bronze'][r - 1] || 'part'; if (c.g == 'Open') return r == 1 ? 'silver' : r <= 3 ? 'bronze' : 'part'; return 'part'; };
+  var NM = { plat: 'Platinum', gold: 'Gold', silver: 'Silver', bronze: 'Bronze' }, n = { plat: 0, gold: 0, silver: 0, bronze: 0 };
+  C.forEach(function (c) { var k = tier(c); if (k in n) n[k]++; });
   var ord = function (r) { return r + (r == 1 ? 'st' : r == 2 ? 'nd' : r == 3 ? 'rd' : 'th'); };
-  return '<section class="card"><h2><span class="ic">🏅</span>Trophy cabinet<span class="r">' + C.length + ' CMs · ' + C.filter(function (c) { return c.g == 'A'; }).length + ' A Finals</span></h2><div class="tro"><div class="p"><b>' + n.p + '</b><small>Platinum</small></div><div class="g"><b>' + n.g + '</b><small>Gold</small></div><div class="sv"><b>' + n.sv + '</b><small>Silver</small></div><div class="bz"><b>' + n.bz + '</b><small>Bronze</small></div></div>' +
-    '<div class="last">' + C.slice(-5).reverse().map(function (c) { return '<span><b>CM ' + c.id + '</b> ' + esc(c.cup) + ' · ' + (c.g ? (c.g == 'Open' ? 'Open' : 'Group ' + c.g) + ' ' : '') + ord(c.r) + '</span>'; }).join('') + '</div><p class="mut" style="margin:8px 0 0">Platinum = A Finals champion.</p></section>';
+  var cupK = function (c) { var m = String(c || '').match(/^(\w+)/); return m ? m[1] : ''; };
+  var L = d.cmt, top = '';
+  if (L) top = '<div class="lt"><small>Latest title · CM ' + L.id + '</small><span class="ttl t-' + L.t + '">' + (L.med ? '<img class="md" alt="" src="' + L.med + '">' : '<span class="md"></span>') + '<span class="tx">' + esc(L.cup) + ' Cup ' + NM[L.t] + (L.s ? ' ★' : '') + '</span></span><small>' + (L.g == 'Open' ? 'Open' : 'Group ' + L.g) + ' Finals · ' + ord(L.r) + '</small></div>';
+  return '<section class="card"><h2><span class="ic">🏅</span>CM titles<span class="r">' + C.length + ' CMs · ' + C.filter(function (c) { return c.g == 'A'; }).length + ' A Finals</span></h2>' + top +
+    '<div class="tro">' + ['plat', 'gold', 'silver', 'bronze'].map(function (k) { return '<div><span class="ttl t-' + k + ' chip"><span class="tx">' + NM[k] + '</span></span><b>' + n[k] + '</b></div>'; }).join('') + '</div>' +
+    '<div class="last">' + C.slice(-5).reverse().map(function (c) { var t = tier(c); return '<span><b>CM ' + c.id + '</b> ' + esc(cupK(c.cup) || c.cup) + ' · ' + (c.g ? (c.g == 'Open' ? 'Open' : 'Group ' + c.g) + ' ' : '') + ord(c.r) + (t != 'part' ? ' · ' + NM[t] : '') + '</span>'; }).join('') + '</div></section>';
 }
 function coll(d) {
   var x = [['Uma owned', d.uma_owned, d.uma_global], ['SSR owned', d.ssr_total, null], ['SSR MLB', d.ssr_mlb, d.ssr_total]];
@@ -194,7 +201,7 @@ function coll(d) {
 function render(d) {
   var T = todayN(), age = Math.round((Date.now() + 7 * 36e5 - Date.parse(d.generated + ':00Z')) / 36e5);
   var gd = d.generated; document.getElementById('up').innerHTML = '<span class="dot' + (age > 72 ? ' old' : '') + '"></span>Updated <b>' + fd(gd) + ', ' + gd.slice(11, 16) + '</b><br>' + (age > 72 ? 'Data is ' + Math.round(age / 24) + ' days old' : 'Excel saved ' + (d.excel_saved ? fd(d.excel_saved) + ' ' + d.excel_saved.slice(11, 16) : '—'));
-  document.getElementById('app').innerHTML = hero(d) + nextPull(d, T) + comingUp(d, T) + nextCM(d) + outlook(d) + goals(d) + trophies(d) + coll(d);
+  document.getElementById('app').innerHTML = hero(d) + nextPull(d, T) + comingUp(d, T) + nextCM(d) + outlook(d) + trophies(d) + coll(d);
   chartTouch();
 }
 fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) {
