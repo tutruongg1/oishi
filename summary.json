@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-11T00:11",
- "excel_saved": "2026-12-11T00:04",
+ "generated": "2026-12-11T02:36",
+ "excel_saved": "2026-12-11T02:13",
  "carat": 42313,
  "ticket_uma": 22,
  "ticket_sup": 0,
@@ -11,7 +11,7 @@
  "sup_mlb": 32,
  "ssr_total": 74,
  "ssr_mlb": 32,
- "neg_day": "2028-12-01",
+ "neg_day": null,
  "low6": {
   "day": "2027-01-19",
   "bal": 1628
