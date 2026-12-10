@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0E1115">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src https: data: blob:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
 <title>Oishi</title>
 <link rel="icon" href="https://media.gametora.com/umamusume/characters/chibi/101901_0010.png">
@@ -418,8 +419,8 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
 <style>
 /* ===== Log: quick entry (saved to nhap.json in this repo) ===== */
 #btnLog{margin-left:8px;background:linear-gradient(180deg,#ff86ba,#f0609e);border:1px solid #d24985;color:#fff;font:700 13px var(--h);padding:7px 14px;border-radius:10px;position:relative}
-#btnLog[data-st=wait]:after,#btnLog[data-st=sync]:after,#btnLog[data-st=err]:after,#btnLog[data-st=notoken]:after{content:"";position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--amb);border:2px solid var(--bg)}
-#btnLog[data-st=err]:after,#btnLog[data-st=notoken]:after{background:var(--red)}
+#btnLog[data-st=wait]:after,#btnLog[data-st=sync]:after,#btnLog[data-st=err]:after,#btnLog[data-st=notoken]:after,#btnLog[data-st=badtoken]:after{content:"";position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--amb);border:2px solid var(--bg)}
+#btnLog[data-st=err]:after,#btnLog[data-st=notoken]:after,#btnLog[data-st=badtoken]:after{background:var(--red)}
 #nh{position:fixed;inset:0;z-index:50;overflow-y:auto;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}
 #nh .in{max-width:540px;margin:0 auto}
 #nh .nhh{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:8px 0 10px;background:var(--bg);border-bottom:1px solid var(--ln);z-index:1}
@@ -476,11 +477,12 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
     var h = { Accept: 'application/vnd.github+json' }; if (CF.token) h.Authorization = 'Bearer ' + CF.token;
     var r = await fetch(URL_() + '?ref=' + CF.branch + '&t=' + Date.now(), { headers: h, cache: 'no-store' });
     if (r.status === 404) return { sha: null, data: { v: 1, sodu: [], pull: [], sel: [], pvp: [], team: [] } };
+    if ((r.status === 401 || r.status === 403) && CF.token) { badTok(); throw new Error('token'); }
     if (!r.ok) throw new Error('HTTP ' + r.status);
     var j = await r.json(); return { sha: j.sha, data: JSON.parse(dec(j.content) || '{}') };
   }
   async function pullRemote() {
-    try { var g = await get(), d = NH.dirty; NH = merge(g.data, NH); NH.dirty = d; keep(); if (d) push(); else status('ok'); } catch (e) { status('err', e.message); }
+    try { var g = await get(), d = NH.dirty; NH = merge(g.data, NH); NH.dirty = d; keep(); if (d) push(); else status('ok'); } catch (e) { if (ST != 'badtoken') status('err', e.message); }
     draw();
   }
   async function push() {
@@ -495,19 +497,22 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
         if (g.sha) body.sha = g.sha;
         var r = await fetch(URL_(), { method: 'PUT', headers: { Authorization: 'Bearer ' + CF.token, Accept: 'application/vnd.github+json' }, body: JSON.stringify(body) });
         if (r.status === 409 || r.status === 422) continue;
-        if (r.status === 401 || r.status === 403) { CF.token = ''; localStorage.setItem(GHK, JSON.stringify(CF)); status('notoken'); draw(); return; }
+        if (r.status === 401 || r.status === 403) { badTok(); return; }
         if (!r.ok) throw new Error('HTTP ' + r.status);
         NH = out; NH.dirty = false; keep(); status('ok'); draw(); return;
-      } catch (e) { status('err', e.message); draw(); return; }
+      } catch (e) { if (ST != 'badtoken') status('err', e.message); draw(); return; }
     }
     status('err', 'conflict'); draw();
   }
+  /* GitHub refused the token (expired, revoked or missing permission): forget it and say why */
+  function badTok() { CF.token = ''; localStorage.setItem(GHK, JSON.stringify(CF)); status('badtoken'); draw(); }
   function queue() { NH.dirty = true; keep(); status('wait'); clearTimeout(TM); TM = setTimeout(push, 1500); }
   function status(s, e) { ST = s; ERR = e || ''; var b = document.getElementById('btnLog'); if (b) b.dataset.st = s; var t = document.getElementById('nhSync'); if (t) t.innerHTML = stTxt(); }
   function stTxt() {
     if (ST == 'wait' || ST == 'sync') return '<span class="nhs w">Saving…</span>';
     if (ST == 'ok') return '<span class="nhs ok">Saved</span>';
     if (ST == 'notoken') return '<span class="nhs bad">Saved on this phone only</span>';
+    if (ST == 'badtoken') return '<span class="nhs bad">GitHub refused the token (expired or missing permission). Saved on this phone only. Paste a new token below.</span>';
     if (ST == 'err') return '<span class="nhs bad">Not synced (' + esc(ERR) + '). <a href="#" data-nh="retry">Retry</a></span>';
     return '';
   }
