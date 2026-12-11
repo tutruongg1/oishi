@@ -372,13 +372,15 @@ var OE = (function () {
       var uu = after ? Math.min(pU + ui, un) : 0, su = after ? Math.min(pS + si, sn) : 0;
       var ul = d < A ? null : d === A ? AU : pU + ui - uu;
       var sl = d < A ? null : d === A ? AS : pS + si - su;
-      /* Carat trả phí: lượt giảm giá 50 (1 lượt/ngày) rồi lượt 150, trước khi dùng carat miễn phí. Uma trước, Support sau */
+      /* Carat trả phí (như game): lượt giảm giá 50 chỉ bằng carat trả phí, 1 lượt/ngày (DiscountedPaidPulls).
+         Lượt 150 luôn trừ carat miễn phí trước; chỉ phần thiếu mới trả bằng carat trả phí (FullPricePaidPulls) */
       var pi = after ? z(pin[d]) : 0, pv = pP + pi, ur = un - uu, sr = sn - su;
       var dc = S.DailyPaidCost, cp = S.CaratsPerPull;
       var ud = after && S.DiscountedPaidPulls && dc > 0 ? Math.min(ur, z(cu[d]), Math.floor(pv / dc)) : 0; pv -= ud * dc;
       var sd = after && S.DiscountedPaidPulls && dc > 0 ? Math.min(sr, z(cs[d]), Math.floor(pv / dc)) : 0; pv -= sd * dc;
-      var uf = after && S.FullPricePaidPulls ? Math.min(ur - ud, Math.floor(pv / cp)) : 0; pv -= uf * cp;
-      var sf = after && S.FullPricePaidPulls ? Math.min(sr - sd, Math.floor(pv / cp)) : 0; pv -= sf * cp;
+      var fa = after ? pB + income : 0, fp = Math.max(0, Math.floor(fa / cp)), sh = Math.max(0, ur - ud + sr - sd - fp);
+      var pt = after && S.FullPricePaidPulls ? Math.min(sh, Math.floor(pv / cp)) : 0;
+      var uf = Math.min(ur - ud, pt), sf = pt - uf; pv -= pt * cp;
       var pspend = (ud + sd) * dc + (uf + sf) * cp;
       var pl = d < A ? null : d === A ? AP : pP + pi - pspend;
       var spend = (ur - ud - uf + sr - sd - sf) * cp;
