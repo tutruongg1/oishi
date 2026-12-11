@@ -448,7 +448,7 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
 .nhb{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:7px;border:1px solid var(--ln);border-radius:12px;background:var(--c1)}.nhb.on{border-color:rgba(255,106,169,.55)}
 .nhn{flex:1;min-width:0}.nhn b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nhn small{color:var(--t3);font-size:11.5px}
 .nhn .ty{float:left;margin:2px 7px 0 0;font-size:10px;font-weight:700;padding:1px 5px;border-radius:5px;background:rgba(63,209,122,.14);color:var(--grn)}.nhn .ty.s{background:rgba(90,180,255,.14);color:var(--sky)}
-.nhc{display:flex;align-items:flex-end;gap:8px}
+.nhc{display:flex;align-items:flex-end;gap:8px}.nhb:has(.act){flex-wrap:wrap}.nhb:has(.act) .nhn{flex-basis:100%}.nhb:has(.act) .nhc{width:100%}.nhb:has(.act) .nhc .seg{margin-right:auto}
 .seg{display:inline-flex;border:1px solid var(--ln);border-radius:9px;overflow:hidden}.seg button{background:var(--bg);border:0;color:var(--t2);padding:8px 11px;font-size:12.5px;font-weight:700}
 .seg button.on{background:var(--c2);color:var(--tx)}.seg button.on:first-child{background:linear-gradient(180deg,#ff86ba,#f0609e);color:#fff}
 .act{width:68px}.act input{padding:7px 8px!important;font-size:15px!important;text-align:right}
@@ -539,7 +539,14 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
   function setPull(b, p, n) {
     var w = web(b);
     var r = { id: b.id, loai: b.loai, p: p, n: n !== undefined ? n : w ? w.n : b.n, at: new Date().toISOString() };
-    if (p == 'Không') r.n = null;
+    if (w && w.pp != null) r.pp = w.pp;
+    if (p == 'Không') { r.n = null; delete r.pp; }
+    NH.pull = NH.pull.filter(function (x) { return !(x.id == b.id && x.loai == b.loai); }).concat([r]);
+    queue();
+  }
+  function setPaid(b, pp) {
+    var w = web(b), r = { id: b.id, loai: b.loai, p: 'Pull', n: w ? w.n : b.n, at: new Date().toISOString() };
+    if (pp != null) r.pp = pp;
     NH.pull = NH.pull.filter(function (x) { return !(x.id == b.id && x.loai == b.loai); }).concat([r]);
     queue();
   }
@@ -547,7 +554,7 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
     var p = isPull(b), n = actual(b), t = today(), ended = b.end < t, live = b.start <= t && !ended;
     return '<div class="nhb' + (p ? ' on' : '') + '" data-id="' + b.id + '" data-l="' + b.loai + '"><div class="nhn"><span class="ty ' + (b.loai == 'Uma' ? 'u' : 's') + '">' + (b.loai == 'Uma' ? 'Uma' : 'SC') + '</span><b>' + esc(clean(b.name)) + '</b><small>' + fd(b.start) + ' → ' + fd(b.end) + (live ? ' · live' : ended ? ' · ended' : '') + (b.free > 0 ? ' · ' + N(b.free) + ' free' : '') + '</small></div><div class="nhc">' +
       (ended ? '' : '<div class="seg"><button data-nh="pull" class="' + (p ? 'on' : '') + '">Pull</button><button data-nh="skip" class="' + (p ? '' : 'on') + '">Skip</button></div>') +
-      (p && (live || ended) ? '<label class="act"><span>Used</span><input type="number" min="0" step="1" inputmode="numeric" data-nh="act" value="' + (n == null ? '' : n) + '" placeholder="' + (b.lp != null ? N(b.lp) : '200') + '"></label>' : '') +
+      (p && (live || ended) ? '<label class="act"><span>Used</span><input type="number" min="0" step="1" inputmode="numeric" data-nh="act" value="' + (n == null ? '' : n) + '" placeholder="' + (b.lp != null ? N(b.lp) : '200') + '"></label><label class="act" title="Pulls paid with paid carats (daily paid included)"><span>Paid</span><input type="number" min="0" step="1" inputmode="numeric" data-nh="ppd" value="' + (web(b) && web(b).pp != null ? web(b).pp : '') + '" placeholder="0"></label>' : '') +
       '</div></div>';
   }
   function selW(k) { return NH.sel.filter(function (r) { return r.k == k; })[0] || null; }
@@ -638,10 +645,10 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       el.addEventListener('change', function (e) {
         var sc = e.target.closest('[data-nh=selc]');
         if (sc) { var q = sc.closest('[data-sk]').dataset.sk, x = (LOG.sel || []).filter(function (z) { return z.k == q; })[0]; if (x) { setSel(q, sc.value ? 'Có' : selSt(x).buy, sc.value); draw(); } return; }
-        var a = e.target.closest('[data-nh=act]'); if (!a) return;
+        var a = e.target.closest('[data-nh=act],[data-nh=ppd]'); if (!a) return;
         var r = a.closest('[data-id]'), b = (LOG.banners || []).filter(function (x) { return x.id == r.dataset.id && x.loai == r.dataset.l; })[0]; if (!b) return;
         var v = a.value.trim(); if (v !== '' && !(+v >= 0 && +v % 1 === 0)) { a.classList.add('bad'); return; }
-        setPull(b, 'Pull', v === '' ? null : +v); draw();
+        if (a.dataset.nh == 'ppd') setPaid(b, v === '' ? null : +v); else setPull(b, 'Pull', v === '' ? null : +v); draw();
       });
       el.addEventListener('submit', function (e) {
         e.preventDefault(); var f = e.target; if (f.dataset.pk) return savePvp(f); var m = document.getElementById('nhMsg');
