@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="oishi-build" content="6fee9c9c9b">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1115">
@@ -181,7 +182,7 @@ svg text.halo{paint-order:stroke;stroke:#151a21;stroke-width:4px;stroke-linejoin
 <div id="app"></div>
 <footer>Data from Oishi_Main.xlsx · Images: GameTora, umacaratcalculator, umamusu.wiki · Personal fan project</footer>
 </div>
-<script src="js/oishi_core.js"></script>
+<script src="js/oishi_core.js?v=6fee9c9c9b"></script>
 <script>
 var GT = 'https://gametora.com/images/umamusume/', UC = 'https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/', JEWEL = 'https://umamusu.wiki/w/images/6/6d/Jewel_GameIcon.png', AGNES = 'https://media.gametora.com/umamusume/characters/chibi/101901_0010.png';
 var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -329,7 +330,7 @@ function hero(d) {
     '<div class="chips"><span class="chip u">Uma tickets <b>' + N(d.ticket_uma) + '</b></span><span class="chip s">Support tickets <b>' + N(d.ticket_sup) + '</b></span>' + (d.neg_day ? '<span class="chip">Below zero on <b>' + fdy(d.neg_day) + '</b></span>' : '<span class="chip">Never below zero</span>') + '</div></section>';
 }
 function nextPull(d, T) {
-  var p = d.np; if (!p) return '<section class="card"><h2><span class="ic">🎯</span>Next pull</h2><p class="mut">No planned pull ahead. Mark a banner "Pull" in Excel.</p></section>';
+  var p = d.np; if (!p) return '<section class="card"><h2><span class="ic">🎯</span>Next pull</h2><p class="mut">No planned pull ahead. Mark a banner "Pull" with the Log button.</p></section>';
   var dd = p.days.filter(Boolean), d0 = dd[0] || p.start, left = dn(d0) - T;
   var art = p.g ? '<img class="b" alt="" src="' + GT + 'en/gacha/img_bnr_gacha_' + p.g + '.png" onerror="this.outerHTML=window.__th">' : '';
   window.__th = p.ids.map(function (i) { return av(i, 'th'); }).join('');
@@ -447,8 +448,33 @@ function calcRender(d, nh) {
   render(s || d);
 }
 window.oishiRelog = function (nh) { if (window.__PUB) calcRender(window.__PUB, nh); };
+/* Tự đồng bộ: dashboard PC đẩy code + dữ liệu lên cùng một lúc, summary.json mang số build của code.
+   Trang này đang chạy build khác thì tự tải lại (một lần cho mỗi build); quay lại tab thì tự lấy dữ liệu mới. */
+function myBuild() { var m = document.querySelector('meta[name="oishi-build"]'); return m ? m.content : null; }
+function buildCheck(d) {
+  if (!d || !d.build || d.build == myBuild()) return false;
+  var k = 'oishi-reload-' + d.build;
+  try { if (sessionStorage.getItem(k)) return false; sessionStorage.setItem(k, '1'); } catch (e) { return false; }
+  location.replace(location.pathname + '?b=' + d.build);
+  return true;
+}
+var lastCheck = Date.now();
+function freshCheck() {
+  if (document.hidden || Date.now() - lastCheck < 60000) return;
+  lastCheck = Date.now();
+  fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.v || buildCheck(d)) return;
+    if (window.__PUB && d.generated == window.__PUB.generated) return;
+    window.__PUB = d;
+    calcRender(d, localNH());
+  }).catch(function () {});
+  if (window.oishiPull) window.oishiPull();
+}
+document.addEventListener('visibilitychange', freshCheck);
+setInterval(freshCheck, 300000);
 fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) {
   if (!d.v || d.v < 3) { document.getElementById('app').innerHTML = '<div class="err">This summary.json comes from an older dashboard. Open Oishi_Dashboard.html on the PC and press "Update phone page" again.</div>'; return; }
+  if (buildCheck(d)) return;
   window.__PUB = d;
   calcRender(d, localNH());
 }).catch(function (e) { document.getElementById('up').textContent = ''; document.getElementById('app').innerHTML = '<div class="err">Could not load summary.json (' + esc(e.message) + ').</div>'; });
@@ -500,7 +526,7 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
 <script>
 /* Log: same entry as the PC dashboard's Log button. Entries are saved to nhap.json in this GitHub repo
    with a token kept only in this browser. The page recalculates at once on this phone (js/oishi_core.js);
-   Excel picks the entries up at its next Data → Refresh All, as a cross-check. */
+   the PC dashboard recalculates from nhap.json too; Excel only reads it as a cross-check (no Refresh needed). */
 (function () {
   var KEY = 'oishi-nhap', GHK = 'oishi-gh', CF = { repo: 'tutruongg1/oishi', branch: 'main', token: '' };
   var NH = { v: 1, sodu: [], pull: [], sel: [], pvp: [], team: [] }, ST = 'idle', ERR = '', TM = null, LOG = null, SENT = {};
@@ -667,7 +693,7 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       '</div><div data-t="cm">' + (LOG && LOG.pvp && LOG.pvp.length ? '<h3>CM and LoH results<small>Last 45 days, next 30 days</small></h3>' + LOG.pvp.map(pvpRow).join('') +
         '<datalist id="nhUmaMe">' + (LOG.umaMe || []).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' +
         '<datalist id="nhUmaAll">' + (LOG.umaAll || []).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' : '<h3>CM and LoH results</h3><p class="mut">No CM or LoH in the last 45 days or the next 30 days.</p>') + '</div>' +
-      '<p class="nhf">Balances and the pull plan on this page recalculate as soon as you save. Excel picks the entries up at its next <b>Data → Refresh All</b>.</p></div>';
+      '<p class="nhf">Saved entries update this page right away, and the PC dashboard the next time it opens. Nothing to do in Excel.</p></div>';
   }
   function open(show) {
     var el = document.getElementById('nh');
@@ -725,6 +751,7 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
   fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { LOG = d && d.log ? d.log : null; draw(); }).catch(function () {});
   if (!CF.token) status('notoken');
   pullRemote();
+  window.oishiPull = pullRemote; /* quay lại tab: lấy mục Log mới từ PC */
 })();
 </script>
 </body>
