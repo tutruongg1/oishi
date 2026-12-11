@@ -1,0 +1,95 @@
+{
+ "v": 1,
+ "sodu": [
+  {
+   "d": "2026-12-11",
+   "c": 79279,
+   "tu": 23,
+   "ts": 1,
+   "pc": 700,
+   "fc": 42313,
+   "at": "2026-12-11T03:55:46.909Z"
+  }
+ ],
+ "pull": [
+  {
+   "id": 73,
+   "loai": "Support",
+   "p": "Pull",
+   "n": 400,
+   "at": "2026-12-11T02:56:06.883Z"
+  }
+ ],
+ "sel": [
+  {
+   "k": "A4-18",
+   "buy": "Có",
+   "card": "",
+   "at": "2026-12-10T17:12:04.685Z"
+  },
+  {
+   "k": "A4-21",
+   "buy": "Có",
+   "card": "Maruzensky – Speed #30107",
+   "at": "2026-12-10T17:12:30.051Z"
+  }
+ ],
+ "pvp": [
+  {
+   "k": "CM-22",
+   "rank": "Second",
+   "me": "Agnes Digital [Full-Color Fangirling]",
+   "opp": "Taiki Shuttle [Wild Frontier]",
+   "w": 52,
+   "n": null,
+   "at": "2026-12-11T02:57:48.361Z"
+  },
+  {
+   "k": "CM-21",
+   "rank": "Second",
+   "me": "Nishino Flower [Layered Petals]",
+   "opp": "Seeking the Pearl [Rocket☆Star]",
+   "w": null,
+   "n": null,
+   "at": "2026-12-11T02:58:18.617Z"
+  }
+ ],
+ "team": [
+  {
+   "k": "CM-22",
+   "slots": [
+    [
+     "Agnes Digital [Full-Color Fangirling]",
+     "End"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Front"
+    ],
+    [
+     "Agnes Tachyon [tach-nology]",
+     "End"
+    ]
+   ],
+   "at": "2026-12-11T02:57:48.361Z"
+  },
+  {
+   "k": "CM-21",
+   "slots": [
+    [
+     "Nishino Flower [Layered Petals]",
+     "Pace"
+    ],
+    [
+     "Taiki Shuttle [Wild Frontier]",
+     "Pace"
+    ],
+    [
+     "King Halo [King of Emeralds]",
+     "Late"
+    ]
+   ],
+   "at": "2026-12-11T02:58:18.617Z"
+  }
+ ]
+}
