@@ -851,6 +851,32 @@ var RT_EN = {
   'Đã có replay của {n} kỳ CM (thư mục Saved races)': 'Replays for {n} CMs loaded (Saved races folder)',
   'Đọc lại / đổi thư mục': 'Reload / change folder',
 };
+
+/* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
+   Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
+var WN_EN = {
+  'v1.0': 'First Oishi database',
+  'v1.1': 'Banner warnings for short carats',
+  'v1.2': 'PvP log, teams and PvP stats',
+  'v1.3': 'Event data fixed after an API change',
+  'v2.0': 'Oishi_Main split from the practice file',
+  'v2.1': 'Second pull day per banner',
+  'v2.2': 'Milestones for the Journey page',
+  'v2.3': 'Log button feeds Excel',
+  'v2.4': 'Paid carats in the balance log',
+  'v2.5': 'Selectors tracked',
+  'v2.6': 'CM results and teams from the Log',
+  'v2.6.1': 'PvP table layout fixed',
+  'v2.7': 'Shared constants sheet',
+  'v2.7.1': 'Log data loads more reliably',
+  'v2.8': 'Smaller, tidier Excel file',
+  'v3.0-a': 'New catalogue tables',
+  'v3.0-b': 'Carat ledger rebuilt in Power Query',
+  'v3.0': 'Oishi_Main v3',
+  'v3.1': 'Faster Refresh All',
+  'v3.2': 'Paid carats like carat calc',
+  'v3.3': 'New Umas added automatically',
+};
 /* Mã banner Oishi -> mã ảnh banner trên GameTora (dùng khi CDN umacarat thiếu ảnh). */
 'use strict';
 var GMAP = {
@@ -1329,14 +1355,18 @@ function dd(v) {
   var d = new Date(Math.round((v - 25569) * 864e5));
   return d;
 }
+/* Một kiểu ngày cho toàn bộ: tiếng Anh "Dec 15" / "Dec 15, 2026", tiếng Việt "15/12" / "15/12/2026" */
+var MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function dm(v) {
   if (v == null) return '—';
   var d = dd(v);
+  if (LANG != 'vi') return MON3[d.getUTCMonth()] + ' ' + d.getUTCDate();
   return ('0' + d.getUTCDate()).slice(-2) + '/' + ('0' + (d.getUTCMonth() + 1)).slice(-2);
 }
 function dmy(v) {
   if (v == null) return '—';
   var d = dd(v);
+  if (LANG != 'vi') return dm(v) + ', ' + d.getUTCFullYear();
   return dm(v) + '/' + d.getUTCFullYear();
 }
 function wd(v) {
@@ -2401,10 +2431,6 @@ window.artErr = function (im) {
     im.src = GT + 'en/gacha/img_bnr_gacha_' + g + '.png';
     return;
   }
-  if (im.src.indexOf('/en/') > 0) {
-    im.src = im.src.replace('/en/gacha/', '/gacha/');
-    return;
-  }
   var b = M.B.filter(function (x) {
     return x.k == box.dataset.fb;
   })[0];
@@ -2716,12 +2742,13 @@ function whatsNew() {
     var v = String(r['Phiên bản'] || '').trim();
     if (!v) return;
     if (!V2[v]) {
-      V2[v] = { v: v, d: num(r['Ngày']), add: [], fix: [] };
+      V2[v] = { v: v, d: num(r['Ngày']), add: [], fix: [], en: '' };
       order.push(v);
     }
     var t = String(r['Loại'] || ''),
       x = { t: String(r['Nội dung'] || ''), s: String(r['Sheet'] || '') };
     (/^Thêm/.test(t) ? V2[v].add : V2[v].fix).push(x);
+    if (!V2[v].en && (r['Title EN'] || r['Tiêu đề EN'])) V2[v].en = String(r['Title EN'] || r['Tiêu đề EN']);
   });
   var vs = order
     .map(function (k) {
@@ -2743,6 +2770,26 @@ function whatsNew() {
       })
       .join('');
   };
+  if (LANG != 'vi') {
+    /* Tiếng Anh: mỗi phiên bản một dòng, chỉ tiêu đề ngắn (chi tiết tiếng Việt xem ở chế độ VI hoặc sheet Changelog) */
+    $('whatsnew').innerHTML =
+      '<div class="wn wn-en">' +
+      vs
+        .slice(0, 4)
+        .map(function (o) {
+          var en = o.en || (typeof WN_EN != 'undefined' && WN_EN[o.v]) || 'Data file update';
+          return (
+            '<div class="wv"><div class="wsum"><span class="vb">' + esc(o.v) + '</span><span class="hd">' + esc(en) +
+            '</span><span class="cnt">' +
+            (o.add.length ? '<span class="n">' + o.add.length + ' new</span>' : '') +
+            (o.fix.length ? '<span class="f">' + o.fix.length + ' fixed</span>' : '') +
+            '</span><span class="d">' + (o.d ? fd(o.d) : '') + '</span></div></div>'
+          );
+        })
+        .join('') +
+      '</div>';
+    return;
+  }
   $('whatsnew').innerHTML =
     '<div class="wn">' +
     vs
@@ -3047,10 +3094,7 @@ function bimg(b) {
   );
 }
 function bimgErr(i) {
-  if (i.src.indexOf('/en/') > 0) {
-    i.src = i.src.replace('/en/gacha/', '/gacha/');
-    return;
-  }
+  /* Không lùi về ảnh /gacha/ bản Nhật (có chữ Nhật): thiếu ảnh Global thì hiện chân dung */
   var box = i.parentNode,
     b = M.B.filter(function (x) {
       return x.k == box.dataset.fb;
@@ -3385,8 +3429,9 @@ function bnCard(d, g) {
   var gb = all.filter(function (b) {
       return b.g;
     })[0],
-    au = ucArt(b0.id);
-  var src = au || (gb ? GT + 'en/gacha/img_bnr_gacha_' + gb.g + '.png' : null);
+    gl = b0.src != 'Dự kiến', /* banner chưa công bố ở Global: ảnh umacarat/GameTora là bản Nhật/Hàn → dùng chân dung */
+    au = gl ? ucArt(b0.id) : null;
+  var src = au || (gl && gb ? GT + 'en/gacha/img_bnr_gacha_' + gb.g + '.png' : null);
   var art = src
     ? '<div class="bart" data-fb="' +
       b0.k +
@@ -3395,7 +3440,9 @@ function bnCard(d, g) {
       '"><img loading="lazy" alt="" src="' +
       src +
       '" onerror="artErr(this)"></div>'
-    : '<div class="bart noart">' + thumbs(b0) + '</div>';
+    : gl
+      ? '<div class="bart noart">' + thumbs(b0) + '</div>'
+      : ''; /* banner chưa công bố ở Global: bỏ hàng ảnh, chân dung ở dưới đã đủ */
   var soon = d > TODAY,
     n = soon ? d - TODAY : e - TODAY,
     pull = all.some(function (b) {
@@ -3515,7 +3562,7 @@ function bnCard(d, g) {
     cd +
     '</div></div>' +
     strip +
-    '<div class="bbody">' +
+    '<div class="bbody' + (art ? '' : ' na') + '">' +
     art +
     g.U.map(bnPanel).join('') +
     g.S.map(bnPanel).join('') +
@@ -6039,6 +6086,7 @@ function phCard(c, t) {
   return o;
 }
 function phArt(b) {
+  if (b.src == 'Dự kiến') return null; /* chưa có ở Global: ảnh có sẵn là bản Nhật/Hàn */
   return ucArt(b.id) || (b.g ? GT + 'en/gacha/img_bnr_gacha_' + b.g + '.png' : null);
 }
 function phMain(b) {
