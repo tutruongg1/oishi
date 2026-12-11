@@ -64,6 +64,7 @@ var OE = (function () {
       PayDay: String(G(S, 'PayDay', 'First day')), UmaPity: N(S, 'UmaPity', 1), SupportPity: N(S, 'SupportPity', 2),
       IncludeMisc: Y(S, 'IncludeMisc', 'No'), ShopUmaTickets: N(S, 'ShopUmaTickets', 0), ShopSupportTickets: N(S, 'ShopSupportTickets', 0),
       MonthlyAdjust: N(S, 'MonthlyAdjust', 0), CycleStart: dnum(G(S, 'CycleStart', null)), IncludeTrainingPass: Y(S, 'IncludeTrainingPass', 'No'),
+      DiscountedPaidPulls: Y(S, 'DiscountedPaidPulls', 'No'), FullPricePaidPulls: Y(S, 'FullPricePaidPulls', 'No'), DailyPaidCost: N(C, 'DailyPaidCost', 50),
       UmaRate: N(S, 'UmaRate', 0.0075), SupportRate: N(S, 'SupportRate', 0.0075), LedgerDays: N(S, 'LedgerDays', 549),
       Today: today,
     };
@@ -78,7 +79,7 @@ var OE = (function () {
   function gopPull(nhPull, log) {
     var N = distinctBy((nhPull || []).filter(function (r) { return !blank(r['Banner Key']); }).map(function (r) { return Object.assign({}, r, { 'Banner Key': String(r['Banner Key']) }); }), 'Banner Key');
     var planOf = function (p) { return p === 'Pull' ? 'Pull' : p === 'Không' || p === 'Skip' ? 'Skip' : null; };
-    var W = distinctBy(((log && log.pull) || []).map(function (x) { return { 'Banner Key': String(x.id) + '-' + String(x.loai), wPlan: planOf(nv(x.p)), wActual: nv(x.n) }; }), 'Banner Key');
+    var W = distinctBy(((log && log.pull) || []).map(function (x) { return { 'Banner Key': String(x.id) + '-' + String(x.loai), wPlan: planOf(nv(x.p)), wActual: nv(x.n), wPaid: x.pp === undefined ? null : nv(x.pp) }; }), 'Banner Key');
     return mergeKeyed(N, W, 'Banner Key').map(function (m) {
       var n = m.n || {}, w = m.w;
       return {
@@ -88,6 +89,7 @@ var OE = (function () {
         'Actual Pulls': w ? nv(w.wActual) : nv(n['Actual Pulls']),
         'Pay Date Override': dnum(n['Pay Date Override']), 'Pay Date 2': dnum(n['Pay Date 2']),
         'Day 2 Pulls Override': nv(n['Day 2 Pulls Override']),
+        'Paid Carat Pulls': w && w.wPaid != null ? w.wPaid : nv(n['Paid Carat Pulls']),
         From: w ? 'Log' : 'Excel',
       };
     });
@@ -254,13 +256,13 @@ var OE = (function () {
     var out = dmBanner.map(function (b) {
       var p = gp[b['Banner Key']] || {}, c = cnt[b['Banner Key']];
       var o = Object.assign({}, b);
-      ['Plan', 'Pity Override', 'Actual Pulls', 'Pay Date Override', 'Pay Date 2', 'Day 2 Pulls Override', 'From'].forEach(function (f) { o[f] = p[f] === undefined ? null : p[f]; });
+      ['Plan', 'Pity Override', 'Actual Pulls', 'Pay Date Override', 'Pay Date 2', 'Day 2 Pulls Override', 'Paid Carat Pulls', 'From'].forEach(function (f) { o[f] = p[f] === undefined ? null : p[f]; });
       o['Card Count'] = c ? c.cc : 0; o['New Cards'] = c ? c.nw : 0; o['Not Owned'] = c ? c.no : 0;
       o['Not MLB'] = b['Card Type'] === 'Support' ? (c ? c.nm : 0) : null;
       o['New or Rerun'] = o['Card Count'] === 0 ? 'Choice banner' : o['New Cards'] > 0 ? 'New' : 'Rerun';
       o.Status = b.End < S.Today ? 'Done' : b.Start <= S.Today ? 'Live' : 'Upcoming';
       o.Pulls = o.Plan === 'Pull' ? (o['Pity Override'] != null ? o['Pity Override'] : b['Card Type'] === 'Uma' ? S.UmaPity : S.SupportPity) * S.PityPulls : 0;
-      o['Paid Pulls'] = Math.max(0, (o['Actual Pulls'] != null ? o['Actual Pulls'] : o.Pulls) - z(b['Free Pulls']));
+      o['Paid Pulls'] = Math.max(0, (o['Actual Pulls'] != null ? o['Actual Pulls'] : o.Pulls) - z(b['Free Pulls']) - z(o['Paid Carat Pulls']));
       o['Saved Pulls'] = o['Actual Pulls'] != null && o.Pulls > 0 ? o.Pulls - o['Actual Pulls'] : null;
       o['Pay Date'] = o['Pay Date Override'] != null ? o['Pay Date Override'] : S.PayDay.toLowerCase() === 'last day' ? b.End : b.Start;
       o['Day 2 Pulls'] = o['Pay Date 2'] == null || o['Paid Pulls'] === 0 ? 0 : o['Day 2 Pulls Override'] != null ? Math.min(o['Day 2 Pulls Override'], o['Paid Pulls']) : Math.floor(o['Paid Pulls'] / 2);
@@ -318,11 +320,12 @@ var OE = (function () {
       };
     });
   }
-  function tinhDay(S, gBal, dmReward, dmEvent, tPay, tBan) {
+  function tinhDay(S, gBal, dmReward, dmEvent, tPay, tBan, tSel) {
     var bal = sortBy(gBal.filter(function (r) { return r.Carats != null; }), [['Date', 1]]);
     var last = bal.length ? bal[bal.length - 1] : null;
     var A = last ? last.Date : S.Today, AC = last ? last.Carats : 0;
     var AU = last && last['Uma Tickets'] != null ? last['Uma Tickets'] : 0, AS = last && last['Support Tickets'] != null ? last['Support Tickets'] : 0;
+    var AP = last && last['Paid Carats'] != null ? last['Paid Carats'] : 0;
     var a = ymd(A), start = serial(a.y, a.m, 1);
     function flat(k, r) { var x = dmReward.filter(function (w) { return w.Kind === k && w.Rank === r; }); return x.length ? z(x[0].Carats) : 0; }
     var club = flat('Club', S.ClubRank), tt = flat('Team Trials', S.TeamTrialsClass);
@@ -337,17 +340,22 @@ var OE = (function () {
     });
     var pay = {};
     tPay.forEach(function (p) { var o = pay[p['Pay Date']] = pay[p['Pay Date']] || { c: 0, u: 0, s: 0 }; o.c += z(p.Carats); o.u += z(p['Uma Tickets']); o.s += z(p['Support Tickets']); });
-    var pu = {}, ps = {};
+    /* Carat trả phí vào: Selector trả phí đã mua (không tính Select Step-Up), nhận ngày mở bán */
+    var pin = {};
+    (tSel || []).forEach(function (r) { if (r.Buy === 'Yes' && r.Steps == null && z(r['Paid Carats']) > 0 && r.Open != null) pin[r.Open] = (pin[r.Open] || 0) + r['Paid Carats']; });
+    var pu = {}, ps = {}, cu = {}, cs = {};
     tBan.forEach(function (b) {
       if (!(b['Paid Pulls'] > 0)) return;
       var t = b['Card Type'] === 'Uma' ? pu : b['Card Type'] === 'Support' ? ps : null;
       if (!t) return;
       t[b['Pay Date']] = (t[b['Pay Date']] || 0) + b['Day 1 Pulls'];
+      /* Lượt giảm giá 50 trả phí: tối đa 1 lượt/ngày từ ngày trả tới hết banner; banner đã ghi Paid Carat Pulls thì không tự tính */
+      if (b['Paid Carat Pulls'] == null && b.End != null) { var cc = b['Card Type'] === 'Uma' ? cu : cs; cc[b['Pay Date']] = (cc[b['Pay Date']] || 0) + Math.max(0, b.End - b['Pay Date'] + 1); }
       if (b['Pay Date 2'] != null) t[b['Pay Date 2']] = (t[b['Pay Date 2']] || 0) + b['Day 2 Pulls'];
     });
     var tpOn = function (d, dd) { return S.IncludeTrainingPass && S.TrainingPassStart != null && d >= S.TrainingPassStart && dd === S.TrainingPassDay; };
     var base50 = S.CycleStart == null ? A : S.CycleStart;
-    var rows = [], pU = 0, pS = 0, pB = 0;
+    var rows = [], pU = 0, pS = 0, pB = 0, pP = 0;
     for (var i = 0; i < S.LedgerDays; i++) {
       var d = start + i, y = ymd(d), after = d > A, mon = y.w === 1, day1 = y.d === 1;
       var login = S.DailyLogin + (mon ? S.MondayBonus : 0);
@@ -364,12 +372,23 @@ var OE = (function () {
       var uu = after ? Math.min(pU + ui, un) : 0, su = after ? Math.min(pS + si, sn) : 0;
       var ul = d < A ? null : d === A ? AU : pU + ui - uu;
       var sl = d < A ? null : d === A ? AS : pS + si - su;
-      var spend = (un - uu + sn - su) * S.CaratsPerPull;
+      /* Carat trả phí: lượt giảm giá 50 (1 lượt/ngày) rồi lượt 150, trước khi dùng carat miễn phí. Uma trước, Support sau */
+      var pi = after ? z(pin[d]) : 0, pv = pP + pi, ur = un - uu, sr = sn - su;
+      var dc = S.DailyPaidCost, cp = S.CaratsPerPull;
+      var ud = after && S.DiscountedPaidPulls && dc > 0 ? Math.min(ur, z(cu[d]), Math.floor(pv / dc)) : 0; pv -= ud * dc;
+      var sd = after && S.DiscountedPaidPulls && dc > 0 ? Math.min(sr, z(cs[d]), Math.floor(pv / dc)) : 0; pv -= sd * dc;
+      var uf = after && S.FullPricePaidPulls ? Math.min(ur - ud, Math.floor(pv / cp)) : 0; pv -= uf * cp;
+      var sf = after && S.FullPricePaidPulls ? Math.min(sr - sd, Math.floor(pv / cp)) : 0; pv -= sf * cp;
+      var pspend = (ud + sd) * dc + (uf + sf) * cp;
+      var pl = d < A ? null : d === A ? AP : pP + pi - pspend;
+      var spend = (ur - ud - uf + sr - sd - sf) * cp;
       var b2 = d < A ? null : d === A ? AC : pB + income - spend;
-      pU = z(ul); pS = z(sl); pB = z(b2);
+      pU = z(ul); pS = z(sl); pB = z(b2); pP = z(pl);
       rows.push({ Date: d, Login: login, Monthly: monthly, 'Team Trials': ttv, Event: ev, 'CM LoH': cup, Special: special, Income: income,
         'Uma Pulls Needed': un, 'Uma Tickets In': ui, 'Uma Tickets Used': uu, 'Uma Tickets Left': ul,
-        'Support Pulls Needed': sn, 'Support Tickets In': si, 'Support Tickets Used': su, 'Support Tickets Left': sl, Spend: spend, Balance: b2 });
+        'Support Pulls Needed': sn, 'Support Tickets In': si, 'Support Tickets Used': su, 'Support Tickets Left': sl,
+        'Paid In': pi, 'Uma Discounted Pulls': ud, 'Uma Paid Pulls': uf, 'Support Discounted Pulls': sd, 'Support Paid Pulls': sf, 'Paid Spend': pspend, 'Paid Left': pl,
+        Spend: spend, Balance: b2 });
     }
     return rows;
   }
@@ -389,7 +408,7 @@ var OE = (function () {
   function tinhCheck(S, I, R) {
     var T = S.Today, cnt = function (l) { return l.length; };
     var dup = function (l) { var x = l.filter(function (v) { return !blank(v); }); var u = {}; x.forEach(function (v) { u[String(v)] = 1; }); return x.length - Object.keys(u).length; };
-    var nhUma = (I.nhUma || []).filter(function (r) { return !blank(r['Uma ID']); });
+    var nhUma = (I.dmUma && I.dmUma.length ? I.dmUma : (I.nhUma || [])).filter(function (r) { return !blank(r['Uma ID']); });
     var UIds = nhUma.map(function (r) { return +r['Uma ID']; });
     var SIds = I.dmSupport.map(function (r) { return r['Card ID']; });
     var BC = I.dmBannerCard, B = R.tinhBanner, Cup = R.tinhCup;
@@ -412,7 +431,7 @@ var OE = (function () {
     var rows = [
       [1, 'Uma ID bị trùng ở sheet Uma', dup(UIds), 'Mỗi outfit chỉ có 1 dòng ở sheet Uma'],
       [2, 'Card ID Support bị trùng', dup(SIds), 'Xem dmSupport (lỗi nguồn API/GameTora)'],
-      [3, 'Uma trong banner chưa có ở sheet Uma', cnt(BC.filter(function (r) { return r['Card Type'] === 'Uma' && r['Card ID'] != null && !has(UIds, r['Card ID']); })), 'Thêm dòng vào sheet Uma (xem dmBannerCard để biết ID và tên)'],
+      [3, 'Uma trong banner chưa có ở danh mục Uma', cnt(BC.filter(function (r) { return r['Card Type'] === 'Uma' && r['Card ID'] != null && !has(UIds, r['Card ID']); })), 'Refresh All để lấy Uma mới từ GameTora; vẫn thiếu thì thêm dòng vào sheet Uma'],
       [4, 'Support trong banner không có ở dmSupport', cnt(BC.filter(function (r) { return r['Card Type'] === 'Support' && r['Card ID'] != null && !has(SIds, r['Card ID']); })), 'Refresh All; vẫn báo thì xem Bảo trì'],
       [5, 'Thẻ trong banner thiếu ID', rc(BC, function (r) { return r['Card ID'] == null; }), 'Lỗi nguồn API (tên file ảnh không có ID)'],
       [6, 'Banner kết thúc trước khi bắt đầu', rc(B, function (r) { return r.End < r.Start; }), 'Lỗi nguồn API'],
@@ -427,7 +446,7 @@ var OE = (function () {
       [15, 'Carat hoặc ticket ở dòng mốc bị âm', Last == null ? 0 : (Last.Carats < 0 ? 1 : 0) + (Last['Uma Tickets'] != null && Last['Uma Tickets'] < 0 ? 1 : 0) + (Last['Support Tickets'] != null && Last['Support Tickets'] < 0 ? 1 : 0), 'Sửa dòng mới nhất ở Nhật ký số dư'],
       [16, 'Selector: thẻ chọn không tìm thấy', rc(Sel, function (r) { return r['Card ID'] === 'Not found'; }), 'Chọn lại tên thẻ đúng như cột Display Name'],
       [17, 'Hạng ở Nhật ký PvP không hợp lệ', rc(Cup, function (r) { return rk(r.Rank) && !has(Ranks, r.Rank); }), 'Chọn hạng từ dropdown (danh sách ở dmRank)'],
-      [18, 'Uma trong companion chưa có ở sheet Uma', cnt(U2.filter(function (r) { return !has(UIds, r.ID); })), 'Thêm dòng vào sheet Uma'],
+      [18, 'Uma trong companion chưa có ở danh mục Uma', cnt(U2.filter(function (r) { return !has(UIds, r.ID); })), 'Refresh All để lấy Uma mới từ GameTora; vẫn thiếu thì thêm dòng vào sheet Uma'],
       [19, 'Dữ liệu companion trống', (U2.length === 0 ? 1 : 0) + (rc(Own, function (r) { return r['Card Type'] === 'Support'; }) === 0 ? 1 : 0), 'Mở UmaLadder Companion, đồng bộ rồi Refresh All'],
       [20, 'Nhật ký số dư quá 35 ngày chưa cập nhật', Anchor == null ? 1 : T - Anchor > 35 ? 1 : 0, 'Mở game, ghi 1 dòng mới (Log hoặc sheet Nhật ký số dư)'],
       [21, 'Dòng mốc thiếu ticket', Last == null ? 1 : Last['Uma Tickets'] == null || Last['Support Tickets'] == null ? 1 : 0, 'Ghi đủ 2 loại ticket ở dòng mới nhất'],
@@ -477,7 +496,7 @@ var OE = (function () {
     R.tinhBanner = tinhBanner(S, I.dmBanner, R.gopPull, R.tinhBannerCard, I.dmCampaign, I.dmScenario);
     R.tinhCup = tinhCup(S, I.dmCup, R.gopCup);
     R.tinhPayout = tinhPayout(S, I.dmPayout, R.tinhCup, I.dmRank, I.dmReward);
-    R.tinhDay = tinhDay(S, R.gopBalance, I.dmReward, I.dmEvent, R.tinhPayout, R.tinhBanner);
+    R.tinhDay = tinhDay(S, R.gopBalance, I.dmReward, I.dmEvent, R.tinhPayout, R.tinhBanner, R.tinhSelector);
     R.tinhMonth = tinhMonth(R.tinhDay);
     R.tinhCheck = tinhCheck(S, I, R);
     R.rpUpcoming = rpUpcoming(S, R.tinhBanner);
@@ -581,8 +600,8 @@ var EN = {
   'Đã đánh Pull': 'Marked Pull',
   Mới: 'New',
   Rerun: 'Rerun',
-  'Chưa có banner Pull nào sắp tới. Đánh "Pull" ở sheet Banner.':
-    'No upcoming Pull banner. Mark "Pull" in the Banner sheet.',
+  'Chưa có banner Pull nào sắp tới. Đánh "Pull" bằng nút Log hoặc ở sheet Kế hoạch pull.':
+    'No upcoming Pull banner. Mark "Pull" with the Log button or in the Kế hoạch pull sheet.',
   'Pull trước': 'Last pull',
   'Mở banner': 'Banner opens',
   'Ngày pull': 'Pull day',
@@ -687,8 +706,8 @@ var EN = {
   Khác: 'Other',
   'Bấm vào cúp để xem chi tiết': 'Click a trophy for details',
   'Huy chương LoH': 'LoH medals',
-  'Chưa có kết quả LoH nào. Ghi Hạng đạt ở sheet Nhật ký PvP.':
-    'No LoH results yet. Enter Hạng đạt in the Nhật ký PvP sheet.',
+  'Chưa có kết quả LoH nào. Ghi hạng bằng nút Log hoặc cột Rank ở sheet Nhật ký PvP.':
+    'No LoH results yet. Enter the rank with the Log button or the Rank column of the Nhật ký PvP sheet.',
   Nguồn: 'Source',
   'Mọi nguồn': 'All sources',
   'Ngoài gacha': 'Non-gacha',
@@ -753,8 +772,8 @@ var EN = {
   'Số dư': 'Balance',
   Tổng: 'Total',
   'CM Hall of Fame': 'CM Hall of Fame',
-  'Kết quả CM và LoH từ sheet Nhật ký PvP, lịch từ sheet CM và LoH.':
-    'CM and LoH results from the Nhật ký PvP sheet; schedules from the CM and LoH sheets.',
+  'Kết quả CM và LoH từ sheet Nhật ký PvP, lịch từ sheet Giải đấu.':
+    'CM and LoH results from the Nhật ký PvP sheet; schedules from the Giải đấu sheet.',
   Platinum: 'Platinum',
   'Group A · Hạng 1': 'Group A · 1st',
   'Tỉ lệ vô địch': 'Win rate',
