@@ -20,7 +20,15 @@ body:before{content:"";position:fixed;inset:0 0 auto 0;height:360px;background:l
 .wrap{max-width:540px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
 header .lg{font:800 24px var(--h)}header .lg i{color:var(--pink);font-style:normal}
-header .up{margin-left:auto;text-align:right;font-size:12px;color:var(--t2);line-height:1.3}header .up b{color:var(--tx);font-weight:600}
+header .up{margin-left:auto;text-align:right;font-size:12px;color:var(--t2);line-height:1.3;white-space:nowrap}
+.jn{position:sticky;top:0;z-index:20;display:flex;gap:4px;margin:0 -14px 12px;padding:8px 14px;overflow-x:auto;scrollbar-width:none;background:rgba(14,17,21,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.jn::-webkit-scrollbar{display:none}
+.jn a{flex:none;padding:6px 12px;border-radius:999px;color:var(--t2);font:600 13px "Segoe UI",system-ui,sans-serif;text-decoration:none}
+.jn a.on{background:var(--c2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln)}
+.anc{scroll-margin-top:60px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.np .noart2{height:46px}header .up b{color:var(--tx);font-weight:600}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--grn);margin-right:5px;vertical-align:1px}.dot.old{background:var(--amb)}
 .card{background:rgba(21,26,33,.92);border:1px solid var(--ln);border-radius:18px;padding:14px;margin-bottom:12px;backdrop-filter:blur(6px)}
 h2{font:700 15px var(--h);margin:0 0 10px;display:flex;align-items:center;gap:8px}h2 .r{margin-left:auto;white-space:nowrap;font:500 12px "Segoe UI",system-ui,sans-serif;color:var(--t3)}
@@ -51,7 +59,7 @@ h2 .ic{width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:
 .ok{color:var(--grn)}.warn{color:var(--amb)}.bad{color:var(--red)}
 /* coming up */
 .day{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--ln)}.day:first-of-type{border-top:0;padding-top:2px}
-.dt{background:var(--c2);border-radius:10px;text-align:center;padding:5px 0;align-self:start}.dt b{display:block;font:800 17px/1 var(--h)}.dt span{font-size:9.5px;font-weight:800;color:var(--t3);letter-spacing:.06em}
+.dt{background:var(--c2);border-radius:10px;text-align:center;padding:5px 0;align-self:start}.dt b{display:block;font:800 17px/1 var(--h)}.dt span{font-size:12px;font-weight:800;color:var(--t3);letter-spacing:.06em}
 .dt.today{background:var(--au);color:var(--au2)}.dt.today span{color:var(--au2)}
 .it{display:flex;align-items:center;gap:8px;font-size:13px;padding:2px 0;min-width:0}
 .it .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -169,6 +177,7 @@ svg text.halo{paint-order:stroke;stroke:#151a21;stroke-width:4px;stroke-linejoin
 <body>
 <div class="wrap">
 <header><span class="lg">Oishi<i>.</i></span><div class="up" id="up">Loading…</div></header>
+<nav class="jn" id="jn"><a href="#s-now" class="on">Now</a><a href="#s-ban">Banners</a><a href="#s-plan">Plan</a><a href="#s-cm">CM</a><a href="#s-col">Collection</a></nav>
 <div id="app"></div>
 <footer>Data from Oishi_Main.xlsx · Images: GameTora, umacaratcalculator, umamusu.wiki · Personal fan project</footer>
 </div>
@@ -246,7 +255,7 @@ var MED = {"Capricorn": "data:image/webp;base64,UklGRsgKAABXRUJQVlA4WAoAAAAQAAAA
 function nextPull2(d, T) {
   var p = d.np, x = d.x && d.x.np; if (!p || !x) return nextPull(d, T);
   var dd = p.days.filter(Boolean), d0 = dd[0] || p.start, left = dn(d0) - T;
-  return '<section class="card np"><div class="art2">' + (x.art ? artImg(x.art) : '<div style="height:60px"></div>') + '<span class="bd">NEXT PULL</span><span class="cd">' + inDays(left) + '</span></div>' +
+  return '<section class="card np"><div class="art2">' + (x.art ? artImg(x.art) : '<div class="noart2"></div>') + '<span class="bd">NEXT PULL</span><span class="cd">' + inDays(left) + '</span></div>' +
     '<div class="lab">' + (p.type == 'Uma' ? 'Umamusume' : 'Support Cards') + '</div><div class="tt">' + esc(clean(p.name)) + '</div>' +
     '<div class="ed">Pull on ' + dd.map(fd).join(' + ') + ' · banner ' + fd(p.start) + ' – ' + fd(p.end) + (p.free ? ' · ' + p.free + ' free pulls' : '') + '</div>' + pGrid(x.main) +
     '<div class="kv"><div><small>Before</small><b>' + N(p.before) + '</b></div><div><small>Spend</small><b>' + N(p.cost) + '</b></div><div><small>Left</small><b class="' + (p.after < 0 ? 'bad' : p.after < 10000 ? 'warn' : 'ok') + '">' + N(p.after) + '</b></div></div>' +
@@ -322,7 +331,7 @@ function hero(d) {
 function nextPull(d, T) {
   var p = d.np; if (!p) return '<section class="card"><h2><span class="ic">🎯</span>Next pull</h2><p class="mut">No planned pull ahead. Mark a banner "Pull" in Excel.</p></section>';
   var dd = p.days.filter(Boolean), d0 = dd[0] || p.start, left = dn(d0) - T;
-  var art = p.g ? '<img class="b" alt="" src="' + GT + 'en/gacha/img_bnr_gacha_' + p.g + '.png" onerror="if(this.src.indexOf(\'/en/\')>0){this.src=this.src.replace(\'/en/gacha/\',\'/gacha/\')}else{this.outerHTML=window.__th}">' : '';
+  var art = p.g ? '<img class="b" alt="" src="' + GT + 'en/gacha/img_bnr_gacha_' + p.g + '.png" onerror="this.outerHTML=window.__th">' : '';
   window.__th = p.ids.map(function (i) { return av(i, 'th'); }).join('');
   return '<section class="card np"><div class="art">' + (art || window.__th) + '<span class="bd">NEXT PULL</span><span class="cd">' + inDays(left) + '</span></div>' +
     '<div class="lab">' + (p.type == 'Uma' ? 'Featured Umamusume' : 'Featured Support Cards') + '</div><div class="tt">' + esc(clean(p.name)) + '</div>' +
@@ -398,12 +407,30 @@ function coll(d) {
 }
 function render(d) {
   var T = todayN(), age = Math.round((Date.now() + 7 * 36e5 - Date.parse(d.generated + ':00Z')) / 36e5);
-  var gd = d.generated; document.getElementById('up').innerHTML = '<span class="dot' + (age > 72 ? ' old' : '') + '"></span>Updated <b>' + fd(gd) + ', ' + gd.slice(11, 16) + '</b><br>' + (age > 72 ? 'Data is ' + Math.round(age / 24) + ' days old' : 'Excel saved ' + (d.excel_saved ? fd(d.excel_saved) + ' ' + d.excel_saved.slice(11, 16) : '—') + (d.calc == 'phone' ? ' · live on this phone' : ''));
-  document.getElementById('app').innerHTML = hero(d) + nextPull2(d, T) + comingUp(d, T) + nextCM2(d) + timeline(d, T) + events(d, T) +
-    '<h2 style="margin:18px 2px 10px"><span class="ic">💎</span>Plan</h2>' + outlook(d) + planTbl(d) + monthly(d) +
-    '<h2 style="margin:18px 2px 10px"><span class="ic">🏆</span>Champions Meeting record</h2>' + trophies(d) + hof(d) + finals(d) + coll(d);
+  var gd = d.generated; var upEl = document.getElementById('up');
+  upEl.innerHTML = '<span class="dot' + (age > 72 ? ' old' : '') + '"></span>' + (age > 72 ? 'Data is <b>' + Math.round(age / 24) + ' days old</b>' : '<b>' + fd(gd) + ', ' + gd.slice(11, 16) + '</b>' + (d.calc == 'phone' ? ' · live' : ''));
+  upEl.title = 'Updated ' + fd(gd) + ', ' + gd.slice(11, 16) + ' · Excel saved ' + (d.excel_saved ? fd(d.excel_saved) + ' ' + d.excel_saved.slice(11, 16) : '—') + (d.calc == 'phone' ? ' · recalculated on this phone with your Log entries' : '');
+  document.getElementById('app').innerHTML = '<div class="anc" id="s-now"></div>' + hero(d) + nextPull2(d, T) + comingUp(d, T) + nextCM2(d) +
+    '<div class="anc" id="s-ban"></div>' + timeline(d, T) + events(d, T) +
+    '<h2 class="anc" id="s-plan" style="margin:18px 2px 10px"><span class="ic">💎</span>Plan</h2>' + outlook(d) + planTbl(d) + monthly(d) +
+    '<h2 class="anc" id="s-cm" style="margin:18px 2px 10px"><span class="ic">🏆</span>Champions Meeting record</h2>' + trophies(d) + hof(d) + finals(d) +
+    '<div class="anc" id="s-col"></div>' + coll(d);
+  jumpSpy();
   chartTouch();
   window.__D = d;
+}
+/* Thanh nhảy nhanh: tô đậm phần đang xem */
+function jumpSpy() {
+  var L = [].slice.call(document.querySelectorAll('#jn a')), S = L.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+  function on() {
+    var y = window.scrollY + 120, k = 0;
+    S.forEach(function (el, i) { if (el && el.getBoundingClientRect().top + window.scrollY <= y) k = i; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) k = S.length - 1;
+    L.forEach(function (a, i) { a.classList.toggle('on', i == k); });
+    var a = L[k]; if (a && a.parentNode.scrollWidth > a.parentNode.clientWidth) a.parentNode.scrollLeft = a.offsetLeft - 40;
+  }
+  if (!window.__jsOn) { window.__jsOn = 1; window.addEventListener('scroll', on, { passive: true }); }
+  on();
 }
 document.addEventListener('click', function (e) {
   var m = e.target.closest('.scm'); if (m && window.__D) { SCN.all = 1; var o = document.getElementById('olk'), t0 = document.createElement('div'); t0.innerHTML = outlook(window.__D); o.replaceWith(t0.firstElementChild); chartTouch(); return; }
@@ -438,16 +465,16 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
 #nh h3{display:flex;align-items:baseline;gap:8px;font:700 15px var(--h);margin:18px 0 10px}#nh h3 small{margin-left:auto;font:500 12px "Segoe UI",system-ui,sans-serif;color:var(--t3)}
 #nh input{width:100%;min-width:0;background:var(--c1);border:1px solid var(--ln);border-radius:10px;color:var(--tx);padding:10px 12px;font:inherit;font-size:16px;font-variant-numeric:tabular-nums}
 #nh input:focus{outline:none;border-color:var(--pink)}#nh input.bad{border-color:var(--red)}#nh input[type=date]{color-scheme:dark}
-#nh label span{display:block;color:var(--t3);font-size:11.5px;margin:0 0 3px 2px}
+#nh label span{display:block;color:var(--t3);font-size:12px;margin:0 0 3px 2px}
 .nhg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .nhg2{display:grid;gap:8px;margin:8px 0 10px}
 .nhsave{width:100%;padding:12px;border-radius:12px;border:1px solid #d24985;background:linear-gradient(180deg,#ff86ba,#f0609e);color:#fff;font:700 15px var(--h)}
 .nhm{display:block;margin-top:8px;font-size:13px}.nhm.ok{color:var(--grn)}.nhm.bad{color:var(--red)}
 .nhs{font-size:12px;color:var(--t2)}.nhs.ok{color:var(--grn)}.nhs.w{color:var(--amb)}.nhs.bad{color:var(--red)}#nh a{color:var(--pink)}
-.nhl{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--ln)}.nhl li{display:flex;gap:10px;align-items:baseline;padding:7px 2px;border-bottom:1px solid var(--ln)}.nhl li span{color:var(--t2);width:96px}.nhl li i{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--t3)}
+.nhl{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--ln)}.nhl li{display:flex;gap:10px;align-items:baseline;padding:7px 2px;border-bottom:1px solid var(--ln)}.nhl li span{color:var(--t2);width:96px}.nhl li i{margin-left:auto;font-style:normal;font-size:12px;color:var(--t3)}
 .nhb{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:7px;border:1px solid var(--ln);border-radius:12px;background:var(--c1)}.nhb.on{border-color:rgba(255,106,169,.55)}
-.nhn{flex:1;min-width:0}.nhn b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nhn small{color:var(--t3);font-size:11.5px}
-.nhn .ty{float:left;margin:2px 7px 0 0;font-size:10px;font-weight:700;padding:1px 5px;border-radius:5px;background:rgba(63,209,122,.14);color:var(--grn)}.nhn .ty.s{background:rgba(90,180,255,.14);color:var(--sky)}
+.nhn{flex:1;min-width:0}.nhn b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nhn small{color:var(--t3);font-size:12px}
+.nhn .ty{float:left;margin:2px 7px 0 0;font-size:12px;font-weight:700;padding:1px 5px;border-radius:5px;background:rgba(63,209,122,.14);color:var(--grn)}.nhn .ty.s{background:rgba(90,180,255,.14);color:var(--sky)}
 .nhc{display:flex;align-items:flex-end;gap:8px}.nhb:has(.act){flex-wrap:wrap}.nhb:has(.act) .nhn{flex-basis:100%}.nhb:has(.act) .nhc{width:100%}.nhb:has(.act) .nhc .seg{margin-right:auto}
 .seg{display:inline-flex;border:1px solid var(--ln);border-radius:9px;overflow:hidden}.seg button{background:var(--bg);border:0;color:var(--t2);padding:8px 11px;font-size:12.5px;font-weight:700}
 .seg button.on{background:var(--c2);color:var(--tx)}.seg button.on:first-child{background:linear-gradient(180deg,#ff86ba,#f0609e);color:#fff}
@@ -462,6 +489,13 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
 .nhteam{margin-top:8px}.nhteam>span{display:block;color:var(--t3);font-size:12px;margin:0 0 3px 2px}.nhslot{display:grid;grid-template-columns:16px 1fr 92px;gap:6px;align-items:center;margin-bottom:6px}.nhslot>span{color:var(--t3);font-size:12px;text-align:center}
 .nhact{margin-top:10px}
 .nhf{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,200,61,.07);border:1px solid rgba(255,200,61,.3);color:var(--t2);font-size:12.5px;line-height:1.5}
+/* Log tabs */
+#nh .nhtabs{position:sticky;top:51px;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 0;background:var(--bg);border-bottom:1px solid var(--ln)}
+#nh .nhtabs button{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 4px;border:1px solid transparent;border-radius:9px;background:none;color:var(--t2);font:600 14px "Segoe UI",system-ui,sans-serif;white-space:nowrap}
+#nh .nhtabs button small{font-size:12px;color:var(--t3)}
+#nh .nhtabs button[aria-selected=true]{background:var(--c2);border-color:var(--ln);color:var(--tx)}#nh .nhtabs button[aria-selected=true] small{color:var(--pink)}
+#nh[data-tab=bal] [data-t]:not([data-t=bal]),#nh[data-tab=ban] [data-t]:not([data-t=ban]),#nh[data-tab=cm] [data-t]:not([data-t=cm]){display:none}
+#nh .nhtabs [data-t]{display:flex!important}
 </style>
 <script>
 /* Log: same entry as the PC dashboard's Log button. Entries are saved to nhap.json in this GitHub repo
@@ -604,27 +638,35 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
     queue(); draw();
     m = document.getElementById('pm-' + k); if (m) { m.className = 'nhm ok'; m.textContent = 'Saved'; }
   }
+  var PT = 'bal'; try { PT = sessionStorage.getItem('oishi-nhtab') || 'bal'; } catch (e) {} if (PT == 'moc') PT = 'bal';
+  function ptabs(nb, nc) {
+    return '<div class="nhtabs" role="tablist">' + [['bal', 'Balance', ''], ['ban', 'Banners', nb], ['cm', 'CM & LoH', nc]].map(function (t) {
+      return '<button type="button" role="tab" data-nh="tab" data-t="' + t[0] + '" aria-selected="' + (PT == t[0]) + '">' + t[1] + (t[2] ? '<small>' + t[2] + '</small>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
   function draw() {
     var el = document.getElementById('nh'); if (!el || el.hidden) return;
+    el.dataset.tab = PT;
     var t = today(), old = NH.sodu.filter(function (r) { return r.d == t && !r.del; })[0] || {}, fc = fcOf(t);
     var t0 = today(), list = NH.sodu.filter(function (r) { return !r.del; }).reverse().slice(0, 5).map(function (r) { return '<li><span>' + fdy(r.d) + '</span><b>' + N(r.c) + '</b>' + (r.pc ? '<small class="mut">+' + N(r.pc) + ' paid</small>' : '') + '<i>' + N(r.tu) + ' / ' + N(r.ts) + ' tickets</i><button class="del" data-nh="sdel" data-d="' + r.d + '" aria-label="Delete">×</button></li>'; }).join('');
     var bs = (LOG && LOG.banners) || [];
     el.innerHTML = '<div class="in"><div class="nhh"><b>Log</b><span id="nhSync">' + stTxt() + '</span><button class="x" data-nh="close" aria-label="Close">×</button></div>' +
       (CF.token ? '' : '<div class="nhtok"><b>Connect once to save from this phone</b><ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a>.</li><li>Repository access: <b>Only select repositories</b> → <b>' + esc(CF.repo) + '</b>.</li><li>Permissions → Repository → <b>Contents: Read and write</b>. Generate and copy.</li></ol><div class="row"><input id="ghTok" type="password" autocomplete="off" placeholder="github_pat_…"><button data-nh="tok">Save</button></div><small class="mut">The token stays in this browser only.</small></div>') +
-      '<h3>Balance today<small>' + (fc != null ? 'Forecast ' + N(fc) : '') + '</small></h3>' +
+      ptabs(bs.length + ((LOG && LOG.sel) || []).length, ((LOG && LOG.pvp) || []).length) +
+      '<div data-t="bal"><h3>Balance today<small>' + (fc != null ? 'Forecast ' + N(fc) : '') + '</small></h3>' +
       '<form id="nhForm" autocomplete="off"><div class="nhg"><label><span>Carats</span><input name="c" type="number" min="0" step="1" inputmode="numeric" value="' + (old.c != null ? old.c : '') + '"></label>' +
       '<label><span>Uma tickets</span><input name="tu" type="number" min="0" step="1" inputmode="numeric" value="' + (old.tu != null ? old.tu : '') + '"></label>' +
       '<label><span>Support tickets</span><input name="ts" type="number" min="0" step="1" inputmode="numeric" value="' + (old.ts != null ? old.ts : '') + '"></label>' +
       '<label><span>Paid carats (optional)</span><input name="pc" type="number" min="0" step="1" inputmode="numeric" value="' + (old.pc != null ? old.pc : paid() || '') + '"></label></div>' +
       '<div class="nhg2"><label><span>Date</span><input name="d" type="date" value="' + t + '" max="' + t + '"></label></div>' +
       '<button class="nhsave" type="submit">Save</button><span id="nhMsg" class="nhm"></span></form>' +
-      (list ? '<ul class="nhl">' + list + '</ul>' : '') +
-      '<h3>Pulls<small>Live, last 14 days, next 45 days</small></h3>' +
+      (list ? '<ul class="nhl">' + list + '</ul>' : '') + '</div>' +
+      '<div data-t="ban"><h3>Pulls<small>Live, last 14 days, next 45 days</small></h3>' +
       (bs.length ? bs.map(row).join('') : '<p class="mut">' + (LOG ? 'No banners in this window.' : 'Press "Update phone page" on the PC once to load the banner list.') + '</p>') +
       (LOG && LOG.sel && LOG.sel.length ? '<h3>Selectors<small>Open now and next 90 days</small></h3>' + LOG.sel.map(selRow).join('') : '') +
-      (LOG && LOG.pvp && LOG.pvp.length ? '<h3>CM and LoH results<small>Last 45 days, next 30 days</small></h3>' + LOG.pvp.map(pvpRow).join('') +
+      '</div><div data-t="cm">' + (LOG && LOG.pvp && LOG.pvp.length ? '<h3>CM and LoH results<small>Last 45 days, next 30 days</small></h3>' + LOG.pvp.map(pvpRow).join('') +
         '<datalist id="nhUmaMe">' + (LOG.umaMe || []).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' +
-        '<datalist id="nhUmaAll">' + (LOG.umaAll || []).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' : '') +
+        '<datalist id="nhUmaAll">' + (LOG.umaAll || []).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' : '<h3>CM and LoH results</h3><p class="mut">No CM or LoH in the last 45 days or the next 30 days.</p>') + '</div>' +
       '<p class="nhf">Balances and the pull plan on this page recalculate as soon as you save. Excel picks the entries up at its next <b>Data → Refresh All</b>.</p></div>';
   }
   function open(show) {
@@ -634,6 +676,7 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       el.addEventListener('click', function (e) {
         var a = e.target.closest('[data-nh]'); if (!a) return; var k = a.dataset.nh;
         if (k == 'close') return open(false);
+        if (k == 'tab') { PT = a.dataset.t; try { sessionStorage.setItem('oishi-nhtab', PT); } catch (er) {} el.dataset.tab = PT; [].forEach.call(el.querySelectorAll('.nhtabs button'), function (b) { b.setAttribute('aria-selected', b.dataset.t == PT); }); el.scrollTop = 0; return; }
         if (k == 'retry') { e.preventDefault(); return push(); }
         if (k == 'sdel') { if (a.dataset.arm != '1') { a.dataset.arm = '1'; a.textContent = 'Delete?'; a.classList.add('arm'); return; } NH.sodu = NH.sodu.filter(function (x) { return x.d != a.dataset.d; }).concat([{ d: a.dataset.d, del: 1, at: new Date().toISOString() }]); queue(); draw(); return; }
         if (k == 'tok') { var v = document.getElementById('ghTok').value.trim(); if (!v) return; CF.token = v; localStorage.setItem(GHK, JSON.stringify(CF)); draw(); if (NH.dirty) push(); else pullRemote(); return; }
