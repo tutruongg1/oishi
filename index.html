@@ -172,6 +172,7 @@ svg text.halo{paint-order:stroke;stroke:#151a21;stroke-width:4px;stroke-linejoin
 <div id="app"></div>
 <footer>Data from Oishi_Main.xlsx · Images: GameTora, umacaratcalculator, umamusu.wiki · Personal fan project</footer>
 </div>
+<script src="js/oishi_core.js"></script>
 <script>
 var GT = 'https://gametora.com/images/umamusume/', UC = 'https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/', JEWEL = 'https://umamusu.wiki/w/images/6/6d/Jewel_GameIcon.png', AGNES = 'https://media.gametora.com/umamusume/characters/chibi/101901_0010.png';
 var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -397,7 +398,7 @@ function coll(d) {
 }
 function render(d) {
   var T = todayN(), age = Math.round((Date.now() + 7 * 36e5 - Date.parse(d.generated + ':00Z')) / 36e5);
-  var gd = d.generated; document.getElementById('up').innerHTML = '<span class="dot' + (age > 72 ? ' old' : '') + '"></span>Updated <b>' + fd(gd) + ', ' + gd.slice(11, 16) + '</b><br>' + (age > 72 ? 'Data is ' + Math.round(age / 24) + ' days old' : 'Excel saved ' + (d.excel_saved ? fd(d.excel_saved) + ' ' + d.excel_saved.slice(11, 16) : '—'));
+  var gd = d.generated; document.getElementById('up').innerHTML = '<span class="dot' + (age > 72 ? ' old' : '') + '"></span>Updated <b>' + fd(gd) + ', ' + gd.slice(11, 16) + '</b><br>' + (age > 72 ? 'Data is ' + Math.round(age / 24) + ' days old' : 'Excel saved ' + (d.excel_saved ? fd(d.excel_saved) + ' ' + d.excel_saved.slice(11, 16) : '—') + (d.calc == 'phone' ? ' · live on this phone' : ''));
   document.getElementById('app').innerHTML = hero(d) + nextPull2(d, T) + comingUp(d, T) + nextCM2(d) + timeline(d, T) + events(d, T) +
     '<h2 style="margin:18px 2px 10px"><span class="ic">💎</span>Plan</h2>' + outlook(d) + planTbl(d) + monthly(d) +
     '<h2 style="margin:18px 2px 10px"><span class="ic">🏆</span>Champions Meeting record</h2>' + trophies(d) + hof(d) + finals(d) + coll(d);
@@ -411,9 +412,18 @@ document.addEventListener('click', function (e) {
   if (b.dataset.add) { if (SCN.add[b.dataset.add]) delete SCN.add[b.dataset.add]; else SCN.add[b.dataset.add] = 1; }
   var box = document.getElementById('olk'), t = document.createElement('div'); t.innerHTML = outlook(window.__D); box.replaceWith(t.firstElementChild); chartTouch();
 });
+/* Tự tính trên điện thoại (js/oishi_core.js = cùng bộ tính với dashboard PC) với các mục Log trên máy này */
+function localNH() { try { var o = JSON.parse(localStorage.getItem('oishi-nhap') || 'null'); return o && o.v ? o : null; } catch (e) { return null; } }
+function calcRender(d, nh) {
+  var s = null;
+  try { if (window.oishiPhoneCalc) s = window.oishiPhoneCalc(d, nh); } catch (e) { console.error('phone calc', e); }
+  render(s || d);
+}
+window.oishiRelog = function (nh) { if (window.__PUB) calcRender(window.__PUB, nh); };
 fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) {
   if (!d.v || d.v < 3) { document.getElementById('app').innerHTML = '<div class="err">This summary.json comes from an older dashboard. Open Oishi_Dashboard.html on the PC and press "Update phone page" again.</div>'; return; }
-  render(d);
+  window.__PUB = d;
+  calcRender(d, localNH());
 }).catch(function (e) { document.getElementById('up').textContent = ''; document.getElementById('app').innerHTML = '<div class="err">Could not load summary.json (' + esc(e.message) + ').</div>'; });
 </script>
 <style>
@@ -455,7 +465,8 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
 </style>
 <script>
 /* Log: same entry as the PC dashboard's Log button. Entries are saved to nhap.json in this GitHub repo
-   with a token kept only in this browser. Excel pulls them in with Data → Refresh All. */
+   with a token kept only in this browser. The page recalculates at once on this phone (js/oishi_core.js);
+   Excel picks the entries up at its next Data → Refresh All, as a cross-check. */
 (function () {
   var KEY = 'oishi-nhap', GHK = 'oishi-gh', CF = { repo: 'tutruongg1/oishi', branch: 'main', token: '' };
   var NH = { v: 1, sodu: [], pull: [], sel: [], pvp: [], team: [] }, ST = 'idle', ERR = '', TM = null, LOG = null, SENT = {};
@@ -482,7 +493,7 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
     var j = await r.json(); return { sha: j.sha, data: JSON.parse(dec(j.content) || '{}') };
   }
   async function pullRemote() {
-    try { var g = await get(), d = NH.dirty; NH = merge(g.data, NH); NH.dirty = d; keep(); if (d) push(); else status('ok'); } catch (e) { if (ST != 'badtoken') status('err', e.message); }
+    try { var g = await get(), d = NH.dirty; NH = merge(g.data, NH); NH.dirty = d; keep(); relog(); if (d) push(); else status('ok'); } catch (e) { if (ST != 'badtoken') status('err', e.message); }
     draw();
   }
   async function push() {
@@ -506,7 +517,9 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
   }
   /* GitHub refused the token (expired, revoked or missing permission): forget it and say why */
   function badTok() { CF.token = ''; localStorage.setItem(GHK, JSON.stringify(CF)); status('badtoken'); draw(); }
-  function queue() { NH.dirty = true; keep(); status('wait'); clearTimeout(TM); TM = setTimeout(push, 1500); }
+  function queue() { NH.dirty = true; keep(); status('wait'); clearTimeout(TM); TM = setTimeout(push, 1500); relog(); }
+  /* tính lại cả trang ngay trên điện thoại */
+  function relog() { if (window.oishiRelog) setTimeout(function () { window.oishiRelog(NH); }, 0); }
   function status(s, e) { ST = s; ERR = e || ''; var b = document.getElementById('btnLog'); if (b) b.dataset.st = s; var t = document.getElementById('nhSync'); if (t) t.innerHTML = stTxt(); }
   function stTxt() {
     if (ST == 'wait' || ST == 'sync') return '<span class="nhs w">Saving…</span>';
@@ -605,7 +618,7 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       (LOG && LOG.pvp && LOG.pvp.length ? '<h3>CM and LoH results<small>Last 45 days, next 30 days</small></h3>' + LOG.pvp.map(pvpRow).join('') +
         '<datalist id="nhUmaMe">' + (LOG.umaMe || []).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' +
         '<datalist id="nhUmaAll">' + (LOG.umaAll || []).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' : '') +
-      '<p class="nhf">Entries reach Excel when you open Oishi_Main and press <b>Data → Refresh All</b>. Balances and the pull plan here update after the next "Update phone page".</p></div>';
+      '<p class="nhf">Balances and the pull plan on this page recalculate as soon as you save. Excel picks the entries up at its next <b>Data → Refresh All</b>.</p></div>';
   }
   function open(show) {
     var el = document.getElementById('nh');
