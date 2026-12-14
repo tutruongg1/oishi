@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="oishi-build" content="85abc8e2b1">
+<meta name="oishi-build" content="2ab7cb5c29">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1115">
@@ -182,7 +182,7 @@ svg text.halo{paint-order:stroke;stroke:#151a21;stroke-width:4px;stroke-linejoin
 <div id="app"></div>
 <footer>Data from Oishi_Main.xlsx · Images: GameTora, umacaratcalculator, umamusu.wiki · Personal fan project</footer>
 </div>
-<script src="js/oishi_core.js?v=85abc8e2b1"></script>
+<script src="js/oishi_core.js?v=2ab7cb5c29"></script>
 <script>
 var GT = 'https://gametora.com/images/umamusume/', UC = 'https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/', JEWEL = 'https://umamusu.wiki/w/images/6/6d/Jewel_GameIcon.png', AGNES = 'https://media.gametora.com/umamusume/characters/chibi/101901_0010.png';
 var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -412,7 +412,7 @@ function render(d) {
   var T = todayN(), age = Math.round((Date.now() + 7 * 36e5 - Date.parse(d.generated + ':00Z')) / 36e5);
   var gd = d.generated; var upEl = document.getElementById('up');
   upEl.innerHTML = '<span class="dot' + (age > 72 ? ' old' : '') + '"></span>' + (age > 72 ? 'Data is <b>' + Math.round(age / 24) + ' days old</b>' : '<b>' + fd(gd) + ', ' + gd.slice(11, 16) + '</b>' + (d.calc == 'phone' ? ' · live' : ''));
-  upEl.title = 'Updated ' + fd(gd) + ', ' + gd.slice(11, 16) + ' · Excel saved ' + (d.excel_saved ? fd(d.excel_saved) + ' ' + d.excel_saved.slice(11, 16) : '—') + (d.calc == 'phone' ? ' · recalculated on this phone with your Log entries' : '');
+  upEl.title = 'Updated ' + fd(gd) + ', ' + gd.slice(11, 16) + (d.game_data ? ' · game data ' + fd(d.game_data) + ' ' + d.game_data.slice(11, 16) : ' · Excel saved ' + (d.excel_saved ? fd(d.excel_saved) + ' ' + d.excel_saved.slice(11, 16) : '—')) + (d.calc == 'phone' ? ' · recalculated on this phone with your Log entries' : '');
   document.getElementById('app').innerHTML = '<div class="anc" id="s-now"></div>' + hero(d) + nextPull2(d, T) + comingUp(d, T) + nextCM2(d) +
     '<div class="anc" id="s-ban"></div>' + timeline(d, T) + events(d, T) +
     '<h2 class="anc" id="s-plan" style="margin:18px 2px 10px"><span class="ic">💎</span>Plan</h2>' + outlook(d) + planTbl(d) + monthly(d) +
@@ -543,9 +543,9 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
    the PC dashboard recalculates from nhap.json too; Excel only reads it as a cross-check (no Refresh needed). */
 (function () {
   var KEY = 'oishi-nhap', GHK = 'oishi-gh', CF = { repo: 'tutruongg1/oishi', branch: 'main', token: '' };
-  var NH = { v: 1, sodu: [], pull: [], sel: [], pvp: [], team: [] }, ST = 'idle', ERR = '', TM = null, LOG = null, SENT = {};
+  var NH = { v: 1, sodu: [], pull: [], sel: [], pvp: [], team: [], cfg: [] }, ST = 'idle', ERR = '', TM = null, LOG = null, SENT = {};
   try { Object.assign(CF, JSON.parse(localStorage.getItem(GHK) || '{}')); } catch (e) {}
-  try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v) NH = { v: 1, sodu: o.sodu || [], pull: o.pull || [], sel: o.sel || [], pvp: o.pvp || [], team: o.team || [], dirty: !!o.dirty }; } catch (e) {}
+  try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v) NH = { v: 1, sodu: o.sodu || [], pull: o.pull || [], sel: o.sel || [], pvp: o.pvp || [], team: o.team || [], cfg: o.cfg || [], dirty: !!o.dirty }; } catch (e) {}
   function keep() { try { localStorage.setItem(KEY, JSON.stringify(NH)); } catch (e) {} }
   function enc(s) { var b = new TextEncoder().encode(s), x = ''; for (var i = 0; i < b.length; i += 0x8000) x += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(x); }
   function dec(s) { var x = atob(String(s || '').replace(/\s/g, '')), b = new Uint8Array(x.length); for (var i = 0; i < x.length; i++) b[i] = x.charCodeAt(i); return new TextDecoder().decode(b); }
@@ -555,13 +555,15 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       sodu: mg(a.sodu, b.sodu, function (r) { return r.d; }).sort(function (p, q) { return p.d < q.d ? -1 : 1; }),
       pull: mg(a.pull, b.pull, function (r) { return r.id + '|' + r.loai; }).sort(function (x, y) { return x.id - y.id || (x.loai < y.loai ? 1 : -1); }),
       sel: mg(a.sel, b.sel, function (r) { return r.k; }).sort(function (x, y) { return x.k < y.k ? -1 : 1; }),
-      pvp: mg(a.pvp, b.pvp, function (r) { return r.k; }), team: mg(a.team, b.team, function (r) { return r.k; }) };
+      pvp: mg(a.pvp, b.pvp, function (r) { return r.k; }), team: mg(a.team, b.team, function (r) { return r.k; }),
+      /* cfg: Settings sửa trên PC (giữ nguyên khi điện thoại ghi) */
+      cfg: mg(a.cfg, b.cfg, function (r) { return r.k; }).sort(function (x, y) { return x.k < y.k ? -1 : 1; }) };
   }
   var URL_ = function () { return 'https://api.github.com/repos/' + CF.repo + '/contents/nhap.json'; };
   async function get() {
     var h = { Accept: 'application/vnd.github+json' }; if (CF.token) h.Authorization = 'Bearer ' + CF.token;
     var r = await fetch(URL_() + '?ref=' + CF.branch + '&t=' + Date.now(), { headers: h, cache: 'no-store' });
-    if (r.status === 404) return { sha: null, data: { v: 1, sodu: [], pull: [], sel: [], pvp: [], team: [] } };
+    if (r.status === 404) return { sha: null, data: { v: 1, sodu: [], pull: [], sel: [], pvp: [], team: [], cfg: [] } };
     if ((r.status === 401 || r.status === 403) && CF.token) { badTok(); throw new Error('token'); }
     if (!r.ok) throw new Error('HTTP ' + r.status);
     var j = await r.json(); return { sha: j.sha, data: JSON.parse(dec(j.content) || '{}') };
@@ -614,6 +616,7 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
     var w = web(b);
     var r = { id: b.id, loai: b.loai, p: p, n: n !== undefined ? n : w ? w.n : b.n, at: new Date().toISOString() };
     if (w && w.pp != null) r.pp = w.pp;
+    if (w && w.po != null) r.po = w.po;
     if (p == 'Không') { r.n = null; delete r.pp; }
     NH.pull = NH.pull.filter(function (x) { return !(x.id == b.id && x.loai == b.loai); }).concat([r]);
     queue();
@@ -621,6 +624,7 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
   function setPaid(b, pp) {
     var w = web(b), r = { id: b.id, loai: b.loai, p: 'Pull', n: w ? w.n : b.n, at: new Date().toISOString() };
     if (pp != null) r.pp = pp;
+    if (w && w.po != null) r.po = w.po;
     NH.pull = NH.pull.filter(function (x) { return !(x.id == b.id && x.loai == b.loai); }).concat([r]);
     queue();
   }

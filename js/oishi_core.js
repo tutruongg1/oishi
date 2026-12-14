@@ -79,13 +79,13 @@ var OE = (function () {
   function gopPull(nhPull, log) {
     var N = distinctBy((nhPull || []).filter(function (r) { return !blank(r['Banner Key']); }).map(function (r) { return Object.assign({}, r, { 'Banner Key': String(r['Banner Key']) }); }), 'Banner Key');
     var planOf = function (p) { return p === 'Pull' ? 'Pull' : p === 'Không' || p === 'Skip' ? 'Skip' : null; };
-    var W = distinctBy(((log && log.pull) || []).map(function (x) { return { 'Banner Key': String(x.id) + '-' + String(x.loai), wPlan: planOf(nv(x.p)), wActual: nv(x.n), wPaid: x.pp === undefined ? null : nv(x.pp) }; }), 'Banner Key');
+    var W = distinctBy(((log && log.pull) || []).map(function (x) { return { 'Banner Key': String(x.id) + '-' + String(x.loai), wPlan: planOf(nv(x.p)), wActual: nv(x.n), wPaid: x.pp === undefined ? null : nv(x.pp), wPity: x.po === undefined ? null : nv(x.po) }; }), 'Banner Key');
     return mergeKeyed(N, W, 'Banner Key').map(function (m) {
       var n = m.n || {}, w = m.w;
       return {
         'Banner Key': m.k,
         Plan: w && w.wPlan != null ? w.wPlan : nv(n.Plan),
-        'Pity Override': nv(n['Pity Override']),
+        'Pity Override': w && w.wPity != null ? w.wPity : nv(n['Pity Override']),
         'Actual Pulls': w ? nv(w.wActual) : nv(n['Actual Pulls']),
         'Pay Date Override': dnum(n['Pay Date Override']), 'Pay Date 2': dnum(n['Pay Date 2']),
         'Day 2 Pulls Override': nv(n['Day 2 Pulls Override']),
@@ -489,9 +489,24 @@ var OE = (function () {
   //       dmBanner, dmBannerCard, dmUma, dmSupport, dmOwned, dmCup, dmPayout, dmReward, dmRank, dmEvent, dmEventPay, dmCampaign, dmScenario, dmSelector,
   //       apiMissing, apiFix (Kiểm tra #30: Excel đọc API, web lấy lại kết quả),
   //       log (nhap.json), priv (nhap_rieng.json) }
+  /* v4.0: Cài đặt / Hằng số sửa ở Log (nhap.json cfg, khoá "S:Tên" / "C:Tên") thắng bảng nền, như Excel query cfg */
+  function applyCfg(I) {
+    var L = ((I.log && I.log.cfg) || []).filter(function (x) { return x && !x.del && /^[SC]:/.test(String(x.k)); });
+    if (!L.length) return I;
+    var ov = function (rows, p) {
+      var out = (rows || []).map(function (r) { return Object.assign({}, r); });
+      L.filter(function (x) { return String(x.k).slice(0, 2) === p; }).forEach(function (x) {
+        var n = String(x.k).slice(2), r = out.filter(function (o) { return String(o.Name) === n; })[0];
+        if (r) r.Value = x.v; else out.push({ Name: n, Value: x.v });
+      });
+      return out;
+    };
+    return Object.assign({}, I, { nhConstant: ov(I.nhConstant, 'C:'), nhSetting: ov(I.nhSetting, 'S:') });
+  }
   function run(I) {
+    I = applyCfg(I);
     var S = cfg(I.nhConstant, I.nhSetting, I.today);
-    var R = { cfg: S };
+    var R = { cfg: S, nhConstant: I.nhConstant, nhSetting: I.nhSetting };
     R.gopPull = gopPull(I.nhPull, I.log);
     R.gopSelector = gopSelector(I.nhSelector, I.log);
     R.gopCup = gopCup(I.nhCup, I.log, I.priv);
@@ -541,7 +556,7 @@ var OE = (function () {
     });
     return o;
   }
-  return { run: run, cfg: cfg, catalogFromTinh: catalogFromTinh, pack: pack, unpack: unpack, util: { serial: serial, fromISO: fromISO, toISO: toISO, dnum: dnum } };
+  return { run: run, cfg: cfg, applyCfg: applyCfg, catalogFromTinh: catalogFromTinh, pack: pack, unpack: unpack, util: { serial: serial, fromISO: fromISO, toISO: toISO, dnum: dnum } };
 })();
 if (typeof module !== 'undefined') module.exports = OE;
 /* Bản dịch tiếng Anh. Sửa chữ hiển thị ở đây: khoá là tiếng Việt, giá trị là tiếng Anh. */
@@ -2056,11 +2071,15 @@ function v3St(v) {
    mỗi khi Log thay đổi, không cần Excel Refresh All. Excel vẫn tính song song để đối chiếu. */
 var V3_ENG_IN = ['nhConstant', 'nhSetting', 'nhBalance', 'nhPull', 'nhSelector', 'nhCup', 'nhTeam', 'nhMilestone', 'nhUma',
   'dmBanner', 'dmUma', 'dmOwned', 'dmCup', 'dmReward', 'dmRank', 'dmEvent', 'dmEventPay', 'dmCampaign', 'dmScenario', 'dmSelector', 'tblChangelog'];
-async function extractV3(wb) {
+async function xlTables(wb) {
   var T = {};
   var need = ['tinhDay', 'tinhMonth', 'tinhBanner', 'tinhBannerCard', 'tinhSupport', 'tinhSelector', 'tinhCup', 'tinhCheck', 'tinhPayout',
     'gopBalance', 'gopTeam', 'gopMilestone'].concat(V3_ENG_IN);
   for (var i = 0; i < need.length; i++) T[need[i]] = (await wb.table(need[i])) || [];
+  return T;
+}
+async function extractV3(wb) {
+  var T = await xlTables(wb);
   var eng = null;
   if (typeof OE != 'undefined' && T.dmBanner.length && T.tinhPayout.length) {
     eng = Object.assign({}, OE.catalogFromTinh(T));
@@ -2085,6 +2104,26 @@ async function extractV3(wb) {
   if (!out) out = mapV3(T);
   out.eng = eng;
   if (eng) out.parity = v3Parity(T.tinhDay, out.tblSoCarat);
+  return out;
+}
+/* ===== v4.0: chạy KHÔNG CẦN EXCEL =====
+   Danh mục game dựng từ du_lieu\calculator-data.json + GameTora (15_catalog.js); bảng nhập (Cài đặt, Hằng số,
+   sheet Uma, Kế hoạch pull...) lấy từ bản nền du_lieu\oishi_nen.json. Bản nền được ghi lại mỗi khi dashboard đọc
+   một Oishi_Main.xlsx mới hơn, nên sửa trong Excel vẫn được nhận; cài đặt sửa ở Log (tab Settings) thì thắng bản nền. */
+var NEN_TABLES = ['nhConstant', 'nhSetting', 'nhBalance', 'nhPull', 'nhSelector', 'nhCup', 'nhTeam', 'nhMilestone', 'nhUma', 'tblChangelog'];
+function nenFrom(T, ms) {
+  var t = {};
+  NEN_TABLES.forEach(function (n) { t[n] = T[n] || []; });
+  return { v: 1, from: 'Oishi_Main.xlsx', xlsxMs: ms || null, at: new Date().toISOString(), tables: t };
+}
+/* F = { api, gtc, gts, comp, nen } đã đọc JSON; old = danh mục lần trước (dùng khi GameTora lỗi) */
+function extractJson(F, old) {
+  var nen = F.nen ? F.nen.tables || F.nen : {};
+  var eng = OC.build({ api: F.api, gtc: F.gtc, gts: F.gts, comp: F.comp, nhUma: nen.nhUma || [], today: TODAY, old: old });
+  NEN_TABLES.forEach(function (n) { eng[n] = nen[n] || []; });
+  var out = v3Compute(eng);
+  out.eng = eng;
+  out.src = 'json';
   return out;
 }
 /* Đối chiếu số dư theo ngày: Excel (Power Query) vs web. Lệch khi Log mới chưa được Excel Refresh All */
@@ -6122,6 +6161,7 @@ function phoneSummary() {
   return {
     generated: isoT(Date.now()),
     excel_saved: lastMod ? isoT(lastMod) : null,
+    game_data: D && D.src == 'json' && D.savedMs ? isoT(D.savedMs) : null,
     carat: Math.round(M.today.bal),
     ticket_uma: num(tr['Ticket Uma còn']),
     ticket_sup: num(tr['Ticket Support còn']),
