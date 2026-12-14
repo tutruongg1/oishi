@@ -4069,21 +4069,53 @@ function renderScn() {
     }),
     lowS = Math.min.apply(null, sc),
     endS = sc[sc.length - 1];
-  var chip = function (b, on, kind, extra) {
+  var balAt = function (d) {
+    var r = M.S.filter(function (x) {
+      return x.d == d;
+    })[0];
+    return r ? r.bal : null;
+  };
+  /* Một danh sách theo ngày: banner đã định pull + banner khác, bật/tắt để thử */
+  var items = P.map(function (p) {
+    var last = Math.max.apply(null, p.ev.length ? p.ev : [p.ntx]);
+    return { b: p, d: p.ntx, kind: 'pl', on: !SCN.off[scnKey(p)], cost: Math.round(p.cost || 0), est: false,
+      bal: p.after != null ? p.after + scnDelta(last) : null };
+  }).concat(
+    U.filter(function (b) {
+      return SCN_ALL || b.s <= TODAY + 45 || SCN.add[scnKey(b)];
+    }).map(function (b) {
+      var d = Math.max(b.s, TODAY), v = balAt(d);
+      return { b: b, d: d, kind: 'ad', on: !!SCN.add[scnKey(b)], cost: scnEst(b), est: true, bal: v != null ? v + scnDelta(d) : null };
+    }),
+  );
+  items.sort(function (a, b) {
+    return a.d - b.d || (a.kind == 'pl' ? -1 : 1);
+  });
+  var row = function (it) {
+    var b = it.b,
+      tg = b.c.filter(function (c) {
+        return c.tgt && c.id;
+      });
+    if (!tg.length)
+      tg = b.c.filter(function (c) {
+        return c.id;
+      });
+    var av = tg
+      .slice(0, 2)
+      .map(function (c) {
+        return fr(c.id, '<img class="av" loading="lazy" src="' + cardSrc(c.id) + '" alt="" onerror="imgFb(this)">', 'sm');
+      })
+      .join('');
+    var cls = it.on ? (it.kind == 'pl' ? 'pl on' : 'ad on') : it.kind == 'pl' ? 'pl off' : 'ad';
     return (
-      '<button class="scc' +
-      (on ? ' on' : '') +
-      ' ' +
-      kind +
-      '" data-k="' +
-      esc(scnKey(b)) +
-      '" data-kind="' +
-      kind +
-      '"><span class="scb"></span><span class="nm">' +
-      esc(bnName(b)) +
-      '</span><small>' +
-      extra +
-      '</small></button>'
+      '<button class="scr ' + cls + '" data-k="' + esc(scnKey(b)) + '" data-kind="' + it.kind + '" aria-pressed="' + it.on + '">' +
+      '<span class="scb"></span>' +
+      '<span class="scav">' + av + '</span>' +
+      '<span class="scn2"><b>' + esc(bnName(b)) + '</b><small>' + (b.t == 'U' ? 'Uma' : 'Support') + ' · ' + fd(it.d) +
+      '<span class="mc"> · ' + (it.est ? '≈ ' : '') + '−' + N(it.cost) + '</span>' + (it.kind == 'pl' ? ' · <i>' + X('Planned', 'Đã định') + '</i>' : '') + '</small></span>' +
+      '<span class="r scc2">' + (it.est ? '≈ ' : '') + '−' + N(it.cost) + '</span>' +
+      '<span class="r scb2">' + (it.on && it.bal != null ? '<b class="' + (it.bal < 0 ? 'bad' : '') + '">' + N(Math.round(it.bal)) + '</b>' + gradeB(it.bal) : '<span class="mut">—</span>') + '</span>' +
+      '</button>'
     );
   };
   var cmp = function (lb, a, b) {
@@ -4108,48 +4140,26 @@ function renderScn() {
       '</div>'
     );
   };
+  var nOther = U.length - U.filter(function (b) {
+    return b.s <= TODAY + 45;
+  }).length;
   el.innerHTML =
     '<div class="scs">' +
     cmp(X('Lowest balance, next 6 months', 'Số dư thấp nhất, 6 tháng tới'), lowP, lowS) +
     cmp(X('Balance in 6 months', 'Số dư sau 6 tháng'), endP, endS) +
     '</div>' +
-    '<div class="sck">' +
-    X('Planned pulls', 'Banner đã định pull') +
-    '</div><div class="scl">' +
-    (P.length
-      ? P.map(function (p) {
-          return chip(p, !SCN.off[scnKey(p)], 'pl', fd(p.ntx) + ' · −' + N(Math.round(p.cost || 0)));
-        }).join('')
-      : '<span class="mut">—</span>') +
-    '</div>' +
-    '<div class="sck">' +
-    X('Other banners', 'Banner khác') +
-    '</div><div class="scl">' +
-    U.filter(function (b) {
-      return SCN_ALL || b.s <= TODAY + 45 || SCN.add[scnKey(b)];
-    })
-      .map(function (b) {
-        return chip(b, !!SCN.add[scnKey(b)], 'ad', fd(Math.max(b.s, TODAY)) + ' · ≈ −' + N(scnEst(b)));
-      })
-      .join('') +
-    (U.length >
-    U.filter(function (b) {
-      return b.s <= TODAY + 45;
-    }).length
+    '<div class="sct"><span></span><span></span><span>Banner</span><span class="r">' + X('Carats', 'Carat') + '</span><span class="r">' + X('Balance after', 'Còn lại') + '</span></div>' +
+    '<div class="scrl">' + items.map(row).join('') + '</div>' +
+    '<div class="scf">' +
+    (nOther > 0
       ? '<button class="scmore">' +
         (SCN_ALL
           ? X('Show only the next 45 days', 'Chỉ hiện 45 ngày tới')
-          : X(
-              'Show all ' + U.length + ' banners in the next 6 months',
-              'Hiện cả ' + U.length + ' banner trong 6 tháng tới',
-            )) +
+          : X('Show all banners in the next 6 months', 'Hiện mọi banner trong 6 tháng tới')) +
         '</button>'
       : '') +
-    '</div>' +
-    (scnOn()
-      ? '<button class="screset">' + X('Back to the current plan', 'Về lại kế hoạch hiện tại') + '</button>'
-      : '') +
-    '';
+    (scnOn() ? '<button class="screset">' + X('Back to the current plan', 'Về lại kế hoạch hiện tại') + '</button>' : '') +
+    '</div>';
 }
 function balChart() {
   var R = M.S.filter(function (r) {
@@ -4371,6 +4381,7 @@ function balChart() {
   hit.addEventListener('mouseleave', hide);
 }
 function renderPlan() {
+  if (!$('plan')) return; /* đã gộp vào danh sách banner dưới biểu đồ số dư */
   var P = M.pulls.filter(function (p) {
     return p.ntx <= TODAY + 183;
   });
