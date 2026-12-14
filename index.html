@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="oishi-build" content="2ab7cb5c29">
+<meta name="oishi-build" content="e8e9c3be4a">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1115">
@@ -182,7 +182,7 @@ svg text.halo{paint-order:stroke;stroke:#151a21;stroke-width:4px;stroke-linejoin
 <div id="app"></div>
 <footer>Data from Oishi_Main.xlsx · Images: GameTora, umacaratcalculator, umamusu.wiki · Personal fan project</footer>
 </div>
-<script src="js/oishi_core.js?v=2ab7cb5c29"></script>
+<script src="js/oishi_core.js?v=e8e9c3be4a"></script>
 <script>
 var GT = 'https://gametora.com/images/umamusume/', UC = 'https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/', JEWEL = 'https://umamusu.wiki/w/images/6/6d/Jewel_GameIcon.png', AGNES = 'https://media.gametora.com/umamusume/characters/chibi/101901_0010.png';
 var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -493,7 +493,7 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
 #nh h3{display:flex;align-items:baseline;gap:8px;font:700 15px var(--h);margin:18px 0 10px}#nh h3 small{margin-left:auto;font:500 12px "Segoe UI",system-ui,sans-serif;color:var(--t3)}
 #nh input{width:100%;min-width:0;background:var(--c1);border:1px solid var(--ln);border-radius:10px;color:var(--tx);padding:10px 12px;font:inherit;font-size:16px;font-variant-numeric:tabular-nums}
 #nh input:focus{outline:none;border-color:var(--pink)}#nh input.bad{border-color:var(--red)}#nh input[type=date]{color-scheme:dark}
-#nh label span{display:block;color:var(--t3);font-size:12px;margin:0 0 3px 2px}
+#nh label>span:first-child{display:block;color:var(--t3);font-size:12px;margin:0 0 3px 2px}#nh .opt{font-style:normal}
 .nhg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .nhg2{display:grid;gap:8px;margin:8px 0 10px}
 .nhsave{width:100%;padding:12px;border-radius:12px;border:1px solid #d24985;background:linear-gradient(180deg,#ff86ba,#f0609e);color:#fff;font:700 15px var(--h)}
@@ -514,15 +514,18 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
 #nh select{width:100%;min-width:0;background:var(--c1);border:1px solid var(--ln);border-radius:10px;color:var(--tx);padding:10px 8px;font:inherit;font-size:15px;color-scheme:dark}
 .nhl li .del{margin-left:0;background:none;border:1px solid transparent;border-radius:7px;color:var(--t3);font-size:17px;line-height:1;padding:3px 8px}.nhl li .del.arm{color:var(--red);border-color:var(--red);font-size:13px}
 .nhpvp{display:block}.nhpvp .nhn{margin-bottom:8px}.nhwn{display:flex!important;align-items:center;gap:6px;margin:0!important;color:var(--t3)}.nhwn i{font-style:normal}
-.nhteam{margin-top:8px}.nhteam>span{display:block;color:var(--t3);font-size:12px;margin:0 0 3px 2px}.nhslot{display:grid;grid-template-columns:16px 1fr 92px;gap:6px;align-items:center;margin-bottom:6px}.nhslot>span{color:var(--t3);font-size:12px;text-align:center}
+.nhteam{margin-top:8px}.nhteam>span{display:block;color:var(--t3);font-size:12px;margin:0 0 3px 2px}.nhslot{display:grid;grid-template-columns:16px minmax(0,1fr) 118px;gap:6px;align-items:center;margin-bottom:6px}.nhslot>span{color:var(--t3);font-size:12px;text-align:center}
 .nhact{margin-top:10px}
 .nhf{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,200,61,.07);border:1px solid rgba(255,200,61,.3);color:var(--t2);font-size:12.5px;line-height:1.5}
 /* Log tabs */
-#nh .nhtabs{position:sticky;top:51px;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 0;background:var(--bg);border-bottom:1px solid var(--ln)}
+#nh .nhtabs{position:sticky;top:51px;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 0;background:var(--bg);border-bottom:1px solid var(--ln)}
 #nh .nhtabs button{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 4px;border:1px solid transparent;border-radius:9px;background:none;color:var(--t2);font:600 14px "Segoe UI",system-ui,sans-serif;white-space:nowrap}
 #nh .nhtabs button small{font-size:12px;color:var(--t3)}
 #nh .nhtabs button[aria-selected=true]{background:var(--c2);border-color:var(--ln);color:var(--tx)}#nh .nhtabs button[aria-selected=true] small{color:var(--pink)}
-#nh[data-tab=bal] [data-t]:not([data-t=bal]),#nh[data-tab=ban] [data-t]:not([data-t=ban]),#nh[data-tab=cm] [data-t]:not([data-t=cm]){display:none}
+#nh[data-tab=bal] [data-t]:not([data-t=bal]),#nh[data-tab=ban] [data-t]:not([data-t=ban]),#nh[data-tab=cm] [data-t]:not([data-t=cm]),#nh[data-tab=set] [data-t]:not([data-t=set]){display:none}
+/* v4.1: Settings + polished inputs (shared styles come from js/oishi_core.js → style#oishi-fx) */
+#nh{--oimp-top:104px}.nhwide{grid-column:1/-1}#nhForm .nhg{row-gap:10px}#nhForm .nhsave{margin-top:12px}.act.w{width:126px}.act .ostep button{width:34px}#nh .nhtabs button{font-size:13.5px}
+#nh .ogrp{background:var(--c1)}#nh .oimp{background:linear-gradient(180deg,#1f1720,#171a21)}
 #nh .nhtabs [data-t]{display:flex!important}
 /* Uma picker (from js/oishi_core.js) */
 #umaPick{position:fixed;z-index:200;overflow:auto;background:#151a21;border:1px solid rgba(230,210,138,.35);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.55);padding:4px;font-size:13px;color:#e8ecf1}
@@ -628,11 +631,32 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
     NH.pull = NH.pull.filter(function (x) { return !(x.id == b.id && x.loai == b.loai); }).concat([r]);
     queue();
   }
+  function setPity(b, po) {
+    var w = web(b), r = { id: b.id, loai: b.loai, p: 'Pull', n: w ? w.n : b.n, at: new Date().toISOString() };
+    if (w && w.pp != null) r.pp = w.pp;
+    if (po != null) r.po = po;
+    NH.pull = NH.pull.filter(function (x) { return !(x.id == b.id && x.loai == b.loai); }).concat([r]);
+    queue();
+  }
+  /* Settings (same list as the PC): stored in nhap.json cfg [{k, v, at, del}] */
+  function setCfg(k, v) { NH.cfg = (NH.cfg || []).filter(function (x) { return x.k != k; }).concat([{ k: k, v: v, at: new Date().toISOString() }]); queue(); }
+  function delCfg(ks) { var at = new Date().toISOString(); NH.cfg = (NH.cfg || []).filter(function (x) { return ks.indexOf(x.k) < 0; }).concat(ks.map(function (k) { return { k: k, at: at, del: 1 }; })); queue(); }
+  var SET = function () { return window.oishiSet && window.oishiSet.ready() ? window.oishiSet : null; };
+  function fx(inp, u) { return SET() ? SET().fx(inp, u) : inp; }
+  function stp(inp) { return SET() ? SET().stepper(inp) : inp; }
+  function pityDef(b) { if (b.pox != null) return b.pox; var v = SET() ? SET().val(b.loai == 'Uma' ? 'S:UmaPity' : 'S:SupportPity', NH) : null; return v == null || v === '' ? (b.loai == 'Uma' ? 1 : 2) : v; }
+  function hint(c, d) {
+    var fc = fcOf(d || today()); if (fc == null) return ['', ''];
+    if (c == null || c === '' || !isFinite(+c)) return ['Forecast ' + N(fc), ''];
+    var x = +c - fc, pc = fc > 0 ? Math.round(x / fc * 1000) / 10 : 0, far = fc > 0 && Math.abs(x) > Math.max(5000, 0.2 * fc);
+    return ['Forecast ' + N(fc) + ' · ' + (Math.round(x) ? (x > 0 ? '+' : '−') + N(Math.abs(x)) + ' (' + (x > 0 ? '+' : '−') + Math.abs(pc) + '%)' : 'exactly as forecast'), far ? ' w' : ' ok'];
+  }
   function row(b) {
     var p = isPull(b), n = actual(b), t = today(), ended = b.end < t, live = b.start <= t && !ended;
     return '<div class="nhb' + (p ? ' on' : '') + '" data-id="' + b.id + '" data-l="' + b.loai + '"><div class="nhn"><span class="ty ' + (b.loai == 'Uma' ? 'u' : 's') + '">' + (b.loai == 'Uma' ? 'Uma' : 'SC') + '</span><b>' + esc(clean(b.name)) + '</b><small>' + fd(b.start) + ' → ' + fd(b.end) + (live ? ' · live' : ended ? ' · ended' : '') + (b.free > 0 ? ' · ' + N(b.free) + ' free' : '') + '</small></div><div class="nhc">' +
       (ended ? '' : '<div class="seg"><button data-nh="pull" class="' + (p ? 'on' : '') + '">Pull</button><button data-nh="skip" class="' + (p ? '' : 'on') + '">Skip</button></div>') +
       (p && (live || ended) ? '<label class="act"><span>Used</span><input type="number" min="0" step="1" inputmode="numeric" data-nh="act" value="' + (n == null ? '' : n) + '" placeholder="' + (b.lp != null ? N(b.lp) : '200') + '"></label><label class="act" title="Pulls paid with paid carats (daily paid included)"><span>Paid</span><input type="number" min="0" step="1" inputmode="numeric" data-nh="ppd" value="' + (web(b) && web(b).pp != null ? web(b).pp : '') + '" placeholder="0"></label>' : '') +
+      (p && !ended ? '<label class="act w" title="How many pities (copies) you plan on this banner. Blank = default from Settings."><span>Pity</span>' + stp('<input type="number" min="0" max="5" step="1" inputmode="numeric" data-nh="pity" value="' + (web(b) && web(b).po != null ? web(b).po : '') + '" placeholder="' + esc(pityDef(b)) + '">') + '</label>' : '') +
       '</div></div>';
   }
   function selW(k) { return NH.sel.filter(function (r) { return r.k == k; })[0] || null; }
@@ -684,7 +708,7 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
   }
   var PT = 'bal'; try { PT = sessionStorage.getItem('oishi-nhtab') || 'bal'; } catch (e) {} if (PT == 'moc') PT = 'bal';
   function ptabs(nb, nc) {
-    return '<div class="nhtabs" role="tablist">' + [['bal', 'Balance', ''], ['ban', 'Banners', nb], ['cm', 'CM & LoH', nc]].map(function (t) {
+    return '<div class="nhtabs" role="tablist">' + [['bal', 'Balance', ''], ['ban', 'Banners', nb], ['cm', 'CM & LoH', nc], ['set', 'Settings', '']].map(function (t) {
       return '<button type="button" role="tab" data-nh="tab" data-t="' + t[0] + '" aria-selected="' + (PT == t[0]) + '">' + t[1] + (t[2] ? '<small>' + t[2] + '</small>' : '') + '</button>';
     }).join('') + '</div>';
   }
@@ -698,12 +722,13 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       (CF.token ? '' : '<div class="nhtok"><b>Connect once to save from this phone</b><ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a>.</li><li>Repository access: <b>Only select repositories</b> → <b>' + esc(CF.repo) + '</b>.</li><li>Permissions → Repository → <b>Contents: Read and write</b>. Generate and copy.</li></ol><div class="row"><input id="ghTok" type="password" autocomplete="off" placeholder="github_pat_…"><button data-nh="tok">Save</button></div><small class="mut">The token stays in this browser only.</small></div>') +
       ptabs(bs.length + ((LOG && LOG.sel) || []).length, ((LOG && LOG.pvp) || []).length) +
       '<div data-t="bal"><h3>Balance today<small>' + (fc != null ? 'Forecast ' + N(fc) : '') + '</small></h3>' +
-      '<form id="nhForm" autocomplete="off"><div class="nhg"><label><span>Carats</span><input name="c" type="number" min="0" step="1" inputmode="numeric" value="' + (old.c != null ? old.c : '') + '"></label>' +
-      '<label><span>Uma tickets</span><input name="tu" type="number" min="0" step="1" inputmode="numeric" value="' + (old.tu != null ? old.tu : '') + '"></label>' +
-      '<label><span>Support tickets</span><input name="ts" type="number" min="0" step="1" inputmode="numeric" value="' + (old.ts != null ? old.ts : '') + '"></label>' +
-      '<label><span>Paid carats (optional)</span><input name="pc" type="number" min="0" step="1" inputmode="numeric" value="' + (old.pc != null ? old.pc : paid() || '') + '"></label></div>' +
-      '<div class="nhg2"><label><span>Date</span><input name="d" type="date" value="' + t + '" max="' + t + '"></label></div>' +
-      '<button class="nhsave" type="submit">Save</button><span id="nhMsg" class="nhm"></span></form>' +
+      '<form id="nhForm" autocomplete="off" novalidate><div class="nhg"><label class="nhwide"><span>Free carats</span>' + fx('<input name="c" type="number" min="0" step="1" inputmode="numeric" placeholder="' + (fc != null ? Math.round(fc) : '') + '" value="' + (old.c != null ? old.c : '') + '">', 'carats') +
+      '<small class="ohint' + hint(old.c, t)[1] + '" id="nhHint">' + hint(old.c, t)[0] + '</small></label>' +
+      '<label><span>Uma tickets</span>' + stp('<input name="tu" type="number" min="0" step="1" inputmode="numeric" value="' + (old.tu != null ? old.tu : '') + '">') + '</label>' +
+      '<label><span>Support tickets</span>' + stp('<input name="ts" type="number" min="0" step="1" inputmode="numeric" value="' + (old.ts != null ? old.ts : '') + '">') + '</label>' +
+      '<label><span>Paid carats <i class="opt">optional</i></span>' + fx('<input name="pc" type="number" min="0" step="1" inputmode="numeric" value="' + (old.pc != null ? old.pc : paid() || '') + '">', 'paid') + '</label>' +
+      '<label><span>Date</span><input name="d" type="date" value="' + t + '" max="' + t + '"></label></div>' +
+      '<button class="nhsave" type="submit">' + (old.c != null ? 'Update' : 'Save') + '</button><span id="nhMsg" class="nhm"></span></form>' +
       (list ? '<ul class="nhl">' + list + '</ul>' : '') + '</div>' +
       '<div data-t="ban"><h3>Pulls<small>Live, last 14 days, next 45 days</small></h3>' +
       (bs.length ? bs.map(row).join('') : '<p class="mut">' + (LOG ? 'No banners in this window.' : 'Press "Update phone page" on the PC once to load the banner list.') + '</p>') +
@@ -711,16 +736,20 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       '</div><div data-t="cm">' + (LOG && LOG.pvp && LOG.pvp.length ? '<h3>CM and LoH results<small>Last 45 days, next 30 days</small></h3>' + LOG.pvp.map(pvpRow).join('') +
         '<datalist id="nhUmaMe">' + (LOG.umaMe || []).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' +
         '<datalist id="nhUmaAll">' + (LOG.umaAll || []).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' : '<h3>CM and LoH results</h3><p class="mut">No CM or LoH in the last 45 days or the next 30 days.</p>') + '</div>' +
+      '<div data-t="set"><h3>Settings<small>PC and phone</small></h3>' + (PT != 'set' ? '' : SET() ? SET().html(NH) : '<p class="mut">' + (window.__PUB ? 'This summary has no calculator data yet. Open the PC dashboard once.' : 'Loading…') + '</p>') + '</div>' +
       '<p class="nhf">Saved entries update this page right away, and the PC dashboard the next time it opens. Nothing to do in Excel.</p></div>';
+    if (window.OST) window.OST.stick(el);
   }
   function open(show) {
     var el = document.getElementById('nh');
     if (!el) {
       el = document.createElement('div'); el.id = 'nh'; el.hidden = true; document.body.appendChild(el);
+      var SFN = { set: setCfg, del: function (k) { delCfg([k]); }, delAll: delCfg, redraw: function () { draw(); } };
       el.addEventListener('click', function (e) {
+        if (SET() && e.target.closest('.oset') && SET().handle(e, NH, SFN)) return;
         var a = e.target.closest('[data-nh]'); if (!a) return; var k = a.dataset.nh;
         if (k == 'close') return open(false);
-        if (k == 'tab') { PT = a.dataset.t; try { sessionStorage.setItem('oishi-nhtab', PT); } catch (er) {} el.dataset.tab = PT; [].forEach.call(el.querySelectorAll('.nhtabs button'), function (b) { b.setAttribute('aria-selected', b.dataset.t == PT); }); el.scrollTop = 0; return; }
+        if (k == 'tab') { PT = a.dataset.t; try { sessionStorage.setItem('oishi-nhtab', PT); } catch (er) {} el.dataset.tab = PT; [].forEach.call(el.querySelectorAll('.nhtabs button'), function (b) { b.setAttribute('aria-selected', b.dataset.t == PT); }); if (PT == 'set') draw(); el.scrollTop = 0; return; }
         if (k == 'retry') { e.preventDefault(); return push(); }
         if (k == 'sdel') { if (a.dataset.arm != '1') { a.dataset.arm = '1'; a.textContent = 'Delete?'; a.classList.add('arm'); return; } NH.sodu = NH.sodu.filter(function (x) { return x.d != a.dataset.d; }).concat([{ d: a.dataset.d, del: 1, at: new Date().toISOString() }]); queue(); draw(); return; }
         if (k == 'tok') { var v = document.getElementById('ghTok').value.trim(); if (!v) return; CF.token = v; localStorage.setItem(GHK, JSON.stringify(CF)); draw(); if (NH.dirty) push(); else pullRemote(); return; }
@@ -729,13 +758,19 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
         var b = (LOG.banners || []).filter(function (x) { return x.id == r.dataset.id && x.loai == r.dataset.l; })[0]; if (!b) return;
         if (k == 'pull' || k == 'skip') { setPull(b, k == 'pull' ? 'Pull' : 'Không'); draw(); }
       });
+      el.addEventListener('input', function (e) {
+        if (e.target.classList.contains('bad')) { e.target.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); }
+        var f = e.target.form, h = document.getElementById('nhHint');
+        if (f && f.id == 'nhForm' && h && (e.target.name == 'c' || e.target.name == 'd')) { var r = hint(f.c.value.trim(), f.d.value); h.textContent = r[0]; h.className = 'ohint' + r[1]; var fc = fcOf(f.d.value || today()); f.c.placeholder = fc != null ? Math.round(fc) : ''; }
+      });
       el.addEventListener('change', function (e) {
+        if (SET() && e.target.closest('.oset') && SET().handle(e, NH, SFN)) return;
         var sc = e.target.closest('[data-nh=selc]');
         if (sc) { var q = sc.closest('[data-sk]').dataset.sk, x = (LOG.sel || []).filter(function (z) { return z.k == q; })[0]; if (x) { setSel(q, sc.value ? 'Có' : selSt(x).buy, sc.value); draw(); } return; }
-        var a = e.target.closest('[data-nh=act],[data-nh=ppd]'); if (!a) return;
+        var a = e.target.closest('[data-nh=act],[data-nh=ppd],[data-nh=pity]'); if (!a) return;
         var r = a.closest('[data-id]'), b = (LOG.banners || []).filter(function (x) { return x.id == r.dataset.id && x.loai == r.dataset.l; })[0]; if (!b) return;
         var v = a.value.trim(); if (v !== '' && !(+v >= 0 && +v % 1 === 0)) { a.classList.add('bad'); return; }
-        if (a.dataset.nh == 'ppd') setPaid(b, v === '' ? null : +v); else setPull(b, 'Pull', v === '' ? null : +v); draw();
+        if (a.dataset.nh == 'pity') { if (v !== '' && +v > 5) { a.classList.add('bad'); return; } setPity(b, v === '' ? null : +v); } else if (a.dataset.nh == 'ppd') setPaid(b, v === '' ? null : +v); else setPull(b, 'Pull', v === '' ? null : +v); draw();
       });
       el.addEventListener('submit', function (e) {
         e.preventDefault(); var f = e.target; if (f.dataset.pk) return savePvp(f); var m = document.getElementById('nhMsg');
