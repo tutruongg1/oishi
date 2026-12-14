@@ -320,7 +320,7 @@ var OE = (function () {
       };
     });
   }
-  function tinhDay(S, gBal, dmReward, dmEvent, tPay, tBan, tSel) {
+  function tinhDay(S, gBal, dmReward, dmEvent, tPay, tBan, tSel, dmEventPay) {
     var bal = sortBy(gBal.filter(function (r) { return r.Carats != null; }), [['Date', 1]]);
     var last = bal.length ? bal[bal.length - 1] : null;
     var A = last ? last.Date : S.Today, AC = last ? last.Carats : 0;
@@ -329,11 +329,15 @@ var OE = (function () {
     var a = ymd(A), start = serial(a.y, a.m, 1);
     function flat(k, r) { var x = dmReward.filter(function (w) { return w.Kind === k && w.Rank === r; }); return x.length ? z(x[0].Carats) : 0; }
     var club = flat('Club', S.ClubRank), tt = flat('Team Trials', S.TeamTrialsClass);
-    var evNow = {}, evD = {};
+    /* Carat event: có dmEventPay (v3.5) thì cộng đúng ngày game trả từng phần (như carat calc v2.30);
+       không có thì cách cũ: Carats Now ngày bắt đầu + Carats Throughout chia đều. Ticket event nhận ngày bắt đầu */
+    var evNow = {}, evD = {}, usePay = !!(dmEventPay && dmEventPay.length);
+    if (usePay) dmEventPay.forEach(function (p) { if (p['Pay Date'] != null) evD[p['Pay Date']] = (evD[p['Pay Date']] || 0) + z(p.Carats); });
     dmEvent.forEach(function (e) {
       var k = e.Start, o = evNow[k] = evNow[k] || { c: 0, u: 0, s: 0 };
-      o.c += z(e['Carats Now']); o.u += z(e['Uma Tickets']); o.s += z(e['Support Tickets']);
-      if (z(e['Carats Throughout']) !== 0 && e.End != null && e.Start != null) {
+      if (!usePay) o.c += z(e['Carats Now']);
+      o.u += z(e['Uma Tickets']); o.s += z(e['Support Tickets']);
+      if (!usePay && z(e['Carats Throughout']) !== 0 && e.End != null && e.Start != null) {
         var n = e.End - e.Start + 1;
         for (var d = e.Start; d < e.Start + n; d++) evD[d] = (evD[d] || 0) + e['Carats Throughout'] / n;
       }
@@ -460,6 +464,7 @@ var OE = (function () {
       [27, 'Hằng số bị trống hoặc không phải số', rc(Konst, function (r) { return typeof r.Value !== 'number'; }), 'Sửa cột Value ở sheet Hằng số'],
       [28, 'Khoá bị trùng ở bảng nhập (nhPull / nhSelector / nhCup)', dup(NP.map(function (r) { return String(r['Banner Key']); })) + dup(NS.map(function (r) { return String(r['Selector ID']); })) + dup(NC.map(function (r) { return String(r['Cup Key']); })), 'Mỗi khoá chỉ 1 dòng: xoá dòng thừa'],
       [29, 'Khoá ở bảng nhập không có trong danh mục', cnt(NP.filter(function (r) { return !has(BKeys, String(r['Banner Key'])); })) + cnt(NS.filter(function (r) { return !has(SelKeys, String(r['Selector ID'])); })) + cnt(NC.filter(function (r) { return !has(CupKeys, String(r['Cup Key'])); })), 'Chọn khoá từ dropdown (Banner Key dạng 73-Support, Cup Key dạng CM-23)'],
+      [30, 'API carat calc thiếu trường Oishi cần', z(I.apiMissing), I.apiFix || 'Refresh All. Vẫn báo → API carat calc đã đổi tên hoặc bỏ trường']
     ];
     var known = [3, 5];
     return rows.map(function (r) { return { No: r[0], Check: r[1], Errors: r[2], Fix: r[3], Result: r[2] === 0 ? 'OK' : 'Check', Known: known.indexOf(r[0]) >= 0 && r[2] > 0 ? 'Yes' : null }; });
@@ -481,7 +486,8 @@ var OE = (function () {
 
   /* ---------- chạy toàn bộ ---------- */
   // I = { today, nhConstant, nhSetting, nhBalance, nhPull, nhSelector, nhCup, nhTeam, nhMilestone, nhUma,
-  //       dmBanner, dmBannerCard, dmUma, dmSupport, dmOwned, dmCup, dmPayout, dmReward, dmRank, dmEvent, dmCampaign, dmScenario, dmSelector,
+  //       dmBanner, dmBannerCard, dmUma, dmSupport, dmOwned, dmCup, dmPayout, dmReward, dmRank, dmEvent, dmEventPay, dmCampaign, dmScenario, dmSelector,
+  //       apiMissing, apiFix (Kiểm tra #30: Excel đọc API, web lấy lại kết quả),
   //       log (nhap.json), priv (nhap_rieng.json) }
   function run(I) {
     var S = cfg(I.nhConstant, I.nhSetting, I.today);
@@ -498,7 +504,7 @@ var OE = (function () {
     R.tinhBanner = tinhBanner(S, I.dmBanner, R.gopPull, R.tinhBannerCard, I.dmCampaign, I.dmScenario);
     R.tinhCup = tinhCup(S, I.dmCup, R.gopCup);
     R.tinhPayout = tinhPayout(S, I.dmPayout, R.tinhCup, I.dmRank, I.dmReward);
-    R.tinhDay = tinhDay(S, R.gopBalance, I.dmReward, I.dmEvent, R.tinhPayout, R.tinhBanner, R.tinhSelector);
+    R.tinhDay = tinhDay(S, R.gopBalance, I.dmReward, I.dmEvent, R.tinhPayout, R.tinhBanner, R.tinhSelector, I.dmEventPay);
     R.tinhMonth = tinhMonth(R.tinhDay);
     R.tinhCheck = tinhCheck(S, I, R);
     R.rpUpcoming = rpUpcoming(S, R.tinhBanner);
@@ -2049,7 +2055,7 @@ function v3St(v) {
 /* v3: đọc bảng từ Excel. Có bộ tính web (13_engine.js) thì giữ lại đầu vào (D.eng) để tính lại ngay
    mỗi khi Log thay đổi, không cần Excel Refresh All. Excel vẫn tính song song để đối chiếu. */
 var V3_ENG_IN = ['nhConstant', 'nhSetting', 'nhBalance', 'nhPull', 'nhSelector', 'nhCup', 'nhTeam', 'nhMilestone', 'nhUma',
-  'dmBanner', 'dmUma', 'dmOwned', 'dmCup', 'dmReward', 'dmRank', 'dmEvent', 'dmCampaign', 'dmScenario', 'dmSelector', 'tblChangelog'];
+  'dmBanner', 'dmUma', 'dmOwned', 'dmCup', 'dmReward', 'dmRank', 'dmEvent', 'dmEventPay', 'dmCampaign', 'dmScenario', 'dmSelector', 'tblChangelog'];
 async function extractV3(wb) {
   var T = {};
   var need = ['tinhDay', 'tinhMonth', 'tinhBanner', 'tinhBannerCard', 'tinhSupport', 'tinhSelector', 'tinhCup', 'tinhCheck', 'tinhPayout',
@@ -2061,6 +2067,12 @@ async function extractV3(wb) {
     V3_ENG_IN.forEach(function (n) {
       eng[n] = T[n];
     });
+    /* Kiểm tra #30 (API đổi cấu trúc) chỉ Excel tính được vì web không đọc API: mang kết quả sang */
+    var c30 = T.tinhCheck.filter(function (r) {
+      return r.No == 30;
+    })[0];
+    eng.apiMissing = c30 ? num(c30.Errors) || 0 : 0;
+    eng.apiFix = c30 ? c30.Fix : null;
   }
   var out = null;
   if (eng)
@@ -2255,6 +2267,16 @@ var cardSrc = function (id) {
     : GT + 'supports/support_card_s_' + id + '.png';
 };
 
+/* Xác suất để hiển thị (như carat calc v2.34): không thể xảy ra với số lượt này → "–" (không ghi 0%),
+   rất nhỏ → "<1%", gần chắc nhưng chưa chắc → ">99%" */
+function odds(p) {
+  if (p == null || !isFinite(p)) return '';
+  if (p <= 1e-9)
+    return '<span title="' + X("Can't happen with this many pulls", 'Không thể xảy ra với số lượt này') + '">–</span>';
+  if (p < 0.005) return '&lt;1%';
+  if (p < 1 && p > 0.995) return '&gt;99%';
+  return Math.round(p * 100) + '%';
+}
 function pullsOf(c) {
   return Math.max(0, Math.floor((c || 0) / 150));
 }
@@ -3308,8 +3330,8 @@ function side(b) {
   if (b.pull && b.lp > 0) {
     pi.push(N(b.lp) + X(' pulls', ' lượt'));
     if (b.sure != null) pi.push(b.sure + X(' guaranteed', ' bản chắc chắn'));
-    if (b.mlb != null) pi.push(X('MLB chance ', 'Khả năng MLB ') + Math.round(b.mlb * 100) + '%');
-    else if (b.p1 != null) pi.push(X('Extra copy ', 'Thêm bản ') + Math.round(b.p1 * 100) + '%');
+    if (b.mlb != null) pi.push(X('MLB chance ', 'Khả năng MLB ') + odds(b.mlb));
+    else if (b.p1 != null) pi.push(X('Extra copy ', 'Thêm bản ') + odds(b.p1));
   }
   return (
     '<div class="side' +
@@ -3558,8 +3580,8 @@ function bnPanel(b) {
     pi.push('<b>' + N(b.lp) + '</b>' + X(' pulls planned', ' lượt dự kiến'));
     if (b.lt != null) pi.push(N(b.lt * 150) + X(' carats', ' carat'));
     if (b.sure != null) pi.push(b.sure + X(' guaranteed', ' bản chắc chắn'));
-    if (b.mlb != null) pi.push(X('MLB ', 'MLB ') + Math.round(b.mlb * 100) + '%');
-    else if (b.p1 != null) pi.push(X('Extra copy ', 'Thêm bản ') + Math.round(b.p1 * 100) + '%');
+    if (b.mlb != null) pi.push(X('MLB ', 'MLB ') + odds(b.mlb));
+    else if (b.p1 != null) pi.push(X('Extra copy ', 'Thêm bản ') + odds(b.p1));
   }
   var chips =
     (b.free > 0
@@ -6541,6 +6563,10 @@ function phoneEng(e) {
   o.nhCup = strip(e.nhCup, ['Note', 'Link']);
   o.nhMilestone = [];
   o.tblChangelog = [];
+  /* carat event theo ngày trả: điện thoại chỉ cần ngày + carat */
+  o.dmEventPay = (e.dmEventPay || []).map(function (r) {
+    return { 'Pay Date': r['Pay Date'], Carats: r.Carats };
+  });
   return typeof OE != 'undefined' ? OE.pack(o) : o;
 }
 /* ===== Tự đồng bộ trang điện thoại (từ 11/12/2026) =====

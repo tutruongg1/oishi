@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="oishi-build" content="427a66acf6">
+<meta name="oishi-build" content="85abc8e2b1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1115">
@@ -182,13 +182,15 @@ svg text.halo{paint-order:stroke;stroke:#151a21;stroke-width:4px;stroke-linejoin
 <div id="app"></div>
 <footer>Data from Oishi_Main.xlsx · Images: GameTora, umacaratcalculator, umamusu.wiki · Personal fan project</footer>
 </div>
-<script src="js/oishi_core.js?v=427a66acf6"></script>
+<script src="js/oishi_core.js?v=85abc8e2b1"></script>
 <script>
 var GT = 'https://gametora.com/images/umamusume/', UC = 'https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/', JEWEL = 'https://umamusu.wiki/w/images/6/6d/Jewel_GameIcon.png', AGNES = 'https://media.gametora.com/umamusume/characters/chibi/101901_0010.png';
 var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 var CML = ['Registration opens', 'Round 1', 'Round 2', 'Finals reg. closes', 'Finals'];
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function N(v) { return v == null ? '—' : Math.round(v).toLocaleString('en-US'); }
+/* Xác suất: không thể xảy ra → "–", rất nhỏ → "<1%", gần chắc → ">99%" (như trang PC) */
+function odds(p) { if (p == null || !isFinite(p)) return ''; if (p <= 1e-9) return '<span title="Can\'t happen with this many pulls">–</span>'; if (p < 0.005) return '&lt;1%'; if (p < 1 && p > 0.995) return '&gt;99%'; return Math.round(p * 100) + '%'; }
 function dn(s) { return Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5; }
 function fd(s) { return MON[+s.slice(5, 7) - 1] + ' ' + (+s.slice(8, 10)); }
 function fdy(s) { return fd(s) + ', ' + s.slice(0, 4); }
@@ -230,7 +232,7 @@ function timeline(d, T) {
     h += '<section class="card bcard"><div class="bh"><div class="dtb"><b>' + x.getUTCDate() + '</b><span>' + MON[x.getUTCMonth()].toUpperCase() + '</span></div><div style="min-width:0"><div class="tt">' + esc(names.join(' · ')) + '</div><div class="ed">' + fd(g.s) + ' – ' + fd(g.e) + '</div></div><span class="cd">' + (now ? (e0 - T) + ' days left' : inDays(s0 - T)) + '</span></div>' + artImg(g.art) +
       g.items.map(function (it) {
         var U = it.t == 'U', pi = [];
-        if (it.pull && it.lp) { pi.push('<b>' + N(it.lp) + '</b> pulls planned'); if (it.cost) pi.push(N(it.cost) + ' carats'); if (it.sure != null) pi.push(it.sure + ' guaranteed'); if (it.mlb != null) pi.push('MLB ' + Math.round(it.mlb * 100) + '%'); }
+        if (it.pull && it.lp) { pi.push('<b>' + N(it.lp) + '</b> pulls planned'); if (it.cost) pi.push(N(it.cost) + ' carats'); if (it.sure != null) pi.push(it.sure + ' guaranteed'); if (it.mlb != null) pi.push('MLB ' + odds(it.mlb)); }
         return '<div class="bp' + (it.pull ? ' pull' : '') + '"><div class="bph"><span class="lab">' + (U ? 'Umamusume' : 'Support Cards') + '</span>' + (it.free ? '<span class="ck fp">' + it.free + ' free</span>' : '') + (it.pull ? '<span class="ck pl">PULL</span>' : '') + (it.est ? '<span class="ck">Est.</span>' : '') + '</div>' +
           pGrid(it.main) + (it.also && it.also.length ? '<div class="also"><b>OTHER RATE-UPS</b>' + it.also.map(esc).join(', ') + '</div>' : '') + (pi.length ? '<div class="pi">' + pi.join(' · ') + '</div>' : '') + '</div>';
       }).join('') + '</section>';
@@ -260,7 +262,7 @@ function nextPull2(d, T) {
     '<div class="lab">' + (p.type == 'Uma' ? 'Umamusume' : 'Support Cards') + '</div><div class="tt">' + esc(clean(p.name)) + '</div>' +
     '<div class="ed">Pull on ' + dd.map(fd).join(' + ') + ' · banner ' + fd(p.start) + ' – ' + fd(p.end) + (p.free ? ' · ' + p.free + ' free pulls' : '') + '</div>' + pGrid(x.main) +
     '<div class="kv"><div><small>Before</small><b>' + N(p.before) + '</b></div><div><small>Spend</small><b>' + N(p.cost) + '</b></div><div><small>Left</small><b class="' + (p.after < 0 ? 'bad' : p.after < 10000 ? 'warn' : 'ok') + '">' + N(p.after) + '</b></div></div>' +
-    (p.sure != null || p.mlb != null ? '<p class="mut" style="margin:10px 0 0;text-align:center">' + (p.sure != null ? p.sure + ' guaranteed cop' + (p.sure == 1 ? 'y' : 'ies') : '') + (p.mlb != null ? ' · MLB chance ' + Math.round(p.mlb * 100) + '%' : '') + '</p>' : '') + '</section>';
+    (p.sure != null || p.mlb != null ? '<p class="mut" style="margin:10px 0 0;text-align:center">' + (p.sure != null ? p.sure + ' guaranteed cop' + (p.sure == 1 ? 'y' : 'ies') : '') + (p.mlb != null ? ' · MLB chance ' + odds(p.mlb) : '') + '</p>' : '') + '</section>';
 }
 /* ===== Pull scenarios: switch a planned pull off, or try an unplanned banner ===== */
 var SCN = { off: {}, add: {}, all: 0 };
@@ -338,7 +340,7 @@ function nextPull(d, T) {
     '<div class="lab">' + (p.type == 'Uma' ? 'Featured Umamusume' : 'Featured Support Cards') + '</div><div class="tt">' + esc(clean(p.name)) + '</div>' +
     '<div class="ed">Pull on ' + dd.map(fd).join(' + ') + ' · banner ' + fd(p.start) + ' – ' + fd(p.end) + (p.free ? ' · ' + p.free + ' free pulls' : '') + '</div>' +
     '<div class="kv"><div><small>Pulls</small><b>' + N(p.pulls) + '</b></div><div><small>Cost</small><b>' + N(p.cost) + '</b></div><div><small>Left after</small><b class="' + (p.after < 0 ? 'bad' : p.after < 10000 ? 'warn' : 'ok') + '">' + N(p.after) + '</b></div></div>' +
-    (p.sure != null || p.mlb != null ? '<p class="mut" style="margin:10px 0 0">' + (p.sure != null ? p.sure + ' guaranteed cop' + (p.sure == 1 ? 'y' : 'ies') : '') + (p.mlb != null ? ' · MLB chance ' + Math.round(p.mlb * 100) + '%' : '') + '</p>' : '') + '</section>';
+    (p.sure != null || p.mlb != null ? '<p class="mut" style="margin:10px 0 0">' + (p.sure != null ? p.sure + ' guaranteed cop' + (p.sure == 1 ? 'y' : 'ies') : '') + (p.mlb != null ? ' · MLB chance ' + odds(p.mlb) : '') + '</p>' : '') + '</section>';
 }
 function comingUp(d, T) {
   var L = {}; function add(day, h) { if (!day) return; var n = dn(day); if (n < T || n > T + 7) return; (L[n] = L[n] || []).push(h); }
