@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="oishi-build" content="6fee9c9c9b">
+<meta name="oishi-build" content="ac0146486b">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1115">
@@ -182,7 +182,7 @@ svg text.halo{paint-order:stroke;stroke:#151a21;stroke-width:4px;stroke-linejoin
 <div id="app"></div>
 <footer>Data from Oishi_Main.xlsx · Images: GameTora, umacaratcalculator, umamusu.wiki · Personal fan project</footer>
 </div>
-<script src="js/oishi_core.js?v=6fee9c9c9b"></script>
+<script src="js/oishi_core.js?v=ac0146486b"></script>
 <script>
 var GT = 'https://gametora.com/images/umamusume/', UC = 'https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/', JEWEL = 'https://umamusu.wiki/w/images/6/6d/Jewel_GameIcon.png', AGNES = 'https://media.gametora.com/umamusume/characters/chibi/101901_0010.png';
 var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -522,6 +522,18 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
 #nh .nhtabs button[aria-selected=true]{background:var(--c2);border-color:var(--ln);color:var(--tx)}#nh .nhtabs button[aria-selected=true] small{color:var(--pink)}
 #nh[data-tab=bal] [data-t]:not([data-t=bal]),#nh[data-tab=ban] [data-t]:not([data-t=ban]),#nh[data-tab=cm] [data-t]:not([data-t=cm]){display:none}
 #nh .nhtabs [data-t]{display:flex!important}
+/* Uma picker (from js/oishi_core.js) */
+#umaPick{position:fixed;z-index:200;overflow:auto;background:#151a21;border:1px solid rgba(230,210,138,.35);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.55);padding:4px;font-size:13px;color:#e8ecf1}
+#umaPick[hidden]{display:none}
+#umaPick .up-o{display:flex;align-items:center;gap:9px;padding:5px 8px;border-radius:8px;cursor:pointer}
+#umaPick .up-o.on,#umaPick .up-o:hover{background:rgba(230,210,138,.13)}
+#umaPick .up-i{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#0e1115;border:1px solid rgba(255,255,255,.12)}
+#umaPick .up-i img{width:100%;height:150%;object-fit:cover;object-position:50% 8%;display:block}
+#umaPick .up-t{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+#umaPick .up-t b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#umaPick .up-t small{font-size:12px;color:#8f98a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#umaPick .up-own{margin-left:auto;font-style:normal;color:#7fdca4;font-size:12px}
+#umaPick .up-no{padding:10px;color:#8f98a6;font-size:12px}
 </style>
 <script>
 /* Log: same entry as the PC dashboard's Log button. Entries are saved to nhap.json in this GitHub repo
@@ -751,6 +763,11 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
   fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { LOG = d && d.log ? d.log : null; draw(); }).catch(function () {});
   if (!CF.token) status('notoken');
   pullRemote();
+  /* Ô chọn Uma có gợi ý: danh sách lấy từ summary.json (log.umaMe / umaAll / umaIds) */
+  window.umaPickSrc = function () {
+    var me = (LOG && LOG.umaMe) || [], ids = (LOG && LOG.umaIds) || {}, all = (LOG && LOG.umaAll) || me;
+    return all.map(function (n) { return { n: n, id: ids[n], own: me.indexOf(n) >= 0 }; });
+  };
   window.oishiPull = pullRemote; /* quay lại tab: lấy mục Log mới từ PC */
 })();
 </script>

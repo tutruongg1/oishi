@@ -1298,6 +1298,8 @@ var UCM={"BT":{"1":"TM%20Opera%20O.jpg","2":"Mihono%20Bourbon.jpg","3":"Biwa%20H
 var LANG = 'vi';
 var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 var GT = 'https://gametora.com/images/umamusume/';
+/* Loại thẻ Support bị nguồn banner ghi sai (14/12/2026: Progenitors & Guides là Group, không phải Pal) */
+var SP_TYPE_FIX = { 30137: 'Group' };
 var idb = {
   db: function () {
     return new Promise(function (ok, no) {
@@ -1767,6 +1769,15 @@ function build(D) {
         gl: gl,
         src: r['Nguồn'] || 'Gacha',
       };
+    })
+    .map(function (x) {
+      /* nguồn banner ghi sai loại thẻ: sửa theo game (bạn xác nhận) */
+      var t = SP_TYPE_FIX[x.id];
+      if (t && x.type != t) {
+        x.n = String(x.n).replace(' – ' + x.type + ' #', ' – ' + t + ' #');
+        x.type = t;
+      }
+      return x;
     })
     .filter(function (x) {
       return x.own || (x.gl > 1 && x.gl <= TODAY);
@@ -2579,6 +2590,160 @@ function umaImg(n) {
     ? fr(id, '<img src="' + cardSrc(id) + '" alt="" onerror="imgFb(this)">', 'rd')
     : '<img alt="" style="visibility:hidden">';
 }
+
+/* ===== Ô chọn Uma có gợi ý (Log trên PC và điện thoại) =====
+   Thay cho <datalist> (phải gõ đúng tên mới hiện): gõ vài chữ bất kỳ (tên, tên trang phục, biệt danh, chữ viết tắt)
+   là hiện danh sách có ảnh; Uma đã có lên trước. Ô nào có list="nhUmaMe" / "nhUmaAll" đều tự dùng ô này.
+   Nguồn: window.umaPickSrc(kind) -> [{n, id, own}] ; mặc định lấy từ M.U (dashboard), trang điện thoại tự gán. */
+(function () {
+  if (typeof document == 'undefined' || window.__umaPick) return;
+  window.__umaPick = 1;
+  var ALIAS = {
+    'special week': 'spe spechan', 'mejiro mcqueen': 'mac macqueen', 'tokai teio': 'teio', 'gold ship': 'golshi', 'symboli rudolf': 'rudolf kaichou kaicho',
+    'agnes digital': 'digi digitan', 'agnes tachyon': 'tachyon', 'haru urara': 'urara', 'rice shower': 'rice', 'kitasan black': 'kita kitachan', 'satono diamond': 'dia',
+    'smart falcon': 'falco', 'daiwa scarlet': 'scarlet', 'nice nature': 'neichan nature', 'el condor pasa': 'el condor', 'grass wonder': 'grass', 't m opera o': 'opera',
+    'mihono bourbon': 'bourbon', 'super creek': 'creek', 'oguri cap': 'oguri', 'silence suzuka': 'suzuka', 'maruzensky': 'maru', 'manhattan cafe': 'cafe',
+    'seiun sky': 'unsuke sky', 'king halo': 'king', 'twin turbo': 'turbo', 'matikanefukukitaru': 'fuku fukukitaru', 'curren chan': 'curren', 'air groove': 'groove',
+  };
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function subseq(q, s) {
+    for (var i = 0, j = 0; i < s.length && j < q.length; i++) if (s[i] == q[j]) j++;
+    return j == q.length;
+  }
+  function defSrc() {
+    var M_ = typeof M != 'undefined' ? M : null;
+    return M_ && M_.U ? M_.U.map(function (u) { return { n: u.n, id: u.id, own: !!u.own }; }) : [];
+  }
+  var cache = {}, box = null, cur = null, items = [], hi = 0;
+  function list(kind) {
+    var src = (window.umaPickSrc || defSrc)(kind) || [];
+    if (kind == 'me') src = src.filter(function (u) { return u.own; });
+    var key = kind + '|' + src.length + '|' + (src[0] && src[0].n);
+    if (cache.k != key)
+      cache = {
+        k: key,
+        v: src.map(function (u) {
+          var c = String(u.n).replace(/\s*\[.*$/, ''), o = (String(u.n).match(/\[(.*)\]/) || [])[1] || '';
+          var k = norm(c) + ' ' + norm(o) + ' ' + (ALIAS[norm(c)] || '');
+          return { n: u.n, id: u.id, own: u.own, c: c, o: o, k: k.trim(), ini: k.split(' ').map(function (w) { return w[0] || ''; }).join('') };
+        }),
+      };
+    return cache.v;
+  }
+  function score(q, it) {
+    if (!q) return it.own ? 2 : 1;
+    var words = it.k.split(' '), s = 0, flat = it.k.replace(/ /g, '');
+    var qt = q.split(' ');
+    for (var i = 0; i < qt.length; i++) {
+      var t = qt[i];
+      if (words.some(function (w) { return w.indexOf(t) == 0; })) s += 4;
+      else if (it.k.indexOf(t) >= 0) s += 3;
+      else if (t.length >= 2 && it.ini.indexOf(t) == 0) s += 3;
+      else if (t.length >= 3 && subseq(t, flat)) s += 1;
+      else return 0;
+    }
+    if (it.k.indexOf(q) == 0) s += 2;
+    return s + (it.own ? 0.5 : 0);
+  }
+  function esc_(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function img(id) {
+    return id ? 'https://gametora.com/images/umamusume/characters/chara_stand_' + String(id).slice(0, 4) + '_' + id + '.png' : '';
+  }
+  function place() {
+    if (!box || !cur) return;
+    var r = cur.getBoundingClientRect(), w = Math.max(r.width, 260), vh = window.innerHeight;
+    var below = vh - r.bottom - 8, up = below < 200 && r.top > below;
+    box.style.width = Math.min(w, window.innerWidth - 16) + 'px';
+    box.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + 'px';
+    box.style.maxHeight = Math.max(150, Math.min(300, (up ? r.top : below) - 8)) + 'px';
+    box.style.top = up ? '' : r.bottom + 4 + 'px';
+    box.style.bottom = up ? vh - r.top + 4 + 'px' : '';
+  }
+  function show() {
+    if (!cur) return;
+    var q = norm(cur.value), all = list(cur.dataset.umaKind);
+    items = all
+      .map(function (it) { return [score(q, it), it]; })
+      .filter(function (x) { return x[0] > 0; });
+    /* khớp đầu chữ / chuỗi con thì bỏ các kết quả chỉ khớp lỏng (ký tự rải rác) */
+    var top = items.reduce(function (m, x) { return Math.max(m, x[0]); }, 0);
+    items = items
+      .filter(function (x) { return top < 3 || x[0] >= 3; })
+      .sort(function (a, b) { return b[0] - a[0] || (a[1].n < b[1].n ? -1 : 1); })
+      .slice(0, 40)
+      .map(function (x) { return x[1]; });
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'umaPick';
+      box.setAttribute('role', 'listbox');
+      document.body.appendChild(box);
+      box.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      box.addEventListener('click', function (e) {
+        var o = e.target.closest('[data-i]');
+        if (o) pick(+o.dataset.i);
+      });
+    }
+    hi = 0;
+    box.innerHTML = items.length
+      ? items.map(function (it, i) {
+          return '<div class="up-o' + (i == hi ? ' on' : '') + '" role="option" data-i="' + i + '"><span class="up-i">' + (it.id ? '<img src="' + img(it.id) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '') + '</span><span class="up-t"><b>' + esc_(it.c) + '</b>' + (it.o ? '<small>' + esc_(it.o) + '</small>' : '') + '</span>' + (it.own && cur.dataset.umaKind != 'me' ? '<i class="up-own">✓</i>' : '') + '</div>';
+        }).join('')
+      : '<div class="up-no">' + (all.length ? 'No match' : 'No Uma list yet') + '</div>';
+    box.hidden = false;
+    place();
+  }
+  function hide() {
+    if (box) box.hidden = true;
+  }
+  function pick(i) {
+    var it = items[i];
+    if (!it || !cur) return;
+    cur.value = it.n;
+    cur.dispatchEvent(new Event('input', { bubbles: true }));
+    cur.dispatchEvent(new Event('change', { bubbles: true }));
+    hide();
+  }
+  function mark() {
+    [].forEach.call(box.querySelectorAll('.up-o'), function (o, i) { o.classList.toggle('on', i == hi); });
+    var o = box.querySelector('.up-o.on');
+    if (o) o.scrollIntoView({ block: 'nearest' });
+  }
+  document.addEventListener('focusin', function (e) {
+    var t = e.target, l = t && t.getAttribute && t.getAttribute('list');
+    if (l == 'nhUmaMe' || l == 'nhUmaAll') {
+      t.dataset.umaKind = l == 'nhUmaMe' ? 'me' : 'all';
+      t.removeAttribute('list');
+      t.setAttribute('autocomplete', 'off');
+    }
+    if (t && t.dataset && t.dataset.umaKind) {
+      cur = t;
+      show();
+    }
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target == cur && e.isTrusted) show();
+  });
+  document.addEventListener('focusout', function (e) {
+    if (e.target == cur) setTimeout(function () { if (document.activeElement != cur) { hide(); cur = null; } }, 120);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.target != cur || !box || box.hidden) return;
+    if (e.key == 'ArrowDown' || e.key == 'ArrowUp') {
+      e.preventDefault();
+      hi = Math.max(0, Math.min(items.length - 1, hi + (e.key == 'ArrowDown' ? 1 : -1)));
+      mark();
+    } else if (e.key == 'Enter' && items.length && norm(cur.value) != norm(items[hi].n)) {
+      e.preventDefault();
+      pick(hi);
+    } else if (e.key == 'Escape') hide();
+  });
+  window.addEventListener('scroll', function () { if (box && !box.hidden) place(); }, true);
+  window.addEventListener('resize', function () { if (box && !box.hidden) place(); });
+})();
 /* Trang Home: hero số carat, KPI, thẻ "Next pull", "Coming up" 30 ngày, "What's new in Oishi". */
 'use strict';
 
@@ -6254,10 +6419,7 @@ function phExtras() {
 function dn0(iso) {
   return Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 864e5 + 25569;
 }
-/* ===== Nút "Update phone page" =====
-   1. Ghi summary.json vào thư mục Oishi_phone trên máy (như trước).
-   2. Nếu đã lưu token GitHub: đẩy thẳng summary.json (và index.html nếu đổi) lên repo của trang điện thoại.
-      Không cần chạy Day_len_dien_thoai.bat nữa. Token chỉ lưu trong trình duyệt này (localStorage 'oishi-gh'). */
+/* ===== Token GitHub (localStorage 'oishi-gh', chỉ trong trình duyệt này) ===== */
 var GH_KEY = 'oishi-gh';
 var GH_DEFAULT = { repo: 'tutruongg1/oishi', branch: 'main', token: '' };
 
@@ -6297,24 +6459,6 @@ function b64dec(b64) {
   var bin = atob(String(b64 || '').replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
   for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return new TextDecoder().decode(bytes);
-}
-
-/* Đẩy một file lên GitHub. Trả về 'same' nếu nội dung không đổi, 'ok' nếu đã đẩy. */
-async function ghPut(cf, path, text, msg) {
-  var url = 'https://api.github.com/repos/' + cf.repo + '/contents/' + path;
-  var head = { Authorization: 'Bearer ' + cf.token, Accept: 'application/vnd.github+json' };
-  var cur = await fetch(url + '?ref=' + encodeURIComponent(cf.branch), { headers: head, cache: 'no-store' });
-  var sha = null;
-  if (cur.ok) {
-    var j = await cur.json();
-    sha = j.sha;
-    if (j.content && b64dec(j.content) === text) return 'same';
-  } else if (cur.status !== 404) throw new Error(path + ': HTTP ' + cur.status);
-  var body = { message: msg, content: b64enc(text), branch: cf.branch };
-  if (sha) body.sha = sha;
-  var r = await fetch(url, { method: 'PUT', headers: head, body: JSON.stringify(body) });
-  if (!r.ok) throw new Error(path + ': HTTP ' + r.status);
-  return 'ok';
 }
 
 /* Bảng nhập token lần đầu */
@@ -6365,98 +6509,207 @@ function phoneEng(e) {
   o.tblChangelog = [];
   return typeof OE != 'undefined' ? OE.pack(o) : o;
 }
-async function exportPhone(ev) {
-  if (!D || !M) return;
-  var txt = JSON.stringify(phoneSummary());
-  var cf = ghConf();
-  /* Shift + bấm: nhập lại token */
-  if (ev && ev.shiftKey) return ghSetup(function () { exportPhone(); });
-  if (!cf.token && !cf.skip) return ghSetup(function () { exportPhone(); });
+/* ===== Tự đồng bộ trang điện thoại (từ 11/12/2026) =====
+   Mỗi lần mở dashboard (và sau mỗi lần Log), dashboard tự so trang điện thoại trên GitHub với bản trên máy:
+   - code: dựng lại js/oishi_core.js từ dashboard/js + data (thay cho script tạo bản gộp cũ) và lấy Oishi_phone\index.html;
+   - dữ liệu: summary.json.
+   Chỉ file nào khác mới được đẩy, tất cả trong MỘT commit (trang điện thoại không bao giờ có nửa cũ nửa mới).
+   index.html được đóng dấu <meta name="oishi-build"> + oishi_core.js?v=<build>, summary.json mang cùng build:
+   điện thoại thấy build khác thì tự tải lại bản mới. Nút "Phone" vẫn bấm được để đồng bộ ngay. */
+var CORE_ORDER = ['js/13_engine.js', 'data/text_en.js', 'data/gametora_banners.js', 'data/ucm_map.js', 'js/01_excel.js', 'js/02_common.js',
+  'js/03_home.js', 'js/04_banners.js', 'js/05_cm.js', 'js/07_plan.js', 'js/08_collection.js', 'js/09_journey.js', 'js/10_phone.js', 'js/90_phone_calc.js'];
+var CORE_HEAD = '/* oishi_core.js — bộ tính Oishi cho trang điện thoại. TẠO TỰ ĐỘNG từ dashboard/js (13_engine, 01_excel, 02_common, 03-05, 07-10) + data; không sửa tay. */\n(function () {\nvar lastMod = null, handle = null;\n';
+var SYNC_KEY = 'oishi-sync', SYNC_busy = 0, SYNC_again = null, SYNC_tmr = null, SYNC_st = null;
 
-  /* 1. Ghi vào thư mục Oishi_phone trên máy */
-  var dir = null, saved = false, indexHtml = null, coreJs = null;
-  if (window.showDirectoryPicker) {
+async function fsGet(dir, path) {
+  var parts = path.split('/'), name = parts.pop();
+  for (var i = 0; i < parts.length; i++) dir = await dir.getDirectoryHandle(parts[i]);
+  return await (await (await dir.getFileHandle(name)).getFile()).text();
+}
+async function fsPut(dir, path, text) {
+  var old = null;
+  try { old = await fsGet(dir, path); } catch (e) {}
+  if (old === text) return;
+  var parts = path.split('/'), name = parts.pop();
+  for (var i = 0; i < parts.length; i++) dir = await dir.getDirectoryHandle(parts[i], { create: true });
+  var w = await (await dir.getFileHandle(name, { create: true })).createWritable();
+  await w.write(text);
+  await w.close();
+}
+async function permOk(h, ask) {
+  if (!h) return null;
+  try {
+    if ((await h.queryPermission({ mode: 'readwrite' })) == 'granted') return h;
+    if (ask && (await h.requestPermission({ mode: 'readwrite' })) == 'granted') return h;
+  } catch (e) {}
+  return null;
+}
+function hexOf(buf) {
+  return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+}
+/* sha của "blob" git: so được với cây thư mục trên GitHub mà không phải tải file về */
+async function blobSha(text) {
+  var b = new TextEncoder().encode(text), h = new TextEncoder().encode('blob ' + b.length + '\0'), all = new Uint8Array(h.length + b.length);
+  all.set(h);
+  all.set(b, h.length);
+  return hexOf(await crypto.subtle.digest('SHA-1', all));
+}
+function normIndex(html) {
+  return html.replace(/<meta name="oishi-build"[^>]*>\n?/, '').replace(/js\/oishi_core\.js\?v=\w+/, 'js/oishi_core.js');
+}
+function stampIndex(html, build) {
+  return html.replace('<head>', '<head>\n<meta name="oishi-build" content="' + build + '">').replace('src="js/oishi_core.js"', 'src="js/oishi_core.js?v=' + build + '"');
+}
+/* Đọc code trang điện thoại trên máy. ask = đang có cú bấm chuột nên được xin lại quyền thư mục. */
+async function phoneCode(ask) {
+  var root = null, pdir = null, core = null, index = null;
+  if (typeof nrDir == 'function') root = await nrDir(ask ? 1 : 0).catch(function () { return null; });
+  if (root) pdir = await root.getDirectoryHandle('Oishi_phone').catch(function () { return null; });
+  if (!pdir) pdir = await permOk(await idb.get('phoneDir').catch(function () { return null; }), ask);
+  if (root) {
     try {
-      try {
-        dir = await idb.get('phoneDir');
-      } catch (e) {}
-      if (
-        dir &&
-        (await dir.queryPermission({ mode: 'readwrite' })) !== 'granted' &&
-        (await dir.requestPermission({ mode: 'readwrite' })) !== 'granted'
-      )
-        dir = null;
-      if (!dir) {
-        dir = await showDirectoryPicker({ id: 'oishi-phone', mode: 'readwrite' });
-        idb.set('phoneDir', dir).catch(function () {});
-      }
-      var w = await (await dir.getFileHandle('summary.json', { create: true })).createWritable();
-      await w.write(txt);
-      await w.close();
-      saved = true;
-      try {
-        indexHtml = await (await (await dir.getFileHandle('index.html')).getFile()).text();
-      } catch (e) {}
-      try {
-        coreJs = await (await (await (await dir.getDirectoryHandle('js')).getFileHandle('oishi_core.js')).getFile()).text();
-      } catch (e) {}
+      var dash = await root.getDirectoryHandle('dashboard'), out = CORE_HEAD;
+      for (var i = 0; i < CORE_ORDER.length; i++) out += await fsGet(dash, CORE_ORDER[i]);
+      core = out + '})();\n';
     } catch (e) {
-      if (e && e.name === 'AbortError') return;
+      console.warn('oishi_core build', e);
     }
   }
-
-  /* 2. Đẩy lên GitHub */
-  if (cf.token) {
-    phoneNote(X('Publishing to the phone page…', 'Đang đẩy lên trang điện thoại…'), 0, 1);
-    try {
-      var msg = 'Update phone page ' + isoT(Date.now());
-      var r1 = await ghPut(cf, 'summary.json', txt, msg);
-      /* bộ tính trước index.html: trang mới cần file js đã có sẵn */
-      var r3 = coreJs ? await ghPut(cf, 'js/oishi_core.js', coreJs, msg) : 'same';
-      var r2 = indexHtml ? await ghPut(cf, 'index.html', indexHtml, msg) : 'same';
-      var user = cf.repo.split('/')[0], site = 'https://' + user + '.github.io/' + cf.repo.split('/')[1] + '/';
-      phoneNote(
-        r1 == 'same' && r2 == 'same' && r3 == 'same'
-          ? X('The phone page is already up to date.', 'Trang điện thoại đã là bản mới nhất.')
-          : X('Published. The phone page updates in about a minute: ', 'Đã đẩy lên. Khoảng 1 phút nữa trang điện thoại sẽ cập nhật: ') +
-              '<a href="' + site + '" target="_blank" rel="noopener">' + esc(site) + '</a>'
-      );
-      return;
-    } catch (e) {
-      var auth = /HTTP (401|403)/.test(e.message);
-      if (auth) {
-        cf.token = '';
-        localStorage.setItem(GH_KEY, JSON.stringify(cf));
-      }
-      phoneNote(
-        (auth
-          ? X('GitHub refused the token (expired or wrong permission). Press the button again to enter a new one.', 'GitHub từ chối token (hết hạn hoặc thiếu quyền). Bấm nút lần nữa để nhập token mới.')
-          : X('Could not reach GitHub (', 'Không kết nối được GitHub (') + esc(e.message) + ').') +
-          (saved ? X(' summary.json is saved in the folder, so Day_len_dien_thoai.bat still works.', ' summary.json đã ghi vào thư mục, vẫn có thể chạy Day_len_dien_thoai.bat.') : ''),
-        1
-      );
-      if (saved) return;
-    }
-  } else if (saved) {
-    phoneNote(
-      X('Saved summary.json to the <b>' + dir.name + '</b> folder. Double-click <b>Cong_cu\\Day_len_dien_thoai.bat</b> to publish it. Shift + click the button to set up one-click publishing.',
-        'Đã ghi summary.json vào thư mục <b>' + dir.name + '</b>. Bấm đúp <b>Cong_cu\\Day_len_dien_thoai.bat</b> để đẩy lên. Giữ Shift + bấm nút để cài đẩy một cú bấm.')
-    );
+  if (pdir) {
+    if (!core) core = await fsGet(pdir, 'js/oishi_core.js').catch(function () { return null; });
+    index = await fsGet(pdir, 'index.html').catch(function () { return null; });
+  }
+  return { pdir: pdir, core: core, index: index, built: !!(root && core) };
+}
+async function ghApi(cf, method, path, body) {
+  var r = await fetch('https://api.github.com/repos/' + cf.repo + '/' + path, {
+    method: method,
+    cache: 'no-store',
+    headers: { Authorization: 'Bearer ' + cf.token, Accept: 'application/vnd.github+json' },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!r.ok) {
+    var e = new Error(path.split('/')[1] + ': HTTP ' + r.status);
+    e.status = r.status;
+    throw e;
+  }
+  return r.json();
+}
+function syncChip(s, info) {
+  SYNC_st = [s, info];
+  var b = document.getElementById('btnPhone');
+  if (!b) return;
+  var t = info && info.at ? new Date(info.at) : null, hm = t ? ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2) : '';
+  var L = {
+    ok: [X('Phone ✓ ', 'Điện thoại ✓ ') + hm, X('The phone page matches this PC (code and data). Checked ', 'Trang điện thoại khớp với PC (code và dữ liệu). Kiểm tra lúc ') + hm + X('. Click to check again.', '. Bấm để kiểm tra lại.')],
+    busy: [X('Syncing phone…', 'Đang đồng bộ…'), ''],
+    data: [X('Phone ✓ data ', 'Điện thoại ✓ dữ liệu ') + hm, X('Data is synced. Click once to also sync code changes (the browser asks to allow the Oishi folder).', 'Dữ liệu đã đồng bộ. Bấm một lần để đồng bộ cả code (trình duyệt sẽ hỏi quyền thư mục Oishi).')],
+    ask: [X('Sync phone', 'Đồng bộ điện thoại'), X('Click to link GitHub so the phone page updates by itself.', 'Bấm để nối GitHub, sau đó trang điện thoại tự cập nhật.')],
+    err: [X('Phone sync failed', 'Đồng bộ lỗi'), (info && info.msg) || ''],
+  }[s];
+  b.innerHTML = '<span class="sd ' + s + '"></span>' + esc(L[0]);
+  b.title = L[1];
+  b.classList.toggle('nudge', s == 'data' || s == 'err');
+}
+function phoneSyncSoon(ms) {
+  clearTimeout(SYNC_tmr);
+  SYNC_tmr = setTimeout(function () { phoneSync({}); }, ms || 4000);
+}
+async function phoneSync(opt) {
+  opt = opt || {};
+  if (!D || !M) return;
+  var cf = ghConf();
+  if (!cf.token) return syncChip('ask');
+  if (SYNC_busy) {
+    SYNC_again = opt;
     return;
   }
-  if (saved) return;
-
-  /* 3. Không ghi được thư mục: tải file về */
-  var blob = new Blob([txt], { type: 'application/json' }),
-    a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'summary.json';
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(function () {
-    URL.revokeObjectURL(a.href);
-    a.remove();
-  }, 1000);
+  SYNC_busy = 1;
+  syncChip('busy');
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(SYNC_KEY) || '{}'); } catch (e) {}
+  try {
+    var f = await phoneCode(opt.ask), files = {}, build = null;
+    if (f.core && f.index) {
+      var idx0 = normIndex(f.index);
+      build = hexOf(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(idx0 + '\n' + f.core))).slice(0, 10);
+      files['js/oishi_core.js'] = f.core;
+      files['index.html'] = stampIndex(idx0, build);
+    }
+    var S = phoneSummary(), gen = S.generated;
+    S.build = build || st.build || null;
+    /* "generated" đổi mỗi lần tạo: so dữ liệu với giờ của lần đẩy trước để không commit khi không có gì mới */
+    S.generated = st.gen || gen;
+    var sameTxt = JSON.stringify(S);
+    for (var tries = 0; tries < 3; tries++) {
+      var ref = await ghApi(cf, 'GET', 'git/ref/heads/' + cf.branch), head = ref.object.sha;
+      var cm = await ghApi(cf, 'GET', 'git/commits/' + head);
+      var tree = await ghApi(cf, 'GET', 'git/trees/' + cm.tree.sha + '?recursive=1'), rs = {};
+      tree.tree.forEach(function (t) { rs[t.path] = t.sha; });
+      var put = [], txt = null;
+      for (var p in files) if ((await blobSha(files[p])) != rs[p]) put.push(p);
+      if ((await blobSha(sameTxt)) != rs['summary.json']) {
+        S.generated = gen;
+        txt = JSON.stringify(S);
+        files['summary.json'] = txt;
+        put.push('summary.json');
+      }
+      if (!put.length) break;
+      var nt = await ghApi(cf, 'POST', 'git/trees', {
+        base_tree: cm.tree.sha,
+        tree: put.map(function (p) { return { path: p, mode: '100644', type: 'blob', content: files[p] }; }),
+      });
+      var nc = await ghApi(cf, 'POST', 'git/commits', { message: 'Oishi: auto sync ' + isoT(Date.now()) + ' (' + put.join(', ') + ')', tree: nt.sha, parents: [head] });
+      try {
+        await ghApi(cf, 'PATCH', 'git/refs/heads/' + cf.branch, { sha: nc.sha });
+      } catch (e) {
+        if (e.status == 422 || e.status == 409) { S.generated = st.gen || gen; delete files['summary.json']; continue; } /* máy khác vừa ghi (vd Log): đọc lại */
+        throw e;
+      }
+      if (txt) st.gen = gen;
+      break;
+    }
+    if (build) st.build = build;
+    /* file dashboard trên máy đã đổi so với lúc mở trang (vd vừa cài bản mới): nhắc F5 */
+    if (f.built) {
+      if (!window.PAGE_BUILD) window.PAGE_BUILD = build;
+      else if (window.PAGE_BUILD != build && !window.PAGE_TOLD) {
+        window.PAGE_TOLD = 1;
+        phoneNote(X('The dashboard files on this PC changed. Press <b>F5</b> to load the new version (the phone page already has it).', 'File dashboard trên máy vừa đổi. Bấm <b>F5</b> để dùng bản mới (trang điện thoại đã có bản mới).'), 0, 1);
+      }
+    }
+    st.at = Date.now();
+    localStorage.setItem(SYNC_KEY, JSON.stringify(st));
+    /* giữ thư mục Oishi_phone trên máy giống hệt GitHub (để luôn có bản sao trên máy) */
+    if (f.pdir) {
+      try {
+        if (f.built) await fsPut(f.pdir, 'js/oishi_core.js', f.core);
+        if (files['index.html']) await fsPut(f.pdir, 'index.html', files['index.html']);
+        if (files['summary.json']) await fsPut(f.pdir, 'summary.json', files['summary.json']);
+      } catch (e) {}
+    }
+    syncChip(f.built || (build && st.build == build) ? 'ok' : 'data', st);
+    if (opt.manual) phoneNote(f.built ? X('The phone page matches this PC.', 'Trang điện thoại đã khớp với PC.') : X('Data synced. Allow the Oishi folder to sync code too.', 'Đã đồng bộ dữ liệu. Cho phép thư mục Oishi để đồng bộ cả code.'));
+  } catch (e) {
+    if (e.status == 401 || e.status == 403) {
+      cf.token = '';
+      localStorage.setItem(GH_KEY, JSON.stringify(cf));
+      syncChip('err', { msg: X('GitHub refused the token (expired or wrong permission). Click to enter a new one.', 'GitHub từ chối token (hết hạn hoặc thiếu quyền). Bấm để nhập token mới.') });
+    } else syncChip('err', { msg: e.message });
+  } finally {
+    SYNC_busy = 0;
+    if (SYNC_again) {
+      var o = SYNC_again;
+      SYNC_again = null;
+      phoneSync(o);
+    }
+  }
+}
+/* Bấm nút: đồng bộ ngay (được xin quyền thư mục). Shift + bấm: nhập lại token. Chưa có token: hỏi token. */
+function exportPhone(ev) {
+  var cf = ghConf();
+  if ((ev && ev.shiftKey) || !cf.token) return ghSetup(function () { phoneSync({ ask: 1, manual: 1 }); });
+  phoneSync({ ask: 1, manual: 1 });
 }
 /* Phần chạy trên điện thoại (sẽ chép vào cuối oishi_core.js) */
 window.oishiPhoneCalc = function (pub, nh) {
