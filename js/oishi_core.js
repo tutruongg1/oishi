@@ -435,36 +435,36 @@ var OE = (function () {
     var rk = function (v) { return !blank(v); };
     var U2 = Own.filter(function (r) { return r['Card Type'] === 'Uma'; });
     var rows = [
-      [1, 'Uma ID bị trùng ở sheet Uma', dup(UIds), 'Mỗi outfit chỉ có 1 dòng ở sheet Uma'],
-      [2, 'Card ID Support bị trùng', dup(SIds), 'Xem dmSupport (lỗi nguồn API/GameTora)'],
-      [3, 'Uma trong banner chưa có ở danh mục Uma', cnt(BC.filter(function (r) { return r['Card Type'] === 'Uma' && r['Card ID'] != null && !has(UIds, r['Card ID']); })), 'Refresh All để lấy Uma mới từ GameTora; vẫn thiếu thì thêm dòng vào sheet Uma'],
-      [4, 'Support trong banner không có ở dmSupport', cnt(BC.filter(function (r) { return r['Card Type'] === 'Support' && r['Card ID'] != null && !has(SIds, r['Card ID']); })), 'Refresh All; vẫn báo thì xem Bảo trì'],
+      [1, 'Uma ID bị trùng', dup(UIds), 'Mỗi outfit chỉ có 1 dòng'],
+      [2, 'Card ID Support bị trùng', dup(SIds), 'Lỗi nguồn API/GameTora'],
+      [3, 'Uma trong banner chưa có ở danh mục Uma', cnt(BC.filter(function (r) { return r['Card Type'] === 'Uma' && r['Card ID'] != null && !has(UIds, r['Card ID']); })), 'Chờ lần tải dữ liệu game kế tiếp'],
+      [4, 'Support trong banner không có ở dmSupport', cnt(BC.filter(function (r) { return r['Card Type'] === 'Support' && r['Card ID'] != null && !has(SIds, r['Card ID']); })), 'Chờ lần tải dữ liệu game kế tiếp'],
       [5, 'Thẻ trong banner thiếu ID', rc(BC, function (r) { return r['Card ID'] == null; }), 'Lỗi nguồn API (tên file ảnh không có ID)'],
       [6, 'Banner kết thúc trước khi bắt đầu', rc(B, function (r) { return r.End < r.Start; }), 'Lỗi nguồn API'],
       [7, 'Banner (không phải banner chọn) không có thẻ nào', rc(B, function (r) { return r['Card Count'] === 0 && r['New or Rerun'] !== 'Choice banner'; }), 'Lỗi nguồn API'],
       [8, 'Event kết thúc trước khi bắt đầu', rc(I.dmEvent, function (r) { return r.End != null && r.Start != null && r.End < r.Start; }), 'Lỗi nguồn API'],
-      [9, 'Ngày mốc nằm ngoài sổ carat', Anchor == null ? 1 : Anchor >= dMin && Anchor <= dMax ? 0 : 1, 'Ghi 1 dòng có Carats ở Nhật ký số dư'],
+      [9, 'Ngày mốc nằm ngoài sổ carat', Anchor == null ? 1 : Anchor >= dMin && Anchor <= dMax ? 0 : 1, 'Ghi số dư mới bằng Log'],
       [10, 'Banner chọn Pull nhưng ngày trừ trước ngày mốc (không được tính)', Anchor == null ? 0 : rc(B, function (r) { return r.Plan === 'Pull' && r['Pay Date'] <= Anchor && r['Actual Pulls'] == null; }), 'Bình thường với banner đã qua: carat thật đã nằm trong số dư ngày mốc'],
       [11, 'Actual Pulls lớn hơn số lượt dự kiến', rc(B, function (r) { return r['Actual Pulls'] != null && r.Pulls > 0 && r['Actual Pulls'] > r.Pulls; }), 'Có thể bạn pull thêm sau khi ra thẻ — kiểm tra lại'],
-      [12, 'Dữ liệu API có vẻ cũ', rc(B, function (r) { return r['Date Source'] === 'Predicted' && r.End < T - 7; }) + rc(Cup, function (r) { return r['Date Source'] === 'Predicted' && r.End != null && r.End < T - 7; }) + (rc(B, function (r) { return r.Start > T; }) === 0 ? 1 : 0), 'Refresh All. Vẫn báo → API lỗi hoặc đã đổi: xem Bảo trì'],
+      [12, 'Dữ liệu API có vẻ cũ', rc(B, function (r) { return r['Date Source'] === 'Predicted' && r.End < T - 7; }) + rc(Cup, function (r) { return r['Date Source'] === 'Predicted' && r.End != null && r.End < T - 7; }) + (rc(B, function (r) { return r.Start > T; }) === 0 ? 1 : 0), 'Kiểm tra tác vụ tải dữ liệu game'],
       [13, 'Banner chọn Pull nhưng đã có đủ thẻ', rc(B, function (r) { return r.Plan === 'Pull' && r['New or Rerun'] !== 'Choice banner' && !noId[r['Banner Key']] && ((r['Card Type'] === 'Uma' && r['Not Owned'] === 0) || (r['Card Type'] === 'Support' && r['Not MLB'] === 0)); }), 'Có thể bỏ Pull để tiết kiệm carat (banner có thẻ thiếu ID không tính ở đây)'],
       [14, 'Ghi hạng cho kỳ chưa kết thúc', rc(Cup, function (r) { return rk(r.Rank) && r.End != null && r.End >= T; }), 'Chỉ ghi hạng sau khi kỳ kết thúc'],
-      [15, 'Carat hoặc ticket ở dòng mốc bị âm', Last == null ? 0 : (Last.Carats < 0 ? 1 : 0) + (Last['Uma Tickets'] != null && Last['Uma Tickets'] < 0 ? 1 : 0) + (Last['Support Tickets'] != null && Last['Support Tickets'] < 0 ? 1 : 0), 'Sửa dòng mới nhất ở Nhật ký số dư'],
+      [15, 'Carat hoặc ticket ở dòng mốc bị âm', Last == null ? 0 : (Last.Carats < 0 ? 1 : 0) + (Last['Uma Tickets'] != null && Last['Uma Tickets'] < 0 ? 1 : 0) + (Last['Support Tickets'] != null && Last['Support Tickets'] < 0 ? 1 : 0), 'Sửa số dư mới nhất'],
       [16, 'Selector: thẻ chọn không tìm thấy', rc(Sel, function (r) { return r['Card ID'] === 'Not found'; }), 'Chọn lại tên thẻ đúng như cột Display Name'],
-      [17, 'Hạng ở Nhật ký PvP không hợp lệ', rc(Cup, function (r) { return rk(r.Rank) && !has(Ranks, r.Rank); }), 'Chọn hạng từ dropdown (danh sách ở dmRank)'],
-      [18, 'Uma trong companion chưa có ở danh mục Uma', cnt(U2.filter(function (r) { return !has(UIds, r.ID); })), 'Refresh All để lấy Uma mới từ GameTora; vẫn thiếu thì thêm dòng vào sheet Uma'],
-      [19, 'Dữ liệu companion trống', (U2.length === 0 ? 1 : 0) + (rc(Own, function (r) { return r['Card Type'] === 'Support'; }) === 0 ? 1 : 0), 'Mở UmaLadder Companion, đồng bộ rồi Refresh All'],
-      [20, 'Nhật ký số dư quá 35 ngày chưa cập nhật', Anchor == null ? 1 : T - Anchor > 35 ? 1 : 0, 'Mở game, ghi 1 dòng mới (Log hoặc sheet Nhật ký số dư)'],
+      [17, 'Hạng ở Nhật ký PvP không hợp lệ', rc(Cup, function (r) { return rk(r.Rank) && !has(Ranks, r.Rank); }), 'Chọn hạng trong danh sách'],
+      [18, 'Uma trong companion chưa có ở danh mục Uma', cnt(U2.filter(function (r) { return !has(UIds, r.ID); })), 'Chờ lần tải dữ liệu game kế tiếp'],
+      [19, 'Dữ liệu companion trống', (U2.length === 0 ? 1 : 0) + (rc(Own, function (r) { return r['Card Type'] === 'Support'; }) === 0 ? 1 : 0), 'Mở UmaLadder Companion cho nó đồng bộ'],
+      [20, 'Nhật ký số dư quá 35 ngày chưa cập nhật', Anchor == null ? 1 : T - Anchor > 35 ? 1 : 0, 'Ghi số dư mới bằng Log'],
       [21, 'Dòng mốc thiếu ticket', Last == null ? 1 : Last['Uma Tickets'] == null || Last['Support Tickets'] == null ? 1 : 0, 'Ghi đủ 2 loại ticket ở dòng mới nhất'],
-      [22, 'Đội hình: Cup Key không có trong danh mục', rc(Team, function (r) { return r['Cup Exists'] === 'No'; }), 'Sửa Cup Key ở sheet Đội hình (dạng CM-23)'],
+      [22, 'Đội hình: Cup Key không có trong danh mục', rc(Team, function (r) { return r['Cup Exists'] === 'No'; }), 'Sửa Cup Key (dạng CM-23)'],
       [23, 'Wins lớn hơn Races', rc(Cup, function (r) { return r.Wins != null && r.Races != null && r.Wins > r.Races; }), 'Sửa Wins / Races'],
-      [24, 'Uma ở Slot 1 khác My Uma trong Nhật ký PvP', rc(Team, function (r) { return r['Matches Log'] === 'No'; }), 'Sửa cho khớp (xem cột Matches Log ở gopTeam)'],
+      [24, 'Uma ở Slot 1 khác My Uma trong Nhật ký PvP', rc(Team, function (r) { return r['Matches Log'] === 'No'; }), 'Sửa cho khớp'],
       [25, 'Uma ở Đội hình không có trong danh sách Uma', rc(Team, function (r) { return r['Uma Valid'] === 'No'; }), 'Chọn Uma đúng như cột Display Name ở dmUma'],
       [26, 'Có Wins mà thiếu Races (hoặc ngược lại)', rc(Cup, function (r) { return (r.Wins == null) !== (r.Races == null); }), 'Ghi đủ cả hai'],
-      [27, 'Hằng số bị trống hoặc không phải số', rc(Konst, function (r) { return typeof r.Value !== 'number'; }), 'Sửa cột Value ở sheet Hằng số'],
+      [27, 'Hằng số bị trống hoặc không phải số', rc(Konst, function (r) { return typeof r.Value !== 'number'; }), 'Sửa ở Cài đặt → Nâng cao'],
       [28, 'Khoá bị trùng ở bảng nhập (nhPull / nhSelector / nhCup)', dup(NP.map(function (r) { return String(r['Banner Key']); })) + dup(NS.map(function (r) { return String(r['Selector ID']); })) + dup(NC.map(function (r) { return String(r['Cup Key']); })), 'Mỗi khoá chỉ 1 dòng: xoá dòng thừa'],
-      [29, 'Khoá ở bảng nhập không có trong danh mục', cnt(NP.filter(function (r) { return !has(BKeys, String(r['Banner Key'])); })) + cnt(NS.filter(function (r) { return !has(SelKeys, String(r['Selector ID'])); })) + cnt(NC.filter(function (r) { return !has(CupKeys, String(r['Cup Key'])); })), 'Chọn khoá từ dropdown (Banner Key dạng 73-Support, Cup Key dạng CM-23)'],
-      [30, 'API carat calc thiếu trường Oishi cần', z(I.apiMissing), I.apiFix || 'Refresh All. Vẫn báo → API carat calc đã đổi tên hoặc bỏ trường']
+      [29, 'Khoá ở bảng nhập không có trong danh mục', cnt(NP.filter(function (r) { return !has(BKeys, String(r['Banner Key'])); })) + cnt(NS.filter(function (r) { return !has(SelKeys, String(r['Selector ID'])); })) + cnt(NC.filter(function (r) { return !has(CupKeys, String(r['Cup Key'])); })), 'Banner Key dạng 73-Support, Cup Key dạng CM-23'],
+      [30, 'API carat calc thiếu trường Oishi cần', z(I.apiMissing), I.apiFix || 'API carat calc đã đổi tên hoặc bỏ trường']
     ];
     var known = [3, 5];
     return rows.map(function (r) { return { No: r[0], Check: r[1], Errors: r[2], Fix: r[3], Result: r[2] === 0 ? 'OK' : 'Check', Known: known.indexOf(r[0]) >= 0 && r[2] > 0 ? 'Yes' : null }; });
@@ -587,19 +587,11 @@ var EN = {
   'Chi tiết →': 'Details →',
   'Tài khoản': 'Account',
   'Kế hoạch pull': 'Pull Plan',
-  'Excel lưu': 'Excel saved',
   'Tải lại': 'Reload',
   'Đổi file': 'Change file',
-  'Tự làm mới': 'Auto refresh',
-  'Chọn file Oishi_Main.xlsx': 'Choose Oishi_Main.xlsx',
   'Mở lại': 'Reopen',
-  'Kéo thả file Excel vào đây hoặc bấm nút bên dưới.': 'Drop the Excel file here or press the button below.',
-  'Trang chỉ đọc file, không sửa Excel. Chrome/Edge nhớ file cho lần sau.':
-    'The page only reads the file and never edits Excel. Chrome/Edge remembers the file for next time.',
   'Đang dùng dữ liệu lưu lần trước. Bấm Tải lại để đọc bản mới.':
     'Showing the last saved data. Press Reload to read the latest file.',
-  'Excel đang ghi file, thử lại sau vài giây.': 'Excel is writing the file, try again in a few seconds.',
-  'Không thấy bảng tblSoCarat. Có phải Oishi_Main.xlsx?': 'tblSoCarat not found. Is this Oishi_Main.xlsx?',
   'Không mở lại được file': 'Could not reopen the file',
   'CHÀO TRAINER · HÔM NAY {d}': 'HELLO TRAINER · TODAY {d}',
   carat: 'carats',
@@ -623,8 +615,7 @@ var EN = {
   'Đã đánh Pull': 'Marked Pull',
   Mới: 'New',
   Rerun: 'Rerun',
-  'Chưa có banner Pull nào sắp tới. Đánh "Pull" bằng nút Log hoặc ở sheet Kế hoạch pull.':
-    'No upcoming Pull banner. Mark "Pull" with the Log button or in the Kế hoạch pull sheet.',
+  'Chưa có banner Pull nào sắp tới.': 'No upcoming Pull banner.',
   'Pull trước': 'Last pull',
   'Mở banner': 'Banner opens',
   'Ngày pull': 'Pull day',
@@ -634,8 +625,6 @@ var EN = {
   '{n} ngày': '{n} days',
   'Mở Lịch banner đầy đủ và kế hoạch pull →': 'Open the full banner schedule and pull plan →',
   'Kết quả CM gần đây': 'Recent CM Results',
-  'Các banner trên Global từ sheet Banner, banner đã đánh Pull và số carat còn dư sau kế hoạch.':
-    'Global banners from the Banner sheet, banners marked Pull and the carats left after the plan.',
   'Kế hoạch': 'Plan',
   Bảng: 'Table',
   'Dòng thời gian': 'Timeline',
@@ -697,8 +686,6 @@ var EN = {
   Chưa: 'No',
   Có: 'Yes',
   Đáy: 'Low',
-  'Uma và Support từ sheet Uma, Support; cột Đã có lấy từ companion qua Power Query.':
-    'Uma and Support from the Uma and Support sheets; Owned comes from companion data via Power Query.',
   'Danh sách': 'List',
   Album: 'Album',
   'Cho phép đọc lại thư mục': 'Allow folder access again',
@@ -729,8 +716,6 @@ var EN = {
   Khác: 'Other',
   'Bấm vào cúp để xem chi tiết': 'Click a trophy for details',
   'Huy chương LoH': 'LoH medals',
-  'Chưa có kết quả LoH nào. Ghi hạng bằng nút Log hoặc cột Rank ở sheet Nhật ký PvP.':
-    'No LoH results yet. Enter the rank with the Log button or the Rank column of the Nhật ký PvP sheet.',
   Nguồn: 'Source',
   'Mọi nguồn': 'All sources',
   'Ngoài gacha': 'Non-gacha',
@@ -738,10 +723,7 @@ var EN = {
   'Thiếu bảng {t}': 'Missing table {t}',
   'Bảng {t} thiếu cột: {c}': 'Table {t} is missing columns: {c}',
   'Lỗi khi dựng số liệu: {e}': 'Error while building figures: {e}',
-  'File Excel không khớp cấu trúc dashboard cần': 'The Excel file does not match the structure the dashboard needs',
   'các trang liên quan có thể trống hoặc sai': 'related pages may be empty or wrong',
-  'Thường do đổi tên bảng/cột hoặc xoá cột. Sửa lại tên trong Excel, hoặc báo AI sửa danh sách REQ trong dashboard.':
-    'Usually caused by renaming or deleting a table/column. Restore the name in Excel, or ask the AI to update the REQ list in the dashboard.',
   'Chia theo Lượt cần trả với banner cùng ngày': 'Split by paid pulls with same-day banners',
   'Chưa rõ loại': 'Unknown type',
   'Unique kế thừa': 'Inherited unique',
@@ -766,8 +748,6 @@ var EN = {
   Sao: 'Stars',
   'Ra mắt Global': 'Global release',
   'Chỉ hiện {n} thẻ đầu, hãy lọc thêm.': 'Showing the first {n} cards, narrow the filters.',
-  'Thu nhập, chi tiêu và số dư dự báo từ sheet Carat, Báo cáo tháng và Nhật ký số dư.':
-    'Income, spending and projected balance from the Carat, Báo cáo tháng and Nhật ký số dư sheets.',
   'Hiện có (dự báo)': 'Current (forecast)',
   'Mốc thật': 'Last real count',
   'Thu 30 ngày tới ': 'Income, next 30 days',
@@ -795,8 +775,6 @@ var EN = {
   'Số dư': 'Balance',
   Tổng: 'Total',
   'CM Hall of Fame': 'CM Hall of Fame',
-  'Kết quả CM và LoH từ sheet Nhật ký PvP, lịch từ sheet Giải đấu.':
-    'CM and LoH results from the Nhật ký PvP sheet; schedules from the Giải đấu sheet.',
   Platinum: 'Platinum',
   'Group A · Hạng 1': 'Group A · 1st',
   'Tỉ lệ vô địch': 'Win rate',
@@ -826,8 +804,6 @@ var EN = {
   'Bắt đầu': 'Start',
   'Kết thúc': 'End',
   'Group {g} · Hạng {r}': 'Group {g} · {R}',
-  'Các phép kiểm tra trong sheet Kiểm tra của Oishi_Main. Trang chỉ hiển thị, sửa lỗi trong Excel.':
-    'Checks from the Kiểm tra sheet in Oishi_Main. View only, fix errors in Excel.',
   'Danh sách kiểm tra': 'Check List',
   'Phép kiểm tra': 'Check',
   'Số lỗi': 'Errors',
@@ -835,11 +811,8 @@ var EN = {
   'KẾT QUẢ': 'RESULT',
   '{n} mục cần kiểm tra': '{n} item(s) to check',
   'Tất cả OK': 'All OK',
-  '{n} phép kiểm tra · Excel lưu {d}': '{n} checks · Excel saved {d}',
   'Thời gian:': 'Period:',
   'Chưa có ảnh banner': 'No banner image yet',
-  'Ảnh banner: GameTora · Ảnh nhân vật: Oishi_anh, GameTora, umamusu.wiki · Dữ liệu: Oishi_Main.xlsx · Fan project cá nhân':
-    'Banner art: GameTora · Character art: Oishi_anh, GameTora, umamusu.wiki · Data: Oishi_Main.xlsx · Personal fan project',
 };
 
 /* Giá trị trong Excel -> tiếng Anh, hàm V() (02_common.js) */
@@ -899,6 +872,11 @@ var WN_EN = {
   'v3.1': 'Faster Refresh All',
   'v3.2': 'Paid carats like carat calc',
   'v3.3': 'New Umas added automatically',
+  'v3.4': 'Paid carats spent like the game',
+  'v3.5': 'Event carats paid on the right days',
+  'v4.0': 'Runs from downloaded game data',
+  'v4.1': 'Settings on PC and phone',
+  'v4.2': 'Excel-free, cleaner interface',
 };
 /* Mã banner Oishi -> mã ảnh banner trên GameTora (dùng khi CDN umacarat thiếu ảnh). */
 'use strict';
@@ -1312,8 +1290,9 @@ var GMAP = {
   '149S': 30003,
 };
 /* Bảng tra tên file ảnh trên CDN umacaratcalculator (id thẻ -> tên file). Tạo lại khi có thẻ mới. */
-var UCM={"BT":{"1":"TM%20Opera%20O.jpg","2":"Mihono%20Bourbon.jpg","3":"Biwa%20Hayahide.jpg","4":"Anime%202025.jpg","5":"Curren%20Chan.jpg","6":"Narita%20Taishen.jpg","7":"Smart%20Falcon.jpg","8":"Narita%20Brain.jpg","9":"Wedding%202025.jpg","10":"Seuin%20Sky.jpg","11":"Hishi%20Amazon.jpg","12":"Fantasy.jpg","13":"Fuji%20Kiseki.jpg","14":"Gold%20City.jpg","15":"Summer.jpg","16":"Meisho%20Doto.jpg","17":"G4ildUoa8AMmW8O.jfif","18":"G5GsFkBbgAA83rK.jfif","19":"G5gYg7wbcAAHxp4.jfif","20":"G6JmVExacAEhSyZ.jfif","21":"G6jWSzgbwAQTeis.jfif","22":"G7HZZmYbQAAwboy.jfif","23":"G7rbf7DaYAAXLIu.jfif","24":"G8KWFuobsAEaytA.jfif","25":"G8e8cFsakAAUYRX.jfif","26":"G9SbO8WasAAkeMZ.jfif","27":"G97pFBsbcAYu2Zl.jfif","28":"G-vH4o1bQAIbJ0N.jfif","29":"G_TMFW5aYAAPG6U.jfif","30":"G_3PNJVbUAEdGIr.jfif","31":"HAbSXWfasAARTbn.jfif","32":"HA6K1m9aQAAKIfD.jfif","33":"HBePA5paoAAmi1O.jfif","34":"HCCQ_KPaMAM5TOC.jfif","35":"HCrdwU5bkAAhxsr.jfif","36":"HDPg6biaUAA3Znc.jfif","37":"HEDAyYgaQAApvAz.jfif","38":"HEXoPqmbgAAUjyc.jfif","39":"HFLHDq-aEAATEpc.jfif","40":"HFvKMkVaUAAkUe-.jfif","41":"HGYW5alasAA-Vqv.jfif","42":"HG3QcaKakAAE0YF.jfif","43":"HHL2ySnbIAAb5sh.jfif","44":"HH_Wp2laIAA-42f.jfif","45":"HIojZD0a4AAO388.jfif","46":"HJcDSZbacAAy-Em.jfif","47":"HKAGa8UbQAADsBT.jfif","48":"HKkJivNbIAEMtS_.jfif","49":"HLIMrZ1bEAAsnWJ.jfif","50":"HLsQ7i6aIAAVVk1.jfif","51":"HMQS8BuaEAAO6po.jfif","52":"HMqC4VDbMAAkJIB.jfif","53":"HNYZMNHbsAAwZcm.jfif","54":"HN3StckacAARfXB.jfif","55":"HORCsq7bsAAaWPF.jfif","56":"HO_ZBccbcAAWatE.jfif","57":"HPjcGTkbIAATjsF.jfif","58":"HQCVqZQbwAAswPJ.jfif","59":"HQmYy31aQAEvSX4.jfif","61":"HRKb52caMAALvkk.jfif","62":"HRpVcnxbQAA40fd.jfif","63":"HSSiIofbYAAWo5O.jfif","64":"HS7u4oIaoAAYxkn.jfif","65":"HTVe3VqbwAAipK_.jfif","66":"HUD1H5HbYAA99qj.jfif","67":"HUn4QfqacAATHIM.jfif","68":"HVGx0GzaUAE48pZ.jfif","69":"HVX8b8BaYAAiJK6.jfif","70":"HWZLPyobIAA8QK8.jfif","72":"HWtxma_bcAAuz20.jfif","73":"HYfEkNTaoAAxXbi.jfif","74":"Daiichi%20Ruby.png","75":"Symboli%20Kris%20S.png","76":"Mejiro%20Ardan%20(Ballroom)%20%2B%20Sakura%20Chiyono%20O%20(Ballroom).png","77":"Sakura%20Laurel.png","78":"Neo%20Universe.png","79":"Matikanetannhauser%20(Sports%20Festival)%20%2B%20Sakura%20Bakushin%20O%20(Sports%20Festival).png","80":"Hishi%20Miracle.png","81":"Tanino%20Gimlet.png","82":"Hishi%20Amazon%20(Wedding)%20%2B%20Nishino%20Flower%20(Wedding).png","83":"Taiki%20Shuttle%20(Camping)%20%2B%20Yamanin%20Zephyr.png","84":"Marvelous%20Sunday.png","85":"Bamboo%20Memory%20(Summer%20Trip)%20%2B%20Tosen%20Jordan%20(Summer%20Trip).png","86":"Katsuragi%20Ace.png","87":"Sirius_Symboli.png","88":"Agnes%20Tachyon%20(Summer)%20%2B%20Silence%20Suzuka%20%20(Summer).png","89":"Narita%20Top%20Road.png","90":"Gold%20Ship%20(Project%20L_Arc).png","91":"Satono%20Diamond%20(Project%20L_Arc).png","92":"K.S.Miracle.png","93":"Air%20Shakur%20(Halloween)%20%2B%20Symboli%20Kris%20S%20(Halloween).png","94":"Mejiro%20Ramonu.png","95":"Kawakami%20Princess%20(Festival)%20%2B%20Tokai%20Teio%20(Festival).png","96":"Mejiro%20McQueenSupport.png","97":"Tap%20Dance%20City.png","98":"Mejiro%20Palmer%20(Christmas)%20%2B%20Mejiro%20Bright%20(Christmas).png","99":"Cheval%20Grand.png","100":"Kitasan%20Black%20(Anime%20Collab).png","101":"Vivlos_OTvpunk.png","102":"Yukino%20Bijin%20(Valentine)%20%2B%20Manhattan%20Cafe%20(Valentine).png","103":"Duramente%20%2B%20Ikuno%20Dictus.png","104":"Rhein%20Kraft.png","105":"Daiichi%20Ruby%20(Ballroom)%20%2B%20Daitaku%20Helios%20(Ballroom).png","106":"Winning%20Ticket%20(U.A.F.).png","107":"Super%20Creek%20(Warfare)%20%2B%20Yaeno%20Muteki%20(Warfare).png","108":"Agnes%20Tachyon%20(Alt%20Version).png","109":"King%20Halo%20(Wedding)%20%2B%20Sweep%20Tosho%20(Wedding).png","110":"Dream%20Journey.png","111":"Rice%20Shower%20(Great%20Food%20Festival).png","112":"Eishin%20Flash%20(Summer%20Trip)%20%2B%20Hokko%20Tarumae%20(Summer%20Trip).png","113":"Fine%20Motionsupport.png","114":"Gentildonna.png","115":"Neo%20Universe%20(Autumn)%20%2B%20Zenno%20Rob%20Roy%20(Autumn).png","116":"Cesario.png","117":"Seeking%20the%20Pearl%20(Halloween)%20%2B%20Mayano%20Top%20Gun%20(Halloween).png","118":"Biwa%20Hayahide%20(Mecha).png","119":"Narita%20Taishin%20(Mecha).png","120":"Narita%20Top%20Road%20(Christmas)%20%2B%20Admire%20Vega%20(Christmas).png","121":"Win%20Variation.png","122":"Katsuragi%20Ace%20(New%20Year)%20%2B%20Mr.%20C.B.%20(New%20Year).png","123":"Maruzensky%20(New%20Year).png","124":"Valentine.png","125":"Orfevre.png","126":"Gran%20Alegria.png","127":"Ballroom.png","128":"Sirius%20Symboli.png","129":"Parade.png","130":"Verxina.png","131":"Wedding2025.png","132":"Gold%20City%20Island.png","133":"Ines%20Fujin%20Island.png","134":"Summer%20Trip%202025.png","135":"Still%20in%20Love.png","136":"Alt%202025.png","137":"Espoir%20City.png","138":"Halloween%202025.png","139":"Tosen%20Jordan%20Halloween.png","140":"Jungle%20Pocket.png","141":"Transcend%20Onsen.png","142":"Wonder%20Acute%20Onsen.png","143":"Dreamy%20Journey.png","144":"Oguri%20Capped.png","145":"New%20Year%2020025.png","146":"Bubble%20Gum%20Fellow.png","147":"Sounds%20of%20Earth.png","148":"Almond_Eye.png","150":"HXrkqiQbEAEaoxu.jfif","152":"Copano%20Rickey%20(Rerun)%20%2B%20Hokko%20Tarumae%20(Rerun).png","153":"Gatcha%20Pickup1.png","154":"Satono%20Crown.png","155":"Nice%20Nature%20(New%20Year).png","156":"Biko%20Pegasus.png","157":"Transcend.png","158":"Sounds%20of%20Earth.png","160":"North%20Flight.png","161":"Jungle%20Pocket.png","162":"Calstone%20Light%20O.png","163":"Durandal.png","164":"Bubble%20Gum%20Fellow.png","165":"Air%20Messiah.png","166":"Grass%20Wonder%20(New%20Year).png","167":"Furioso.png","168":"Tsu%20Tsu.png","169":"No%20Reason.png","170":"Fenomeno.png","171":"Gal_Week.png","172":"Loves%20Only%20You.png","173":"Chrono%20Genesis.png","174":"Fusaichi%20Pandora.png","175":"Vivlos.png","176":"Believe.png","177":"Danstu%20Flame.png","178":"Buena%20Vista.png","179":"Stay%20Gold.png","180":"Gentildonna.png","181":"Orfevre.png","182":"Kiseki.png","183":"Royce_Royce.png","184":"Loves_Only_You.png","185":"Victoria_Pisa.png","186":"Sakura_North_Flight_Ballroom.png","187":"Lucky_Lilac.png","188":"Admire_Groove.png","189":"Golden_Week_2026.png","190":"Golden_Gold_Week_2026.png","191":"Daring_Heart.png","192":"Red_Desire.png","193":"Wedding_2026.png","194":"Curren_Bo.png","195":"Narita_Tra.png","196":"Finemo_Tra.png","197":"Rulership.jpg","198":"Summer_1_2026.jpg","199":"Summer_2_2026.jpg","200":"Epiphaneia.jpg","201":"Feno_Shinko.png","203":"Pha.png","204":"Rose_Kingdom.png","205":"HTWjy-1aUAAtL8R.jfif","206":"HUZgXsRbsAAep7j.jfif","208":"HVcc_lRa8AAPj6j.jfif","209":"HWps0zFasAABJc7.jfif","210":"HWZOuOVbMAAMZyI.jfif","211":"HXJ4t6MbsAAcI1b.jfif","213":"HYI-F_AagAAgrM2.jfif","214":"HYS9CgSaAAAQ5wS.jfif"},"U":{"100101":"Special-Week","100102":"Special-Week-Summer","100201":"Silence-Suzuka","100202":"Silence-Suzuka-Summer","100301":"Tokai-Teio","100302":"Tokai-Teio-Anime-Collab","100303":"Tokai-Teio-Festival","100401":"Maruzensky","100402":"Maruzensky-Summer","100403":"Maruzensky-New-Year","100501":"Fuji-Kiseki","100502":"Fuji-Kiseki-Ballroom","100503":"Fuji-Kiseki-Cheerleader","100601":"Oguri-Cap","100602":"Oguri-Cap-Christmas","100603":"Oguri-Cap-Anime-Collab","100701":"Gold-Ship","100702":"Gold-Ship-Summer","100703":"Gold-Ship-Project-LArc","100801":"Vodka","100802":"Vodka-Christmas","100901":"Daiwa-Scarlet","100902":"Daiwa-Scarlet-Christmas","100903":"Daiwa-Scarlet-Shuntaisai_kRA7IRN|Daiwa-Scarlet-Shuntaisai_VOEwmB7","101001":"Taiki-Shuttle","101002":"Taiki-Shuttle-Camping","101003":"Taiki-Shuttle-Valentine","101101":"Grass-Wonder","101102":"Grass-Wonder-Fantasy","101103":"Grass-Wonder-New-Year","101201":"Hishi-Amazon","101202":"Hishi-Amazon-Wedding","101301":"Mejiro-McQueen","101302":"Mejiro-McQueen-Anime-Collab","101303":"Mejiro-McQueen-Summer","101401":"El-Condor-Pasa","101402":"El-Condor-Pasa-Fantasy","101501":"TM-Opera-O","101502":"TM-Opera-O-New-Year","101601":"Narita-Brian","101602":"Narita-Brian-BLAZE","101701":"Symboli-Rudolf","101702":"Symboli-Rudolf-Festival","101703":"Symboli-Rudolf-Halloween","101801":"Air-Groove","101802":"Air-Groove-Wedding","101803":"Air-Groove-Halloween","101901":"Agnes-Digital","101902":"Agnes-Digital-Halloween","102001":"Seiun-Sky","102002":"Seiun-Sky-Ballroom","102003":"Seiun-Sky-Summer","102101":"Tamamo-Cross","102102":"Tamamo-Cross-Festival","102201":"Fine-Motion","102202":"Fine-Motion-Wedding","102203":"Fine-Motion-Tracen-ken","102301":"Biwa-Hayahide","102302":"Biwa-Hayahide-Christmas","102303":"Biwa-Hayahide-Mecha","102401":"Mayano-Top-Gun","102402":"Mayano-Top-Gun-Wedding","102403":"Mayano-Top-Gun-Halloween","102501":"Manhattan-Cafe","102502":"Manhattan-Cafe-Valentine","102503":"Manhattan-Cafe-Wedding","102601":"Mihono-Bourbon","102602":"Mihono-Bourbon-Valentine","102701":"Mejiro-Ryan","102702":"Mejiro-Ryan-Valentine","102801":"Hishi-Akebono","102802":"Hishi-Akebono-Halloween","102901":"Yukino-Bijin","102902":"Yukino-Bijin-Valentine","102903":"Yukino-Bijin-Shuntaisai","103001":"Rice-Shower","103002":"Rice-Shower-Halloween","103003":"Rice-Shower-Great-Food-Festival","103101":"Ines-Fujin","103102":"Ines-Fujin-Valentine","103103":"Ines-Fujin-Deserted-Island","103201":"Agnes-Tachyon","103202":"Agnes-Tachyon-Summer","103203":"Agnes-Tachyon-Alt-Version","103301":"Admire-Vega","103302":"Admire-Vega-Christmas","103401":"Inari-One","103402":"Inari-One-Festival","103501":"Winning-Ticket","103502":"Winning-Ticket-Steampunk","103503":"Winning-Ticket-U.A.F","103601":"Air-Shakur","103602":"Air-Shakur-Halloween","103701":"Eishin-Flash","103702":"Eishin-Flash-Valentine","103703":"Eishin-Flash-Summer-Trip","103801":"Curren-Chan","103802":"Curren-Chan-Wedding","103901":"Kawakami-Princess","103902":"Kawakami-Princess-Festival","104001":"Gold-City","104002":"Gold-City-Festival","104003":"Gold-City-Deserted-Island","104101":"Sakura-Bakushin-O","104102":"Sakura-Bakushin-O-Sports-Festival","104103":"Sakura-Bakushin-O-Ballroom","104201":"Seeking-the-Pearl","104202":"Seeking-the-Pearl-Halloween","104301":"Shinko-Windy","104302":"Shinko-Windy-5.5th-Anni","104401":"Sweep-Tosho","104402":"Sweep-Tosho-Wedding","104501":"Super-Creek","104502":"Super-Creek-Halloween","104503":"Super-Creek-Warfare","104601":"Smart-Falcon","104602":"Smart-Falcon-Grand-Concert","104603":"Smart-Falcon-Parade","104701":"Zenno-Rob-Roy","104702":"Zenno-Rob-Roy-Autumn","104801":"Tosen-Jordan","104802":"Tosen-Jordan-Summer-Trip","104803":"Tosen-Jordan-Halloween","104901":"Nakayama-Festa","104902":"Nakayama-Festa-Christmas","105001":"Narita-Taishin","105002":"Narita-Taishin-Steampunk","105003":"Narita-Taishin-Mecha","105101":"Nishino-Flower","105102":"Nishino-Flower-Wedding","105201":"Haru-Urara","105202":"Haru-Urara-New-Year","105301":"Bamboo-Memory","105302":"Bamboo-Memory-Summer-Trip","105401":"Biko-Pegasus","105501":"Marvelous-Sunday","105502":"Marvelous-Sunday-Halloween","105601":"Matikanefukukitaru","105602":"Matikanefukukitaru-Full-Armor","105701":"Mr.-C.B","105702":"Mr.-C.B.-New-Year","105801":"Meisho-Doto","105802":"Meisho-Doto-Halloween","105901":"Mejiro-Dober","105902":"Mejiro-Dober-Camping","106001":"Nice-Nature","106002":"Nice-Nature-Cheerleader","106003":"Nice-Nature-New-Year","106101":"King-Halo","106102":"King-Halo-Cheerleader","106103":"King-Halo-Wedding","106201":"Matikanetannhauser","106202":"Matikanetannhauser-Sports-Festival","106301":"Ikuno-Dictus","106302":"Ikuno-Dictus-New-Year","106401":"Mejiro-Palmer","106402":"Mejiro-Palmer-Christmas","106501":"Daitaku-Helios","106502":"Daitaku-Helios-Ballroom","106601":"Twin-Turbo","106701":"Satono-Diamond","106702":"Satono-Diamond-New-Year","106703":"Satono-Diamond-Project-LArc","106801":"Kitasan-Black","106802":"Kitasan-Black-New-Year","106803":"Kitasan-Black-Anime-Collab","106901":"Sakura-Chiyono-O","106902":"Sakura-Chiyono-O-Ballroom","107001":"Sirius-Symboli","107002":"Sirius-Symboli-The-Twinkle-Legends","107101":"Mejiro-Ardan","107102":"Mejiro-Ardan-Ballroom","107201":"Yaeno-Muteki","107202":"Yaeno-Muteki-Warfare","107301":"Tsurumaru-Tsuyoshi","107401":"Mejiro-Bright","107402":"Mejiro-Bright-Christmas","107403":"Mejiro-Bright-Summer","107501":"%E3%83%87%E3%82%A2%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%BF%E3%82%AF%E3%83%88","107601":"Sakura-Laurel","107602":"Sakura-Laurel-New-Year","107701":"Narita-Top-Road","107702":"Narita-Top-Road-Christmas","107703":"Narita-Top-Road-Tracen-ken","107801":"Yamanin-Zephyr","107802":"Yamanin-Zephyr-Valentine","107901":"Furioso","108001":"Transcend","108002":"Transcend-Onsen","108101":"Espoir-City","108201":"North-Flight","108202":"North-Flight-Ballroom","108301":"Symboli-Kris-S","108302":"Symboli-Kris-S-Halloween","108401":"Tanino-Gimlet","108402":"Tanino-Gimlet-Ballroom","108501":"Daiichi-Ruby","108502":"Daiichi-Ruby-Ballroom","108601":"Mejiro-Ramonu","108602":"Mejiro-Ramonu-Wedding","108701":"Aston-Machan","108702":"Aston-Machan-Valentine","108801":"Satono-Crown","108802":"Satono-Crown-Summer","108901":"Cheval-Grand","108902":"Cheval-Grand-Summer","109001":"Verxina","109101":"Vivlos","109102":"Vivlos-Summer","109201":"Dantsu-Flame","109301":"K.S.Miracle","109302":"K.S.Miracle-Autumn","109401":"Jungle-Pocket","109402":"Jungle-Pocket-Cheerleader","109501":"Believe","109601":"No-Reason","109701":"Still-in-Love","109801":"Copano-Rickey","109802":"Copano-Rickey-Parade","109901":"Hokko-Tarumae","109902":"Hokko-Tarumae-Summer-Trip","110001":"Wonder-Acute","110002":"Wonder-Acute-Onsen","110201":"Sounds-of-Earth","110202":"Sounds-of-Earth-Valentine","110301":"Royce-and-Royce","110401":"Katsuragi-Ace","110402":"Katsuragi-Ace-New-Year","110501":"Neo-Universe","110502":"Neo-Universe-Autumn","110601":"Hishi-Miracle","110602":"Hishi-Miracle-Autumn","110701":"Tap-Dance-City","110702":"Tap-Dance-City-Ballroom","110801":"Duramente","110802":"Duramente-Halloween","110901":"Rhein-Kraft","111001":"Cesario","111002":"Cesario-Wedding","111101":"Air-Messiah","111102":"Air-Messiah-Christmas_1|Air-Messiah-Christmas","111201":"Daring-Heart","111301":"Fusaichi-Pandora","111302":"Fusaichi-Pandora-Summer","111401":"Buena-Vista","111501":"Orfevre","111601":"Gentildonna","111602":"Gentildonna-Wedding","111701":"Win-Variation","111801":"Admire-Groove","111901":"Dream-Journey","111902":"Dream-Journey-Christmas","112001":"Calstone-Light-O","112101":"Durandal","112102":"Durandal-Christmas_1|Durandal-Christmas","112401":"Bubble-Gum-Fellow","112402":"Bubble-Gum-Fellow-New-Year","112701":"Fenomeno","112702":"Fenomeno-5.5th-Anni","112901":"Almond-Eye","113001":"Lucky-Lilac","113101":"Gran-Alegria","113201":"Loves-Only-You","113202":"Loves-Only-You-Beyond-Dreams","113301":"Chrono-Genesis","113401":"Curren-Bouquetdor","113501":"Stay-Gold","113601":"Red-Desire","113701":"Kiseki","114101":"Epiphaneia","114301":"Victoire-Pisa","114401":"Rose-Kingdom","114501":"Rulership","114901":"Phalaenopsis"},"S":{"10050":"Sweep-Tosho-spd","10051":"Twin-Turbo-spd","10052":"Daitaku-Helios-pwr","10053":"Ikuno-Dictus-wts","10054":"Mejiro-Palmer-gts","10055":"Kitasan-Black-spd","10056":"Satono-Diamond-stm","10057":"Matikanetannhauser-gts","10058":"Yaeno-Muteki-pwr","10059":"Zenno-Rob-Roy-stm","10060":"Riko-Kashimoto-pls","10061":"Seeking-the-Pearl-gts","10062":"Sakura-Chiyono-O-stm","10063":"Kawakami-Princess-spd","10064":"Hishi-Akebono-gts","10065":"Bamboo-Memory-pwr","10066":"Shinko-Windy-spd","10067":"Nakayama-Festa-stm","10068":"Inari-One-pwr","10069":"Mejiro-Ardan-wts","10070":"Tosen-Jordan-stm","10071":"Sirius-Symboli-gts","10072":"Narita-Brian-spd","10073":"Curren-Chan-wts","10074":"Sasami-Anshinzawa-pls","10075":"Admire-Vega-pwr","10076":"Mejiro-Bright-stm","10077":"Narita-Top-Road-spd","10078":"Mr-C-B-wts","10079":"Daiichi-Ruby-pwr","10080":"K-S-Miracle-gts","10081":"Tsurumaru-Tsuyoshi-gts","10082":"Symboli-Kris-S-stm","10083":"Light-Hello-pls","10084":"Tanino-Gimlet-pwr","10085":"Sakura-Laurel-stm","10086":"Yamanin-Zephyr-gts","10087":"Aston-Machan-spd","10088":"Mejiro-Ramonu-wts","10089":"Jungle-Pocket-spd","10090":"Hokko-Tarumae-stm","10091":"Katsuragi-Ace-spd","10092":"Copano-Rickey-gts","10093":"Wonder-Acute-pwr","10094":"Mei-Satake-pls","10095":"Tap-Dance-City-gts","10096":"Still-in-Love-spd","10097":"Verxina-gts","10098":"Sounds-of-Earth-stm","10099":"Vivlos-gts","10100":"Royce-and-Royce-pwr","10101":"Duramente-spd","10102":"North-Flight-wts","10103":"Orfevre-gts","10104":"Ryoka-Tsurugi-pls","10105":"Cheval-Grand-stm","10106":"Neo-Universe-wts","10107":"Hishi-Miracle-stm","10108":"Dantsu-Flame-wts","10109":"Yayoi-Akikawa-pls","10110":"Espoir-City-pwr","10111":"Bubble-Gum-Fellow-spd","10113":"Gentildonna-spd","10114":"Rhein-Kraft-gts","10115":"Cesario-wts","10116":"Blast-Onepiece-gts","10117":"No-Reason-gts","10118":"Buena-Vista-gts","10119":"Dream-Journey-spd","10120":"Daring-Tact-wts","10121":"Daring-Heart-pwr","10122":"Almond-Eye-spd","10123":"Lucky-Lilac-wts","10124":"Gran-Alegria-pwr","10125":"Transcend-gts","10126":"Curren-Bouquetd-or-stm","10127":"Air-Messiah-wts","10128":"Tucker-Bryne-pls","10129":"Fusaichi-Pandora-spd","10131":"Win-Variation-wts","10132":"Stay-Gold-gts","10133":"Admire-Groove-spd","10134":"Chrono-Genesis-wts","10135":"Calstone-Light-O-spd","10136":"Durandal-wts","10137":"Sakura-Chitose-O-spd","10138":"Kiyoko-Hoshina-pls","10139":"Fenomeno-stm","10140":"Forever-Young-wts","10141":"Casino-Drive-pls","10142":"Red-Desire-gts","10143":"Victoire-Pisa-spd","10144":"Marche-Lorraine-spd","10145":"Kiseki-stm","10146":"Efforia-spd","10147":"Rulership-stm","10148":"Samson-Big-gts","10149":"Azuma-pls","10150":"Believe-Speed_1.png","20022":"Tamamo-Cross-gts","20023":"Sweep-Tosho-spd","20024":"Daitaku-Helios-pwr","20025":"Ikuno-Dictus-wts","20027":"Nishino-Flower-pwr","20028":"Zenno-Rob-Roy-stm","20029":"Seeking-the-Pearl-gts","20030":"Ines-Fujin-wts","20031":"Shinko-Windy-spd","20032":"Inari-One-pwr","20033":"El-Condor-Pasa-spd","20034":"Mejiro-Ardan-wts","20035":"Tosen-Jordan-stm","20036":"Mejiro-Palmer-stm","20037":"Fine-Motion-pwr","20038":"Sirius-Symboli-gts","20039":"Vodka-spd","20040":"Mejiro-Ryan-stm","20041":"Admire-Vega-gts","20042":"Sakura-Bakushin-O-pwr","20044":"Curren-Chan-spd","20046":"Sweep-Tosho-wts","20047":"Tokai-Teio-stm","20048":"Oguri-Cap-gts","20049":"Gold-City-wts","20050":"Seiun-Sky-wts","20051":"K-S-Miracle-gts","20052":"Tsurumaru-Tsuyoshi-gts","20053":"Narita-Top-Road-pwr","20054":"T-M-Opera-O-stm","20055":"Aston-Machan-spd","20056":"Jungle-Pocket-spd","20057":"Mejiro-Dober-gts","20058":"Symboli-Rudolf-stm","20059":"Agnes-Tachyon-pwr","20060":"Hishi-Akebono-pwr","20061":"Gold-Ship-stm","20062":"Maruzensky-wts","20063":"Silence-Suzuka-spd","20064":"Copano-Rickey-gts","20065":"Grass-Wonder-pwr","20066":"Kitasan-Black-stm","20067":"Taiki-Shuttle-wts","20068":"Nice-Nature-stm","20069":"Matikanetannhauser-spd","20070":"Verxina-gts","20071":"Royce-and-Royce-pwr","20072":"Tanino-Gimlet-wts","20073":"Tosen-Jordan-spd","20074":"Yaeno-Muteki-stm","20075":"Tap-Dance-City-gts","20076":"Air-Shakur-pwr","20077":"Dantsu-Flame-wts","20078":"Matikanefukukitaru-spd","20079":"Marvelous-Sunday-gts","20080":"Sakura-Laurel-wts","20081":"North-Flight-pwr","20082":"Bubble-Gum-Fellow-spd","20083":"Mejiro-Ramonu-stm","20084":"Lucky-Lilac-wts","20085":"Mejiro-McQueen-gts","20086":"Rice-Shower-spd","20087":"Daring-Heart-pwr","20088":"Curren-Bouquetd-or-stm","20089":"Kawakami-Princess-gts","20090":"Biko-Pegasus-wts","20091":"Sakura-Chitose-O-spd","20092":"Hokko-Tarumae-pwr","20093":"Mejiro-Dober-spd","20094":"Satono-Diamond-stm","20095":"Red-Desire-gts","20096":"Taiki-Shuttle-gts","20097":"Super-Creek-pwr","20098":"Hishi-Amazon-wts","20099":"Mejiro-Ardan-stm","20100":"Calstone-Light-O-spd","20101":"Zenno-Rob-Roy-gts","20102":"Support-20102-Power.png","30001":"Special-Week-gts","30002":"Silence-Suzuka-spd","30003":"Tokai-Teio-spd","30004":"Gold-Ship-stm","30005":"Vodka-pwr","30006":"Grass-Wonder-gts","30007":"El-Condor-Pasa-pwr","30008":"Seiun-Sky-stm","30009":"Tamamo-Cross-stm","30010":"Fine-Motion-wts","30011":"Ines-Fujin-gts","30012":"Winning-Ticket-gts","30013":"Air-Shakur-wts","30014":"Gold-City-spd","30015":"Sakura-Bakushin-O-spd","30016":"Super-Creek-stm","30017":"Smart-Falcon-pwr","30018":"Nishino-Flower-spd","30020":"Biko-Pegasus-spd","30021":"Tazuna-Hayakawa-pls","30024":"Oguri-Cap-pwr","30026":"Twin-Turbo-spd","30027":"Mejiro-Palmer-gts","30028":"Kitasan-Black-spd","30029":"Satono-Diamond-stm","30031":"Yukino-Bijin-wts","30032":"Yaeno-Muteki-pwr","30034":"Rice-Shower-pwr","30036":"Riko-Kashimoto-pls","30037":"Symboli-Rudolf-gts","30038":"Sakura-Chiyono-O-stm","30039":"Kawakami-Princess-spd","30040":"Hishi-Akebono-gts","30042":"Bamboo-Memory-pwr","30043":"Nakayama-Festa-stm","30045":"Sweep-Tosho-spd","30046":"Winning-Ticket-stm","30048":"Mejiro-Ryan-gts","30052":"Light-Hello-pls","30053":"Taiki-Shuttle-spd","30054":"Nice-Nature-wts","30055":"Seiun-Sky-wts","30056":"King-Halo-pwr","30063":"Ikuno-Dictus-gts","30064":"Tamamo-Cross-pwr","30065":"Zenno-Rob-Roy-spd","30067":"Heirs-to-the-Throne-grp","30068":"Curren-Chan-wts","30069":"Narita-Brian-stm","30071":"Daitaku-Helios-pwr","30072":"Mayano-Top-Gun-spd","30073":"Narita-Taishin-wts","30075":"Manhattan-Cafe-stm","30077":"Admire-Vega-pwr","30078":"Matikanefukukitaru-spd","30080":"Sasami-Anshinzawa-pls","30082":"Nishino-Flower-wts","30083":"Sakura-Bakushin-O-gts","30085":"Agnes-Digital-pwr","30086":"Narita-Top-Road-spd","30089":"Marvelous-Sunday-gts","30090":"Symboli-Rudolf-stm","30091":"Sirius-Symboli-wts","30093":"Daiwa-Scarlet-pwr","30094":"Bamboo-Memory-gts","30095":"Seeking-the-Pearl-spd","30097":"Mr-C-B-wts","30098":"Haru-Urara-pwr","30099":"Ikuno-Dictus-stm","30101":"Agnes-Tachyon-spd","30102":"El-Condor-Pasa-gts","30103":"Matikanetannhauser-wts","30106":"Air-Groove-pwr","30107":"Maruzensky-spd","30108":"Nakayama-Festa-wts","30110":"Manhattan-Cafe-stm","30111":"Tokai-Teio-wts","30112":"Twin-Turbo-gts","30114":"Daiichi-Ruby-pwr","30115":"Mejiro-Palmer-stm","30116":"Daitaku-Helios-spd","30118":"Symboli-Kris-S-stm","30120":"Yaeno-Muteki-gts","30122":"Eishin-Flash-spd","30123":"Narita-Brian-pwr","30124":"Air-Groove-wts","30126":"Yamanin-Zephyr-gts","30127":"Special-Week-stm","30128":"Sweep-Tosho-wts","30130":"K-S-Miracle-gts","30131":"Marvelous-Sunday-spd","30132":"Biko-Pegasus-pwr","30134":"Mejiro-Ramonu-wts","30137":"Ancestors-Guides-grp","30138":"Nice-Nature-pwr","30139":"Mejiro-McQueen-stm","30141":"Mihono-Bourbon-wts","30142":"Sakura-Laurel-stm","30146":"Oguri-Cap-wts","30147":"Jungle-Pocket-spd","30148":"Daiwa-Scarlet-gts","30149":"Aston-Machan-wts","30151":"Mayano-Top-Gun-pwr","30152":"TM-Opera-O-wts","30153":"Gold-City-gts","30154":"Mejiro-Palmer-spd","30156":"Wonder-Acute-pwr","30157":"Manhattan-Cafe-wts","30158":"Jungle-Pocket-gts","30160":"Mei-Satake-pls","30161":"El-Condor-Pasa-spd","30163":"Nakayama-Festa-wts","30164":"Hishi-Amazon-pwr","30165":"Tanino-Gimlet-stm","30166":"Tap-Dance-City-gts","30168":"Gold-Ship-spd","30169":"Tsurumaru-Tsuyoshi-pwr","30170":"King-Halo-gts","30172":"Mejiro-McQueen-wts","30173":"Sounds-of-Earth-stm","30174":"Mejiro-Dober-spd","30175":"Mejiro-Ramonu-pwr","30177":"Vivlos-gts","30178":"Duramente-spd","30179":"Satono-Diamond-wts","30182":"Hokko-Tarumae-stm","30183":"Winning-Ticket-pwr","30184":"Sakura-Bakushin-O-spd","30187":"Orfevre-gts","30188":"Ryoka-Tsurugi-pls","30193":"Cheval-Grand-stm","30195":"K-S-Miracle-pwr","30196":"Yamanin-Zephyr-spd","30198":"Neo-Universe-wts","30199":"Hishi-Miracle-stm","30201":"Narita-Taishin-wts","30202":"Vodka-gts","30204":"Seiun-Sky-pwr","30206":"Vivlos-spd","30207":"Yayoi-Akikawa-pls","30208":"Nishino-Flower-pwr","30209":"Dantsu-Flame-stm","30210":"Smart-Falcon-spd","30211":"Copano-Rickey-wts","30214":"Fine-Motion-gts","30215":"Still-in-Love-spd","30218":"Taiki-Shuttle-wts","30219":"Fuji-Kiseki-gts","30222":"Espoir-City-pwr","30223":"Hishi-Amazon-gts","30224":"Narita-Brian-spd","30226":"Air-Shakur-stm","30227":"Daiwa-Scarlet-wts","30228":"Symboli-Kris-S-pwr","30229":"Agnes-Digital-wts","30230":"Meisho-Doto-spd","30232":"Blast-Onepiece-gts","30233":"Symboli-Rudolf-wts","30234":"Mejiro-Ardan-pwr","30236":"Seeking-the-Pearl-spd","30237":"Curren-Chan-gts","30238":"Ikuno-Dictus-wts","30241":"Embodiment-of-Legends-grp","30242":"Almond-Eye-spd","30244":"Mejiro-Bright-stm","30245":"Vodka-pwr","30246":"Dream-Journey-spd","30248":"Daring-Tact-wts","30249":"Transcend-gts","30250":"Buena-Vista-pwr","30252":"Silence-Suzuka-gts","30253":"Rhein-Kraft-spd","30254":"Daring-Heart-wts","30256":"Tamamo-Cross-pwr","30257":"Tucker-Bryne-pls","30258":"Mejiro-Ryan-stm","30261":"Win-Variation-wts","30262":"Duramente-stm","30264":"Stay-Gold-gts","30265":"Admire-Groove-spd","30267":"Calstone-Light-O-spd","30268":"Durandal-wts","30270":"Daiichi-Ruby-gts","30271":"Fuji-Kiseki-gts","30272":"Eishin-Flash-spd","30274":"Curren-Bouquetd-or-stm","30275":"Tokai-Teio-spd","30276":"Kiyoko-Hoshina-pls","30277":"Mihono-Bourbon-pwr","30278":"Gold-Ship-stm","30279":"Fenomeno-stm","30281":"Inari-One-stm","30282":"Air-Groove-spd","30283":"Fine-Motion-pwr","30285":"King-Halo-gts","30286":"Matikanefukukitaru-spd","30287":"Neo-Universe-pwr","30289":"Forever-Young-wts","30290":"Casino-Drive-pls","30292":"Marche-Lorraine-spd","30293":"Daring-Tact-gts","30294":"Daring-Heart-gts","30296":"Aston-Machan-gts","30297":"Agnes-Digital-pwr","30298":"Tap-Dance-City-spd","30300":"Sakura-Chiyono-O-stm","30301":"Gran-Alegria-pwr","30302":"Satono-Diamond-spd","30304":"Meisho-Doto-stm","30305":"Tazuna-Hayakawa-pls","30306":"Nice-Nature-wts","30307":"Kiseki-stm","30308":"Almond-Eye-gts","30311":"Efforia-spd","30312":"Mr-C-B-spd","30314":"Haru-Urara-pwr","30315":"Biko-Pegasus-gts","30317":"Matikanetannhauser-spd","30319":"Narita-Brian-wts","30320":"Admire-Groove-wts","30322":"Mayano-Top-Gun-pwr","30323":"Azuma-pls","30324":"Support-30324-Stamina.png","30325":"Dantsu-Flame-Guts.png","30326":"Air-Shakur-Speed.png","20026":"Nice-Nature-wts","20043":"Special-Week-pwr","20045":"Smart-Falcon-gts","30022":"Mejiro-McQueen-stm","30023":"Rice-Shower-stm","30025":"Special-Week-spd","30030":"Matikanetannhauser-gts","30033":"Winning-Ticket-pwr","30041":"Mejiro-Dober-wts","30044":"Narita-Brian-spd","30047":"Daiwa-Scarlet-pwr","30057":"Gold-Ship-spd","30062":"Silence-Suzuka-stm","30066":"Mihono-Bourbon-wts","30070":"Yukino-Bijin-gts","30074":"Marvelous-Sunday-pwr","30076":"Silence-Suzuka-spd","30079":"Meisho-Doto-stm","30081":"Team-Sirius-grp","30084":"Tosen-Jordan-spd","30087":"Mejiro-Bright-stm","30088":"Satono-Diamond-wts","30092":"Air-Shakur-spd","30096":"Kawakami-Princess-pwr","30100":"Rice-Shower-wts","30104":"Zenno-Rob-Roy-stm","30105":"Special-Week-gts","30109":"Sakura-Chiyono-O-gts","30113":"Biwa-Hayahide-stm","30117":"Shinko-Windy-gts","30119":"Mejiro-Ardan-spd","30121":"Mihono-Bourbon-spd","30125":"Sakura-Laurel-stm","30129":"Grass-Wonder-pwr","30133":"Hishi-Akebono-wts","30135":"Katsuragi-Ace-spd","30136":"Symboli-Kris-S-gts","30140":"Tokai-Teio-spd","30143":"Ikuno-Dictus-pwr","30150":"Vodka-stm","30155":"Daitaku-Helios-wts","30159":"Air-Groove-spd","30162":"Admire-Vega-stm","30167":"Fine-Motion-spd","30171":"Haru-Urara-pwr","30176":"Mejiro-Ryan-gts","30180":"Carvers-of-History-grp","30181":"Twin-Turbo-stm","30185":"North-Flight-wts","30186":"Gentildonna-spd","30194":"Rhein-Kraft-gts","30197":"Bamboo-Memory-pwr","30200":"No-Reason-gts","30205":"Verxina-spd","30212":"Wonder-Acute-stm","30216":"Buena-Vista-gts","30217":"Cesario-wts","30220":"Symboli-Kris-S-wts","30225":"Matikanefukukitaru-gts","30231":"TM-Opera-O-pwr","30235":"Maruzensky-spd","30239":"Nice-Nature-stm","30243":"Gran-Alegria-pwr","30247":"Symboli-Kris-S-spd","30251":"Espoir-City-gts","30255":"Air-Messiah-wts","30259":"Fusaichi-Pandora-spd","30263":"Vivlos-pwr","30266":"Chrono-Genesis-wts","30269":"Dantsu-Flame-spd","30273":"Tosen-Jordan-pwr","30280":"Orfevre-stm","30284":"Bubble-Gum-Fellow-gts","30288":"Silence-Suzuka-wts","30291":"Victoire-Pisa-spd","30295":"Curren-Bouquetd-or-pwr","30299":"Agnes-Tachyon-gts","30303":"Blast-Onepiece-stm","30309":"Fusaichi-Pandora-wts","30313":"Rulership-stm","30316":"Samson-Big-gts","30321":"Duramente-pwr","30327":"Believe-Speed.png"},"SE":{"Hark Back, Run Forward":["1019-Hark-Back-Run-Forward.webp","30119"],"2nd Aim for the Strongest Team!":["event_kinds/aim_for_the_strongest_team.webp",""],"Illuminate the Heart":["1020-Illuminate-the-Heart.webp","30125"],"Happy New Future! A Sentimental Sunrise":["1021-Happy-New-Future-A-Sentimental-Sunrise.webp","30129"],"3rd Racing Carnival":["event_kinds/racing_carnival.webp",""],"Sweet Memories Teatime":["1022-Sweet-Memories-Teatime.webp","30133"],"2nd Anniversary Celebration Missions Part 1":["anniversary-badge-2.webp",""],"2nd Anniversary Shop Part 1":["tex_campaign_mission_logo_00301__-4588230791663820325.png",""],"2nd Anniversary Celebration Missions, Part 2":["anniversary-302.webp","30136"],"2nd Anniversary Shop Part 2":["anniversary-badge-2.webp",""],"Leap into a New World!":["tex_storyevent_logo_1023__2440238269436145283.png","30135"],"2nd Anniversary Celebration Missions Part 3":["tex_campaign_mission_logo_00303__1240240755107081471.png",""],"2nd Anniversary Shop Part 3":["anniversary-badge-2.webp",""],"Agnes Tachyon Factor Study":["event_kinds/agnes_tachyon.webp",""],"Why Your Blossom Blooms Brightest":["tex_storyevent_logo_1024__-8315151478783912303.png","30140"],"Trainer Aptitude Test":["event_kinds/trainer_skill_test.webp",""],"All According to Plan Spring Dodgeball Deathmatch":["tex_storyevent_logo_1025__-8085859956387523021.png","30143"],"4th Racing Carnival":["event_kinds/racing_carnival.webp",""],"An Eternal Vow to Your Fighting Spirit":["tex_storyevent_logo_1026__-7434385975032453827.png","30150"],"#summer #besties":["tex_storyevent_logo_1027__3518938087748311891.png","30155"],"3rd Aim for the Strongest Team!":["event_kinds/aim_for_the_strongest_team.webp",""],"Summer Sun, Blue Skies":["tex_storyevent_logo_1028__1942690932209562932.png","30159"],"2.5th Anniversary Celebration Missions Part 1":["tex_campaign_mission_logo_00372__-2480844891269442820.png",""],"2.5th Anniversary Celebration Missions, Part 2":["anniversary-373.webp","30162"],"2.5th Anniversary Shop Part 2":["anniversary-badge-2-5.webp",""],"2.5th Anniversary Celebration Missions Part 3":["tex_campaign_mission_logo_00374__5346703321467385181.png",""],"2.5th Anniversary Shop Part 3":["anniversary-badge-2-5.webp",""],"5th Racing Carnival":["event_kinds/racing_carnival.webp",""],"Connecting Farewells":["1029-jp.webp","30167"],"Autumn Rusts, Thoughts Written Down":["1030-jp.webp","30171"],"4th Aim for the Strongest Team!":["event_kinds/aim_for_the_strongest_team.webp",""],"A Gleaming Mejiro Gala":["1031-jp.webp","30176"],"6th Racing Carnival":["event_kinds/racing_carnival.webp",""],"Masters Challenge":["event_kinds/masters_challenge.webp",""],"Watashi Momin Nano":["1032-jp.webp","30180,30181"],"Odense! Nagomi no Koumi-an":["1033-jp.webp","30185"],"3rd Anniversary Shop Part 1":["anniversary-badge-3.webp",""],"3rd Anniversary Celebration Missions, Part 2":["anniversary-632.webp","30186"],"3rd Anniversary Shop Part 2":["anniversary-badge-3.webp",""],"3rd Anniversary Celebration Missions Part 3":["tex_campaign_mission_logo_00633__-5443885774113399104.png",""],"3rd Anniversary Shop Part 3":["anniversary-badge-3.webp",""],"Main Story Act 2, Chapter 1":["","30194"],"5th Aim for the Strongest Team!":["event_kinds/aim_for_the_strongest_team.webp",""],"Rebellion of the Lower Ranks, Soldiers Raise Their Voices":["1035-jp.webp","30200"],"Agnes Tachyon Factor Study Movie Collab":["event_kinds/agnes_tachyon.webp",""],"Dear Me, From the Wave Pearl":["1036-jp.webp","30205"],"Jugend at Sunset on the Shore":["1037-jp.webp","30212"],"6th Aim for the Strongest Team!":["event_kinds/aim_for_the_strongest_team.webp",""],"3.5th Anniversary Shop Part 1":["anniversary-badge-3-5.webp",""],"3.5th Anniversary Celebration Missions, Part 2":["anniversary-676.webp","30216"],"3.5th Anniversary Shop Part 2":["anniversary-badge-3-5.webp",""],"Harvest Moon Admired with You":["1038-jp.webp","30220"],"3.5th Anniversary Celebration Missions Part 3":["tex_campaign_mission_logo_00677__-7173352754923782450.png",""],"3.5th Anniversary Shop Part 3":["anniversary-badge-3-5.webp",""],"Main Story Act 2, Chapter 2":["","30217"],"Slapstick Crash!":["1039-jp.webp","30225"],"7th Racing Carnival":["event_kinds/racing_carnival.webp",""],"Let's Sing Together, Stars!":["1040-jp.webp","30231"],"7th Aim for the Strongest Team!":["event_kinds/aim_for_the_strongest_team.webp",""],"Garyu Summons the Dawn Breeze":["1041-jp.webp","30235"],"Melty♡ for U":["1042-jp.webp","30239"]}};/* Đọc file Oishi_Main.xlsx (JSZip) và dựng mô hình dữ liệu M: banner, pull, số dư carat, CM, bộ sưu tập.
-   Cũng chứa các hàm định dạng dùng chung: esc, N (số), dd/dm/dmy (ngày Excel), T (dịch). */
+var UCM={"BT":{"1":"TM%20Opera%20O.jpg","2":"Mihono%20Bourbon.jpg","3":"Biwa%20Hayahide.jpg","4":"Anime%202025.jpg","5":"Curren%20Chan.jpg","6":"Narita%20Taishen.jpg","7":"Smart%20Falcon.jpg","8":"Narita%20Brain.jpg","9":"Wedding%202025.jpg","10":"Seuin%20Sky.jpg","11":"Hishi%20Amazon.jpg","12":"Fantasy.jpg","13":"Fuji%20Kiseki.jpg","14":"Gold%20City.jpg","15":"Summer.jpg","16":"Meisho%20Doto.jpg","17":"G4ildUoa8AMmW8O.jfif","18":"G5GsFkBbgAA83rK.jfif","19":"G5gYg7wbcAAHxp4.jfif","20":"G6JmVExacAEhSyZ.jfif","21":"G6jWSzgbwAQTeis.jfif","22":"G7HZZmYbQAAwboy.jfif","23":"G7rbf7DaYAAXLIu.jfif","24":"G8KWFuobsAEaytA.jfif","25":"G8e8cFsakAAUYRX.jfif","26":"G9SbO8WasAAkeMZ.jfif","27":"G97pFBsbcAYu2Zl.jfif","28":"G-vH4o1bQAIbJ0N.jfif","29":"G_TMFW5aYAAPG6U.jfif","30":"G_3PNJVbUAEdGIr.jfif","31":"HAbSXWfasAARTbn.jfif","32":"HA6K1m9aQAAKIfD.jfif","33":"HBePA5paoAAmi1O.jfif","34":"HCCQ_KPaMAM5TOC.jfif","35":"HCrdwU5bkAAhxsr.jfif","36":"HDPg6biaUAA3Znc.jfif","37":"HEDAyYgaQAApvAz.jfif","38":"HEXoPqmbgAAUjyc.jfif","39":"HFLHDq-aEAATEpc.jfif","40":"HFvKMkVaUAAkUe-.jfif","41":"HGYW5alasAA-Vqv.jfif","42":"HG3QcaKakAAE0YF.jfif","43":"HHL2ySnbIAAb5sh.jfif","44":"HH_Wp2laIAA-42f.jfif","45":"HIojZD0a4AAO388.jfif","46":"HJcDSZbacAAy-Em.jfif","47":"HKAGa8UbQAADsBT.jfif","48":"HKkJivNbIAEMtS_.jfif","49":"HLIMrZ1bEAAsnWJ.jfif","50":"HLsQ7i6aIAAVVk1.jfif","51":"HMQS8BuaEAAO6po.jfif","52":"HMqC4VDbMAAkJIB.jfif","53":"HNYZMNHbsAAwZcm.jfif","54":"HN3StckacAARfXB.jfif","55":"HORCsq7bsAAaWPF.jfif","56":"HO_ZBccbcAAWatE.jfif","57":"HPjcGTkbIAATjsF.jfif","58":"HQCVqZQbwAAswPJ.jfif","59":"HQmYy31aQAEvSX4.jfif","61":"HRKb52caMAALvkk.jfif","62":"HRpVcnxbQAA40fd.jfif","63":"HSSiIofbYAAWo5O.jfif","64":"HS7u4oIaoAAYxkn.jfif","65":"HTVe3VqbwAAipK_.jfif","66":"HUD1H5HbYAA99qj.jfif","67":"HUn4QfqacAATHIM.jfif","68":"HVGx0GzaUAE48pZ.jfif","69":"HVX8b8BaYAAiJK6.jfif","70":"HWZLPyobIAA8QK8.jfif","72":"HWtxma_bcAAuz20.jfif","73":"HYfEkNTaoAAxXbi.jfif","74":"Daiichi%20Ruby.png","75":"Symboli%20Kris%20S.png","76":"Mejiro%20Ardan%20(Ballroom)%20%2B%20Sakura%20Chiyono%20O%20(Ballroom).png","77":"Sakura%20Laurel.png","78":"Neo%20Universe.png","79":"Matikanetannhauser%20(Sports%20Festival)%20%2B%20Sakura%20Bakushin%20O%20(Sports%20Festival).png","80":"Hishi%20Miracle.png","81":"Tanino%20Gimlet.png","82":"Hishi%20Amazon%20(Wedding)%20%2B%20Nishino%20Flower%20(Wedding).png","83":"Taiki%20Shuttle%20(Camping)%20%2B%20Yamanin%20Zephyr.png","84":"Marvelous%20Sunday.png","85":"Bamboo%20Memory%20(Summer%20Trip)%20%2B%20Tosen%20Jordan%20(Summer%20Trip).png","86":"Katsuragi%20Ace.png","87":"Sirius_Symboli.png","88":"Agnes%20Tachyon%20(Summer)%20%2B%20Silence%20Suzuka%20%20(Summer).png","89":"Narita%20Top%20Road.png","90":"Gold%20Ship%20(Project%20L_Arc).png","91":"Satono%20Diamond%20(Project%20L_Arc).png","92":"K.S.Miracle.png","93":"Air%20Shakur%20(Halloween)%20%2B%20Symboli%20Kris%20S%20(Halloween).png","94":"Mejiro%20Ramonu.png","95":"Kawakami%20Princess%20(Festival)%20%2B%20Tokai%20Teio%20(Festival).png","96":"Mejiro%20McQueenSupport.png","97":"Tap%20Dance%20City.png","98":"Mejiro%20Palmer%20(Christmas)%20%2B%20Mejiro%20Bright%20(Christmas).png","99":"Cheval%20Grand.png","100":"Kitasan%20Black%20(Anime%20Collab).png","101":"Vivlos_OTvpunk.png","102":"Yukino%20Bijin%20(Valentine)%20%2B%20Manhattan%20Cafe%20(Valentine).png","103":"Duramente%20%2B%20Ikuno%20Dictus.png","104":"Rhein%20Kraft.png","105":"Daiichi%20Ruby%20(Ballroom)%20%2B%20Daitaku%20Helios%20(Ballroom).png","106":"Winning%20Ticket%20(U.A.F.).png","107":"Super%20Creek%20(Warfare)%20%2B%20Yaeno%20Muteki%20(Warfare).png","108":"Agnes%20Tachyon%20(Alt%20Version).png","109":"King%20Halo%20(Wedding)%20%2B%20Sweep%20Tosho%20(Wedding).png","110":"Dream%20Journey.png","111":"Rice%20Shower%20(Great%20Food%20Festival).png","112":"Eishin%20Flash%20(Summer%20Trip)%20%2B%20Hokko%20Tarumae%20(Summer%20Trip).png","113":"Fine%20Motionsupport.png","114":"Gentildonna.png","115":"Neo%20Universe%20(Autumn)%20%2B%20Zenno%20Rob%20Roy%20(Autumn).png","116":"Cesario.png","117":"Seeking%20the%20Pearl%20(Halloween)%20%2B%20Mayano%20Top%20Gun%20(Halloween).png","118":"Biwa%20Hayahide%20(Mecha).png","119":"Narita%20Taishin%20(Mecha).png","120":"Narita%20Top%20Road%20(Christmas)%20%2B%20Admire%20Vega%20(Christmas).png","121":"Win%20Variation.png","122":"Katsuragi%20Ace%20(New%20Year)%20%2B%20Mr.%20C.B.%20(New%20Year).png","123":"Maruzensky%20(New%20Year).png","124":"Valentine.png","125":"Orfevre.png","126":"Gran%20Alegria.png","127":"Ballroom.png","128":"Sirius%20Symboli.png","129":"Parade.png","130":"Verxina.png","131":"Wedding2025.png","132":"Gold%20City%20Island.png","133":"Ines%20Fujin%20Island.png","134":"Summer%20Trip%202025.png","135":"Still%20in%20Love.png","136":"Alt%202025.png","137":"Espoir%20City.png","138":"Halloween%202025.png","139":"Tosen%20Jordan%20Halloween.png","140":"Jungle%20Pocket.png","141":"Transcend%20Onsen.png","142":"Wonder%20Acute%20Onsen.png","143":"Dreamy%20Journey.png","144":"Oguri%20Capped.png","145":"New%20Year%2020025.png","146":"Bubble%20Gum%20Fellow.png","147":"Sounds%20of%20Earth.png","148":"Almond_Eye.png","150":"HXrkqiQbEAEaoxu.jfif","152":"Copano%20Rickey%20(Rerun)%20%2B%20Hokko%20Tarumae%20(Rerun).png","153":"Gatcha%20Pickup1.png","154":"Satono%20Crown.png","155":"Nice%20Nature%20(New%20Year).png","156":"Biko%20Pegasus.png","157":"Transcend.png","158":"Sounds%20of%20Earth.png","160":"North%20Flight.png","161":"Jungle%20Pocket.png","162":"Calstone%20Light%20O.png","163":"Durandal.png","164":"Bubble%20Gum%20Fellow.png","165":"Air%20Messiah.png","166":"Grass%20Wonder%20(New%20Year).png","167":"Furioso.png","168":"Tsu%20Tsu.png","169":"No%20Reason.png","170":"Fenomeno.png","171":"Gal_Week.png","172":"Loves%20Only%20You.png","173":"Chrono%20Genesis.png","174":"Fusaichi%20Pandora.png","175":"Vivlos.png","176":"Believe.png","177":"Danstu%20Flame.png","178":"Buena%20Vista.png","179":"Stay%20Gold.png","180":"Gentildonna.png","181":"Orfevre.png","182":"Kiseki.png","183":"Royce_Royce.png","184":"Loves_Only_You.png","185":"Victoria_Pisa.png","186":"Sakura_North_Flight_Ballroom.png","187":"Lucky_Lilac.png","188":"Admire_Groove.png","189":"Golden_Week_2026.png","190":"Golden_Gold_Week_2026.png","191":"Daring_Heart.png","192":"Red_Desire.png","193":"Wedding_2026.png","194":"Curren_Bo.png","195":"Narita_Tra.png","196":"Finemo_Tra.png","197":"Rulership.jpg","198":"Summer_1_2026.jpg","199":"Summer_2_2026.jpg","200":"Epiphaneia.jpg","201":"Feno_Shinko.png","203":"Pha.png","204":"Rose_Kingdom.png","205":"HTWjy-1aUAAtL8R.jfif","206":"HUZgXsRbsAAep7j.jfif","208":"HVcc_lRa8AAPj6j.jfif","209":"HWps0zFasAABJc7.jfif","210":"HWZOuOVbMAAMZyI.jfif","211":"HXJ4t6MbsAAcI1b.jfif","213":"HYI-F_AagAAgrM2.jfif","214":"HYS9CgSaAAAQ5wS.jfif"},"U":{"100101":"Special-Week","100102":"Special-Week-Summer","100201":"Silence-Suzuka","100202":"Silence-Suzuka-Summer","100301":"Tokai-Teio","100302":"Tokai-Teio-Anime-Collab","100303":"Tokai-Teio-Festival","100401":"Maruzensky","100402":"Maruzensky-Summer","100403":"Maruzensky-New-Year","100501":"Fuji-Kiseki","100502":"Fuji-Kiseki-Ballroom","100503":"Fuji-Kiseki-Cheerleader","100601":"Oguri-Cap","100602":"Oguri-Cap-Christmas","100603":"Oguri-Cap-Anime-Collab","100701":"Gold-Ship","100702":"Gold-Ship-Summer","100703":"Gold-Ship-Project-LArc","100801":"Vodka","100802":"Vodka-Christmas","100901":"Daiwa-Scarlet","100902":"Daiwa-Scarlet-Christmas","100903":"Daiwa-Scarlet-Shuntaisai_kRA7IRN|Daiwa-Scarlet-Shuntaisai_VOEwmB7","101001":"Taiki-Shuttle","101002":"Taiki-Shuttle-Camping","101003":"Taiki-Shuttle-Valentine","101101":"Grass-Wonder","101102":"Grass-Wonder-Fantasy","101103":"Grass-Wonder-New-Year","101201":"Hishi-Amazon","101202":"Hishi-Amazon-Wedding","101301":"Mejiro-McQueen","101302":"Mejiro-McQueen-Anime-Collab","101303":"Mejiro-McQueen-Summer","101401":"El-Condor-Pasa","101402":"El-Condor-Pasa-Fantasy","101501":"TM-Opera-O","101502":"TM-Opera-O-New-Year","101601":"Narita-Brian","101602":"Narita-Brian-BLAZE","101701":"Symboli-Rudolf","101702":"Symboli-Rudolf-Festival","101703":"Symboli-Rudolf-Halloween","101801":"Air-Groove","101802":"Air-Groove-Wedding","101803":"Air-Groove-Halloween","101901":"Agnes-Digital","101902":"Agnes-Digital-Halloween","102001":"Seiun-Sky","102002":"Seiun-Sky-Ballroom","102003":"Seiun-Sky-Summer","102101":"Tamamo-Cross","102102":"Tamamo-Cross-Festival","102201":"Fine-Motion","102202":"Fine-Motion-Wedding","102203":"Fine-Motion-Tracen-ken","102301":"Biwa-Hayahide","102302":"Biwa-Hayahide-Christmas","102303":"Biwa-Hayahide-Mecha","102401":"Mayano-Top-Gun","102402":"Mayano-Top-Gun-Wedding","102403":"Mayano-Top-Gun-Halloween","102501":"Manhattan-Cafe","102502":"Manhattan-Cafe-Valentine","102503":"Manhattan-Cafe-Wedding","102601":"Mihono-Bourbon","102602":"Mihono-Bourbon-Valentine","102701":"Mejiro-Ryan","102702":"Mejiro-Ryan-Valentine","102801":"Hishi-Akebono","102802":"Hishi-Akebono-Halloween","102901":"Yukino-Bijin","102902":"Yukino-Bijin-Valentine","102903":"Yukino-Bijin-Shuntaisai","103001":"Rice-Shower","103002":"Rice-Shower-Halloween","103003":"Rice-Shower-Great-Food-Festival","103101":"Ines-Fujin","103102":"Ines-Fujin-Valentine","103103":"Ines-Fujin-Deserted-Island","103201":"Agnes-Tachyon","103202":"Agnes-Tachyon-Summer","103203":"Agnes-Tachyon-Alt-Version","103301":"Admire-Vega","103302":"Admire-Vega-Christmas","103401":"Inari-One","103402":"Inari-One-Festival","103501":"Winning-Ticket","103502":"Winning-Ticket-Steampunk","103503":"Winning-Ticket-U.A.F","103601":"Air-Shakur","103602":"Air-Shakur-Halloween","103701":"Eishin-Flash","103702":"Eishin-Flash-Valentine","103703":"Eishin-Flash-Summer-Trip","103801":"Curren-Chan","103802":"Curren-Chan-Wedding","103901":"Kawakami-Princess","103902":"Kawakami-Princess-Festival","104001":"Gold-City","104002":"Gold-City-Festival","104003":"Gold-City-Deserted-Island","104101":"Sakura-Bakushin-O","104102":"Sakura-Bakushin-O-Sports-Festival","104103":"Sakura-Bakushin-O-Ballroom","104201":"Seeking-the-Pearl","104202":"Seeking-the-Pearl-Halloween","104301":"Shinko-Windy","104302":"Shinko-Windy-5.5th-Anni","104401":"Sweep-Tosho","104402":"Sweep-Tosho-Wedding","104501":"Super-Creek","104502":"Super-Creek-Halloween","104503":"Super-Creek-Warfare","104601":"Smart-Falcon","104602":"Smart-Falcon-Grand-Concert","104603":"Smart-Falcon-Parade","104701":"Zenno-Rob-Roy","104702":"Zenno-Rob-Roy-Autumn","104801":"Tosen-Jordan","104802":"Tosen-Jordan-Summer-Trip","104803":"Tosen-Jordan-Halloween","104901":"Nakayama-Festa","104902":"Nakayama-Festa-Christmas","105001":"Narita-Taishin","105002":"Narita-Taishin-Steampunk","105003":"Narita-Taishin-Mecha","105101":"Nishino-Flower","105102":"Nishino-Flower-Wedding","105201":"Haru-Urara","105202":"Haru-Urara-New-Year","105301":"Bamboo-Memory","105302":"Bamboo-Memory-Summer-Trip","105401":"Biko-Pegasus","105501":"Marvelous-Sunday","105502":"Marvelous-Sunday-Halloween","105601":"Matikanefukukitaru","105602":"Matikanefukukitaru-Full-Armor","105701":"Mr.-C.B","105702":"Mr.-C.B.-New-Year","105801":"Meisho-Doto","105802":"Meisho-Doto-Halloween","105901":"Mejiro-Dober","105902":"Mejiro-Dober-Camping","106001":"Nice-Nature","106002":"Nice-Nature-Cheerleader","106003":"Nice-Nature-New-Year","106101":"King-Halo","106102":"King-Halo-Cheerleader","106103":"King-Halo-Wedding","106201":"Matikanetannhauser","106202":"Matikanetannhauser-Sports-Festival","106301":"Ikuno-Dictus","106302":"Ikuno-Dictus-New-Year","106401":"Mejiro-Palmer","106402":"Mejiro-Palmer-Christmas","106501":"Daitaku-Helios","106502":"Daitaku-Helios-Ballroom","106601":"Twin-Turbo","106701":"Satono-Diamond","106702":"Satono-Diamond-New-Year","106703":"Satono-Diamond-Project-LArc","106801":"Kitasan-Black","106802":"Kitasan-Black-New-Year","106803":"Kitasan-Black-Anime-Collab","106901":"Sakura-Chiyono-O","106902":"Sakura-Chiyono-O-Ballroom","107001":"Sirius-Symboli","107002":"Sirius-Symboli-The-Twinkle-Legends","107101":"Mejiro-Ardan","107102":"Mejiro-Ardan-Ballroom","107201":"Yaeno-Muteki","107202":"Yaeno-Muteki-Warfare","107301":"Tsurumaru-Tsuyoshi","107401":"Mejiro-Bright","107402":"Mejiro-Bright-Christmas","107403":"Mejiro-Bright-Summer","107501":"%E3%83%87%E3%82%A2%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%BF%E3%82%AF%E3%83%88","107601":"Sakura-Laurel","107602":"Sakura-Laurel-New-Year","107701":"Narita-Top-Road","107702":"Narita-Top-Road-Christmas","107703":"Narita-Top-Road-Tracen-ken","107801":"Yamanin-Zephyr","107802":"Yamanin-Zephyr-Valentine","107901":"Furioso","108001":"Transcend","108002":"Transcend-Onsen","108101":"Espoir-City","108201":"North-Flight","108202":"North-Flight-Ballroom","108301":"Symboli-Kris-S","108302":"Symboli-Kris-S-Halloween","108401":"Tanino-Gimlet","108402":"Tanino-Gimlet-Ballroom","108501":"Daiichi-Ruby","108502":"Daiichi-Ruby-Ballroom","108601":"Mejiro-Ramonu","108602":"Mejiro-Ramonu-Wedding","108701":"Aston-Machan","108702":"Aston-Machan-Valentine","108801":"Satono-Crown","108802":"Satono-Crown-Summer","108901":"Cheval-Grand","108902":"Cheval-Grand-Summer","109001":"Verxina","109101":"Vivlos","109102":"Vivlos-Summer","109201":"Dantsu-Flame","109301":"K.S.Miracle","109302":"K.S.Miracle-Autumn","109401":"Jungle-Pocket","109402":"Jungle-Pocket-Cheerleader","109501":"Believe","109601":"No-Reason","109701":"Still-in-Love","109801":"Copano-Rickey","109802":"Copano-Rickey-Parade","109901":"Hokko-Tarumae","109902":"Hokko-Tarumae-Summer-Trip","110001":"Wonder-Acute","110002":"Wonder-Acute-Onsen","110201":"Sounds-of-Earth","110202":"Sounds-of-Earth-Valentine","110301":"Royce-and-Royce","110401":"Katsuragi-Ace","110402":"Katsuragi-Ace-New-Year","110501":"Neo-Universe","110502":"Neo-Universe-Autumn","110601":"Hishi-Miracle","110602":"Hishi-Miracle-Autumn","110701":"Tap-Dance-City","110702":"Tap-Dance-City-Ballroom","110801":"Duramente","110802":"Duramente-Halloween","110901":"Rhein-Kraft","111001":"Cesario","111002":"Cesario-Wedding","111101":"Air-Messiah","111102":"Air-Messiah-Christmas_1|Air-Messiah-Christmas","111201":"Daring-Heart","111301":"Fusaichi-Pandora","111302":"Fusaichi-Pandora-Summer","111401":"Buena-Vista","111501":"Orfevre","111601":"Gentildonna","111602":"Gentildonna-Wedding","111701":"Win-Variation","111801":"Admire-Groove","111901":"Dream-Journey","111902":"Dream-Journey-Christmas","112001":"Calstone-Light-O","112101":"Durandal","112102":"Durandal-Christmas_1|Durandal-Christmas","112401":"Bubble-Gum-Fellow","112402":"Bubble-Gum-Fellow-New-Year","112701":"Fenomeno","112702":"Fenomeno-5.5th-Anni","112901":"Almond-Eye","113001":"Lucky-Lilac","113101":"Gran-Alegria","113201":"Loves-Only-You","113202":"Loves-Only-You-Beyond-Dreams","113301":"Chrono-Genesis","113401":"Curren-Bouquetdor","113501":"Stay-Gold","113601":"Red-Desire","113701":"Kiseki","114101":"Epiphaneia","114301":"Victoire-Pisa","114401":"Rose-Kingdom","114501":"Rulership","114901":"Phalaenopsis"},"S":{"10050":"Sweep-Tosho-spd","10051":"Twin-Turbo-spd","10052":"Daitaku-Helios-pwr","10053":"Ikuno-Dictus-wts","10054":"Mejiro-Palmer-gts","10055":"Kitasan-Black-spd","10056":"Satono-Diamond-stm","10057":"Matikanetannhauser-gts","10058":"Yaeno-Muteki-pwr","10059":"Zenno-Rob-Roy-stm","10060":"Riko-Kashimoto-pls","10061":"Seeking-the-Pearl-gts","10062":"Sakura-Chiyono-O-stm","10063":"Kawakami-Princess-spd","10064":"Hishi-Akebono-gts","10065":"Bamboo-Memory-pwr","10066":"Shinko-Windy-spd","10067":"Nakayama-Festa-stm","10068":"Inari-One-pwr","10069":"Mejiro-Ardan-wts","10070":"Tosen-Jordan-stm","10071":"Sirius-Symboli-gts","10072":"Narita-Brian-spd","10073":"Curren-Chan-wts","10074":"Sasami-Anshinzawa-pls","10075":"Admire-Vega-pwr","10076":"Mejiro-Bright-stm","10077":"Narita-Top-Road-spd","10078":"Mr-C-B-wts","10079":"Daiichi-Ruby-pwr","10080":"K-S-Miracle-gts","10081":"Tsurumaru-Tsuyoshi-gts","10082":"Symboli-Kris-S-stm","10083":"Light-Hello-pls","10084":"Tanino-Gimlet-pwr","10085":"Sakura-Laurel-stm","10086":"Yamanin-Zephyr-gts","10087":"Aston-Machan-spd","10088":"Mejiro-Ramonu-wts","10089":"Jungle-Pocket-spd","10090":"Hokko-Tarumae-stm","10091":"Katsuragi-Ace-spd","10092":"Copano-Rickey-gts","10093":"Wonder-Acute-pwr","10094":"Mei-Satake-pls","10095":"Tap-Dance-City-gts","10096":"Still-in-Love-spd","10097":"Verxina-gts","10098":"Sounds-of-Earth-stm","10099":"Vivlos-gts","10100":"Royce-and-Royce-pwr","10101":"Duramente-spd","10102":"North-Flight-wts","10103":"Orfevre-gts","10104":"Ryoka-Tsurugi-pls","10105":"Cheval-Grand-stm","10106":"Neo-Universe-wts","10107":"Hishi-Miracle-stm","10108":"Dantsu-Flame-wts","10109":"Yayoi-Akikawa-pls","10110":"Espoir-City-pwr","10111":"Bubble-Gum-Fellow-spd","10113":"Gentildonna-spd","10114":"Rhein-Kraft-gts","10115":"Cesario-wts","10116":"Blast-Onepiece-gts","10117":"No-Reason-gts","10118":"Buena-Vista-gts","10119":"Dream-Journey-spd","10120":"Daring-Tact-wts","10121":"Daring-Heart-pwr","10122":"Almond-Eye-spd","10123":"Lucky-Lilac-wts","10124":"Gran-Alegria-pwr","10125":"Transcend-gts","10126":"Curren-Bouquetd-or-stm","10127":"Air-Messiah-wts","10128":"Tucker-Bryne-pls","10129":"Fusaichi-Pandora-spd","10131":"Win-Variation-wts","10132":"Stay-Gold-gts","10133":"Admire-Groove-spd","10134":"Chrono-Genesis-wts","10135":"Calstone-Light-O-spd","10136":"Durandal-wts","10137":"Sakura-Chitose-O-spd","10138":"Kiyoko-Hoshina-pls","10139":"Fenomeno-stm","10140":"Forever-Young-wts","10141":"Casino-Drive-pls","10142":"Red-Desire-gts","10143":"Victoire-Pisa-spd","10144":"Marche-Lorraine-spd","10145":"Kiseki-stm","10146":"Efforia-spd","10147":"Rulership-stm","10148":"Samson-Big-gts","10149":"Azuma-pls","10150":"Believe-Speed_1.png","20022":"Tamamo-Cross-gts","20023":"Sweep-Tosho-spd","20024":"Daitaku-Helios-pwr","20025":"Ikuno-Dictus-wts","20027":"Nishino-Flower-pwr","20028":"Zenno-Rob-Roy-stm","20029":"Seeking-the-Pearl-gts","20030":"Ines-Fujin-wts","20031":"Shinko-Windy-spd","20032":"Inari-One-pwr","20033":"El-Condor-Pasa-spd","20034":"Mejiro-Ardan-wts","20035":"Tosen-Jordan-stm","20036":"Mejiro-Palmer-stm","20037":"Fine-Motion-pwr","20038":"Sirius-Symboli-gts","20039":"Vodka-spd","20040":"Mejiro-Ryan-stm","20041":"Admire-Vega-gts","20042":"Sakura-Bakushin-O-pwr","20044":"Curren-Chan-spd","20046":"Sweep-Tosho-wts","20047":"Tokai-Teio-stm","20048":"Oguri-Cap-gts","20049":"Gold-City-wts","20050":"Seiun-Sky-wts","20051":"K-S-Miracle-gts","20052":"Tsurumaru-Tsuyoshi-gts","20053":"Narita-Top-Road-pwr","20054":"T-M-Opera-O-stm","20055":"Aston-Machan-spd","20056":"Jungle-Pocket-spd","20057":"Mejiro-Dober-gts","20058":"Symboli-Rudolf-stm","20059":"Agnes-Tachyon-pwr","20060":"Hishi-Akebono-pwr","20061":"Gold-Ship-stm","20062":"Maruzensky-wts","20063":"Silence-Suzuka-spd","20064":"Copano-Rickey-gts","20065":"Grass-Wonder-pwr","20066":"Kitasan-Black-stm","20067":"Taiki-Shuttle-wts","20068":"Nice-Nature-stm","20069":"Matikanetannhauser-spd","20070":"Verxina-gts","20071":"Royce-and-Royce-pwr","20072":"Tanino-Gimlet-wts","20073":"Tosen-Jordan-spd","20074":"Yaeno-Muteki-stm","20075":"Tap-Dance-City-gts","20076":"Air-Shakur-pwr","20077":"Dantsu-Flame-wts","20078":"Matikanefukukitaru-spd","20079":"Marvelous-Sunday-gts","20080":"Sakura-Laurel-wts","20081":"North-Flight-pwr","20082":"Bubble-Gum-Fellow-spd","20083":"Mejiro-Ramonu-stm","20084":"Lucky-Lilac-wts","20085":"Mejiro-McQueen-gts","20086":"Rice-Shower-spd","20087":"Daring-Heart-pwr","20088":"Curren-Bouquetd-or-stm","20089":"Kawakami-Princess-gts","20090":"Biko-Pegasus-wts","20091":"Sakura-Chitose-O-spd","20092":"Hokko-Tarumae-pwr","20093":"Mejiro-Dober-spd","20094":"Satono-Diamond-stm","20095":"Red-Desire-gts","20096":"Taiki-Shuttle-gts","20097":"Super-Creek-pwr","20098":"Hishi-Amazon-wts","20099":"Mejiro-Ardan-stm","20100":"Calstone-Light-O-spd","20101":"Zenno-Rob-Roy-gts","20102":"Support-20102-Power.png","30001":"Special-Week-gts","30002":"Silence-Suzuka-spd","30003":"Tokai-Teio-spd","30004":"Gold-Ship-stm","30005":"Vodka-pwr","30006":"Grass-Wonder-gts","30007":"El-Condor-Pasa-pwr","30008":"Seiun-Sky-stm","30009":"Tamamo-Cross-stm","30010":"Fine-Motion-wts","30011":"Ines-Fujin-gts","30012":"Winning-Ticket-gts","30013":"Air-Shakur-wts","30014":"Gold-City-spd","30015":"Sakura-Bakushin-O-spd","30016":"Super-Creek-stm","30017":"Smart-Falcon-pwr","30018":"Nishino-Flower-spd","30020":"Biko-Pegasus-spd","30021":"Tazuna-Hayakawa-pls","30024":"Oguri-Cap-pwr","30026":"Twin-Turbo-spd","30027":"Mejiro-Palmer-gts","30028":"Kitasan-Black-spd","30029":"Satono-Diamond-stm","30031":"Yukino-Bijin-wts","30032":"Yaeno-Muteki-pwr","30034":"Rice-Shower-pwr","30036":"Riko-Kashimoto-pls","30037":"Symboli-Rudolf-gts","30038":"Sakura-Chiyono-O-stm","30039":"Kawakami-Princess-spd","30040":"Hishi-Akebono-gts","30042":"Bamboo-Memory-pwr","30043":"Nakayama-Festa-stm","30045":"Sweep-Tosho-spd","30046":"Winning-Ticket-stm","30048":"Mejiro-Ryan-gts","30052":"Light-Hello-pls","30053":"Taiki-Shuttle-spd","30054":"Nice-Nature-wts","30055":"Seiun-Sky-wts","30056":"King-Halo-pwr","30063":"Ikuno-Dictus-gts","30064":"Tamamo-Cross-pwr","30065":"Zenno-Rob-Roy-spd","30067":"Heirs-to-the-Throne-grp","30068":"Curren-Chan-wts","30069":"Narita-Brian-stm","30071":"Daitaku-Helios-pwr","30072":"Mayano-Top-Gun-spd","30073":"Narita-Taishin-wts","30075":"Manhattan-Cafe-stm","30077":"Admire-Vega-pwr","30078":"Matikanefukukitaru-spd","30080":"Sasami-Anshinzawa-pls","30082":"Nishino-Flower-wts","30083":"Sakura-Bakushin-O-gts","30085":"Agnes-Digital-pwr","30086":"Narita-Top-Road-spd","30089":"Marvelous-Sunday-gts","30090":"Symboli-Rudolf-stm","30091":"Sirius-Symboli-wts","30093":"Daiwa-Scarlet-pwr","30094":"Bamboo-Memory-gts","30095":"Seeking-the-Pearl-spd","30097":"Mr-C-B-wts","30098":"Haru-Urara-pwr","30099":"Ikuno-Dictus-stm","30101":"Agnes-Tachyon-spd","30102":"El-Condor-Pasa-gts","30103":"Matikanetannhauser-wts","30106":"Air-Groove-pwr","30107":"Maruzensky-spd","30108":"Nakayama-Festa-wts","30110":"Manhattan-Cafe-stm","30111":"Tokai-Teio-wts","30112":"Twin-Turbo-gts","30114":"Daiichi-Ruby-pwr","30115":"Mejiro-Palmer-stm","30116":"Daitaku-Helios-spd","30118":"Symboli-Kris-S-stm","30120":"Yaeno-Muteki-gts","30122":"Eishin-Flash-spd","30123":"Narita-Brian-pwr","30124":"Air-Groove-wts","30126":"Yamanin-Zephyr-gts","30127":"Special-Week-stm","30128":"Sweep-Tosho-wts","30130":"K-S-Miracle-gts","30131":"Marvelous-Sunday-spd","30132":"Biko-Pegasus-pwr","30134":"Mejiro-Ramonu-wts","30137":"Ancestors-Guides-grp","30138":"Nice-Nature-pwr","30139":"Mejiro-McQueen-stm","30141":"Mihono-Bourbon-wts","30142":"Sakura-Laurel-stm","30146":"Oguri-Cap-wts","30147":"Jungle-Pocket-spd","30148":"Daiwa-Scarlet-gts","30149":"Aston-Machan-wts","30151":"Mayano-Top-Gun-pwr","30152":"TM-Opera-O-wts","30153":"Gold-City-gts","30154":"Mejiro-Palmer-spd","30156":"Wonder-Acute-pwr","30157":"Manhattan-Cafe-wts","30158":"Jungle-Pocket-gts","30160":"Mei-Satake-pls","30161":"El-Condor-Pasa-spd","30163":"Nakayama-Festa-wts","30164":"Hishi-Amazon-pwr","30165":"Tanino-Gimlet-stm","30166":"Tap-Dance-City-gts","30168":"Gold-Ship-spd","30169":"Tsurumaru-Tsuyoshi-pwr","30170":"King-Halo-gts","30172":"Mejiro-McQueen-wts","30173":"Sounds-of-Earth-stm","30174":"Mejiro-Dober-spd","30175":"Mejiro-Ramonu-pwr","30177":"Vivlos-gts","30178":"Duramente-spd","30179":"Satono-Diamond-wts","30182":"Hokko-Tarumae-stm","30183":"Winning-Ticket-pwr","30184":"Sakura-Bakushin-O-spd","30187":"Orfevre-gts","30188":"Ryoka-Tsurugi-pls","30193":"Cheval-Grand-stm","30195":"K-S-Miracle-pwr","30196":"Yamanin-Zephyr-spd","30198":"Neo-Universe-wts","30199":"Hishi-Miracle-stm","30201":"Narita-Taishin-wts","30202":"Vodka-gts","30204":"Seiun-Sky-pwr","30206":"Vivlos-spd","30207":"Yayoi-Akikawa-pls","30208":"Nishino-Flower-pwr","30209":"Dantsu-Flame-stm","30210":"Smart-Falcon-spd","30211":"Copano-Rickey-wts","30214":"Fine-Motion-gts","30215":"Still-in-Love-spd","30218":"Taiki-Shuttle-wts","30219":"Fuji-Kiseki-gts","30222":"Espoir-City-pwr","30223":"Hishi-Amazon-gts","30224":"Narita-Brian-spd","30226":"Air-Shakur-stm","30227":"Daiwa-Scarlet-wts","30228":"Symboli-Kris-S-pwr","30229":"Agnes-Digital-wts","30230":"Meisho-Doto-spd","30232":"Blast-Onepiece-gts","30233":"Symboli-Rudolf-wts","30234":"Mejiro-Ardan-pwr","30236":"Seeking-the-Pearl-spd","30237":"Curren-Chan-gts","30238":"Ikuno-Dictus-wts","30241":"Embodiment-of-Legends-grp","30242":"Almond-Eye-spd","30244":"Mejiro-Bright-stm","30245":"Vodka-pwr","30246":"Dream-Journey-spd","30248":"Daring-Tact-wts","30249":"Transcend-gts","30250":"Buena-Vista-pwr","30252":"Silence-Suzuka-gts","30253":"Rhein-Kraft-spd","30254":"Daring-Heart-wts","30256":"Tamamo-Cross-pwr","30257":"Tucker-Bryne-pls","30258":"Mejiro-Ryan-stm","30261":"Win-Variation-wts","30262":"Duramente-stm","30264":"Stay-Gold-gts","30265":"Admire-Groove-spd","30267":"Calstone-Light-O-spd","30268":"Durandal-wts","30270":"Daiichi-Ruby-gts","30271":"Fuji-Kiseki-gts","30272":"Eishin-Flash-spd","30274":"Curren-Bouquetd-or-stm","30275":"Tokai-Teio-spd","30276":"Kiyoko-Hoshina-pls","30277":"Mihono-Bourbon-pwr","30278":"Gold-Ship-stm","30279":"Fenomeno-stm","30281":"Inari-One-stm","30282":"Air-Groove-spd","30283":"Fine-Motion-pwr","30285":"King-Halo-gts","30286":"Matikanefukukitaru-spd","30287":"Neo-Universe-pwr","30289":"Forever-Young-wts","30290":"Casino-Drive-pls","30292":"Marche-Lorraine-spd","30293":"Daring-Tact-gts","30294":"Daring-Heart-gts","30296":"Aston-Machan-gts","30297":"Agnes-Digital-pwr","30298":"Tap-Dance-City-spd","30300":"Sakura-Chiyono-O-stm","30301":"Gran-Alegria-pwr","30302":"Satono-Diamond-spd","30304":"Meisho-Doto-stm","30305":"Tazuna-Hayakawa-pls","30306":"Nice-Nature-wts","30307":"Kiseki-stm","30308":"Almond-Eye-gts","30311":"Efforia-spd","30312":"Mr-C-B-spd","30314":"Haru-Urara-pwr","30315":"Biko-Pegasus-gts","30317":"Matikanetannhauser-spd","30319":"Narita-Brian-wts","30320":"Admire-Groove-wts","30322":"Mayano-Top-Gun-pwr","30323":"Azuma-pls","30324":"Support-30324-Stamina.png","30325":"Dantsu-Flame-Guts.png","30326":"Air-Shakur-Speed.png","20026":"Nice-Nature-wts","20043":"Special-Week-pwr","20045":"Smart-Falcon-gts","30022":"Mejiro-McQueen-stm","30023":"Rice-Shower-stm","30025":"Special-Week-spd","30030":"Matikanetannhauser-gts","30033":"Winning-Ticket-pwr","30041":"Mejiro-Dober-wts","30044":"Narita-Brian-spd","30047":"Daiwa-Scarlet-pwr","30057":"Gold-Ship-spd","30062":"Silence-Suzuka-stm","30066":"Mihono-Bourbon-wts","30070":"Yukino-Bijin-gts","30074":"Marvelous-Sunday-pwr","30076":"Silence-Suzuka-spd","30079":"Meisho-Doto-stm","30081":"Team-Sirius-grp","30084":"Tosen-Jordan-spd","30087":"Mejiro-Bright-stm","30088":"Satono-Diamond-wts","30092":"Air-Shakur-spd","30096":"Kawakami-Princess-pwr","30100":"Rice-Shower-wts","30104":"Zenno-Rob-Roy-stm","30105":"Special-Week-gts","30109":"Sakura-Chiyono-O-gts","30113":"Biwa-Hayahide-stm","30117":"Shinko-Windy-gts","30119":"Mejiro-Ardan-spd","30121":"Mihono-Bourbon-spd","30125":"Sakura-Laurel-stm","30129":"Grass-Wonder-pwr","30133":"Hishi-Akebono-wts","30135":"Katsuragi-Ace-spd","30136":"Symboli-Kris-S-gts","30140":"Tokai-Teio-spd","30143":"Ikuno-Dictus-pwr","30150":"Vodka-stm","30155":"Daitaku-Helios-wts","30159":"Air-Groove-spd","30162":"Admire-Vega-stm","30167":"Fine-Motion-spd","30171":"Haru-Urara-pwr","30176":"Mejiro-Ryan-gts","30180":"Carvers-of-History-grp","30181":"Twin-Turbo-stm","30185":"North-Flight-wts","30186":"Gentildonna-spd","30194":"Rhein-Kraft-gts","30197":"Bamboo-Memory-pwr","30200":"No-Reason-gts","30205":"Verxina-spd","30212":"Wonder-Acute-stm","30216":"Buena-Vista-gts","30217":"Cesario-wts","30220":"Symboli-Kris-S-wts","30225":"Matikanefukukitaru-gts","30231":"TM-Opera-O-pwr","30235":"Maruzensky-spd","30239":"Nice-Nature-stm","30243":"Gran-Alegria-pwr","30247":"Symboli-Kris-S-spd","30251":"Espoir-City-gts","30255":"Air-Messiah-wts","30259":"Fusaichi-Pandora-spd","30263":"Vivlos-pwr","30266":"Chrono-Genesis-wts","30269":"Dantsu-Flame-spd","30273":"Tosen-Jordan-pwr","30280":"Orfevre-stm","30284":"Bubble-Gum-Fellow-gts","30288":"Silence-Suzuka-wts","30291":"Victoire-Pisa-spd","30295":"Curren-Bouquetd-or-pwr","30299":"Agnes-Tachyon-gts","30303":"Blast-Onepiece-stm","30309":"Fusaichi-Pandora-wts","30313":"Rulership-stm","30316":"Samson-Big-gts","30321":"Duramente-pwr","30327":"Believe-Speed.png"},"SE":{"Hark Back, Run Forward":["1019-Hark-Back-Run-Forward.webp","30119"],"2nd Aim for the Strongest Team!":["event_kinds/aim_for_the_strongest_team.webp",""],"Illuminate the Heart":["1020-Illuminate-the-Heart.webp","30125"],"Happy New Future! A Sentimental Sunrise":["1021-Happy-New-Future-A-Sentimental-Sunrise.webp","30129"],"3rd Racing Carnival":["event_kinds/racing_carnival.webp",""],"Sweet Memories Teatime":["1022-Sweet-Memories-Teatime.webp","30133"],"2nd Anniversary Celebration Missions Part 1":["anniversary-badge-2.webp",""],"2nd Anniversary Shop Part 1":["tex_campaign_mission_logo_00301__-4588230791663820325.png",""],"2nd Anniversary Celebration Missions, Part 2":["anniversary-302.webp","30136"],"2nd Anniversary Shop Part 2":["anniversary-badge-2.webp",""],"Leap into a New World!":["tex_storyevent_logo_1023__2440238269436145283.png","30135"],"2nd Anniversary Celebration Missions Part 3":["tex_campaign_mission_logo_00303__1240240755107081471.png",""],"2nd Anniversary Shop Part 3":["anniversary-badge-2.webp",""],"Agnes Tachyon Factor Study":["event_kinds/agnes_tachyon.webp",""],"Why Your Blossom Blooms Brightest":["tex_storyevent_logo_1024__-8315151478783912303.png","30140"],"Trainer Aptitude Test":["event_kinds/trainer_skill_test.webp",""],"All According to Plan Spring Dodgeball Deathmatch":["tex_storyevent_logo_1025__-8085859956387523021.png","30143"],"4th Racing Carnival":["event_kinds/racing_carnival.webp",""],"An Eternal Vow to Your Fighting Spirit":["tex_storyevent_logo_1026__-7434385975032453827.png","30150"],"#summer #besties":["tex_storyevent_logo_1027__3518938087748311891.png","30155"],"3rd Aim for the Strongest Team!":["event_kinds/aim_for_the_strongest_team.webp",""],"Summer Sun, Blue Skies":["tex_storyevent_logo_1028__1942690932209562932.png","30159"],"2.5th Anniversary Celebration Missions Part 1":["tex_campaign_mission_logo_00372__-2480844891269442820.png",""],"2.5th Anniversary Celebration Missions, Part 2":["anniversary-373.webp","30162"],"2.5th Anniversary Shop Part 2":["anniversary-badge-2-5.webp",""],"2.5th Anniversary Celebration Missions Part 3":["tex_campaign_mission_logo_00374__5346703321467385181.png",""],"2.5th Anniversary Shop Part 3":["anniversary-badge-2-5.webp",""],"5th Racing Carnival":["event_kinds/racing_carnival.webp",""],"Connecting Farewells":["1029-jp.webp","30167"],"Autumn Rusts, Thoughts Written Down":["1030-jp.webp","30171"],"4th Aim for the Strongest Team!":["event_kinds/aim_for_the_strongest_team.webp",""],"A Gleaming Mejiro Gala":["1031-jp.webp","30176"],"6th Racing Carnival":["event_kinds/racing_carnival.webp",""],"Masters Challenge":["event_kinds/masters_challenge.webp",""],"Watashi Momin Nano":["1032-jp.webp","30180,30181"],"Odense! Nagomi no Koumi-an":["1033-jp.webp","30185"],"3rd Anniversary Shop Part 1":["anniversary-badge-3.webp",""],"3rd Anniversary Celebration Missions, Part 2":["anniversary-632.webp","30186"],"3rd Anniversary Shop Part 2":["anniversary-badge-3.webp",""],"3rd Anniversary Celebration Missions Part 3":["tex_campaign_mission_logo_00633__-5443885774113399104.png",""],"3rd Anniversary Shop Part 3":["anniversary-badge-3.webp",""],"Main Story Act 2, Chapter 1":["","30194"],"5th Aim for the Strongest Team!":["event_kinds/aim_for_the_strongest_team.webp",""],"Rebellion of the Lower Ranks, Soldiers Raise Their Voices":["1035-jp.webp","30200"],"Agnes Tachyon Factor Study Movie Collab":["event_kinds/agnes_tachyon.webp",""],"Dear Me, From the Wave Pearl":["1036-jp.webp","30205"],"Jugend at Sunset on the Shore":["1037-jp.webp","30212"],"6th Aim for the Strongest Team!":["event_kinds/aim_for_the_strongest_team.webp",""],"3.5th Anniversary Shop Part 1":["anniversary-badge-3-5.webp",""],"3.5th Anniversary Celebration Missions, Part 2":["anniversary-676.webp","30216"],"3.5th Anniversary Shop Part 2":["anniversary-badge-3-5.webp",""],"Harvest Moon Admired with You":["1038-jp.webp","30220"],"3.5th Anniversary Celebration Missions Part 3":["tex_campaign_mission_logo_00677__-7173352754923782450.png",""],"3.5th Anniversary Shop Part 3":["anniversary-badge-3-5.webp",""],"Main Story Act 2, Chapter 2":["","30217"],"Slapstick Crash!":["1039-jp.webp","30225"],"7th Racing Carnival":["event_kinds/racing_carnival.webp",""],"Let's Sing Together, Stars!":["1040-jp.webp","30231"],"7th Aim for the Strongest Team!":["event_kinds/aim_for_the_strongest_team.webp",""],"Garyu Summons the Dawn Breeze":["1041-jp.webp","30235"],"Melty♡ for U":["1042-jp.webp","30239"]}};/* Dựng mô hình dữ liệu M từ du_lieu JSON: banner, pull, số dư carat, CM, bộ sưu tập.
+   Tên file giữ nguyên vì trang điện thoại đóng gói theo tên. Cũng chứa hàm định dạng dùng chung:
+   esc, N (số), dd/dm/dmy (ngày dạng số seri), T (dịch). */
 'use strict';
 
 var LANG = 'vi';
@@ -1409,189 +1388,6 @@ function num(v) {
 }
 function range(a, b) {
   return '<span class="nw"><b>' + dm(a) + '</b> → ' + dm(b) + '</span>';
-}
-async function readWorkbook(buf) {
-  const zip = await JSZip.loadAsync(buf),
-    dp = new DOMParser();
-  const xml = async (p) => {
-    const f = zip.file(p);
-    return f ? dp.parseFromString(await f.async('string'), 'application/xml') : null;
-  };
-  const join = (base, t) => {
-    if (t.startsWith('/')) return t.slice(1);
-    const p = base.split('/');
-    p.pop();
-    for (const s of t.split('/')) {
-      if (s === '..') p.pop();
-      else if (s !== '.') p.push(s);
-    }
-    return p.join('/');
-  };
-  const rels = async (path) => {
-    const d = await xml(path.replace(/([^/]+)$/, '_rels/$1.rels'));
-    const m = {};
-    if (d)
-      for (const r of d.getElementsByTagName('Relationship'))
-        m[r.getAttribute('Id')] = join(path, r.getAttribute('Target'));
-    return m;
-  };
-  const wb = await xml('xl/workbook.xml'),
-    wr = await rels('xl/workbook.xml');
-  const sst = [];
-  const ss = await xml('xl/sharedStrings.xml');
-  if (ss)
-    for (const si of ss.getElementsByTagName('si')) {
-      let s = '';
-      for (const t of si.getElementsByTagName('t')) s += t.textContent;
-      sst.push(s);
-    }
-  const sheets = {},
-    tables = {};
-  for (const s of wb.getElementsByTagName('sheet')) {
-    const path = wr[s.getAttribute('r:id')];
-    if (!path) continue;
-    const name = s.getAttribute('name');
-    sheets[name] = { path, cells: null };
-    for (const t of Object.values(await rels(path))) {
-      if (!/tables\/table\d+\.xml$/.test(t)) continue;
-      const r = (await xml(t)).documentElement;
-      tables[r.getAttribute('displayName') || r.getAttribute('name')] = {
-        sheet: name,
-        ref: r.getAttribute('ref'),
-        cols: [...r.getElementsByTagName('tableColumn')].map((c) => c.getAttribute('name')),
-      };
-    }
-  }
-  const load = async (name) => {
-    const sh = sheets[name];
-    if (!sh) return null;
-    if (sh.cells) return sh.cells;
-    const d = await xml(sh.path),
-      cells = new Map();
-    for (const c of d.getElementsByTagName('c')) {
-      const t = c.getAttribute('t'),
-        v = c.getElementsByTagName('v')[0];
-      let val = null;
-      if (t === 's') val = v ? sst[+v.textContent] : null;
-      else if (t === 'str') val = v ? v.textContent : '';
-      else if (t === 'inlineStr') {
-        val = '';
-        for (const x of c.getElementsByTagName('t')) val += x.textContent;
-      } else if (t === 'b') val = v ? v.textContent === '1' : null;
-      else if (t !== 'e' && v) val = parseFloat(v.textContent);
-      cells.set(c.getAttribute('r'), val);
-    }
-    return (sh.cells = cells);
-  };
-  const cn = (s) => {
-    let n = 0;
-    for (const ch of s) n = n * 26 + ch.charCodeAt(0) - 64;
-    return n;
-  };
-  const cs = (n) => {
-    let s = '';
-    while (n > 0) {
-      const m = (n - 1) % 26;
-      s = String.fromCharCode(65 + m) + s;
-      n = Math.floor((n - 1) / 26);
-    }
-    return s;
-  };
-  return {
-    has: (n) => !!tables[n],
-    async table(n) {
-      const t = tables[n];
-      if (!t) return null;
-      const cells = await load(t.sheet),
-        [a, b] = t.ref.split(':');
-      const c1 = cn(a.match(/[A-Z]+/)[0]),
-        r1 = +a.match(/\d+/)[0],
-        r2 = +b.match(/\d+/)[0],
-        out = [];
-      for (let r = r1 + 1; r <= r2; r++) {
-        const o = {};
-        t.cols.forEach((k, i) => (o[k] = cells.get(cs(c1 + i) + r) ?? null));
-        out.push(o);
-      }
-      return out;
-    },
-    async cell(s, ref) {
-      const c = await load(s);
-      return c ? (c.get(ref) ?? null) : null;
-    },
-    cols(n) {
-      return tables[n] ? tables[n].cols.slice() : null;
-    },
-  };
-}
-async function extract(wb) {
-  /* Oishi_Main v3 (cột tiếng Anh): đổi về dạng cũ để phần còn lại của dashboard không phải sửa */
-  if (wb.has('tinhDay')) return extractV3(wb);
-  var names = [
-    'tblSoCarat',
-    'tblNhatKySoDu',
-    'tblBanner',
-    'tblBannerThe',
-    'tblUma',
-    'tblSupport',
-    'tblCompUma',
-    'tblThang',
-    'tblCM',
-    'tblLoH',
-    'tblNhatKy',
-    'tblEvent',
-    'tblCotMoc',
-    'tblChangelog',
-    'tblSelector',
-    'tblDoiHinh',
-    'tblHangSo',
-  ];
-  var out = {};
-  out.ranks = {
-    CM: await wb.cell('Input', 'B12'),
-    LoH: await wb.cell('Input', 'B13'),
-    Club: await wb.cell('Input', 'B14'),
-    TT: await wb.cell('Input', 'B15'),
-  };
-  /* danh sách hạng cho ô nhập CM/LoH (sheet Bảng thưởng, cột AG/AH) */
-  out.rankList = { CM: [], LoH: [] };
-  for (var q = 5; q <= 15; q++) {
-    var a1 = await wb.cell('Bảng thưởng', 'AG' + q),
-      a2 = await wb.cell('Bảng thưởng', 'AH' + q);
-    if (a1 != null && a1 !== '') out.rankList.CM.push(String(a1));
-    if (a2 != null && a2 !== '' && a2 != 'None') out.rankList.LoH.push(String(a2));
-  }
-  out.schema = {};
-  for (var i = 0; i < names.length; i++) {
-    out[names[i]] = (await wb.table(names[i])) || [];
-    out.schema[names[i]] = wb.cols(names[i]);
-  }
-  /* hằng số dùng chung với Excel (sheet Hằng số, tblHangSo: Tên | Giá trị); thiếu thì web dùng số mặc định */
-  out.hang = {};
-  out.tblHangSo.forEach(function (r) {
-    var v = num(r['Giá trị']);
-    if (r['Tên'] && v != null) out.hang[String(r['Tên']).trim()] = v;
-  });
-  var pity = num(await wb.cell('Input', 'B19'));
-  if (pity > 0) out.hang.LuotPity = pity;
-  var ck = [];
-  for (var r = 5; r <= 40; r++) {
-    var a = await wb.cell('Kiểm tra', 'A' + r);
-    if (a == null || a === '') break;
-    if (/^Tổng số/.test(String(a))) {
-      out.ckTot = { row: r, v: await wb.cell('Kiểm tra', 'C' + r) };
-      break;
-    }
-    ck.push([
-      a,
-      await wb.cell('Kiểm tra', 'B' + r),
-      await wb.cell('Kiểm tra', 'C' + r),
-      await wb.cell('Kiểm tra', 'D' + r),
-      r,
-    ]);
-  }
-  out.checks = ck;
-  return out;
 }
 function build(D) {
   var m = {};
@@ -2067,55 +1863,10 @@ function v3Src(v) {
 function v3St(v) {
   return v == 'Done' ? 'Đã qua' : v == 'Live' ? 'Đang chạy' : v == 'Open' ? 'Đang mở' : v == 'Upcoming' ? 'Sắp tới' : v;
 }
-/* v3: đọc bảng từ Excel. Có bộ tính web (13_engine.js) thì giữ lại đầu vào (D.eng) để tính lại ngay
-   mỗi khi Log thay đổi, không cần Excel Refresh All. Excel vẫn tính song song để đối chiếu. */
-var V3_ENG_IN = ['nhConstant', 'nhSetting', 'nhBalance', 'nhPull', 'nhSelector', 'nhCup', 'nhTeam', 'nhMilestone', 'nhUma',
-  'dmBanner', 'dmUma', 'dmOwned', 'dmCup', 'dmReward', 'dmRank', 'dmEvent', 'dmEventPay', 'dmCampaign', 'dmScenario', 'dmSelector', 'tblChangelog'];
-async function xlTables(wb) {
-  var T = {};
-  var need = ['tinhDay', 'tinhMonth', 'tinhBanner', 'tinhBannerCard', 'tinhSupport', 'tinhSelector', 'tinhCup', 'tinhCheck', 'tinhPayout',
-    'gopBalance', 'gopTeam', 'gopMilestone'].concat(V3_ENG_IN);
-  for (var i = 0; i < need.length; i++) T[need[i]] = (await wb.table(need[i])) || [];
-  return T;
-}
-async function extractV3(wb) {
-  var T = await xlTables(wb);
-  var eng = null;
-  if (typeof OE != 'undefined' && T.dmBanner.length && T.tinhPayout.length) {
-    eng = Object.assign({}, OE.catalogFromTinh(T));
-    V3_ENG_IN.forEach(function (n) {
-      eng[n] = T[n];
-    });
-    /* Kiểm tra #30 (API đổi cấu trúc) chỉ Excel tính được vì web không đọc API: mang kết quả sang */
-    var c30 = T.tinhCheck.filter(function (r) {
-      return r.No == 30;
-    })[0];
-    eng.apiMissing = c30 ? num(c30.Errors) || 0 : 0;
-    eng.apiFix = c30 ? c30.Fix : null;
-  }
-  var out = null;
-  if (eng)
-    try {
-      out = v3Compute(eng);
-    } catch (e) {
-      console.error('Bộ tính web lỗi, dùng số từ Excel', e);
-      eng = null;
-    }
-  if (!out) out = mapV3(T);
-  out.eng = eng;
-  if (eng) out.parity = v3Parity(T.tinhDay, out.tblSoCarat);
-  return out;
-}
-/* ===== v4.0: chạy KHÔNG CẦN EXCEL =====
-   Danh mục game dựng từ du_lieu\calculator-data.json + GameTora (15_catalog.js); bảng nhập (Cài đặt, Hằng số,
-   sheet Uma, Kế hoạch pull...) lấy từ bản nền du_lieu\oishi_nen.json. Bản nền được ghi lại mỗi khi dashboard đọc
-   một Oishi_Main.xlsx mới hơn, nên sửa trong Excel vẫn được nhận; cài đặt sửa ở Log (tab Settings) thì thắng bản nền. */
+/* ===== Nguồn dữ liệu: du_lieu JSON =====
+   Danh mục game dựng từ du_lieu\calculator-data.json + GameTora (15_catalog.js); bảng nhập (Cài đặt, Hằng số, Uma,
+   kế hoạch pull...) lấy từ bản nền du_lieu\oishi_nen.json; mọi thay đổi sau đó đi qua Log (thắng bản nền). */
 var NEN_TABLES = ['nhConstant', 'nhSetting', 'nhBalance', 'nhPull', 'nhSelector', 'nhCup', 'nhTeam', 'nhMilestone', 'nhUma', 'tblChangelog'];
-function nenFrom(T, ms) {
-  var t = {};
-  NEN_TABLES.forEach(function (n) { t[n] = T[n] || []; });
-  return { v: 1, from: 'Oishi_Main.xlsx', xlsxMs: ms || null, at: new Date().toISOString(), tables: t };
-}
 /* F = { api, gtc, gts, comp, nen } đã đọc JSON; old = danh mục lần trước (dùng khi GameTora lỗi) */
 function extractJson(F, old) {
   var nen = F.nen ? F.nen.tables || F.nen : {};
@@ -2125,21 +1876,6 @@ function extractJson(F, old) {
   out.eng = eng;
   out.src = 'json';
   return out;
-}
-/* Đối chiếu số dư theo ngày: Excel (Power Query) vs web. Lệch khi Log mới chưa được Excel Refresh All */
-function v3Parity(xlDay, webSo) {
-  var w = {};
-  (webSo || []).forEach(function (r) {
-    w[r['Ngày']] = r['Số dư'];
-  });
-  var n = 0,
-    bad = 0;
-  (xlDay || []).forEach(function (r) {
-    if (r.Balance == null || r.Balance === '') return;
-    n++;
-    if (Math.abs(num(r.Balance) - num(w[r.Date])) > 0.5) bad++;
-  });
-  return { days: n, diff: bad };
 }
 /* Tính lại toàn bộ bằng bộ tính web với Log + ghi chú riêng hiện tại */
 function v3Compute(eng) {
@@ -2370,7 +2106,7 @@ function conf(k, why) {
       ? X('Dates announced by the game (from the API)', 'Ngày do game công bố (lấy từ API)')
       : k == 'e'
         ? X('Not announced yet; dates estimated from the JP schedule', 'Chưa công bố; ngày ước tính theo lịch JP')
-        : X('Data missing in Oishi_Main', 'Thiếu dữ liệu trong Oishi_Main'));
+        : X('No date data', 'Thiếu dữ liệu ngày'));
   return (
     '<span class="cf cf-' +
     k +
@@ -2997,10 +2733,22 @@ function kpis() {
     })
     .join('');
 }
+/* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
+var CL_WEB = [
+  { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
+  { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
+  { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
+];
 function whatsNew() {
   var V2 = {},
     order = [];
+  var have = {};
   (D.tblChangelog || []).forEach(function (r) {
+    have[String(r['Phiên bản'] || '').trim()] = 1;
+  });
+  (D.tblChangelog || []).concat(CL_WEB.filter(function (r) {
+    return !have[r['Phiên bản']];
+  })).forEach(function (r) {
     var v = String(r['Phiên bản'] || '').trim();
     if (!v) return;
     if (!V2[v]) {
@@ -3022,18 +2770,18 @@ function whatsNew() {
       return pb[0] - pa[0] || (pb[1] || 0) - (pa[1] || 0);
     });
   if (!vs.length) {
-    $('whatsnew').innerHTML = '<p class="mut">' + X('No Changelog rows yet.', 'Chưa có dòng Changelog.') + '</p>';
+    $('whatsnew').innerHTML = '<p class="mut">' + X('Nothing yet.', 'Chưa có.') + '</p>';
     return;
   }
   var li = function (a) {
     return a
       .map(function (x) {
-        return '<li>' + esc(x.t) + (x.s ? ' <span class="sh">' + esc(x.s) + '</span>' : '') + '</li>';
+        return '<li>' + esc(x.t) + '</li>';
       })
       .join('');
   };
   if (LANG != 'vi') {
-    /* Tiếng Anh: mỗi phiên bản một dòng, chỉ tiêu đề ngắn (chi tiết tiếng Việt xem ở chế độ VI hoặc sheet Changelog) */
+    /* Tiếng Anh: mỗi phiên bản một dòng, chỉ tiêu đề ngắn (chi tiết tiếng Việt xem ở chế độ VI) */
     $('whatsnew').innerHTML =
       '<div class="wn wn-en">' +
       vs
@@ -3090,7 +2838,7 @@ function renderPullCard() {
       '<h2><span>' +
       T('Pull kế tiếp') +
       '</span></h2><p class="mute">' +
-      T('Chưa có banner Pull nào sắp tới. Đánh "Pull" bằng nút Log hoặc ở sheet Kế hoạch pull.') +
+      T('Chưa có banner Pull nào sắp tới.') +
       '</p>';
     return;
   }
@@ -3529,8 +3277,8 @@ function evRows(d0, d1) {
     (small.length > lim
       ? '<div class="mr">' +
         X(
-          '+ ' + (small.length - lim) + ' more rewards (see the Thu nhập event sheet)',
-          '+ ' + (small.length - lim) + ' phần thưởng khác (xem sheet Thu nhập event)',
+          '+ ' + (small.length - lim) + ' more rewards',
+          '+ ' + (small.length - lim) + ' phần thưởng khác',
         ) +
         '</div>'
       : '') +
@@ -3758,8 +3506,8 @@ function bnCard(d, g) {
         ? conf(
             'q',
             X(
-              'Pull cost not in the Banner sheet; counted as pulls × 150',
-              'Sheet Banner chưa có chi phí; tạm tính số lượt × 150',
+              'Estimated as pulls × 150',
+              'Ước tính số lượt × 150',
             ),
           )
         : '') +
@@ -3984,12 +3732,7 @@ function renderCM() {
       .join('') +
     '</div>' +
     '<p class="mut" style="margin:10px 0 0">' +
-    conf('e', X('Round times are estimated from the CM23 pattern', 'Giờ các vòng ước tính theo mẫu CM23')) +
-    ' ' +
-    X(
-      'Round times follow the CM23 pattern. Ranks used in the forecast',
-      'Giờ các vòng theo mẫu CM23. Hạng dùng cho dự báo',
-    ) +
+    X('Rank', 'Hạng') +
     ': CM ' +
     esc(D.ranks.CM || '—') +
     ' · LoH ' +
@@ -4117,7 +3860,7 @@ function renderHof() {
   if (!C.length) {
     $('hof').innerHTML =
       '<p class="mut">' +
-      X('No CM results yet. Log them in the PvP log (Nhật ký PvP).', 'Chưa có kết quả CM nào trong Nhật ký PvP.') +
+      X('No CM results yet.', 'Chưa có kết quả CM.') +
       '</p>';
     $('hofSum').textContent = '';
     return;
@@ -4180,12 +3923,7 @@ function renderHof() {
         return tierChip(t, cnt[t], X(TIER_NM[t][0], TIER_NM[t][1]));
       })
       .join('') +
-    '<span class="hint">' +
-    X(
-      "Titles follow the game's finals rewards. Click one for the race details.",
-      'Danh hiệu theo đúng phần thưởng chung kết trong game. Bấm vào để xem chi tiết cuộc đua.',
-    ) +
-    '</span></div>';
+    '</div>';
   var sel = C.filter(function (c) {
     return c.id == hofSel;
   })[0];
@@ -4247,7 +3985,7 @@ function renderHof() {
 /* Trang Plan: biểu đồ số dư, kịch bản pull, thu chi theo tháng/tuần, kế hoạch pull, kiểm tra dữ liệu. */
 'use strict';
 
-/* ===== Pull scenarios: switch planned pulls off / add unplanned banners, see the balance change (never writes to Excel) ===== */
+/* ===== Pull scenarios: switch planned pulls off / add unplanned banners, see the balance change ===== */
 var SCN = { off: {}, add: {} },
   SCN_ALL = false;
 function scnKey(b) {
@@ -4351,7 +4089,7 @@ function renderScn() {
     cmp(X('Balance in 6 months', 'Số dư sau 6 tháng'), endP, endS) +
     '</div>' +
     '<div class="sck">' +
-    X('Planned pulls (click to skip one)', 'Banner đã định pull (bấm để thử bỏ)') +
+    X('Planned pulls', 'Banner đã định pull') +
     '</div><div class="scl">' +
     (P.length
       ? P.map(function (p) {
@@ -4360,10 +4098,8 @@ function renderScn() {
       : '<span class="mut">—</span>') +
     '</div>' +
     '<div class="sck">' +
-    X('Other banners (click to try pulling)', 'Banner khác (bấm để thử pull)') +
-    ' <span class="mut">' +
-    X('· ≈ (200 − free pulls) × 150 carats, tickets not counted', '· ≈ (200 − lượt free) × 150 carat, chưa tính vé') +
-    '</span></div><div class="scl">' +
+    X('Other banners', 'Banner khác') +
+    '</div><div class="scl">' +
     U.filter(function (b) {
       return SCN_ALL || b.s <= TODAY + 45 || SCN.add[scnKey(b)];
     })
@@ -4388,12 +4124,7 @@ function renderScn() {
     (scnOn()
       ? '<button class="screset">' + X('Back to the current plan', 'Về lại kế hoạch hiện tại') + '</button>'
       : '') +
-    '<p class="mut scn-n">' +
-    X(
-      'This is only a what-if. Nothing is written to Excel; mark Pull with the Log button or in the Kế hoạch pull sheet to make it real.',
-      'Đây chỉ là thử nghiệm, không ghi gì vào Excel. Muốn áp dụng thật, đánh Pull bằng nút Log hoặc ở sheet Kế hoạch pull.',
-    ) +
-    '</p>';
+    '';
 }
 function balChart() {
   var R = M.S.filter(function (r) {
@@ -4621,7 +4352,7 @@ function renderPlan() {
   if (!P.length) {
     $('plan').innerHTML =
       '<p class="mut">' +
-      X('No banner is marked Pull yet (Log button or the Kế hoạch pull sheet).', 'Chưa đánh Pull banner nào (nút Log hoặc sheet Kế hoạch pull).') +
+      X('No banners planned.', 'Chưa có banner nào trong kế hoạch.') +
       '</p>';
     return;
   }
@@ -4666,7 +4397,7 @@ function renderChecks() {
       return num(c[1]) > 0;
     });
   $('checks').innerHTML = !C.length
-    ? '<p class="mut">' + X('Could not read the Kiểm tra sheet.', 'Không đọc được sheet Kiểm tra.') + '</p>'
+    ? '<p class="mut">' + X('No checks.', 'Không có mục kiểm tra.') + '</p>'
     : !bad.length
       ? '<p class="ok" style="margin:0">' +
         X('All OK (' + C.length + ' checks).', 'Tất cả OK (' + C.length + ' phép kiểm tra).') +
@@ -4683,21 +4414,7 @@ function renderChecks() {
             );
           })
           .join('') +
-        '</tbody></table><p class="mut" style="margin:8px 0 0">' +
-        X(
-          'Fix these in Excel (sheet Kiểm tra lists every check with its fix).',
-          'Sửa trong Excel (sheet Kiểm tra có đủ các mục và cách xử lý).',
-        ) +
-        '</p>';
-  var P = D && D.parity;
-  if (P && P.days)
-    $('checks').innerHTML +=
-      '<p class="mut" style="margin:8px 0 0">' +
-      (P.diff
-        ? X('Web vs Excel: ' + P.diff + ' of ' + P.days + ' days differ. Normal after new Log entries; press Refresh All in Excel to cross-check.',
-            'Web so với Excel: lệch ' + P.diff + '/' + P.days + ' ngày. Bình thường khi có Log mới; bấm Refresh All trong Excel để đối chiếu.')
-        : X('Web vs Excel: all ' + P.days + ' days match.', 'Web so với Excel: khớp cả ' + P.days + ' ngày.')) +
-      '</p>';
+        '</tbody></table>';
 }
 /* ===== Companion pass 2: weekly net, forecast vs real ===== */
 function renderWeekly() {
@@ -4777,13 +4494,7 @@ function renderWeekly() {
         );
       })
       .join('') +
-    '</tbody></table></div>' +
-    '<p class="mut" style="margin:8px 0 0">' +
-    X(
-      'Weeks start on Monday. Past weeks are dimmed; balances come from the carat ledger.',
-      'Tuần bắt đầu thứ Hai. Tuần đã qua in mờ; số dư lấy từ sổ carat.',
-    ) +
-    '</p>';
+    '</tbody></table></div>';
 }
 function renderFvr() {
   var R = (M.NK || [])
@@ -4799,10 +4510,7 @@ function renderFvr() {
   if (!cmp.length) {
     $('fvr').innerHTML =
       '<p class="mut">' +
-      X(
-        'Log real carats in the Nhật ký số dư sheet at least twice to compare.',
-        'Ghi carat thật ở sheet Nhật ký số dư ít nhất 2 lần để so sánh.',
-      ) +
+      X('Log your balance at least twice to compare.', 'Ghi số dư ít nhất 2 lần để so sánh.') +
       '</p>';
     return;
   }
@@ -4885,7 +4593,7 @@ function renderMonthly() {
     box = $('mChart');
   if (!th.length) {
     box.innerHTML =
-      '<p class="mut">' + X('No monthly data in the Tháng sheet.', 'Sheet Tháng chưa có dữ liệu.') + '</p>';
+      '<p class="mut">' + X('No monthly data.', 'Chưa có dữ liệu theo tháng.') + '</p>';
     return;
   }
   var W = 1000,
@@ -6058,21 +5766,13 @@ function renderJourney() {
     if (U.length)
       h +=
         '<div class="jund"><div class="lab">' +
-        X('Undated · add a date in the Cột mốc sheet', 'Chưa có ngày · thêm ngày ở sheet Cột mốc') +
+        X('Undated', 'Chưa có ngày') +
         '</div><ul>' +
         U.map(function (x) {
           return '<li>' + tag(x) + ' ' + esc(x.t) + '</li>';
         }).join('') +
         '</ul></div>';
   }
-  if (!D.tblCotMoc || !D.tblCotMoc.length)
-    h +=
-      '<p class="mut" style="margin-top:12px">' +
-      X(
-        'Tip: add your own milestones in the Cột mốc sheet of Oishi_Main.xlsx.',
-        'Mẹo: thêm cột mốc của bạn ở sheet Cột mốc trong Oishi_Main.xlsx.',
-      ) +
-      '</p>';
   $('jOut').innerHTML = h;
 }
 /* Trang điện thoại: tạo summary.json, ghi vào thư mục Oishi_phone và đẩy lên GitHub. */
@@ -6817,8 +6517,8 @@ function exportPhone(ev) {
    - 5 nhóm: Thứ hạng & thưởng, Thu nhập hằng tháng, Pull & pity, Carat trả phí, Nâng cao (gập sẵn).
    - Nhãn bằng lời thường; tên kỹ thuật (CMRank…) chỉ hiện khi rê chuột.
    - Điều khiển theo kiểu giá trị: công tắc, nút phân đoạn, ô số có nút −/+, % cho tỉ lệ.
-   - Mục khác giá trị Excel: vạch hồng + "Excel: x · ↺". Nút "Chỉ mục đã đổi", "Đặt lại tất cả".
-   - Thanh tác động: số dư cuối sổ và thấp nhất từ hôm nay, so với khi dùng đúng giá trị Excel.
+   - Mục khác giá trị mặc định (bản nền): vạch hồng + "Mặc định x · ↺". Nút "Chỉ mục đã đổi", "Đặt lại tất cả".
+   - Thanh tác động: số dư cuối sổ và thấp nhất từ hôm nay, so với khi dùng giá trị mặc định.
    Dữ liệu vẫn lưu ở nhap.json → cfg [{k:"S:Name"|"C:Name", v, at, del}] như v4.0 (chỉ số và lựa chọn).
    ====================================================================== */
 var OST = (function () {
@@ -6942,12 +6642,12 @@ var OST = (function () {
       case 'ShopUmaTickets': case 'ShopSupportTickets':
         return X('Received on the 2nd of each month · max 9', 'Nhận ngày 2 hằng tháng · tối đa 9');
       case 'MonthlyAdjust':
-        return +v ? X((+v > 0 ? 'Adds ' : 'Takes ') + N(Math.abs(+v)) + ' carats on the 1st to match reality', (+v > 0 ? 'Cộng ' : 'Trừ ') + N(Math.abs(+v)) + ' carat ngày 1 để khớp thực tế') : X('No correction', 'Không điều chỉnh');
+        return +v ? X((+v > 0 ? 'Adds ' : 'Takes ') + N(Math.abs(+v)) + ' carats on the 1st', (+v > 0 ? 'Cộng ' : 'Trừ ') + N(Math.abs(+v)) + ' carat ngày 1') : X('No correction', 'Không điều chỉnh');
       case 'UmaPity': case 'SupportPity':
         var pp = +V('C:PityPulls') || 200, cp = +V('C:CaratsPerPull') || 150;
-        return +v ? X(N(v) + ' × ' + N(pp) + ' pulls ≈ ' + N(v * pp * cp) + ' carats per banner (before free pulls and tickets)', N(v) + ' × ' + N(pp) + ' lượt ≈ ' + N(v * pp * cp) + ' carat mỗi banner (trước khi trừ lượt free và ticket)') : X('Plans no pulls by default', 'Mặc định không pull');
+        return +v ? X(N(v) + ' × ' + N(pp) + ' pulls ≈ ' + N(v * pp * cp) + ' carats per banner', N(v) + ' × ' + N(pp) + ' lượt ≈ ' + N(v * pp * cp) + ' carat mỗi banner') : X('Plans no pulls by default', 'Mặc định không pull');
       case 'PayDay':
-        return v == 'Last day' ? X('Carats leave the balance on the banner\'s last day', 'Carat bị trừ vào ngày cuối banner') : X('Carats leave the balance on the banner\'s first day (safer)', 'Carat bị trừ ngay ngày đầu banner (an toàn hơn)');
+        return v == 'Last day' ? X('Carats leave the balance on the banner\'s last day', 'Carat bị trừ vào ngày cuối banner') : X('Carats leave the balance on the banner\'s first day', 'Carat bị trừ ngay ngày đầu banner');
       case 'UmaRate': case 'SupportRate':
         return v ? X('≈ 1 in ' + N(1 / +v) + ' pulls', '≈ 1 trên ' + N(1 / +v) + ' lượt') : '';
       case 'DiscountedPaidPulls':
@@ -6957,7 +6657,7 @@ var OST = (function () {
       case 'LedgerDays':
         return v ? X('≈ ' + Math.round(+v / 30.4) + ' months', '≈ ' + Math.round(+v / 30.4) + ' tháng') : '';
       case 'CycleStart':
-        return v == null || v === '' ? X('Blank = counted from the anchor date', 'Trống = tính từ ngày mốc') : '';
+        return v == null || v === '' ? X('From the anchor date', 'Từ ngày mốc') : '';
     }
     return '';
   }
@@ -7019,14 +6719,14 @@ var OST = (function () {
     var s = dis ? (it.par == 'S:RankMode' ? X('Not used while “My usual” is on', 'Không dùng khi chọn “Theo lịch sử”') : X('Turn on the setting above to use this', 'Bật mục phía trên để dùng')) : sub(c, it, v);
     return '<div class="ost' + (ch ? ' chg' : '') + (child ? ' kid' : '') + (dis ? ' dis' : '') + '" data-row="' + esc(it.k) + '">' +
       '<div class="ost-l"><b title="' + esc(it.k.slice(2)) + '">' + esc(tx(it)) + '</b>' + (s ? '<small>' + esc(s) + '</small>' : '') +
-      (ch ? '<small class="ost-x">' + X('Excel: ', 'Excel: ') + esc(xlTxt(c, it, c.xl(it.k))) + ' · <button type="button" class="olink" data-st="reset" data-k="' + esc(it.k) + '" title="' + X('Use the Excel value again', 'Dùng lại giá trị Excel') + '">↺ ' + X('reset', 'đặt lại') + '</button></small>' : '') +
+      (ch ? '<small class="ost-x">' + X('Default ', 'Mặc định ') + esc(xlTxt(c, it, c.xl(it.k))) + ' · <button type="button" class="olink" data-st="reset" data-k="' + esc(it.k) + '">↺ ' + X('reset', 'đặt lại') + '</button></small>' : '') +
       '</div><div class="ost-c">' + ctl(c, it, v, dis) + '</div></div>';
   }
   function gameRows(c, keys) {
     return keys.filter(function (g) { return c.has(g[0]) && (!S.only || c.chg(g[0])); }).map(function (g) {
       var it = { k: g[0], t: 'num', en: g[1], vi: g[2], min: 0 }, v = c.val(g[0]), ch = c.chg(g[0]);
       return '<label class="ogame' + (ch ? ' chg' : '') + '"><span title="' + esc(g[0].slice(2)) + '">' + esc(X(g[1], g[2])) + '</span>' + ctl(c, it, v) +
-        (ch ? '<small class="ost-x">Excel ' + esc(xlTxt(c, it, c.xl(g[0]))) + ' · <button type="button" class="olink" data-st="reset" data-k="' + esc(g[0]) + '">↺</button></small>' : '') + '</label>';
+        (ch ? '<small class="ost-x">' + X('Default ', 'Mặc định ') + esc(xlTxt(c, it, c.xl(g[0]))) + ' · <button type="button" class="olink" data-st="reset" data-k="' + esc(g[0]) + '">↺</button></small>' : '') + '</label>';
     }).join('');
   }
 
@@ -7075,9 +6775,7 @@ var OST = (function () {
       cell(X('End of ledger · ', 'Cuối sổ · ') + dmy(cu.endD), cu.end, null, b.end) +
       (cu.min != null ? cell(X('Lowest from today · ', 'Thấp nhất từ hôm nay · ') + dmy(cu.minD), cu.min, null, b.min) : '') +
       '</div><p>' +
-      (nChg
-        ? X(nChg + (nChg > 1 ? ' settings differ' : ' setting differs') + ' from Excel. Differences above are against the Excel values.', nChg + ' mục khác Excel. Phần chênh ở trên là so với khi dùng đúng giá trị Excel.')
-        : X('Every setting matches Excel.', 'Mọi mục đang giống Excel.')) +
+      (nChg ? X(nChg + ' changed', nChg + ' mục đã đổi') : X('All defaults', 'Đang dùng mặc định')) +
       (S.last && S.last.d != null ? ' <span class="olast">' + X('Last change', 'Vừa đổi') + ' “' + esc(S.last.lab) + '”: ' + (Math.round(S.last.d) ? dl(Math.round(S.last.d)) : X('no effect on the end balance', 'không đổi số dư cuối sổ')) + '</span>' : '') +
       '</p></div>';
   }
@@ -7088,7 +6786,7 @@ var OST = (function () {
     var known = {};
     G.forEach(function (g) { g.items.forEach(function (it) { known[it.k] = 1; }); });
     GAME.forEach(function (g) { known[g[0]] = 1; });
-    /* mục mới trong Excel mà danh mục này chưa biết: vẫn hiện ở Nâng cao */
+    /* mục có trong bản nền mà danh mục này chưa biết: vẫn hiện ở Nâng cao */
     var extra = [];
     ['S:', 'C:'].forEach(function (p) {
       rows(c.eng, p).forEach(function (r) {
@@ -7104,7 +6802,7 @@ var OST = (function () {
     if (!nChg) S.only = false;
     var top = !nChg ? '' : '<div class="otool">' +
       (nChg ? '<button type="button" class="ochip' + (S.only ? ' on' : '') + '" data-st="only" aria-pressed="' + S.only + '">' + X('Changed only', 'Chỉ mục đã đổi') + ' <b>' + nChg + '</b></button>' : '') +
-      (nChg ? '<button type="button" class="ochip warn' + (S.arm ? ' arm' : '') + '" data-st="resetall">' + (S.arm ? X('Reset all? Click again', 'Đặt lại hết? Bấm lần nữa') : X('Reset all to Excel', 'Đặt lại hết về Excel')) + '</button>' : '') +
+      (nChg ? '<button type="button" class="ochip warn' + (S.arm ? ' arm' : '') + '" data-st="resetall">' + (S.arm ? X('Reset all? Click again', 'Đặt lại hết? Bấm lần nữa') : X('Reset all', 'Đặt lại hết')) + '</button>' : '') +
       '</div>';
     var body = G.map(function (g) {
       var R = g.items.filter(function (it) { return c.has(it.k); }).map(function (it) { return row(c, it); }).join('');
@@ -7112,14 +6810,13 @@ var OST = (function () {
         var gm = gameRows(c, GAME), ex = extra.map(function (it) { return row(c, it); }).join('');
         var open = S.adv || S.only;
         if (!R && !gm && !ex) return '';
-        return '<details class="ogrp adv" data-st="adv"' + (open ? ' open' : '') + '><summary><span>' + esc(tx(g)) + '</span><small>' + X('Ledger length, 50-day gift, game values', 'Độ dài sổ, quà 50 ngày, giá trị của game') + '</small></summary>' +
-          R + ex + (gm ? '<div class="ogh">' + X('Game values · change only when the game changes', 'Giá trị của game · chỉ sửa khi game đổi') + '</div><div class="ogames">' + gm + '</div>' : '') + '</details>';
+        return '<details class="ogrp adv" data-st="adv"' + (open ? ' open' : '') + '><summary><span>' + esc(tx(g)) + '</span></summary>' +
+          R + ex + (gm ? '<div class="ogh">' + X('Game values', 'Giá trị của game') + '</div><div class="ogames">' + gm + '</div>' : '') + '</details>';
       }
       return R ? '<div class="ogrp"><h4>' + esc(tx(g)) + '</h4>' + R + '</div>' : '';
     }).join('');
     if (S.only && !body.replace(/<[^>]+>/g, '').trim()) body = '<p class="mut">' + X('Nothing changed.', 'Chưa đổi mục nào.') + '</p>';
-    return '<div class="oset">' + bar(c, nChg) + top + body +
-      '<p class="ofoot">' + X('Saved in your Log (nhap.json) and used on PC and phone at once. Excel only reads it as a cross-check.', 'Lưu trong Log (nhap.json), dùng ngay trên PC và điện thoại. Excel chỉ đọc để đối chiếu.') + '</p></div>';
+    return '<div class="oset">' + bar(c, nChg) + top + body + '</div>';
   }
 
   /* ---------- xử lý bấm / đổi ---------- */
@@ -7215,7 +6912,7 @@ var OST = (function () {
   function commit(api, p) {
     S.arm = false;
     S.pend = mark(api.c, lab(p.k));
-    /* bằng đúng giá trị Excel thì xoá mục Log luôn (khỏi để rác trong nhap.json) */
+    /* bằng đúng giá trị mặc định thì xoá mục Log luôn (khỏi để rác trong nhap.json) */
     if (same(p.v, api.c.xl(p.k))) api.del(p.k);
     else api.set(p.k, p.v);
     api.redraw();
@@ -7318,7 +7015,6 @@ var OST = (function () {
     '.ogames{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding-bottom:12px}',
     '.ogame{position:relative;display:block}.ogame>span{display:block;font-size:12px!important;color:var(--t3)!important;font-weight:500!important;margin:0 0 3px 2px}',
     '.ogame.chg>span{color:var(--pink)!important}.ogame .ost-x{display:block;margin:3px 2px 0;font-size:12px}',
-    '.ofoot{margin:12px 2px 0;font-size:12px;color:var(--t3);line-height:1.45}',
     '@media (max-width:560px){.ost:not(:has(.osw)):not(:has(.ostep)){grid-template-columns:minmax(0,1fr)}.ost:not(:has(.osw)):not(:has(.ostep)) .ost-c{justify-content:flex-start}.ost-c .osel,.ost-c .ofx,.ost-c .odate{width:100%!important}}',
     /* hàng banner có ô Đã dùng / Trả phí / Pity: cho xuống dòng thay vì ép nút Pull/Bỏ qua */
     '#nh .nhb:has(.act) .nhc{flex-wrap:wrap;gap:8px}#nh .nhb:has(.act) .nhc .seg{flex:0 0 100%;margin:0}#nh .nhb:has(.act) .nhc .seg button{flex:1}',

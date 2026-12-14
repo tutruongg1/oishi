@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="oishi-build" content="e8e9c3be4a">
+<meta name="oishi-build" content="b89b9d1ef6">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1115">
@@ -182,7 +182,7 @@ svg text.halo{paint-order:stroke;stroke:#151a21;stroke-width:4px;stroke-linejoin
 <div id="app"></div>
 <footer>Data from Oishi_Main.xlsx · Images: GameTora, umacaratcalculator, umamusu.wiki · Personal fan project</footer>
 </div>
-<script src="js/oishi_core.js?v=e8e9c3be4a"></script>
+<script src="js/oishi_core.js?v=b89b9d1ef6"></script>
 <script>
 var GT = 'https://gametora.com/images/umamusume/', UC = 'https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/', JEWEL = 'https://umamusu.wiki/w/images/6/6d/Jewel_GameIcon.png', AGNES = 'https://media.gametora.com/umamusume/characters/chibi/101901_0010.png';
 var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -279,7 +279,7 @@ function scnBox(d) {
     ((x.plan || []).length ? '<div class="scg">Your planned pulls</div>' : '') + (x.plan || []).map(function (q) { return '<button class="scb' + (SCN.off[q.k] ? '' : ' on') + '" data-off="' + esc(q.k) + '"><i></i>' + esc(clean(q.name)) + '<small>' + fd(q.days[0]) + ' · −' + N(q.cost) + '</small></button>'; }).join('') +
     (oth.length ? '<div class="scg">Other banners · cost estimated</div>' : '') + oth.filter(function (q, i) { return SCN.all || i < 4 || SCN.add[q.k]; }).map(function (q) { return '<button class="scb add' + (SCN.add[q.k] ? ' on' : '') + '" data-add="' + esc(q.k) + '"><i></i>' + esc(clean(q.name)) + '<small>' + fd(q.day) + ' · ≈ −' + N(q.est) + '</small></button>'; }).join('') +
     (oth.length > 4 && !SCN.all ? '<button class="scm">Show ' + (oth.length - 4) + ' more banners</button>' : '') +
-    '</div>' + (on ? '<p class="mut" style="margin:6px 0 0">Dashed line = your scenario. Nothing is saved.</p>' : '<p class="mut" style="margin:6px 0 0">Tick or untick a banner to see the balance change.</p>') + '</div>';
+    '</div></div>';
 }
 /* ===== Pull plan table ===== */
 function planTbl(d) {
@@ -332,7 +332,7 @@ function hero(d) {
     '<div class="chips"><span class="chip u">Uma tickets <b>' + N(d.ticket_uma) + '</b></span><span class="chip s">Support tickets <b>' + N(d.ticket_sup) + '</b></span>' + (d.neg_day ? '<span class="chip">Below zero on <b>' + fdy(d.neg_day) + '</b></span>' : '<span class="chip">Never below zero</span>') + '</div></section>';
 }
 function nextPull(d, T) {
-  var p = d.np; if (!p) return '<section class="card"><h2><span class="ic">🎯</span>Next pull</h2><p class="mut">No planned pull ahead. Mark a banner "Pull" with the Log button.</p></section>';
+  var p = d.np; if (!p) return '<section class="card"><h2><span class="ic">🎯</span>Next pull</h2><p class="mut">No planned pull ahead.</p></section>';
   var dd = p.days.filter(Boolean), d0 = dd[0] || p.start, left = dn(d0) - T;
   var art = p.g ? '<img class="b" alt="" src="' + GT + 'en/gacha/img_bnr_gacha_' + p.g + '.png" onerror="this.outerHTML=window.__th">' : '';
   window.__th = p.ids.map(function (i) { return av(i, 'th'); }).join('');
@@ -381,7 +381,7 @@ function outlook(d) {
     '<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6D28A" stop-opacity=".28"/><stop offset="1" stop-color="#E6D28A" stop-opacity="0"/></linearGradient></defs><path d="' + area + '" fill="url(#ga)"/><polyline points="' + pts + '" fill="none" stroke="#E6D28A" stroke-width="2" stroke-linejoin="round"/>' + (S2 ? '<polyline points="' + S2.map(function (x, i) { return X(i).toFixed(1) + ',' + Y(x[1]).toFixed(1); }).join(' ') + '" fill="none" stroke="#5ab4ff" stroke-width="2" stroke-dasharray="5 4"/>' : '') +
     '<circle cx="' + X(mi) + '" cy="' + Y(S[mi][1]) + '" r="4" fill="#ff5d5d" stroke="#151a21" stroke-width="2"/><text x="' + (X(mi) + 8) + '" y="' + (Y(S[mi][1]) - 6) + '" class="halo"' + (X(mi) > W * .55 ? ' text-anchor="end" dx="-16"' : '') + ' style="fill:#ff9b9b">lowest ' + N(d.low6 ? d.low6.bal : S[mi][1]) + (d.low6 ? ' · ' + fd(d.low6.day) : '') + '</text>' +
     '<line id="cx" y1="' + Tp + '" y2="' + (H - B) + '" stroke="#6f7886" stroke-dasharray="3 3" visibility="hidden"/><circle id="cp" r="4.5" fill="#E6D28A" stroke="#151a21" stroke-width="2" visibility="hidden"/></svg><div class="tip" id="tip" hidden></div></div>' +
-    '<p class="mut" style="margin:6px 0 0">Weekly balance from the Carat sheet. Red dot = lowest point.</p>' + scnBox(d) + '</section>';
+    scnBox(d) + '</section>';
 }
 function chartTouch() {
   var ch = document.getElementById('ch'); if (!ch) return; var svg = ch.querySelector('svg'), S = window.__S, G = window.__geo, tip = document.getElementById('tip');
@@ -412,7 +412,7 @@ function render(d) {
   var T = todayN(), age = Math.round((Date.now() + 7 * 36e5 - Date.parse(d.generated + ':00Z')) / 36e5);
   var gd = d.generated; var upEl = document.getElementById('up');
   upEl.innerHTML = '<span class="dot' + (age > 72 ? ' old' : '') + '"></span>' + (age > 72 ? 'Data is <b>' + Math.round(age / 24) + ' days old</b>' : '<b>' + fd(gd) + ', ' + gd.slice(11, 16) + '</b>' + (d.calc == 'phone' ? ' · live' : ''));
-  upEl.title = 'Updated ' + fd(gd) + ', ' + gd.slice(11, 16) + (d.game_data ? ' · game data ' + fd(d.game_data) + ' ' + d.game_data.slice(11, 16) : ' · Excel saved ' + (d.excel_saved ? fd(d.excel_saved) + ' ' + d.excel_saved.slice(11, 16) : '—')) + (d.calc == 'phone' ? ' · recalculated on this phone with your Log entries' : '');
+  upEl.title = 'Updated ' + fd(gd) + ', ' + gd.slice(11, 16) + (d.game_data ? ' · game data ' + fd(d.game_data) + ' ' + d.game_data.slice(11, 16) : '');
   document.getElementById('app').innerHTML = '<div class="anc" id="s-now"></div>' + hero(d) + nextPull2(d, T) + comingUp(d, T) + nextCM2(d) +
     '<div class="anc" id="s-ban"></div>' + timeline(d, T) + events(d, T) +
     '<h2 class="anc" id="s-plan" style="margin:18px 2px 10px"><span class="ic">💎</span>Plan</h2>' + outlook(d) + planTbl(d) + monthly(d) +
@@ -475,7 +475,7 @@ function freshCheck() {
 document.addEventListener('visibilitychange', freshCheck);
 setInterval(freshCheck, 300000);
 fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) {
-  if (!d.v || d.v < 3) { document.getElementById('app').innerHTML = '<div class="err">This summary.json comes from an older dashboard. Open Oishi_Dashboard.html on the PC and press "Update phone page" again.</div>'; return; }
+  if (!d.v || d.v < 3) { document.getElementById('app').innerHTML = '<div class="err">Data is out of date. Open the dashboard on the PC to sync.</div>'; return; }
   if (buildCheck(d)) return;
   window.__PUB = d;
   calcRender(d, localNH());
@@ -543,7 +543,7 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
 <script>
 /* Log: same entry as the PC dashboard's Log button. Entries are saved to nhap.json in this GitHub repo
    with a token kept only in this browser. The page recalculates at once on this phone (js/oishi_core.js);
-   the PC dashboard recalculates from nhap.json too; Excel only reads it as a cross-check (no Refresh needed). */
+   the PC dashboard recalculates from nhap.json too. */
 (function () {
   var KEY = 'oishi-nhap', GHK = 'oishi-gh', CF = { repo: 'tutruongg1/oishi', branch: 'main', token: '' };
   var NH = { v: 1, sodu: [], pull: [], sel: [], pvp: [], team: [], cfg: [] }, ST = 'idle', ERR = '', TM = null, LOG = null, SENT = {};
@@ -647,9 +647,9 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
   function pityDef(b) { if (b.pox != null) return b.pox; var v = SET() ? SET().val(b.loai == 'Uma' ? 'S:UmaPity' : 'S:SupportPity', NH) : null; return v == null || v === '' ? (b.loai == 'Uma' ? 1 : 2) : v; }
   function hint(c, d) {
     var fc = fcOf(d || today()); if (fc == null) return ['', ''];
-    if (c == null || c === '' || !isFinite(+c)) return ['Forecast ' + N(fc), ''];
+    if (c == null || c === '' || !isFinite(+c)) return ['', ''];
     var x = +c - fc, pc = fc > 0 ? Math.round(x / fc * 1000) / 10 : 0, far = fc > 0 && Math.abs(x) > Math.max(5000, 0.2 * fc);
-    return ['Forecast ' + N(fc) + ' · ' + (Math.round(x) ? (x > 0 ? '+' : '−') + N(Math.abs(x)) + ' (' + (x > 0 ? '+' : '−') + Math.abs(pc) + '%)' : 'exactly as forecast'), far ? ' w' : ' ok'];
+    return [Math.round(x) ? (x > 0 ? '+' : '−') + N(Math.abs(x)) + ' (' + (x > 0 ? '+' : '−') + Math.abs(pc) + '%) vs forecast' : 'Exactly as forecast', far ? ' w' : ' ok'];
   }
   function row(b) {
     var p = isPull(b), n = actual(b), t = today(), ended = b.end < t, live = b.start <= t && !ended;
@@ -730,14 +730,14 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       '<label><span>Date</span><input name="d" type="date" value="' + t + '" max="' + t + '"></label></div>' +
       '<button class="nhsave" type="submit">' + (old.c != null ? 'Update' : 'Save') + '</button><span id="nhMsg" class="nhm"></span></form>' +
       (list ? '<ul class="nhl">' + list + '</ul>' : '') + '</div>' +
-      '<div data-t="ban"><h3>Pulls<small>Live, last 14 days, next 45 days</small></h3>' +
-      (bs.length ? bs.map(row).join('') : '<p class="mut">' + (LOG ? 'No banners in this window.' : 'Press "Update phone page" on the PC once to load the banner list.') + '</p>') +
-      (LOG && LOG.sel && LOG.sel.length ? '<h3>Selectors<small>Open now and next 90 days</small></h3>' + LOG.sel.map(selRow).join('') : '') +
-      '</div><div data-t="cm">' + (LOG && LOG.pvp && LOG.pvp.length ? '<h3>CM and LoH results<small>Last 45 days, next 30 days</small></h3>' + LOG.pvp.map(pvpRow).join('') +
+      '<div data-t="ban"><h3>Pulls</h3>' +
+      (bs.length ? bs.map(row).join('') : '<p class="mut">' + (LOG ? 'No banners in this window.' : 'Open the dashboard on the PC to sync.') + '</p>') +
+      (LOG && LOG.sel && LOG.sel.length ? '<h3>Selectors</h3>' + LOG.sel.map(selRow).join('') : '') +
+      '</div><div data-t="cm">' + (LOG && LOG.pvp && LOG.pvp.length ? '<h3>CM and LoH results</h3>' + LOG.pvp.map(pvpRow).join('') +
         '<datalist id="nhUmaMe">' + (LOG.umaMe || []).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' +
-        '<datalist id="nhUmaAll">' + (LOG.umaAll || []).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' : '<h3>CM and LoH results</h3><p class="mut">No CM or LoH in the last 45 days or the next 30 days.</p>') + '</div>' +
-      '<div data-t="set"><h3>Settings<small>PC and phone</small></h3>' + (PT != 'set' ? '' : SET() ? SET().html(NH) : '<p class="mut">' + (window.__PUB ? 'This summary has no calculator data yet. Open the PC dashboard once.' : 'Loading…') + '</p>') + '</div>' +
-      '<p class="nhf">Saved entries update this page right away, and the PC dashboard the next time it opens. Nothing to do in Excel.</p></div>';
+        '<datalist id="nhUmaAll">' + (LOG.umaAll || []).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' : '<h3>CM and LoH results</h3><p class="mut">No CM or LoH right now.</p>') + '</div>' +
+      '<div data-t="set"><h3>Settings</h3>' + (PT != 'set' ? '' : SET() ? SET().html(NH) : '<p class="mut">' + (window.__PUB ? 'Open the dashboard on the PC to sync.' : 'Loading…') + '</p>') + '</div>' +
+      '</div>';
     if (window.OST) window.OST.stick(el);
   }
   function open(show) {
