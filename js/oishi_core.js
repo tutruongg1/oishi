@@ -2744,6 +2744,39 @@ function umaImg(n) {
   window.addEventListener('scroll', function () { if (box && !box.hidden) place(); }, true);
   window.addEventListener('resize', function () { if (box && !box.hidden) place(); });
 })();
+
+/* ===== Sân khấu kiểu winning live: ảnh chibi chính thức theo từng trang phục (GameTora), chân chạm sàn =====
+   chibi/<card id>_0010 = dáng đứng (luôn chạm sàn). _0011 là dáng ăn mừng, có Uma nhảy lên khỏi sàn nên không dùng.
+   Lỗi ảnh -> ảnh bán thân (cardSrc) cũng đặt sát sàn. Chỉ dùng trên PC. */
+function chibiSrc(id, smile) {
+  return 'https://media.gametora.com/umamusume/characters/chibi/' + id + '_0010.png';
+}
+window.chibiFb = function (im) {
+  im.onerror = function () {
+    this.onerror = null;
+    this.style.visibility = 'hidden';
+  };
+  var f = im.closest('.sg-f,.lv-f');
+  if (f) f.classList.add('bust');
+  im.src = cardSrc(+im.dataset.id);
+};
+/* f = {id (card id trang phục), cap (html dưới chân), tip, attr, win (dáng cười)} */
+function stageFig(f, cls) {
+  return (
+    '<figure class="sg-f ' + (cls || '') + '"' + (f.attr || '') + (f.tip ? ' title="' + esc(f.tip) + '"' : '') + '>' +
+    '<div class="sg-im"><img alt="" decoding="async" data-id="' + f.id + '" src="' + chibiSrc(f.id, f.win) + '" onerror="chibiFb(this)"></div>' +
+    '<figcaption>' + f.cap + '</figcaption></figure>'
+  );
+}
+/* xếp như winning live: hạng 1 ở giữa, hạng 2 bên trái, hạng 3 bên phải, rồi xen kẽ ra ngoài */
+function stageOrder(list) {
+  var L = [],
+    R = [];
+  list.slice(1).forEach(function (f, i) {
+    (i % 2 ? R : L).push(f);
+  });
+  return L.reverse().concat(list.length ? [list[0]] : [], R);
+}
 /* Trang Home: hero số carat, KPI, thẻ "Next pull", "Coming up" 30 ngày, "What's new in Oishi". */
 'use strict';
 
@@ -3948,6 +3981,42 @@ function tierChip(t, n, lb) {
   );
 }
 var hofSel = null;
+/* Top 3 trận chung kết của một mùa CM. Có replay -> lấy đúng 3 Uma về đầu (thứ tự về đích, Uma của bạn có cờ mine).
+   Không có replay -> chỉ biết Uma thắng (w1) và Uma của bạn ở hạng c.r; ô còn lại để trống. */
+function hofTop3(c) {
+  var R = typeof RACES != 'undefined' && RACES[c.id];
+  if (R && R.horses) {
+    var H = R.horses.slice().sort(function (a, b) { return a.fo - b.fo; }).slice(0, 3);
+    if (H.length == 3 && H[0].card)
+      return H.map(function (h) { return { id: h.card, mine: h.mine, n: (M.umaName && M.umaName[h.card]) || h.name || '' }; });
+  }
+  var idOf = function (n) { return n ? M.dispId[n] || M.charId[String(n).replace(/\s*\[.*$/, '')] : null; };
+  var T = [null, null, null];
+  if (c.w1) T[0] = { id: idOf(c.w1), mine: c.o1 == 'Me' ? 1 : 0, n: c.w1 };
+  var me = c.o1 == 'Me' ? null : c.w2;
+  if (me && c.r >= 2 && c.r <= 3) T[c.r - 1] = { id: idOf(me), mine: 1, n: me };
+  return T.map(function (t) { return t && t.id ? t : null; });
+}
+/* Sân khấu kiểu winning live trên ảnh bìa: hạng 1 ở giữa, hạng 2 bên trái, hạng 3 bên phải; chú thích nằm dưới ảnh bìa */
+function hofLive(c) {
+  if (!c.r || typeof chibiSrc != 'function') return null;
+  var T = hofTop3(c);
+  if (!T[0] && !T[1] && !T[2]) return null;
+  var pos = [1, 0, 2],
+    fig = pos.map(function (k) {
+      var t = T[k];
+      return '<span class="lv-f p' + (k + 1) + '">' +
+        (t ? '<img alt="" decoding="async" data-id="' + t.id + '" src="' + chibiSrc(t.id) + '" onerror="chibiFb(this)">' : '<i class="lv-q">?</i>') + '</span>';
+    }),
+    cap = pos.map(function (k) {
+      var t = T[k],
+        nm = t ? String(t.n).replace(/\s*\[.*$/, '') : '—';
+      return '<span class="lv-c p' + (k + 1) + (t && t.mine ? ' me' : '') + '"' + (t ? ' title="' + esc(t.n) + '"' : '') + '><span class="sg-rk r' + (k + 1) + '">' + (k + 1) + '</span><b>' + esc(nm) + '</b>' +
+        '<small>' + (t ? (t.mine ? X('You', 'Bạn') : X('Opponent', 'Đối thủ')) : X('Not logged', 'Chưa ghi')) + '</small></span>';
+    });
+  return { stage: '<div class="lv">' + fig.join('') + '</div>', cap: '<div class="lv-cap">' + cap.join('') + '</div>' };
+}
+
 function hofCard(c, star) {
   var rk = !c.r
     ? ['', X('Upcoming', 'Sắp diễn ra')]
@@ -3970,12 +4039,14 @@ function hofCard(c, star) {
               ),
             ]
           : ['', '—'];
-  var me = c.o1 == 'Me' ? c.w1 : c.w2,
-    op = c.o1 == 'Me' ? null : c.w1;
+  var lv = hofLive(c);
+  var me = lv ? null : c.o1 == 'Me' ? c.w1 : c.w2,
+    op = lv ? null : c.o1 == 'Me' ? null : c.w1;
   return (
     '<article class="hc' +
     (rk[0] == 'g1' ? ' win' : '') +
-    '"><div class="cv"><img loading="lazy" alt="" src="' +
+    (lv ? ' live' : '') +
+    '"><div class="cv"><img class="cvi" loading="lazy" alt="" src="' +
     UC +
     'champions_meetings/cm-' +
     c.id +
@@ -3985,7 +4056,11 @@ function hofCard(c, star) {
     rk[1] +
     '</span><span class="no">CM ' +
     c.id +
-    '</span></div><div class="bd">' +
+    '</span>' +
+    (lv ? lv.stage : '') +
+    '</div>' +
+    (lv ? lv.cap : '') +
+    '<div class="bd">' +
     (c.r ? '<div class="tpl">' + titlePlate(c, star) + '</div>' : '') +
     '<div class="tt">' +
     esc(c.cup) +
