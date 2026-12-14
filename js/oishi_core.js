@@ -1867,9 +1867,34 @@ function v3St(v) {
    Danh mục game dựng từ du_lieu\calculator-data.json + GameTora (15_catalog.js); bảng nhập (Cài đặt, Hằng số, Uma,
    kế hoạch pull...) lấy từ bản nền du_lieu\oishi_nen.json; mọi thay đổi sau đó đi qua Log (thắng bản nền). */
 var NEN_TABLES = ['nhConstant', 'nhSetting', 'nhBalance', 'nhPull', 'nhSelector', 'nhCup', 'nhTeam', 'nhMilestone', 'nhUma', 'tblChangelog'];
+/* Ảnh: lấy tên file mới nhất từ chính dữ liệu carat calc vừa tải (họ hay thay ảnh banner tạm bằng ảnh chính thức
+   nét hơn), đè lên bảng tra tĩnh data/ucm_map.js */
+function ucmFromApi(api) {
+  if (typeof UCM == 'undefined' || !api || !Array.isArray(api.banner_timeline_data)) return;
+  var tail = function (u, id) {
+    var f = String(u || '').split('/').pop();
+    return f.indexOf(id + '-') == 0 ? f.slice(String(id).length + 1).replace(/\.(webp|png)$/, '') : null;
+  };
+  api.banner_timeline_data.forEach(function (b) {
+    if (b.image) UCM.BT[b.id] = String(b.image).split('/').pop();
+    (b.banner_umas || []).forEach(function (x) {
+      (x.umas || []).forEach(function (u) {
+        var L = u.portrait_layers || {}, g = u.game_id, a = tail(L.base, g), f = tail(L.foreground, g);
+        if (g && a) UCM.U[g] = f && f != a ? a + '|' + f : a;
+      });
+    });
+    (b.banner_supports || []).forEach(function (x) {
+      (x.support_cards || []).forEach(function (c) {
+        var f = String(c.image_borderless || '').split('/').pop(), g = c.game_id;
+        if (g && f.indexOf(g + '-') == 0) UCM.S[g] = f.slice(String(g).length + 1).replace(/\.webp$/, '');
+      });
+    });
+  });
+}
 /* F = { api, gtc, gts, comp, nen } đã đọc JSON; old = danh mục lần trước (dùng khi GameTora lỗi) */
 function extractJson(F, old) {
   var nen = F.nen ? F.nen.tables || F.nen : {};
+  try { ucmFromApi(F.api); } catch (e) {}
   var eng = OC.build({ api: F.api, gtc: F.gtc, gts: F.gts, comp: F.comp, nhUma: nen.nhUma || [], today: TODAY, old: old });
   NEN_TABLES.forEach(function (n) { eng[n] = nen[n] || []; });
   var out = v3Compute(eng);
@@ -3547,7 +3572,7 @@ function bnCard(d, g) {
   return (
     '<article class="bnx' +
     (pull ? ' pull' : '') +
-    '"><div class="bnh"><div><h3>' +
+    '" id="bn-' + d + '"><div class="bnh"><div><h3>' +
     title +
     '</h3><div class="ed">' +
     fdy(d) +
