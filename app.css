@@ -6849,10 +6849,20 @@ body.share header .logo { margin-right: 0; }
 body.v5 .phead p { display: none; }
 @media (max-width: 700px) { .v5next .nb, .v5next .nb.v51tap { padding: 18px 20px 20px; } }
 body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink); }
-/* 6.3: sự kiện của mỗi đợt thu gọn thành một dòng dưới thẻ banner (PC cũng vậy) */
-@media (min-width: 1101px) {
-  .v6body { grid-template-columns: 1fr; }
-  .v6ev > summary { display: flex; }
-  .v6body .v6ev { max-width: 100%; }
+/* 6.3.1: banner đôi Uma cũng xếp chồng như Support; ảnh thứ hai hiện khi rê chuột (PC) hoặc tự đổi chậm (điện thoại) */
+.art6 .rend { transition: opacity 0.5s; }
+.art6 .rend.s2 { opacity: 0; }
+.v5pw.stk:hover .art6 .rend.s2 { opacity: 1; }
+.v5pw.stk:hover .art6 .rend:not(.s2) { opacity: 0; }
+.v5pw.stk.u:before { background: var(--b) 50% 9% / 150% auto no-repeat, linear-gradient(180deg, #4a2340, #2a1830); filter: brightness(0.6) saturate(1.1); }
+.v5pw.stk:hover .dots5 i.on { background: rgba(255, 255, 255, 0.45); }
+.v5pw.stk:hover .dots5 i:not(.on) { background: #fff; }
+@media (hover: none) {
+  .v5pw.stk .art6 .s2 { animation: oiSwap 8s ease-in-out infinite; }
+  .v5pw.stk .art6 .rend:not(.s2) { animation: oiSwap 8s ease-in-out -4s infinite; }
+  .v5pw.stk .dots5 i { animation: oiDot 8s steps(1) -4s infinite; }
+  .v5pw.stk .dots5 i:not(.on) { animation-delay: 0s; }
 }
+@keyframes oiSwap { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes oiDot { 0% { background: rgba(255, 255, 255, 0.45); } 50% { background: #fff; } }
 

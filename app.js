@@ -372,6 +372,7 @@ var WN_EN = {
   'v4.0': 'Runs from downloaded game data',
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
+  'v6.3.1': 'Double Uma banners stack like Supports; events back beside cards',
   'v6.3': 'Calmer details: dates only, no extra lines',
   'v6.2': 'View-only page to share with friends',
   'v6.1.1': 'Fixes from the stress test',
@@ -3557,6 +3558,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
+  { 'Phiên bản': 'v6.3.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Banner có 2 Uma giờ xếp chồng như banner 2 Support (rê chuột để đổi, điện thoại tự đổi chậm); Banners trên PC mở lại khung Sự kiện & phần thưởng cạnh thẻ.' },
   { 'Phiên bản': 'v6.3', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Tối giản chi tiết: Pull kế tiếp và Sắp tới chỉ còn ngày bắt đầu – kết thúc (bỏ đếm ngày, pity, chi phí); thẻ Pull kế tiếp hết lệch lề khi bấm vào; Banners bỏ nhãn đếm ngày và số đợt, sự kiện thu gọn một dòng; bỏ câu mô tả dưới tiêu đề trang và các ghi chú giờ VN.' },
   { 'Phiên bản': 'v6.2', Ngày: 46371, Loại: 'Mới', 'Nội dung': 'Bản xem cho bạn bè: trang /xem/ dùng chung dữ liệu với app, chỉ đọc (không Log, không Settings, không token, không gọi GitHub API, không ghi chú riêng), tự cập nhật mỗi lần đồng bộ điện thoại.' },
   { 'Phiên bản': 'v6.1.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Vá lỗi sau stress test: GitHub quá tải không còn xoá token; dòng hỏng trong nhap.json bị bỏ qua thay vì làm sập app; Log không nhận ngày tương lai; Home báo khi chưa đọc được Log (chờ tối đa 12 giây); ô Uma ở CM chỉ nhận tên có trong danh sách; trần carat 10 triệu, pity 0–5; Escape chỉ đóng sheet trên cùng; màn ≤360px không tràn ngang; mục Kiểm tra có tiếng Anh. Kiểm tra sạch hết: thẻ Daring Tact lấy ID từ game_id của API (#5), banner đã ghi lượt pull không còn bị báo “đã đủ thẻ” (#13).' },
@@ -10659,15 +10661,13 @@ function v5Scn() {
     var cost = it ? (it.est ? '≈ ' : '') + '−' + N(it.cost) : '';
     var after = it && it.on && it.bal != null ? '<b class="' + (it.bal < 0 ? 'bad' : '') + '">' + N(Math.round(it.bal)) + '</b>' + gradeB(it.bal) : '—';
     var x = dd(kind == 'pl' ? b.ntx || b.s : Math.max(b.s, TODAY));
-    var art = b.t == 'S'
-      ? tg.map(function (c, i) { var s = ucSup(c.id); return s ? '<img class="sart' + (i ? ' s2' : '') + '" src="' + s + '" alt="" loading="lazy" onerror="this.remove()">' : ''; }).join('')
-      : (tg[0] ? '<span class="amb5" style="--a:url(' + V5_RENDER + tg[0].id + '.png)"></span><img class="rend" src="' + V5_RENDER + tg[0].id + '.png" alt="" loading="lazy" onerror="this.remove()">' : '');
-    var two = b.t == 'S' && tg.length > 1;
+    var art = v6Art(b, tg);
+    var two = tg.length > 1;
     var name = tg.map(function (c) { return v5Short(b.t == 'S' ? M.supName[c.id] || c.n : M.umaName[c.id] || c.n); }).join(' · ') || bnName(b);
     if (V5.tab != 'all' && !on && kind == 'ad') return '';
     var lowCls = /bad|g-c/.test(after) ? ' low' : '';
     return (
-      '<div class="v5pw' + (two ? ' stk' : '') + '"' + (two ? ' style="--b:url(' + ucSup(tg[1].id) + ')"' : '') + '>' +
+      v6Stk(b, tg) +
       '<div class="v5pc le ' + (on ? '' : 'off') + lowCls + '" data-bk="' + esc(b.k) + '">' +
       '<div class="art6 ' + (b.t == 'S' ? 'ts' : 'tu') + '">' + art + '</div>' +
       (two ? '<span class="dots5"><i class="on"></i><i></i></span>' : '') +
@@ -11240,7 +11240,14 @@ function v51Toast(t) {
 function v6Art(b, tg) {
   if (b.t == 'S')
     return tg.map(function (c, i) { var s = ucSup(c.id); return s ? '<img class="sart' + (i ? ' s2' : '') + '" src="' + s + '" alt="" loading="lazy" onerror="this.remove()">' : ''; }).join('');
-  return tg[0] ? '<span class="amb5" style="--a:url(' + V5_RENDER + tg[0].id + '.png)"></span><img class="rend" src="' + V5_RENDER + tg[0].id + '.png" alt="" loading="lazy" onerror="this.remove()">' : '';
+  return tg[0] ? '<span class="amb5" style="--a:url(' + V5_RENDER + tg[0].id + '.png)"></span>' +
+    tg.map(function (c, i) { return '<img class="rend' + (i ? ' s2' : '') + '" src="' + V5_RENDER + c.id + '.png" alt="" loading="lazy" onerror="this.remove()">'; }).join('') : '';
+}
+/* banner đôi (2 Support hoặc 2 Uma): chồng thẻ, ảnh thứ hai ló phía sau */
+function v6Stk(b, tg) {
+  if (tg.length < 2) return '<div class="v5pw">';
+  var u = b.t != 'S', src = u ? V5_RENDER + tg[1].id + '.png' : ucSup(tg[1].id);
+  return '<div class="v5pw stk' + (u ? ' u' : '') + '" style="--b:url(' + src + ')">';
 }
 function v6Tg(b) {
   var tg = b.c.filter(function (c) { return c.tgt && c.id; });
@@ -11252,9 +11259,9 @@ function v6Name(b, tg) {
 }
 /* thẻ banner: o = { on, date, foot (html dòng dưới), btn (html nút góc) } */
 function v6Card(b, o) {
-  var tg = v6Tg(b), two = b.t == 'S' && tg.length > 1, x = dd(o.date);
+  var tg = v6Tg(b), two = tg.length > 1, x = dd(o.date);
   return (
-    '<div class="v5pw' + (two ? ' stk' : '') + '"' + (two ? ' style="--b:url(' + ucSup(tg[1].id) + ')"' : '') + '>' +
+    v6Stk(b, tg) +
     '<div class="v5pc le ' + (o.on ? '' : 'off') + '" data-bk="' + esc(b.k) + '">' +
     '<div class="art6 ' + (b.t == 'S' ? 'ts' : 'tu') + '">' + v6Art(b, tg) + '</div>' +
     (two ? '<span class="dots5"><i class="on"></i><i></i></span>' : '') + (o.btn || '') +
@@ -11295,7 +11302,7 @@ function v6Banners() {
         return v6Card(b, { on: true, date: d, foot: foot, btn: btn, noCal: 1 });
       }).join('') + '</div>';
     var d1 = days[di + 1] != null ? days[di + 1] : d + 14, ev = evRows(di == 0 ? Math.min(d, TODAY) : d, d1);
-    h += (ev ? '<details class="v6ev"><summary>' + X('Events & rewards', 'Sự kiện & phần thưởng') + '</summary>' + ev + '</details>' : '') + '</div></section>';
+    h += (ev ? '<details class="v6ev"' + (v51Mob() ? '' : ' open') + '><summary>' + X('Events & rewards', 'Sự kiện & phần thưởng') + '</summary>' + ev + '</details>' : '') + '</div></section>';
   });
   if (!days.length) h = '<p class="mut">' + X('Nothing matches this filter.', 'Không có banner nào khớp bộ lọc.') + '</p>';
   if (days.length > 10)
