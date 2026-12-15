@@ -317,6 +317,7 @@ var WN_EN = {
   'v4.0': 'Runs from downloaded game data',
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
+  'v6.0.4': 'Tidier pages on the phone',
   'v6.0.3': 'CM23 league selection date from Cygames',
   'v6.0.2': 'Every feature on the phone too',
   'v6.0.1': 'Faster phone app, cleaner Log tabs',
@@ -3701,6 +3702,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
+  { 'Phiên bản': 'v6.0.4', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Gọn trên điện thoại: Album 4 cột, hiện 12 thẻ đầu + Xem tất cả; Hall of Fame hiện 4 mùa mỗi năm; thẻ Veterans thu gọn, chạm để xem chỉ số; biểu đồ thu chi tháng vuốt ngang, chữ đủ to; ảnh trong Hành trình nhỏ lại; khung Cần chú ý chỉ ở Trang chủ; ẩn bản xem trước Year in review (vẫn lưu ảnh được).' },
   { 'Phiên bản': 'v6.0.3', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'CM23 Pisces Cup: chọn giải mở sớm 1 ngày theo thông báo chính thức (05:00 15/12 giờ VN thay vì 16/12). Lịch CM nhận lịch chính thức khi khác lịch thường.' },
   { 'Phiên bản': 'v6.0.2', Ngày: 46371, Loại: 'Thêm', 'Nội dung': 'Điện thoại có đủ tính năng như PC: Veterans, Hall of Fame và biểu đồ trận từ replay CM, khoảnh khắc trong Hành trình. Replay và Veterans lên app thành file riêng, chỉ tải lại khi đổi. Vẫn không có ghi chú riêng và cột mốc tự viết.' },
   { 'Phiên bản': 'v6.0.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'App trên điện thoại mở nhanh hơn (gộp còn 2 file, mở ngay bằng bản lưu). Thanh cuộn tối, mảnh xuyên suốt app thay cho thanh mặc định. Tab trong Log dạng viên nang dễ đọc; trên điện thoại ẩn Cột mốc và ghi chú riêng (chỉ có trên PC).' },
@@ -12455,6 +12457,43 @@ function v6CM() {
     try { v6CM(); } catch (e) { console.error('v6', e); }
   };
 })();
+
+/* ===== v6.0.4: gọn trên điện thoại =====
+   Danh sách dài (Album, Hall of Fame) chỉ hiện vài mục đầu + nút "Xem tất cả"; thẻ Veterans thu gọn, chạm để mở chi tiết. */
+var PH_Q = window.matchMedia('(max-width: 700px)'), PH_ALL = {};
+function phCut(key, items, n) {
+  if (!PH_Q.matches || PH_ALL[key] || items.length <= n || items[n].classList.contains('phx')) return;
+  for (var i = n; i < items.length; i++) items[i].classList.add('phx');
+  var last = items[items.length - 1], b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'phmore';
+  b.textContent = X('Show all ', 'Xem tất cả ') + items.length;
+  b.onclick = function () {
+    PH_ALL[key] = 1;
+    [].forEach.call(items, function (e) { e.classList.remove('phx'); });
+    b.remove();
+  };
+  last.parentElement.after(b);
+}
+function phTidy() {
+  [].forEach.call(document.querySelectorAll('#svOut .alb'), function (a, i) { phCut('alb' + i, a.children, 12); });
+  [].forEach.call(document.querySelectorAll('#hof .shelf .row'), function (r, i) { phCut('hof' + i, r.children, 4); });
+}
+['renderColl', 'renderHof'].forEach(function (fn) {
+  var f = window[fn];
+  if (typeof f != 'function') return;
+  window[fn] = function () {
+    var r = f.apply(this, arguments);
+    try { phTidy(); } catch (e) {}
+    return r;
+  };
+});
+document.addEventListener('click', function (e) {
+  if (!PH_Q.matches) return;
+  var v = e.target.closest && e.target.closest('#vtBox article.vt');
+  if (!v || e.target.closest('button, a, input')) return;
+  v.classList.toggle('open');
+});
 
 ;
 /* js/19_app.js */

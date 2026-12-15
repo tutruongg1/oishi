@@ -7476,3 +7476,31 @@ body.remote #nh section[data-t='moc'],
 body.remote #nh .nhnote,
 body.remote #nh label.nhwide:has(input[name='g']) { display: none !important; }
 
+/* ===== v6.0.4: gọn trên điện thoại ===== */
+.phx { display: none !important; }
+.phmore {
+  display: block; margin: 12px auto 0; padding: 9px 18px; border: 0; border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07); color: #fff; font: 500 13px var(--f5); cursor: pointer;
+}
+@media (max-width: 700px) {
+  /* "Cần chú ý" chỉ ở trang chủ (trang Plan đã có mục Kiểm tra) */
+  body:not(.pg-home) #stale { display: none !important; }
+  /* Album: 4 cột nhỏ hơn */
+  #svOut .alb { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+  #svOut .alb .it small, #svOut .alb .it span:not(.frm) { font-size: 11px; }
+  /* Veterans: thẻ gọn (ảnh, tên, điểm, spark), chạm để xem chỉ số + sân/cự ly */
+  #vtBox article.vt:not(.open) :is(.vt-stats, .vt-apt) { display: none; }
+  #vtBox article.vt { cursor: pointer; }
+  #vtBox article.vt .vt-ft::after { content: '›'; margin-left: auto; color: rgba(255, 255, 255, 0.4); font-size: 18px; transition: transform 0.2s; }
+  #vtBox article.vt.open .vt-ft::after { transform: rotate(90deg); }
+  /* biểu đồ thu chi tháng: vuốt ngang để chữ không bị thu nhỏ */
+  #mChart > div[style] { overflow-x: auto; scrollbar-width: none; }
+  #mChart > div[style]::-webkit-scrollbar { display: none; }
+  #mChart > div[style] > svg { min-width: 760px; }
+  /* Hành trình: ảnh CM nhỏ lại để chữ không bị ép thành cột hẹp */
+  [data-page='journey'] .ji .im.cm { width: 76px !important; flex: 0 0 76px !important; }
+  [data-page='journey'] .ji .im.cm img { width: 100%; height: auto; }
+  /* Year in review: bản xem trước chữ quá nhỏ trên điện thoại, chỉ giữ nút lưu ảnh */
+  #recap .rcp { display: none; }
+}
+
