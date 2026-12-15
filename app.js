@@ -372,6 +372,7 @@ var WN_EN = {
   'v4.0': 'Runs from downloaded game data',
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
+  'v6.2': 'View-only page to share with friends',
   'v6.1.1': 'Fixes from the stress test',
   'v6.1': 'Leaner Oishi, same look',
   'v6.0.4': 'Tidier pages on the phone',
@@ -3555,6 +3556,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
+  { 'Phiên bản': 'v6.2', Ngày: 46371, Loại: 'Mới', 'Nội dung': 'Bản xem cho bạn bè: trang /xem/ dùng chung dữ liệu với app, chỉ đọc (không Log, không Settings, không token, không gọi GitHub API, không ghi chú riêng), tự cập nhật mỗi lần đồng bộ điện thoại.' },
   { 'Phiên bản': 'v6.1.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Vá lỗi sau stress test: GitHub quá tải không còn xoá token; dòng hỏng trong nhap.json bị bỏ qua thay vì làm sập app; Log không nhận ngày tương lai; Home báo khi chưa đọc được Log (chờ tối đa 12 giây); ô Uma ở CM chỉ nhận tên có trong danh sách; trần carat 10 triệu, pity 0–5; Escape chỉ đóng sheet trên cùng; màn ≤360px không tràn ngang; mục Kiểm tra có tiếng Anh. Kiểm tra sạch hết: thẻ Daring Tact lấy ID từ game_id của API (#5), banner đã ghi lượt pull không còn bị báo “đã đủ thẻ” (#13).' },
   { 'Phiên bản': 'v6.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Bản gọn: bỏ khoảng 1.300 dòng code và 670 dòng CSS không còn dùng (giao diện banner cũ, thanh trạng thái, ô KPI, ô lối tắt, dữ liệu của trang điện thoại cũ). Không tải ảnh trang trí bị ẩn. summary.json nhẹ hơn 14%. Giao diện giữ nguyên từng điểm ảnh.' },
   { 'Phiên bản': 'v6.0.4', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Gọn trên điện thoại: Album 4 cột, hiện 12 thẻ đầu + Xem tất cả; Hall of Fame hiện 4 mùa mỗi năm; thẻ Veterans thu gọn, chạm để xem chỉ số; biểu đồ thu chi tháng vuốt ngang, chữ đủ to; ảnh trong Hành trình nhỏ lại; khung Cần chú ý chỉ ở Trang chủ; ẩn bản xem trước Year in review (vẫn lưu ảnh được).' },
@@ -7803,6 +7805,15 @@ function appIndex(shell, build) {
       return '<script src="app.js?v=' + build + '"></script>\n';
     });
 }
+/* v6.2: bản xem cho bạn bè ở xem/index.html: dùng chung app.css / app.js / summary.json của app (../),
+   không manifest, không service worker, không cho máy tìm kiếm lập chỉ mục. */
+function shareIndex(shell, build) {
+  return appIndex(shell, build)
+    .replace('<meta name="oishi-app" content="remote">', '<meta name="oishi-app" content="share">\n<meta name="robots" content="noindex, nofollow">')
+    .replace(/<link rel="manifest"[^>]*>\n|<link rel="apple-touch-icon"[^>]*>\n|<meta name="(?:mobile-web-app-capable|apple-mobile-web-app-capable|apple-mobile-web-app-status-bar-style)"[^>]*>\n/g, '')
+    .replace('href="app.css?v=', 'href="../app.css?v=')
+    .replace('src="app.js?v=', 'src="../app.js?v=');
+}
 async function phoneCode(ask) {
   var root = null, pdir = null, app = null;
   if (typeof nrDir == 'function') root = await nrDir(ask ? 1 : 0).catch(function () { return null; });
@@ -7829,6 +7840,7 @@ async function phoneCode(ask) {
       }
       var build = hexOf(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(all))).slice(0, 10);
       files['index.html'] = appIndex(shell, build);
+      files['xem/index.html'] = shareIndex(shell, build);
       app = { files: files, build: build };
     } catch (e) {
       console.warn('oishi app build', e);
@@ -8002,6 +8014,9 @@ function exportPhone(ev) {
    File này nạp TRƯỚC 11_app.js. */
 'use strict';
 
+/* v6.2: bản xem cho bạn bè (<meta name="oishi-app" content="share">): chỉ đọc Log công khai (../nhap.json trên cùng trang),
+   không đọc / ghi Log trên máy, không gọi GitHub API, không mở khung nhập. */
+var NH_SHARE = !!document.querySelector('meta[name="oishi-app"][content="share"]');
 var NH_KEY = 'oishi-nhap',
   NH_FILE = 'nhap.json';
 var NH = { v: 1, sodu: [], pull: [], sel: [], pvp: [], team: [], cfg: [] },
@@ -8041,12 +8056,14 @@ function nhClean(o) {
 
 /* ---------- lưu trên máy ---------- */
 function nhLocal() {
+  if (NH_SHARE) { try { NH = nhClean(JSON.parse(localStorage.getItem('oishi-share-nh') || '{}')); } catch (e) {} return; }
   try {
     var o = JSON.parse(localStorage.getItem(NH_KEY) || 'null');
     if (o && o.v) NH = nhClean(o);
   } catch (e) {}
 }
 function nhKeep() {
+  if (NH_SHARE) return;
   try {
     localStorage.setItem(NH_KEY, JSON.stringify(NH));
   } catch (e) {}
@@ -8130,6 +8147,7 @@ async function nhGet(cf) {
   return { sha: j.sha, data: nhClean(JSON.parse(b64dec(j.content) || '{}')) };
 }
 async function nhPull() {
+  if (NH_SHARE) return nhPullShare();
   var cf = ghConf();
   try {
     var g = await nhGet(cf);
@@ -8148,6 +8166,7 @@ async function nhPull() {
   nhRender();
 }
 async function nhPush() {
+  if (NH_SHARE) return;
   var cf = ghConf();
   if (!cf.token) return nhStatus('notoken');
   nhStatus('sync');
@@ -8192,6 +8211,7 @@ function nhBadTok(cf) {
   nhStatus('badtoken');
 }
 function nhQueue() {
+  if (NH_SHARE) return;
   NH.dirty = true;
   nhKeep();
   nhStatus('wait');
@@ -8422,6 +8442,19 @@ function nhSaveSodu() {
     (r.fc != null ? X(' · forecast was ', ' · dự báo lúc đó ') + N(r.fc) : '')));
   nhQueue();
   return true;
+}
+/* bản xem: đọc nhap.json công khai qua GitHub Pages (cùng trang, không giới hạn API, không token) */
+async function nhPullShare() {
+  try {
+    var r = await fetch('../nhap.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    var before = JSON.stringify([NH.sodu, NH.pull, NH.sel, NH.pvp, NH.team, NH.cfg]);
+    var j = await r.json();
+    NH = nhClean(j);
+    NH_st = 'ok';
+    try { localStorage.setItem('oishi-share-nh', JSON.stringify(j)); } catch (e) {}
+    if (before != JSON.stringify([NH.sodu, NH.pull, NH.sel, NH.pvp, NH.team, NH.cfg]) && window.M) nhRefresh();
+  } catch (e) {}
 }
 /* Xoá số dư 1 ngày: ghi "bia mộ" {d, del:1} */
 function nhDelSodu(d) {
@@ -8790,6 +8823,7 @@ function nhRefresh() {
   } else nhRender();
 }
 function nhOpen(show) {
+  if (NH_SHARE) return;
   var el = document.getElementById('nh');
   if (!el) {
     el = document.createElement('aside');
@@ -10714,6 +10748,7 @@ function v51Box() {
   return w;
 }
 function v51Open(kind, anchor, arg) {
+  if (NH_SHARE) return; /* bản xem: không nhập */
   var w = v51Box();
   if (kind == 'cm') V51 = { kind: kind, anchor: anchor, arg: arg, cm: v51CmLoad(arg), tab: null, dirty: false };
   else V51 = { kind: kind, anchor: anchor, arg: arg };
@@ -11051,6 +11086,7 @@ function v51Tap(el, fn) {
   el.addEventListener('keydown', function (e) { if (e.key == 'Enter' || e.key == ' ') { e.preventDefault(); fn(el, e); } });
 }
 function v51Hook() {
+  if (NH_SHARE) return;
   var hero = $('hero');
   if (hero && hero.classList.contains('v5hero')) {
     var lab = hero.querySelector('.lab');
@@ -11367,9 +11403,11 @@ document.addEventListener('click', function (e) {
    Thử trên máy: http://localhost:.../Oishi_Dashboard.html?remote=duong/den/summary.json */
 var REMOTE = (function () {
   var m = document.querySelector('meta[name="oishi-app"]');
-  if (m && m.content == 'remote') return { src: 'summary.json' };
+  if (m && m.content == 'remote') return { src: 'summary.json', base: '' };
+  /* v6.2: bản xem cho bạn bè ở thư mục xem/ của cùng trang: dùng chung dữ liệu của app, chỉ đọc */
+  if (m && m.content == 'share') return { src: '../summary.json', base: '../', share: true };
   var q = new URLSearchParams(location.search).get('remote');
-  if (q && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return { src: q };
+  if (q && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return { src: q, base: '' };
   return null;
 })();
 var APP_BUILD = (function () {
@@ -11406,7 +11444,7 @@ async function remoteExtras(pub) {
     if (!xh[n] || REMOTE_X[n] === xh[n]) continue;
     try {
       /* ?v=<dấu>: service worker giữ bản này, lần sau mở không tải lại */
-      var r = await fetch(n + '?v=' + xh[n]);
+      var r = await fetch(REMOTE.base + n + '?v=' + xh[n]);
       if (!r.ok) continue;
       var j = await r.json();
       if (n == 'races.json') RACES = j || {};
@@ -11437,6 +11475,12 @@ async function remoteStart(quiet) {
 
 if (REMOTE) {
   document.body.classList.add('remote');
+  if (REMOTE.share) {
+    document.body.classList.add('share');
+    /* nhãn "chỉ xem" cạnh logo */
+    var lg = document.querySelector('header .logo');
+    if (lg) lg.insertAdjacentHTML('afterend', '<span class="shtag" data-en="View only" data-vi="Chỉ xem">' + X('View only', 'Chỉ xem') + '</span>');
+  }
   if (typeof NH_TAB != 'undefined' && NH_TAB == 'moc') NH_TAB = 'bal'; /* Cột mốc chỉ có trên PC */
   /* không có thư mục Oishi ở đây: tắt những phần chỉ PC làm được */
   window.phoneSyncSoon = function () {};
@@ -11461,7 +11505,7 @@ if (REMOTE) {
 }
 
 /* Cài như app: manifest + service worker (chỉ khi chạy qua http/https) */
-if (REMOTE && 'serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+if (REMOTE && !REMOTE.share && 'serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });

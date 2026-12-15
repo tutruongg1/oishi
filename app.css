@@ -6839,3 +6839,9 @@ body.remote #nh label.nhwide:has(input[name='g']) { display: none !important; }
   body.v5 .card h2 .r { flex-basis: 100%; }
 }
 
+/* v6.2: bản xem cho bạn bè (thư mục xem/): không có chỗ nhập, không có mục nội bộ */
+body.share #v5Full, body.share .v5full, body.share #nh, body.share #v51, body.share #stale,
+body.share #v6cmLog, body.share #sec-kt { display: none !important; }
+.shtag { margin-left: 10px; margin-right: auto; padding: 3px 10px; border-radius: 99px; font-size: 12px; color: var(--t2); border: 1px solid rgba(255, 255, 255, 0.14); white-space: nowrap; }
+body.share header .logo { margin-right: 0; }
+
