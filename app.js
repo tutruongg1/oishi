@@ -279,7 +279,7 @@ var VAL = {
   'Dữ liệu API có vẻ cũ': 'Game data looks old',
   'Kiểm tra tác vụ tải dữ liệu game': 'Check the game data download task',
   'Banner chọn Pull nhưng đã có đủ thẻ': 'Pull banner where you already own the cards',
-  'Có thể bỏ Pull để tiết kiệm carat (banner có thẻ thiếu ID không tính ở đây)': 'You could skip it to save carats (banners with ID-less cards are not counted)',
+  'Có thể bỏ Pull để tiết kiệm carat (banner đã ghi lượt pull hoặc có thẻ thiếu ID không tính ở đây)': 'You could skip it to save carats (banners you already pulled on, or with ID-less cards, are not counted)',
   'Ghi hạng cho kỳ chưa kết thúc': 'Rank logged for an event that hasn\'t ended',
   'Chỉ ghi hạng sau khi kỳ kết thúc': 'Log the rank after the event ends',
   'Carat hoặc ticket ở dòng mốc bị âm': 'Negative carats or tickets in the latest balance',
@@ -1254,7 +1254,7 @@ var OE = (function () {
       [10, 'Banner chọn Pull nhưng ngày trừ trước ngày mốc (không được tính)', Anchor == null ? 0 : rc(B, function (r) { return r.Plan === 'Pull' && r['Pay Date'] <= Anchor && r['Actual Pulls'] == null; }), 'Bình thường với banner đã qua: carat thật đã nằm trong số dư ngày mốc'],
       [11, 'Actual Pulls lớn hơn số lượt dự kiến', rc(B, function (r) { return r['Actual Pulls'] != null && r.Pulls > 0 && r['Actual Pulls'] > r.Pulls; }), 'Có thể bạn pull thêm sau khi ra thẻ — kiểm tra lại'],
       [12, 'Dữ liệu API có vẻ cũ', rc(B, function (r) { return r['Date Source'] === 'Predicted' && r.End < T - 7; }) + rc(Cup, function (r) { return r['Date Source'] === 'Predicted' && r.End != null && r.End < T - 7; }) + (rc(B, function (r) { return r.Start > T; }) === 0 ? 1 : 0), 'Kiểm tra tác vụ tải dữ liệu game'],
-      [13, 'Banner chọn Pull nhưng đã có đủ thẻ', rc(B, function (r) { return r.Plan === 'Pull' && r['New or Rerun'] !== 'Choice banner' && !noId[r['Banner Key']] && ((r['Card Type'] === 'Uma' && r['Not Owned'] === 0) || (r['Card Type'] === 'Support' && r['Not MLB'] === 0)); }), 'Có thể bỏ Pull để tiết kiệm carat (banner có thẻ thiếu ID không tính ở đây)'],
+      [13, 'Banner chọn Pull nhưng đã có đủ thẻ', rc(B, function (r) { return r.Plan === 'Pull' && r['Actual Pulls'] == null && r['New or Rerun'] !== 'Choice banner' && !noId[r['Banner Key']] && ((r['Card Type'] === 'Uma' && r['Not Owned'] === 0) || (r['Card Type'] === 'Support' && r['Not MLB'] === 0)); }), 'Có thể bỏ Pull để tiết kiệm carat (banner đã ghi lượt pull hoặc có thẻ thiếu ID không tính ở đây)'],
       [14, 'Ghi hạng cho kỳ chưa kết thúc', rc(Cup, function (r) { return rk(r.Rank) && r.End != null && r.End >= T; }), 'Chỉ ghi hạng sau khi kỳ kết thúc'],
       [15, 'Carat hoặc ticket ở dòng mốc bị âm', Last == null ? 0 : (Last.Carats < 0 ? 1 : 0) + (Last['Uma Tickets'] != null && Last['Uma Tickets'] < 0 ? 1 : 0) + (Last['Support Tickets'] != null && Last['Support Tickets'] < 0 ? 1 : 0), 'Sửa số dư mới nhất'],
       [16, 'Selector: thẻ chọn không tìm thấy', rc(Sel, function (r) { return r['Card ID'] === 'Not found'; }), 'Chọn lại tên thẻ đúng như cột Display Name'],
@@ -1430,6 +1430,11 @@ var OC = (function () {
   function FName(u) { if (u == null) return ''; var a = String(u).split('/'); return a[a.length - 1]; }
   function Num(s, n) { return s.length === n && /^\d+$/.test(s) ? +s : null; }
   function IdOf(u, n) { var f = FName(u); return f.indexOf('-') >= 0 ? Num(f.slice(0, f.indexOf('-')), n) : null; }
+  /* v6.1.1: ID lấy từ tên file ảnh; file nào không có ID (vd Daring Tact) thì dùng game_id của API (khớp 100% với tên file ở 320 thẻ còn lại) */
+  function UmaId(u) {
+    var id = IdOf(F(u, 'portrait'), 6), g = F(u, 'game_id');
+    return id != null || u.name === '(All)' || !(g >= 100000 && g <= 999999) ? id : g;
+  }
   function SupTyp(u) {
     var f = FName(u);
     if (f === '') return '?';
@@ -1445,7 +1450,7 @@ var OC = (function () {
         Start: D7(b.start_date), End: D7(b.end_date), 'JP Start': D9(b.jp_start_date), 'Date Source': Pred(b.is_predicted) };
       Ls(b, 'banner_umas').forEach(function (bu) {
         Ls(bu, 'umas').forEach(function (u) {
-          rows.push(Object.assign({}, meta, { 'Card Type': 'Uma', 'Card ID': IdOf(F(u, 'portrait'), 6), Name: u.name, Class: u.rarity == null ? null : String(u.rarity) + '★',
+          rows.push(Object.assign({}, meta, { 'Card Type': 'Uma', 'Card ID': UmaId(u), Name: u.name, Class: u.rarity == null ? null : String(u.rarity) + '★',
             Limited: F(u, 'is_time_limited') === true ? 'Yes' : null, 'Free Pulls': FP(bu), 'Is Choice': u.name === '(All)', 'JP Release': null, SortKey: 0 }));
         });
       });
@@ -3550,7 +3555,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
-  { 'Phiên bản': 'v6.1.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Vá lỗi sau stress test: GitHub quá tải không còn xoá token; dòng hỏng trong nhap.json bị bỏ qua thay vì làm sập app; Log không nhận ngày tương lai; Home báo khi chưa đọc được Log (chờ tối đa 12 giây); ô Uma ở CM chỉ nhận tên có trong danh sách; trần carat 10 triệu, pity 0–5; Escape chỉ đóng sheet trên cùng; màn ≤360px không tràn ngang; mục Kiểm tra có tiếng Anh.' },
+  { 'Phiên bản': 'v6.1.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Vá lỗi sau stress test: GitHub quá tải không còn xoá token; dòng hỏng trong nhap.json bị bỏ qua thay vì làm sập app; Log không nhận ngày tương lai; Home báo khi chưa đọc được Log (chờ tối đa 12 giây); ô Uma ở CM chỉ nhận tên có trong danh sách; trần carat 10 triệu, pity 0–5; Escape chỉ đóng sheet trên cùng; màn ≤360px không tràn ngang; mục Kiểm tra có tiếng Anh. Kiểm tra sạch hết: thẻ Daring Tact lấy ID từ game_id của API (#5), banner đã ghi lượt pull không còn bị báo “đã đủ thẻ” (#13).' },
   { 'Phiên bản': 'v6.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Bản gọn: bỏ khoảng 1.300 dòng code và 670 dòng CSS không còn dùng (giao diện banner cũ, thanh trạng thái, ô KPI, ô lối tắt, dữ liệu của trang điện thoại cũ). Không tải ảnh trang trí bị ẩn. summary.json nhẹ hơn 14%. Giao diện giữ nguyên từng điểm ảnh.' },
   { 'Phiên bản': 'v6.0.4', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Gọn trên điện thoại: Album 4 cột, hiện 12 thẻ đầu + Xem tất cả; Hall of Fame hiện 4 mùa mỗi năm; thẻ Veterans thu gọn, chạm để xem chỉ số; biểu đồ thu chi tháng vuốt ngang, chữ đủ to; ảnh trong Hành trình nhỏ lại; khung Cần chú ý chỉ ở Trang chủ; ẩn bản xem trước Year in review (vẫn lưu ảnh được).' },
   { 'Phiên bản': 'v6.0.3', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'CM23 Pisces Cup: chọn giải mở sớm 1 ngày theo thông báo chính thức (05:00 15/12 giờ VN thay vì 16/12). Lịch CM nhận lịch chính thức khi khác lịch thường.' },
