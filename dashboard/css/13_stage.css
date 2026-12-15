@@ -1,0 +1,217 @@
+/* Sân khấu kiểu winning live (ảnh 3D toàn thân, chân chạm sàn): Veterans top 3 */
+.sg-wrap .tabs {
+  margin-bottom: 8px;
+}
+.sg-wrap .tabs small {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.sg {
+  --cap: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 18px;
+  padding: 14px 10px 6px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--ln);
+  background: radial-gradient(ellipse 60% 55% at 50% 100%, rgba(230, 210, 138, 0.13), transparent 70%),
+    radial-gradient(ellipse 30% 70% at 50% 0, rgba(255, 255, 255, 0.06), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0.04));
+  overflow: hidden;
+}
+.sg-g {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+/* sàn: một vạch mảnh ngay dưới chân, phía trên chú thích */
+.sg-g::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  bottom: var(--cap);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(230, 210, 138, 0.45), transparent);
+}
+.sg-lb {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--t2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.sg-lb small {
+  font-size: 12px;
+  color: var(--t3);
+  font-weight: 600;
+  margin-left: 2px;
+}
+.sg-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sg-f {
+  --h: 150px;
+  --w: 84px;
+  margin: 0;
+  width: var(--w);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+.sg-im {
+  position: relative;
+  height: var(--h);
+  width: var(--w);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+/* bóng dưới chân */
+.sg-im::before {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  width: 62%;
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
+}
+.sg-im img {
+  position: relative;
+  z-index: 1;
+  /* hình người cao 900/1024 của ảnh: phóng ảnh để hình = --h, rồi kéo xuống phần trống 62px dưới chân */
+  height: calc(var(--h) * 1.1378);
+  margin-bottom: calc(var(--h) * -0.0689);
+  width: auto;
+  aspect-ratio: 3 / 4;
+  flex: none;
+  pointer-events: none;
+  transition: transform 0.18s ease;
+  transform-origin: 50% 100%;
+}
+.sg-f:hover .sg-im img {
+  transform: translateY(-3px);
+}
+.sg-f.bust .sg-im img {
+  height: 70%;
+  margin-bottom: 0;
+  aspect-ratio: 1;
+  border-radius: 12px 12px 0 0;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+.sg-f figcaption {
+  height: var(--cap);
+  width: calc(var(--w) + 10px);
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.25;
+  font-size: 12px;
+  color: var(--t2);
+  overflow: hidden;
+}
+.sg-f figcaption b {
+  max-width: 100%;
+  color: var(--tx);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sg-f figcaption small {
+  font-size: 12px;
+  color: var(--t3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.sg-f.sel figcaption b {
+  color: #e6d28a;
+}
+.sg-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: 0;
+  background: var(--t3);
+}
+.sg-dot.t-plat {
+  background: linear-gradient(135deg, #f4f7ff, #9fd3ff);
+}
+.sg-dot.t-gold {
+  background: #e6d28a;
+}
+.sg-dot.t-silver {
+  background: #c9d1db;
+}
+.sg-dot.t-bronze {
+  background: #d9a066;
+}
+.sg-note {
+  margin: -8px 0 12px;
+  font-size: 12px;
+  color: var(--t3);
+  text-align: center;
+}
+/* Veterans top 3: hạng 1 ở giữa lớn hơn */
+.sg.vt3 {
+  --cap: 54px;
+}
+.sg.vt3 .sg-f {
+  --h: 230px;
+  --w: 140px;
+}
+.sg.vt3 .sg-f.c1 {
+  --h: 260px;
+  --w: 156px;
+}
+.sg-rk {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  min-width: 18px;
+  border-radius: 999px;
+  color: #0e1115;
+  background: #d9a066;
+  margin-bottom: 2px;
+}
+.sg-rk.r1 {
+  background: #e6d28a;
+}
+.sg-rk.r2 {
+  background: #c9d1db;
+}
+.sg.vt3 figcaption {
+  padding-top: 4px;
+}
+@media (max-width: 600px) {
+  .sg {
+    padding: 10px 4px 4px;
+  }
+  .sg.vt3 .sg-f {
+    --h: 190px;
+    --w: 104px;
+  }
+  .sg.vt3 .sg-f.c1 {
+    --h: 214px;
+    --w: 118px;
+  }
+}

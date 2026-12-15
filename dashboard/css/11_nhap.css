@@ -1,0 +1,614 @@
+/* Ô nhập nhanh (nút Log ở header) và nút Pull trên thẻ banner. */
+
+#btnLog {
+  position: relative;
+}
+#btnLog[data-st='wait']::after,
+#btnLog[data-st='sync']::after,
+#btnLog[data-st='err']::after,
+#btnLog[data-st='notoken']::after,
+#btnLog[data-st='badtoken']::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--bg);
+}
+#btnLog[data-st='err']::after,
+#btnLog[data-st='notoken']::after,
+#btnLog[data-st='badtoken']::after {
+  background: var(--red);
+}
+
+/* ===== Ngăn kéo bên phải ===== */
+#nh {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 98;
+  width: min(420px, 100vw);
+  overflow-y: auto;
+  background: var(--c1);
+  border-left: 1px solid var(--ln);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.45);
+  padding: 0 16px 24px;
+  font-size: 13px;
+}
+#nh .nhh {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0 10px;
+  background: var(--c1);
+  border-bottom: 1px solid var(--ln);
+}
+#nh .nhh b {
+  font-family: Outfit, sans-serif;
+  font-size: 18px;
+}
+#nh .nhh .x {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  color: var(--t2);
+  font-size: 22px;
+  line-height: 1;
+  padding: 2px 6px;
+}
+#nh .nhh .x:hover {
+  color: var(--tx);
+}
+#nh h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 18px 0 10px;
+  font-size: 14px;
+}
+#nh h3 small {
+  margin-left: auto;
+  color: var(--t3);
+  font-weight: 500;
+  font-size: 12px;
+}
+.nhs {
+  font-size: 12px;
+  color: var(--t2);
+}
+.nhs.ok {
+  color: var(--grn);
+}
+.nhs.w {
+  color: var(--gold);
+}
+.nhs.bad {
+  color: var(--red);
+}
+.nhs a,
+#nh a {
+  color: var(--au);
+}
+
+/* ô nhập */
+#nh input {
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  color: var(--tx);
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+#nh input:focus {
+  outline: none;
+  border-color: var(--pink);
+}
+#nh input.bad {
+  border-color: var(--red);
+}
+#nh input[type='date'] {
+  color-scheme: dark;
+  font-size: 13px;
+}
+.nhg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.nhg label > span:first-child,
+.act > span:first-child {
+  display: block;
+  color: var(--t3);
+  font-size: 12px;
+  margin: 0 0 3px 2px;
+}
+.nhg2 {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+.nhg2 input {
+  font-size: 13px !important;
+}
+#nhForm .btn {
+  padding: 8px 22px;
+}
+.nhm {
+  margin-left: 10px;
+  font-size: 12px;
+}
+.nhm.ok {
+  color: var(--grn);
+}
+.nhm.bad {
+  color: var(--red);
+}
+.nhl {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ln);
+}
+.nhl li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--ln);
+}
+.nhl li span {
+  color: var(--t2);
+  width: 86px;
+}
+.nhl li b {
+  font-variant-numeric: tabular-nums;
+}
+.nhl li i,
+.nhb i.pd {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--t3);
+}
+.nhl li i.pd,
+.nhb i.pd {
+  color: var(--gold);
+}
+.nhb i.pd {
+  margin: 0;
+}
+
+/* hàng banner */
+.nhb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  margin-bottom: 6px;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  background: var(--c2);
+}
+.nhb.on {
+  border-color: rgba(255, 106, 169, 0.55);
+}
+.nhn {
+  flex: 1;
+  min-width: 0;
+}
+.nhn b {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nhn small {
+  color: var(--t3);
+  font-size: 12px;
+}
+.nhn .ty {
+  float: left;
+  margin: 1px 7px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(63, 209, 122, 0.14);
+  color: var(--grn);
+}
+.nhn .ty.s {
+  background: rgba(90, 180, 255, 0.14);
+  color: var(--sky);
+}
+.nhc {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.seg button {
+  background: var(--bg);
+  border: 0;
+  color: var(--t2);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.seg button.on {
+  background: var(--c2);
+  color: var(--tx);
+}
+.seg button.on:first-child {
+  background: linear-gradient(180deg, var(--plate1), var(--plate2));
+  color: #fff;
+}
+.act {
+  width: 64px;
+}
+.act input {
+  padding: 5px 6px !important;
+  font-size: 13px !important;
+  text-align: right;
+}
+.nhf {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(232, 184, 74, 0.08);
+  border: 1px solid rgba(232, 184, 74, 0.35);
+  color: var(--t2);
+  line-height: 1.5;
+}
+
+/* selector */
+.nhsel {
+  align-items: flex-start;
+}
+.nhsel .nhn b {
+  white-space: normal;
+}
+.nhsel select {
+  width: 100%;
+  margin-top: 7px;
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  color: var(--tx);
+  padding: 7px 8px;
+  font: inherit;
+  font-size: 13px;
+  color-scheme: dark;
+}
+
+/* nút Pull trên thẻ banner */
+.nhpb {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px dashed var(--ln);
+  background: transparent;
+  color: var(--t3);
+}
+.nhpb:hover {
+  border-color: var(--pink);
+  color: var(--tx);
+}
+.nhpb.on {
+  border: 1px solid var(--plate3);
+  background: linear-gradient(180deg, var(--plate1), var(--plate2));
+  color: #fff;
+}
+.nhpb.pd {
+  box-shadow: 0 0 0 2px rgba(232, 184, 74, 0.55);
+}
+
+@media (max-width: 600px) {
+  #nh {
+    padding: 0 12px 24px;
+  }
+  .nhg2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== v2.6: xoá, cảnh báo, CM/LoH, cột mốc ===== */
+.nhm.warn {
+  color: var(--gold);
+}
+#nh select,
+#nh textarea {
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  color: var(--tx);
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+  color-scheme: dark;
+}
+#nh textarea {
+  resize: vertical;
+  margin: 8px 0;
+  line-height: 1.45;
+}
+#nh select:focus,
+#nh textarea:focus {
+  outline: none;
+  border-color: var(--pink);
+}
+.nhl li .del,
+.nhl li .ed {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--t3);
+  font-size: 15px;
+  line-height: 1;
+  padding: 2px 6px;
+}
+.nhl li .ed {
+  font-size: 12px;
+}
+.nhl li i + .del,
+.nhl li i + .ed {
+  margin-left: 0;
+}
+.nhl li .del:hover,
+.nhl li .ed:hover {
+  color: var(--tx);
+  border-color: var(--ln);
+}
+.nhl li .del.arm {
+  color: var(--red);
+  border-color: var(--red);
+  font-size: 12px;
+}
+.nhl li.gone b {
+  text-decoration: line-through;
+  color: var(--t3);
+}
+#nhMoc .nhl li b,
+section .nhl li b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* kết quả CM / LoH */
+.nhpvp {
+  display: block;
+}
+.nhpvp .nhn {
+  margin-bottom: 8px;
+}
+.nhwn {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  margin: 0 !important;
+  color: var(--t3);
+}
+.nhwn i {
+  font-style: normal;
+}
+.nhpvp .nhg label > span:first-child:not(.nhwn) {
+  font-size: 12px;
+}
+.nhteam {
+  margin-top: 8px;
+}
+.nhteam > span {
+  display: block;
+  color: var(--t3);
+  font-size: 12px;
+  margin: 0 0 3px 2px;
+}
+.nhslot {
+  display: grid;
+  grid-template-columns: 16px 1fr 96px;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.nhslot > span {
+  color: var(--t3);
+  font-size: 12px;
+  text-align: center;
+}
+.nhslot input {
+  font-size: 13px !important;
+  padding: 6px 8px !important;
+}
+.nhslot select {
+  padding: 6px 6px !important;
+}
+.nhnote,
+#nhMoc input[name='title'] {
+  margin-top: 8px;
+  font-size: 13px !important;
+}
+.nhact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.nhact .nhm {
+  margin-left: 2px;
+}
+.nhck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: end;
+  padding-bottom: 9px;
+}
+.nhck input {
+  width: auto !important;
+  accent-color: var(--pink);
+}
+.nhck span {
+  display: inline !important;
+  margin: 0 !important;
+  color: var(--t2) !important;
+  font-size: 13px !important;
+}
+.nhpriv {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+/* chip "tạm tính" trên thanh trạng thái */
+.si .pv {
+  font-size: 12px;
+  color: var(--gold);
+  border: 1px solid rgba(232, 184, 74, 0.45);
+  border-radius: 999px;
+  padding: 0 7px;
+}
+
+@media (max-width: 600px) {
+  .nhslot {
+    grid-template-columns: 16px 1fr 84px;
+  }
+}
+.nhl li .ed {
+  margin-left: auto;
+}
+.nhl li i + .ed {
+  margin-left: 0;
+}
+
+/* hàng banner có ô Used + Paid: đưa ô nhập xuống dòng dưới để tên banner không bị cắt */
+.nhb:has(.act) {
+  flex-wrap: wrap;
+}
+.nhb:has(.act) .nhn {
+  flex-basis: 100%;
+}
+.nhb:has(.act) .nhc {
+  width: 100%;
+}
+.nhb:has(.act) .nhc .seg {
+  margin-right: auto;
+}
+
+/* Tab của khung Log: Số dư / Banner / CM & LoH / Cột mốc */
+.nhtabs {
+  position: sticky;
+  top: 53px;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0 -16px;
+  padding: 8px 16px;
+  background: var(--c1);
+  border-bottom: 1px solid var(--ln);
+}
+.nhtabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--t2);
+  font: 600 13px 'Segoe UI', system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.nhtabs button small {
+  font-size: 12px;
+  color: var(--t3);
+}
+.nhtabs button[aria-selected='true'] {
+  background: var(--c2);
+  border-color: var(--ln);
+  color: var(--tx);
+}
+.nhtabs button[aria-selected='true'] small {
+  color: var(--pink);
+}
+#nh[data-tab='bal'] section:not([data-t='bal']),
+#nh[data-tab='ban'] section:not([data-t='ban']),
+#nh[data-tab='cm'] section:not([data-t='cm']),
+#nh[data-tab='moc'] section:not([data-t='moc']),
+#nh[data-tab='set'] section:not([data-t='set']) {
+  display: none;
+}
+
+/* Ô chọn Uma có gợi ý (02_common.js) */
+#umaPick{position:fixed;z-index:200;overflow:auto;background:#151a21;border:1px solid rgba(230,210,138,.35);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.55);padding:4px;font-size:13px;color:#e8ecf1}
+#umaPick[hidden]{display:none}
+#umaPick .up-o{display:flex;align-items:center;gap:9px;padding:5px 8px;border-radius:8px;cursor:pointer}
+#umaPick .up-o.on,#umaPick .up-o:hover{background:rgba(230,210,138,.13)}
+#umaPick .up-i{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#0e1115;border:1px solid rgba(255,255,255,.12)}
+#umaPick .up-i img{width:100%;height:150%;object-fit:cover;object-position:50% 8%;display:block}
+#umaPick .up-t{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+#umaPick .up-t b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#umaPick .up-t small{font-size:12px;color:#8f98a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#umaPick .up-own{margin-left:auto;font-style:normal;color:#7fdca4;font-size:12px}
+#umaPick .up-no{padding:10px;color:#8f98a6;font-size:12px}
+
+/* v4.1: ô nhập chỉn chu (phần chung nằm trong js/16_settings.js, chèn bằng <style id="oishi-fx">) */
+#nh {
+  --oimp-top: 104px;
+}
+.nhwide {
+  grid-column: 1 / -1;
+}
+#nhForm .nhg {
+  row-gap: 10px;
+}
+#nhForm .nhact {
+  margin-top: 12px;
+}
+.act.w {
+  width: 112px;
+}
+.act .ostep input {
+  text-align: center !important;
+}
+.act .ostep button {
+  width: 28px;
+}
+.nhg label > span .opt {
+  font-style: normal;
+}
+#nh section[data-t='moc'] .nhl li b {
+  flex: 1;
+  text-align: left;
+}
+#nh section[data-t='moc'] .nhl li small,
+#nh section[data-t='moc'] .nhl li i {
+  white-space: nowrap;
+}
+.nhslot {
+  grid-template-columns: 16px minmax(0, 1fr) 118px;
+}

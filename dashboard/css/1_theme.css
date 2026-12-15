@@ -1,0 +1,151 @@
+/* Màu, font, nền trang, thẻ HTML cơ bản, hiệu ứng (keyframes). */
+:root {
+  --pink: #ff6aa9;
+  --grn: #3fd17a;
+  --red: #ff5d5d;
+  --sky: #5ab4ff;
+  --pur: #b48cff;
+  --r: 14px;
+  --line: var(--ln);
+  --tx2: var(--t2);
+  --tx3: var(--t3);
+  --turf: #3fd17a;
+  --pink2: #ff8ec0;
+  --coral: #ff7a6b;
+  --bg: #0e1115;
+  --c1: #161a21;
+  --c2: #1c212a;
+  --ln: #2a303b;
+  --tx: #eceef2;
+  --t2: #a4acb9;
+  --t3: #7f8896;
+  --au: #ff6aa9;
+  --au2: #2a0716;
+  --auL: rgba(255, 106, 169, 0.12);
+  --gold: #e8b84a;
+  --plate1: #ff86ba;
+  --plate2: #f0609e;
+  --plate3: #d24985;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  color: var(--tx);
+  font:
+    14px/1.45 "Segoe UI",
+    system-ui,
+    -apple-system,
+    Roboto,
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #0e1115;
+  font-size: 14px;
+  background: var(--bg) !important;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(15, 17, 21, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ln);
+  margin: 0 -18px 18px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+footer {
+  color: var(--t3);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+}
+@media (max-width: 560px) {
+  header {
+    flex-wrap: wrap;
+  }
+}
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(14, 17, 21, 0.5),
+      rgba(14, 17, 21, 0.84) 60%,
+      rgba(14, 17, 21, 0.9)
+    ),
+    url("https://umamusu.wiki/w/images/4/40/Bg_0110_00130.png") center top/cover
+      no-repeat !important;
+  transform: translateZ(0);
+  will-change: transform;
+}
+header {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes tw {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+@keyframes stripe {
+  to {
+    background-position: 36px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pulseau {
+    50% {
+      box-shadow: 0 0 0 9px rgba(230, 210, 138, 0.05);
+    }
+  }
+}
+@media (max-width: 600px) {
+  header {
+    position: relative;
+  }
+}
+*,
+*:before,
+*:after {
+  animation: none !important;
+}
+body *:not(th):not(h1) {
+  letter-spacing: normal !important;
+}
+body * {
+  text-shadow: none !important;
+}
