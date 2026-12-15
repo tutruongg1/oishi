@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="oishi-build" content="a971de5879">
+<meta name="oishi-build" content="d5fbd1d2d5">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08080c">
@@ -182,7 +182,7 @@ svg text.halo{paint-order:stroke;stroke:#151a21;stroke-width:4px;stroke-linejoin
 <div id="app"></div>
 <footer>Data from Oishi_Main.xlsx · Images: GameTora, umacaratcalculator, umamusu.wiki · Personal fan project</footer>
 </div>
-<script src="js/oishi_core.js?v=a971de5879"></script>
+<script src="js/oishi_core.js?v=d5fbd1d2d5"></script>
 <script>
 var GT = 'https://gametora.com/images/umamusume/', UC = 'https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/', JEWEL = 'https://umamusu.wiki/w/images/6/6d/Jewel_GameIcon.png', AGNES = 'https://media.gametora.com/umamusume/characters/chibi/101901_0010.png';
 var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -232,7 +232,7 @@ function timeline(d, T) {
     h += '<section class="card bcard"><div class="bh"><div class="dtb"><b>' + x.getUTCDate() + '</b><span>' + MON[x.getUTCMonth()].toUpperCase() + '</span></div><div style="min-width:0"><div class="tt">' + esc(names.join(' · ')) + '</div><div class="ed">' + fd(g.s) + ' – ' + fd(g.e) + '</div></div><span class="cd">' + (now ? (e0 - T) + ' days left' : inDays(s0 - T)) + '</span></div>' + artImg(g.art) +
       g.items.map(function (it) {
         var U = it.t == 'U', pi = [];
-        if (it.pull && it.lp) { pi.push('<b>' + N(it.lp) + '</b> pulls planned'); if (it.cost) pi.push(N(it.cost) + ' carats'); if (it.sure != null) pi.push(it.sure + ' guaranteed'); if (it.mlb != null) pi.push('MLB ' + odds(it.mlb)); }
+        
         return '<div class="bp' + (it.pull ? ' pull' : '') + '"><div class="bph"><span class="lab">' + (U ? 'Umamusume' : 'Support Cards') + '</span>' + (it.free ? '<span class="ck fp">' + it.free + ' free</span>' : '') + (it.pull ? '<span class="ck pl">PULL</span>' : '') + (it.est ? '<span class="ck">Est.</span>' : '') + '</div>' +
           pGrid(it.main) + (it.also && it.also.length ? '<div class="also"><b>OTHER RATE-UPS</b>' + it.also.map(esc).join(', ') + '</div>' : '') + (pi.length ? '<div class="pi">' + pi.join(' · ') + '</div>' : '') + '</div>';
       }).join('') + '</section>';
@@ -258,11 +258,9 @@ var MED = {"Capricorn": "data:image/webp;base64,UklGRsgKAABXRUJQVlA4WAoAAAAQAAAA
 function nextPull2(d, T) {
   var p = d.np, x = d.x && d.x.np; if (!p || !x) return nextPull(d, T);
   var dd = p.days.filter(Boolean), d0 = dd[0] || p.start, left = dn(d0) - T;
-  return '<section class="card np"><div class="art2">' + (x.art ? artImg(x.art) : '<div class="noart2"></div>') + '<span class="bd">NEXT PULL</span><span class="cd">' + inDays(left) + '</span></div>' +
-    '<div class="lab">' + (p.type == 'Uma' ? 'Umamusume' : 'Support Cards') + '</div><div class="tt">' + esc(clean(p.name)) + '</div>' +
-    '<div class="ed">Pull on ' + dd.map(fd).join(' + ') + ' · banner ' + fd(p.start) + ' – ' + fd(p.end) + (p.free ? ' · ' + p.free + ' free pulls' : '') + '</div>' + pGrid(x.main) +
-    '<div class="kv"><div><small>Before</small><b>' + N(p.before) + '</b></div><div><small>Spend</small><b>' + N(p.cost) + '</b></div><div><small>Left</small><b class="' + (p.after < 0 ? 'bad' : p.after < 10000 ? 'warn' : 'ok') + '">' + N(p.after) + '</b></div></div>' +
-    (p.sure != null || p.mlb != null ? '<p class="mut" style="margin:10px 0 0;text-align:center">' + (p.sure != null ? p.sure + ' guaranteed cop' + (p.sure == 1 ? 'y' : 'ies') : '') + (p.mlb != null ? ' · MLB chance ' + odds(p.mlb) : '') + '</p>' : '') + '</section>';
+  return '<section class="card np tap" data-sheet="pull"><div class="art2">' + (x.art ? artImg(x.art) : '<div class="noart2"></div>') + '<span class="bd">NEXT PULL</span><span class="cd">' + inDays(left) + '</span></div>' +
+    '<div class="tt">' + esc(clean(p.name)) + PEN + '</div><div class="ed">' + fd(p.start) + ' – ' + fd(p.end) + '</div>' +
+    '<div class="ba5"><span>' + N(p.before) + '</span><i>→</i><b class="' + (p.after < 0 ? 'bad' : p.after < 10000 ? 'warn' : '') + '">' + N(p.after) + '</b>' + gb(p.after) + '</div></section>';
 }
 /* ===== Pull scenarios: switch a planned pull off, or try an unplanned banner ===== */
 var SCN = { off: {}, add: {}, all: 0 };
@@ -324,12 +322,12 @@ function finals(d) {
     '<table class="an"><thead><tr><th>Style</th><th>Runs</th><th>Wins</th><th>Top 3</th><th>Avg</th></tr></thead><tbody>' + a.sty.map(function (r) { return '<tr' + (best && r[0] == best[0] ? ' class="hi"' : '') + '><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4].toFixed(1) + '</td></tr>'; }).join('') + '</tbody></table><p class="mut" style="margin:6px 0 0">Your Umas in every final. Avg = average finishing place.</p></section>';
 }
 
+var PEN = '<svg class="pen" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>';
 function hero(d) {
-  var n = Math.floor(d.carat / 150), f = Math.min(1, n / 200);
-  return '<section class="card hero"><img class="bust" src="' + GT + 'characters/chara_stand_1019_101901.png" alt="" onerror="this.remove()"><div class="lab">Carats today</div><div class="v">' + N(d.carat) + gb(d.carat) + '</div>' +
-    '<div class="s">≈ ' + n + ' pulls' + (d.low6 ? ' · lowest in 6 months: <b>' + N(d.low6.bal) + '</b> on ' + fd(d.low6.day) : '') + '</div>' +
-    '<div class="spark"><div class="t"><span>Spark progress</span><span>' + (n >= 200 ? 'Spark ready' : (200 - n) + ' pulls to go') + '</span></div><div class="bar"><i style="width:' + Math.round(f * 100) + '%"></i></div></div>' +
-    '<div class="chips"><span class="chip u">Uma tickets <b>' + N(d.ticket_uma) + '</b></span><span class="chip s">Support tickets <b>' + N(d.ticket_sup) + '</b></span>' + (d.neg_day ? '<span class="chip">Below zero on <b>' + fdy(d.neg_day) + '</b></span>' : '<span class="chip">Never below zero</span>') + '</div></section>';
+  var n = Math.floor(d.carat / 150), tk = (d.ticket_uma || 0) + (d.ticket_sup || 0), lo = d.low6;
+  return '<section class="card hero tap" data-sheet="bal"><img class="bust" src="' + GT + 'characters/chara_stand_1019_101901.png" alt="" onerror="this.remove()"><div class="lab">Carats today' + PEN + '</div><div class="v">' + N(d.carat) + '</div>' +
+    '<div class="st3"><div><small>Pulls</small><b>' + N(n) + '</b></div><div><small>Tickets</small><b>' + N(tk) + '</b></div>' +
+    (lo ? '<div' + (lo.bal < 10000 ? ' class="w"' : '') + '><small>Lowest · ' + fd(lo.day) + '</small><b>' + N(lo.bal) + '</b></div>' : '') + '</div></section>';
 }
 function nextPull(d, T) {
   var p = d.np; if (!p) return '<section class="card"><h2><span class="ic">🎯</span>Next pull</h2><p class="mut">No planned pull ahead.</p></section>';
@@ -361,7 +359,7 @@ function nextCM(d) {
   var now = vnNow(), t = function (s) { return Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10), +s.slice(11, 13), +s.slice(14, 16)); };
   var nx = -1; c.sched.forEach(function (s, i) { if (nx < 0 && t(s[1]) > now) nx = i; }); var dnn = nx < 0 ? 4 : nx - 1;
   var lt = nx >= 0 ? (function () { var m = Math.round((t(c.sched[nx][1]) - now) / 6e4), dd = Math.floor(m / 1440), hh = Math.floor(m % 1440 / 60); return '<b>' + CML[nx] + '</b> in ' + (dd ? dd + 'd ' : '') + hh + 'h'; })() : 'This CM is over';
-  return '<section class="card"><h2><span class="ic">🏆</span>Champions Meeting<span class="r">Vietnam Time</span></h2><div class="cmh"><img alt="" src="' + UC + 'champions_meetings/cm-' + c.no + '.png" onerror="this.remove()"><div><div class="tt">CM ' + c.no + ' · ' + esc(c.name) + '</div><div class="ed">' + esc(c.track) + '</div><div class="ed">Target rank: ' + esc(d.ranks && d.ranks.CM || '—') + '</div></div></div>' +
+  return '<section class="card tap" data-sheet="cm" data-no="' + c.no + '"><h2><span class="ic">🏆</span>Champions Meeting' + PEN + '<span class="r">Vietnam Time</span></h2><div class="cmh"><img alt="" src="' + UC + 'champions_meetings/cm-' + c.no + '.png" onerror="this.remove()"><div><div class="tt">CM ' + c.no + ' · ' + esc(c.name) + '</div><div class="ed">' + esc(c.track) + '</div></div></div>' +
     '<div class="stp"><i class="fill" style="width:' + (dnn < 0 ? 0 : dnn / 4 * 80) + '%"></i>' + c.sched.map(function (s, i) { var done = t(s[1]) <= now; return '<div class="s' + (done ? ' done' : '') + (i == nx ? ' nx' : '') + '"><span class="c">' + (done ? '✓' : i + 1) + '</span>' + '<span class="lb">' + CML[i].replace('Registration opens', 'Reg. opens').replace('Finals registration closes', 'Finals reg. closes') + '</span><b>' + fd(s[1]) + '</b><span class="tm">' + s[1].slice(11, 16).replace(/^0/, '') + '</span></div>'; }).join('') + '</div><div class="cmleft">' + lt + '</div></section>';
 }
 function outlook(d) {
@@ -567,8 +565,64 @@ h2{font:600 18px var(--h)}h2 .ic{display:none}
 .jn{position:fixed;top:auto;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;margin:0;height:62px;padding:0 6px;border:0;border-radius:31px;align-items:center;justify-content:space-between;gap:0;overflow:visible;background:linear-gradient(160deg,rgba(38,32,42,.92),rgba(16,14,20,.94));-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 12px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
 .jn a{font:500 12.5px var(--h);padding:10px 10px;color:var(--t2)}
 .jn a.on{background:#fff;color:#16121a;font-weight:600;box-shadow:none}
-.jn #btnLog{flex:none;margin:0 2px;width:50px;height:50px;padding:0;border:0;border-radius:50%;background:var(--pink);color:#fff;font:300 28px/1 var(--h);box-shadow:0 0 20px rgba(255,106,169,.6)}
-.jn #btnLog[data-st]:after{top:2px;right:2px;border-color:#1a1620}
+header #btnLog{flex:none;margin-left:10px;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.07);color:var(--t2);box-shadow:none}
+header #btnLog svg{width:18px;height:18px}
+header #btnLog[data-st]:after{top:0;right:0;border-color:#0c0b10}
+.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tap:active{transform:scale(.99)}
+.pen{width:14px;height:14px;margin-left:7px;vertical-align:-1px;color:var(--t3)}
+.hero .st3{display:flex;margin-top:18px;position:relative;z-index:2}
+.hero .st3>div{padding-right:14px;margin-right:14px;border-right:1px solid rgba(255,255,255,.1)}
+.hero .st3>div:last-child{border:0;margin:0;padding:0}
+.hero .st3 small{display:block;font-size:12px;color:var(--t3)}
+.hero .st3 b{font:400 21px var(--h);color:#fff}
+.hero .st3 .w b{color:var(--amb)}
+.np .ba5{display:flex;align-items:center;gap:10px;margin-top:12px;font:300 20px var(--h);color:var(--t2)}
+.np .ba5 i{font-style:normal;color:var(--t3)}
+.np .ba5 b{font:400 28px var(--h);color:#fff}
+.np .ba5 b.bad{color:var(--red)}.np .ba5 b.warn{color:var(--amb)}
+.v51{position:fixed;inset:0;z-index:150}
+.v51bg{position:absolute;inset:0;background:rgba(4,3,7,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .2s}
+.v51.on .v51bg{opacity:1}
+.v51p{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;padding:10px 18px calc(18px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;color:#fff;font-family:var(--h);background:linear-gradient(160deg,#26202b,#141117);box-shadow:0 -20px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);transform:translateY(40px);opacity:0;transition:transform .2s,opacity .2s}
+.v51.on .v51p{transform:none;opacity:1}
+.v51grab{display:block;width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);margin:0 auto 12px}
+.v51h{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}.v51h>div{flex:1;min-width:0}
+.v51h b{display:block;font-size:17px;font-weight:600}.v51h small{display:block;color:var(--t2);font-size:13px;margin-top:2px}
+.v51x{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--t2);font-size:20px;line-height:1}
+.v51 .v51big input:not([type=checkbox]){all:unset;box-sizing:border-box;width:100%;font:200 48px/1.1 var(--h);letter-spacing:-.03em;color:#fff;padding:4px 0 6px;border-bottom:1px solid rgba(255,255,255,.16)}
+.v51 .v51big input:not([type=checkbox]):focus{border-bottom-color:var(--pink)}
+.v51 input::-webkit-inner-spin-button,.v51 input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.v51 input{-moz-appearance:textfield}
+.v51hint{font-size:13px;color:var(--t2);margin:8px 0 14px;min-height:18px}.v51hint.w{color:var(--amb)}
+.v51r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06);font-size:14px;color:var(--t2)}
+.v51r .ostep{width:150px;flex:none}.v51r>input{width:55%;flex:none}
+.v51 input:not([type=checkbox]),.v51 select{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:10px;height:44px;padding:0 10px;font:16px var(--h);box-sizing:border-box}
+.v51 .ostep input{border-radius:0;text-align:center;min-width:0}
+.v51 .ostep button{height:44px;width:44px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.1)}
+.v51 input.bad{border-color:var(--amb)}
+.v51m:not(:empty){margin-top:10px;font-size:13px}.v51m.bad,.v51m.warn{color:var(--amb)}.v51m.ok{color:#6ee7a8}
+.v51go{display:block;width:100%;margin-top:14px;height:46px;border:0;border-radius:99px;background:var(--pink);color:#fff;font:600 15px var(--h);box-shadow:0 0 22px rgba(255,106,169,.35)}
+.v51more{display:block;width:100%;margin-top:10px;padding:6px 0;border:0;background:none;color:var(--t2);font:13px var(--h)}
+.v51seg{display:flex;padding:3px;border-radius:99px;background:rgba(255,255,255,.07);margin-bottom:14px}
+.v51seg button{flex:1;border:0;background:none;padding:9px 0;border-radius:99px;font:14px var(--h);color:var(--t2)}
+.v51seg button.on{background:#fff;color:#16121a;font-weight:600}
+.v51seg.sm{margin-bottom:12px}.v51seg.sm button{font-size:13px;padding:8px 0}
+.v51out{display:flex;align-items:center;gap:10px;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.06);margin-top:4px;font-size:14px;color:var(--t2)}
+.v51out b{margin-left:auto;font:400 22px var(--h);color:#fff}
+.v51lab{display:block;font-size:12px;color:var(--t3);margin:2px 0 8px}
+.v51tks{display:flex;flex-direction:column;gap:8px}
+.v51tk{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--t2)}
+.v51tk>span{width:58px;flex:none}.v51tk .bx{display:flex;gap:6px;flex:1}
+.v51tk .bx button{flex:1;max-width:44px;aspect-ratio:1;border-radius:10px;border:0;padding:0;font:700 12px var(--h);background:none}
+.v51tk .bx .e{border:1.5px dashed rgba(255,255,255,.22)}
+.v51tk .bx .w{background:var(--pink);color:#fff;box-shadow:0 0 12px rgba(255,106,169,.35)}
+.v51tk .bx .l{background:rgba(255,255,255,.12);color:var(--t2)}
+.v51tk>b{width:34px;text-align:right;color:#fff;font-weight:500}
+.v51add{border:0;background:none;padding:0;margin:10px 0 2px;font:13px var(--h);color:var(--pink)}
+.v51team{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)}
+.v51slot{display:flex;gap:6px;margin-bottom:6px}.v51slot input{flex:1;min-width:0}.v51slot select{width:104px;flex:none}
+.v51tot{display:flex;align-items:baseline;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;color:var(--t2)}
+.v51tot b{margin-left:auto;font:400 22px var(--h);color:#fff}.v51tot em{font-style:normal;font-size:13px;color:var(--pink)}
 .anc{scroll-margin-top:16px}
 #nh{background:#0d0b11}#nh .nhh,#nh .nhtabs{background:#0d0b11}
 #nh input,#nh select{border:0;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
@@ -580,7 +634,7 @@ h2{font:600 18px var(--h)}h2 .ic{display:none}
 </style>
 <script>
 /* 5.0: đưa nút Log vào giữa thanh điều hướng dưới đáy */
-(function(){var n=0,t=setInterval(function(){var b=document.getElementById('btnLog'),j=document.getElementById('jn');if(b&&j){var a=j.querySelectorAll('a');if(a.length>2)j.insertBefore(b,a[2]);else j.appendChild(b);b.textContent='+';b.setAttribute('aria-label','Log');clearInterval(t)}if(++n>100)clearInterval(t)},100)})();
+(function(){var n=0,t=setInterval(function(){var b=document.getElementById('btnLog');if(b){b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';b.setAttribute('aria-label','Log & settings');b.title='Log & settings';clearInterval(t)}if(++n>100)clearInterval(t)},100)})();
 </script>
 
 <script>
@@ -744,7 +798,7 @@ h2{font:600 18px var(--h)}h2 .ic{display:none}
     var sig = JSON.stringify([f.rank.value, w, n, v('me'), v('opp'), slots]);
     if (odd.length && f.dataset.ok != sig) { f.dataset.ok = sig; m.className = 'nhm warn'; m.innerHTML = 'Not in the Uma list: ' + esc(odd.join(', ')) + '. Press <b>Save result</b> again to keep it.'; return; }
     var at = new Date().toISOString(), x = ((LOG && LOG.pvp) || []).filter(function (z) { return z.k == k; })[0];
-    NH.pvp = NH.pvp.filter(function (z) { return z.k != k; }).concat([{ k: k, rank: f.rank.value, me: v('me'), opp: v('opp'), w: w, n: n, at: at }]);
+    NH.pvp = NH.pvp.filter(function (z) { return z.k != k; }).concat([Object.assign({}, pvpW(k) || {}, { k: k, rank: f.rank.value, me: v('me'), opp: v('opp'), w: w, n: n, at: at })]);
     if (cm && x && JSON.stringify(slots) != JSON.stringify(teamOf(x))) NH.team = NH.team.filter(function (z) { return z.k != k; }).concat([{ k: k, slots: slots, at: at }]);
     queue(); draw();
     m = document.getElementById('pm-' + k); if (m) { m.className = 'nhm ok'; m.textContent = 'Saved'; }
@@ -841,6 +895,180 @@ h2{font:600 18px var(--h)}h2 .ic{display:none}
     document.body.style.overflow = el.hidden ? '' : 'hidden';
     if (!el.hidden) draw();
   }
+  /* ===== 5.1: Log nằm sau dữ liệu. Bấm Carat hôm nay / Pull kế tiếp / CM để mở tấm nhập nhỏ ===== */
+  var SH = { k: null }, GRP = [['Champion', 'Second', 'Third'], ['Group B 1st', 'Group B 2nd', 'Group B 3rd'], ['Open League 1st', 'Open League 2nd', 'Open League 3rd']];
+  function shBox() {
+    var w = document.getElementById('v51'); if (w) return w;
+    w = document.createElement('div'); w.id = 'v51'; w.className = 'v51'; w.hidden = true;
+    w.innerHTML = '<div class="v51bg"></div><div class="v51p" role="dialog" aria-modal="true"></div>';
+    document.body.appendChild(w);
+    w.querySelector('.v51bg').onclick = shClose;
+    w.addEventListener('click', shClick);
+    w.addEventListener('input', shInput);
+    w.addEventListener('change', shChange);
+    w.addEventListener('submit', function (e) { e.preventDefault(); if (SH.k == 'bal') shSaveBal(); });
+    return w;
+  }
+  function shOpen(kind, arg) {
+    if (!LOG) { open(true); return; }
+    var w = shBox();
+    SH = { k: kind, arg: arg };
+    if (kind == 'cm') { SH.cm = cmLoad(arg); if (!SH.cm) { SH = { k: null }; return; } SH.dirty = false; }
+    shDraw(); w.hidden = false; document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () { w.classList.add('on'); });
+    var f = w.querySelector('[data-af]'); if (f) { f.focus(); if (f.select) f.select(); }
+  }
+  function shClose() {
+    var w = document.getElementById('v51'); if (!w || w.hidden) return;
+    if (SH.k == 'cm' && SH.dirty) cmSave();
+    if (SH.k == 'pull' && SH.pend) pullFlush();
+    w.classList.remove('on'); w.hidden = true; document.body.style.overflow = ''; SH = { k: null };
+  }
+  function shDraw() { var w = document.getElementById('v51'); w.querySelector('.v51p').innerHTML = '<i class="v51grab"></i>' + (SH.k == 'bal' ? shBal() : SH.k == 'pull' ? shPull() : shCm()); }
+  function shHead(t, s) { return '<div class="v51h"><div><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</div><button type="button" class="v51x" data-s="x" aria-label="Close">×</button></div>'; }
+  function shRow(l, c) { return '<label class="v51r"><span>' + l + '</span>' + c + '</label>'; }
+  function shBal() {
+    var t = today(), o = NH.sodu.filter(function (r) { return r.d == t && !r.del; })[0] || {}, fc = fcOf(t), D_ = window.__D || {};
+    var c = o.c != null ? o.c : fc != null ? Math.round(fc) : '', tu = o.tu != null ? o.tu : D_.ticket_uma || 0, ts = o.ts != null ? o.ts : D_.ticket_sup || 0;
+    return shHead('Carats today', fd(t)) + '<form class="v51f" novalidate autocomplete="off">' +
+      '<div class="v51big"><input name="c" type="number" min="0" step="1" inputmode="numeric" value="' + c + '" data-af aria-label="Free carats"></div>' +
+      '<div class="v51hint" id="v51h">' + (o.c != null ? 'Saved today · edit to correct' : 'Forecast · change it if the game shows another number') + '</div>' +
+      shRow('Uma tickets', stp('<input name="tu" type="number" min="0" step="1" inputmode="numeric" value="' + tu + '">')) +
+      shRow('Support tickets', stp('<input name="ts" type="number" min="0" step="1" inputmode="numeric" value="' + ts + '">')) +
+      '<div class="v51m" id="v51m"></div><button class="v51go" type="submit">Save</button>' +
+      '<button type="button" class="v51more" data-s="full" data-t="bal">Paid carats, history ›</button></form>';
+  }
+  function shSaveBal() {
+    var f = document.querySelector('#v51 form'), m = document.getElementById('v51m'), d = today();
+    var g = function (n) { return f[n].value === '' ? null : +f[n].value; }, c = g('c'), tu = g('tu'), ts = g('ts'), bad = [];
+    if (c == null || !(c >= 0) || c % 1) bad.push('carats');
+    if (tu == null || !(tu >= 0) || tu % 1) bad.push('Uma tickets');
+    if (ts == null || !(ts >= 0) || ts % 1) bad.push('Support tickets');
+    if (bad.length) { m.className = 'v51m bad'; m.textContent = 'Check: ' + bad.join(', '); return; }
+    var o = NH.sodu.filter(function (x) { return x.d == d && !x.del; })[0], fc = fcOf(d), fc0 = o && o.fc != null ? o.fc : fc, pc = o && o.pc != null ? o.pc : paid();
+    var warn = [], sig = [c, tu, ts].join('|');
+    if (fc0 != null && fc0 > 0 && Math.abs(c - fc0) > Math.max(5000, 0.2 * fc0)) warn.push('Carats ' + N(c) + ' is far from the forecast ' + N(fc0) + ' (' + (c > fc0 ? '+' : '') + Math.round((c - fc0) / fc0 * 100) + '%)');
+    if (tu > 300 || ts > 300) warn.push('More than 300 tickets');
+    if (warn.length && f.dataset.ok != sig) { f.dataset.ok = sig; m.className = 'v51m warn'; m.innerHTML = esc(warn.join(' · ')) + '. Press <b>Save</b> again to keep it.'; return; }
+    NH.sodu = NH.sodu.filter(function (x) { return x.d != d; }).concat([{ d: d, c: c, tu: tu, ts: ts, pc: pc == null ? null : pc, fc: fc0 == null ? null : fc0, at: new Date().toISOString() }]);
+    queue(); m.className = 'v51m ok'; m.textContent = (o ? 'Updated' : 'Saved') + ' ✓';
+    setTimeout(function () { if (SH.k == 'bal') shClose(); }, 650);
+  }
+  function shBn() {
+    var a = SH.arg || {}, L = LOG.banners || [];
+    return L.filter(function (b) { return a.id != null ? b.id == a.id && b.loai == a.loai : b.start == a.start && b.loai == a.loai; })[0] || null;
+  }
+  function shPull() {
+    var b = shBn(), np = (window.__D || {}).np;
+    if (!b) return shHead('Banner') + '<p class="v51hint">This banner is not in the Log window yet.</p><button type="button" class="v51more" data-s="full" data-t="ban">All banners ›</button>';
+    var p = isPull(b), w = web(b), n = actual(b), t = today(), ended = b.end < t, live = b.start <= t && !ended;
+    var h = shHead(esc(clean(b.name)), fd(b.start) + ' – ' + fd(b.end) + (live ? ' · live' : ended ? ' · ended' : ''));
+    if (!ended) h += '<div class="v51seg"><button type="button" data-s="pull" class="' + (p ? 'on' : '') + '">Pull</button><button type="button" data-s="skip" class="' + (p ? '' : 'on') + '">Skip</button></div>';
+    if (p && !ended) h += shRow('Copies (pity)', stp('<input type="number" min="0" max="5" step="1" inputmode="numeric" data-n="po" value="' + (w && w.po != null ? w.po : '') + '" placeholder="' + esc(pityDef(b)) + '">'));
+    if (p && (live || ended)) {
+      h += shRow('Pulls used', stp('<input type="number" min="0" step="10" inputmode="numeric" data-n="n" value="' + (n == null ? '' : n) + '" placeholder="' + (b.lp != null ? b.lp : 200) + '">'));
+      h += shRow('Paid with paid carats', stp('<input type="number" min="0" step="1" inputmode="numeric" data-n="pp" value="' + (w && w.pp != null ? w.pp : '') + '" placeholder="0">'));
+    }
+    if (p && np && np.start == b.start && np.after != null) h += '<div class="v51out"><span>After this banner</span><b>' + N(np.after) + '</b>' + gb(np.after) + '</div>';
+    else if (!p) h += '<div class="v51out"><span>Not in your plan</span></div>';
+    return h + '<button type="button" class="v51more" data-s="full" data-t="ban">All banners & selectors ›</button>';
+  }
+  function pullFlush() {
+    var b = shBn(), q = SH.pend; SH.pend = null; if (!b || !q) return;
+    if ('po' in q) setPity(b, q.po);
+    if ('n' in q) setPull(b, 'Pull', q.n);
+    if ('pp' in q) setPaid(b, q.pp);
+    setTimeout(function () { if (SH.k == 'pull') shDraw(); }, 120);
+  }
+  function cmLoad(no) {
+    var c = ((window.__D || {}).pvp || []).filter(function (r) { return r.kind == 'CM' && r.no == no; })[0];
+    if (!c) return null;
+    var k = 'CM-' + no, w = pvpW(k), x = ((LOG && LOG.pvp) || []).filter(function (z) { return z.k == k; })[0] || { k: k, rank: '', me: '', opp: '', w: null, n: null, team: [] };
+    var s = pvpSt(x), t = w && w.t ? JSON.parse(JSON.stringify(w.t)) : [[], []];
+    while (t.length < 2) t.push([]);
+    [0, 1].forEach(function (i) { if (!t[i].length) t[i].push([null, null, null, null, null]); t[i] = t[i].map(function (y) { y = y.slice(0, 5); while (y.length < 5) y.push(null); return y; }); });
+    var team = teamOf(x).map(function (y) { return y.slice(); }); while (team.length < 3) team.push(['', '']);
+    var now = new Date(vnNow()).toISOString().slice(0, 16), sc = c.sched || [];
+    var tab = sc.length < 5 || now < sc[2][1] ? 0 : now < sc[4][1] ? 1 : 2;
+    return { k: k, c: c, x: x, rank: s.rank || '', me: s.me || '', opp: s.opp || '', w0: s.w, n0: s.n, t: t, team: team, tab: tab };
+  }
+  function grpOf(r) { for (var i = 0; i < 3; i++) { var j = GRP[i].indexOf(r); if (j >= 0) return [i, j]; } return r == 'Không tham gia' ? [-1, -1] : null; }
+  function tally(t) { var w = 0, n = 0; t.forEach(function (rd) { rd.forEach(function (tk) { tk.forEach(function (v) { if (v != null) { n++; if (v) w++; } }); }); }); return { w: w, n: n }; }
+  function shCm() {
+    var S = SH.cm, c = S.c, sc = c.sched || [], tab = S.tab;
+    var h = shHead('CM ' + esc(c.no) + ' · ' + esc(c.name), sc.length > 4 ? 'Round 1 ' + fd(sc[1][1]) + ' · Finals ' + fd(sc[4][1]) : '');
+    h += '<div class="v51seg">' + ['Round 1', 'Round 2', 'Finals'].map(function (x, i) { return '<button type="button" data-s="tab" data-i="' + i + '" class="' + (i == tab ? 'on' : '') + '">' + x + '</button>'; }).join('') + '</div>';
+    if (tab < 2) {
+      h += '<div class="v51tks">' + S.t[tab].map(function (tk, i) {
+        var w = 0, n = 0; tk.forEach(function (v) { if (v != null) { n++; if (v) w++; } });
+        return '<div class="v51tk"><span>Ticket ' + (i + 1) + '</span><div class="bx">' + tk.map(function (v, j) { return '<button type="button" data-s="box" data-i="' + i + '" data-j="' + j + '" class="' + (v == null ? 'e' : v ? 'w' : 'l') + '">' + (v == null ? '' : v ? 'W' : 'L') + '</button>'; }).join('') + '</div><b>' + (n ? w + '/' + n : '–') + '</b></div>';
+      }).join('') + '</div>' + (S.t[tab].length < 12 ? '<button type="button" class="v51add" data-s="addtk">+ Ticket</button>' : '');
+      h += '<div class="v51team"><span class="v51lab">Team</span>' + S.team.map(function (y, i) {
+        return '<div class="v51slot"><input data-u="' + i + '" list="nhUmaMe" value="' + esc(y[0]) + '" placeholder="Uma ' + (i + 1) + '"><select data-st="' + i + '"><option value="">Style</option>' + ['Front', 'Pace', 'Late', 'End'].map(function (z) { return '<option' + (z == y[1] ? ' selected' : '') + '>' + z + '</option>'; }).join('') + '</select></div>';
+      }).join('') + '</div>';
+    } else {
+      var g = grpOf(S.rank);
+      h += '<span class="v51lab">Final group</span><div class="v51seg sm">' + ['Group A', 'Group B', 'Open', 'No finals'].map(function (x, i) { var gi = i == 3 ? -1 : i; return '<button type="button" data-s="grp" data-i="' + gi + '" class="' + (g && g[0] == gi ? 'on' : '') + '">' + x + '</button>'; }).join('') + '</div>';
+      if (g && g[0] >= 0) h += '<span class="v51lab">Place</span><div class="v51seg sm">' + ['1st', '2nd', '3rd'].map(function (x, j) { return '<button type="button" data-s="plc" data-i="' + j + '" class="' + (g[1] == j ? 'on' : '') + '">' + x + '</button>'; }).join('') + '</div>';
+      h += shRow('My best Uma', '<input data-f="me" list="nhUmaMe" value="' + esc(S.me) + '">') + shRow('Top opponent', '<input data-f="opp" list="nhUmaAll" value="' + esc(S.opp) + '">');
+    }
+    var T = tally(S.t), tw = T.n ? T.w : S.w0, tn = T.n ? T.n : S.n0;
+    return h + '<div class="v51tot"><span>Group stage</span><b>' + (tn ? tw + ' / ' + tn : '–') + '</b>' + (tn ? '<em>' + Math.round(tw / tn * 100) + '%</em>' : '') + '</div>' +
+      '<button class="v51go" type="button" data-s="done">Done</button><button type="button" class="v51more" data-s="full" data-t="cm">LoH & older seasons ›</button>';
+  }
+  function cmSave() {
+    var S = SH.cm; SH.dirty = false;
+    var T = tally(S.t), t = S.t.map(function (rd) { var L = rd.map(function (tk) { var y = tk.slice(); while (y.length && y[y.length - 1] == null) y.pop(); return y; }); while (L.length && !L[L.length - 1].length) L.pop(); return L; });
+    var at = new Date().toISOString(), rec = Object.assign({}, pvpW(S.k) || {}, { k: S.k, rank: S.rank || '', me: S.me || '', opp: S.opp || '', w: T.n ? T.w : S.w0 == null ? null : S.w0, n: T.n ? T.n : S.n0 == null ? null : S.n0, at: at });
+    if (t[0].length || t[1].length) rec.t = t; else delete rec.t;
+    NH.pvp = NH.pvp.filter(function (z) { return z.k != S.k; }).concat([rec]);
+    var slots = S.team.filter(function (y) { return y[0]; }).map(function (y) { return [y[0], y[1] || '']; });
+    if (JSON.stringify(slots) != JSON.stringify(teamOf(S.x))) NH.team = NH.team.filter(function (z) { return z.k != S.k; }).concat([{ k: S.k, slots: slots, at: at }]);
+    queue();
+  }
+  function shClick(e) {
+    var b = e.target.closest('[data-s]'); if (!b) return;
+    var a = b.dataset.s, S = SH.cm;
+    if (a == 'x') return shClose();
+    if (a == 'full') { var tb = b.dataset.t; shClose(); PT = tb; try { sessionStorage.setItem('oishi-nhtab', PT); } catch (er) {} open(true); return; }
+    if (SH.k == 'pull' && (a == 'pull' || a == 'skip')) { var bn = shBn(); if (bn) { setPull(bn, a == 'pull' ? 'Pull' : 'Không'); shDraw(); setTimeout(function () { if (SH.k == 'pull') shDraw(); }, 150); } return; }
+    if (SH.k != 'cm') return;
+    if (a == 'done') return shClose();
+    if (a == 'tab') S.tab = +b.dataset.i;
+    else if (a == 'box') { var tk = S.t[S.tab][+b.dataset.i], j = +b.dataset.j; tk[j] = tk[j] == null ? 1 : tk[j] ? 0 : null; SH.dirty = true; }
+    else if (a == 'addtk') { S.t[S.tab].push([null, null, null, null, null]); SH.dirty = true; }
+    else if (a == 'grp') { var gi = +b.dataset.i, g = grpOf(S.rank); S.rank = gi < 0 ? 'Không tham gia' : GRP[gi][g && g[1] >= 0 ? g[1] : 0]; SH.dirty = true; }
+    else if (a == 'plc') { var g2 = grpOf(S.rank); if (g2 && g2[0] >= 0) S.rank = GRP[g2[0]][+b.dataset.i]; SH.dirty = true; }
+    var p = document.querySelector('#v51 .v51p'), sc = p.scrollTop; shDraw(); p.scrollTop = sc;
+  }
+  function cmField(t) {
+    var S = SH.cm; if (!S) return;
+    if (t.dataset.u != null) { S.team[+t.dataset.u][0] = t.value.trim(); SH.dirty = true; }
+    if (t.dataset.st != null) { S.team[+t.dataset.st][1] = t.value; SH.dirty = true; }
+    if (t.dataset.f) { S[t.dataset.f] = t.value.trim(); SH.dirty = true; }
+  }
+  function shInput(e) {
+    var t = e.target;
+    if (SH.k == 'bal' && t.name == 'c') { var h = document.getElementById('v51h'), r = hint(t.value.trim(), today()); if (h) { h.textContent = r[0]; h.className = 'v51hint' + (r[1] == ' w' ? ' w' : ''); } }
+    if (SH.k == 'cm') cmField(t);
+  }
+  function shChange(e) {
+    var t = e.target;
+    if (SH.k == 'cm') return cmField(t);
+    if (SH.k != 'pull' || !t.dataset.n) return;
+    var v = t.value === '' ? null : +t.value;
+    if (v != null && !(v >= 0 && v % 1 === 0)) { t.classList.add('bad'); return; }
+    t.classList.remove('bad'); SH.pend = SH.pend || {}; SH.pend[t.dataset.n] = v;
+    clearTimeout(SH.tm); SH.tm = setTimeout(function () { if (SH.k == 'pull') pullFlush(); }, 700);
+  }
+  window.oishiSheet = shOpen;
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-sheet]'); if (!el || e.target.closest('a')) return;
+    var k = el.dataset.sheet;
+    if (k == 'pull') { var np = (window.__D || {}).np; if (np) shOpen('pull', { id: np.id, loai: np.type, start: np.start }); }
+    else if (k == 'cm') shOpen('cm', +el.dataset.no);
+    else shOpen(k);
+  });
   var hb = document.querySelector('header');
   var btn = document.createElement('button'); btn.id = 'btnLog'; btn.textContent = 'Log'; btn.onclick = function () { open(); };
   hb.appendChild(btn);

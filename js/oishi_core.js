@@ -877,6 +877,7 @@ var WN_EN = {
   'v4.0': 'Runs from downloaded game data',
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
+  'v5.1': 'Tap a number to log it',
   'v5.0': 'New ColorOS-style design',
 };
 /* Mã banner Oishi -> mã ảnh banner trên GameTora (dùng khi CDN umacarat thiếu ảnh). */
@@ -2764,6 +2765,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
+  { 'Phiên bản': 'v5.1', Ngày: 46371, Loại: 'Thêm', 'Nội dung': 'Log nằm sau dữ liệu: bấm Carat hôm nay, Pull kế tiếp, thẻ Plan hoặc CM để nhập ngay tại chỗ; CM nhập theo từng vé (thắng/thua), chung kết theo bảng + hạng. Bỏ nút Log nổi; Log đầy đủ ở nút cài đặt.' },
   { 'Phiên bản': 'v5.0', Ngày: 46371, Loại: 'Thêm', 'Nội dung': 'Giao diện mới theo ColorOS: Home có ngày + âm lịch, thẻ carat lớn, pull kế tiếp; Plan có thẻ ảnh cho từng banner; nút Log nổi, dock trên điện thoại.' },
 ];
 function whatsNew() {
@@ -6009,6 +6011,7 @@ function phoneSummary() {
               })
               .join(' + ')
           : p.name,
+        id: p.id,
         type: p.t == 'U' ? 'Uma' : 'Support',
         start: isoD(p.s),
         end: isoD(p.e),
