@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="oishi-build" content="84e05250af">
+<meta name="oishi-build" content="a971de5879">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E1115">
+<meta name="theme-color" content="#08080c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src https: data: blob:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -12,7 +12,7 @@
 <title>Oishi</title>
 <link rel="icon" href="https://media.gametora.com/umamusume/characters/chibi/101901_0010.png">
 <link rel="apple-touch-icon" href="https://media.gametora.com/umamusume/characters/chibi/101901_0010.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800&display=swap">
 <style>
 :root{--bg:#0E1115;--c1:#151a21;--c2:#1c222c;--ln:#232a35;--tx:#eef1f5;--t2:#a3abb8;--t3:#8f98a6;--au:#E6D28A;--au2:#1C1708;--pink:#ff6aa9;--grn:#3fd17a;--red:#ff5d5d;--sky:#5ab4ff;--pur:#b48cff;--amb:#ffc83d;--h:Outfit,"Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -182,7 +182,7 @@ svg text.halo{paint-order:stroke;stroke:#151a21;stroke-width:4px;stroke-linejoin
 <div id="app"></div>
 <footer>Data from Oishi_Main.xlsx · Images: GameTora, umacaratcalculator, umamusu.wiki · Personal fan project</footer>
 </div>
-<script src="js/oishi_core.js?v=84e05250af"></script>
+<script src="js/oishi_core.js?v=a971de5879"></script>
 <script>
 var GT = 'https://gametora.com/images/umamusume/', UC = 'https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/', JEWEL = 'https://umamusu.wiki/w/images/6/6d/Jewel_GameIcon.png', AGNES = 'https://media.gametora.com/umamusume/characters/chibi/101901_0010.png';
 var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -540,6 +540,49 @@ fetch('summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
 #umaPick .up-own{margin-left:auto;font-style:normal;color:#7fdca4;font-size:12px}
 #umaPick .up-no{padding:10px;color:#8f98a6;font-size:12px}
 </style>
+<style id="v5">
+/* ===== Oishi 5.0 – ColorOS: nền tối quầng hồng, thẻ kính viền sáng, một màu nhấn hồng; thanh điều hướng + nút Log ở vùng ngón cái ===== */
+:root{--bg:#08080c;--c1:#15131a;--c2:#1e1b24;--ln:rgba(255,255,255,.08);--tx:#fff;--t2:rgba(255,255,255,.64);--t3:rgba(255,255,255,.42);--au:#ff6aa9;--au2:#2a0716;--amb:#ffb84d;--h:"OPPO Sans","Outfit",system-ui,sans-serif}
+body{background:#08080c;font-family:var(--h)}
+body:before{inset:0;height:auto;background:radial-gradient(60% 40% at 10% -5%,rgba(255,106,169,.38),transparent 70%),radial-gradient(50% 30% at 100% 5%,rgba(255,106,169,.12),transparent 70%),#08080c!important}
+.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+header .lg{font:600 24px var(--h)}
+.card{position:relative;border:0;border-radius:26px;padding:18px;margin-bottom:16px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 60%);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4)}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.5),rgba(255,255,255,.06) 35%,rgba(255,255,255,0) 65%,rgba(255,255,255,.18));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+h2{font:600 18px var(--h)}h2 .ic{display:none}
+.lab{font-size:13px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--t2)}
+.hero{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03) 60%)!important;min-height:250px;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:20px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,169,.32),transparent 65%);pointer-events:none}
+.hero .v{font:200 64px/1 var(--h);letter-spacing:-.04em;margin:8px 0 6px;position:relative;z-index:1}
+.hero .ag{height:200px;top:auto;bottom:-24px;right:-26px;z-index:2}
+.hero .s{position:relative;z-index:3}
+.grade{width:auto;min-width:22px;height:20px;padding:0 7px;border-radius:99px;font:600 11.5px var(--h);vertical-align:10px}
+.g-s{background:rgba(255,106,169,.2);color:#ff9cc7}.g-a,.g-b{background:rgba(120,200,255,.16);color:#9bd3ff}.g-c{background:rgba(255,184,77,.16);color:var(--amb)}.g-d{background:rgba(255,93,93,.18);color:#ff8a8a}
+.bar i{background:var(--pink)!important;box-shadow:0 0 12px rgba(255,106,169,.6)}
+.chip{font-weight:500;background:rgba(255,255,255,.07);border-radius:99px}.chip.u{background:rgba(255,106,169,.14)}.chip.s{background:rgba(255,255,255,.08);color:var(--t2)}
+.kv div{background:rgba(255,255,255,.05);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}.kv small{text-transform:none;letter-spacing:0}.kv b{font:400 18px var(--h)}
+.np .art{border-radius:26px 26px 0 0;margin:-18px -18px 14px}.np .art .bd{background:var(--pink);color:#fff}
+.np .tt{font:600 19px var(--h)}
+.tag{border-radius:99px!important;border:0!important}
+.jn{position:fixed;top:auto;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;margin:0;height:62px;padding:0 6px;border:0;border-radius:31px;align-items:center;justify-content:space-between;gap:0;overflow:visible;background:linear-gradient(160deg,rgba(38,32,42,.92),rgba(16,14,20,.94));-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 12px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
+.jn a{font:500 12.5px var(--h);padding:10px 10px;color:var(--t2)}
+.jn a.on{background:#fff;color:#16121a;font-weight:600;box-shadow:none}
+.jn #btnLog{flex:none;margin:0 2px;width:50px;height:50px;padding:0;border:0;border-radius:50%;background:var(--pink);color:#fff;font:300 28px/1 var(--h);box-shadow:0 0 20px rgba(255,106,169,.6)}
+.jn #btnLog[data-st]:after{top:2px;right:2px;border-color:#1a1620}
+.anc{scroll-margin-top:16px}
+#nh{background:#0d0b11}#nh .nhh,#nh .nhtabs{background:#0d0b11}
+#nh input,#nh select{border:0;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+#nh input:focus{box-shadow:inset 0 0 0 1.5px var(--pink)}
+.nhsave,.nhtok .row button{border:0;border-radius:99px;background:var(--pink)}
+.nhb{border:0;border-radius:18px;background:rgba(255,255,255,.05)}
+#nh .nhtabs button[aria-selected=true]{background:#fff;color:#16121a;border:0;border-radius:99px}
+#umaPick{background:#17141c;border:0;border-radius:16px}
+</style>
+<script>
+/* 5.0: đưa nút Log vào giữa thanh điều hướng dưới đáy */
+(function(){var n=0,t=setInterval(function(){var b=document.getElementById('btnLog'),j=document.getElementById('jn');if(b&&j){var a=j.querySelectorAll('a');if(a.length>2)j.insertBefore(b,a[2]);else j.appendChild(b);b.textContent='+';b.setAttribute('aria-label','Log');clearInterval(t)}if(++n>100)clearInterval(t)},100)})();
+</script>
+
 <script>
 /* Log: same entry as the PC dashboard's Log button. Entries are saved to nhap.json in this GitHub repo
    with a token kept only in this browser. The page recalculates at once on this phone (js/oishi_core.js);
