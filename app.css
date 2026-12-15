@@ -6606,7 +6606,7 @@ body.v5 #nh {
 .v5hero .lab .v5i, .v5next .nt .v5i { width: 15px; height: 15px; margin-left: 8px; vertical-align: -2px; color: var(--t3); transition: color .15s; }
 .v5hero .lab.v51tap:hover .v5i, .v5hero:has(.v.big:hover) .lab .v5i, .v5next .nb:hover .nt .v5i { color: var(--pink); }
 .v5hero .v.big.v51tap { display: inline-block; align-self: flex-start; }
-.v5next .nb.v51tap { margin: -8px; padding: 8px; }
+.v5next .nb.v51tap { margin: 0; padding: 24px 26px; }
 .v5next .nb.v51tap:hover { background: rgba(255,255,255,.03); }
 #soon .si.v51tap:hover { background: rgba(255,255,255,.03) !important; }
 .v5pc .art6.v51tap { border-radius: inherit; }
@@ -6844,4 +6844,15 @@ body.share #v5Full, body.share .v5full, body.share #nh, body.share #v51, body.sh
 body.share #v6cmLog, body.share #sec-kt { display: none !important; }
 .shtag { margin-left: 10px; margin-right: auto; padding: 3px 10px; border-radius: 99px; font-size: 12px; color: var(--t2); border: 1px solid rgba(255, 255, 255, 0.14); white-space: nowrap; }
 body.share header .logo { margin-right: 0; }
+
+/* 6.3 tối giản: bỏ câu mô tả dưới tiêu đề trang */
+body.v5 .phead p { display: none; }
+@media (max-width: 700px) { .v5next .nb, .v5next .nb.v51tap { padding: 18px 20px 20px; } }
+body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink); }
+/* 6.3: sự kiện của mỗi đợt thu gọn thành một dòng dưới thẻ banner (PC cũng vậy) */
+@media (min-width: 1101px) {
+  .v6body { grid-template-columns: 1fr; }
+  .v6ev > summary { display: flex; }
+  .v6body .v6ev { max-width: 100%; }
+}
 

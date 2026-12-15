@@ -372,6 +372,7 @@ var WN_EN = {
   'v4.0': 'Runs from downloaded game data',
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
+  'v6.3': 'Calmer details: dates only, no extra lines',
   'v6.2': 'View-only page to share with friends',
   'v6.1.1': 'Fixes from the stress test',
   'v6.1': 'Leaner Oishi, same look',
@@ -3556,6 +3557,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
+  { 'Phiên bản': 'v6.3', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Tối giản chi tiết: Pull kế tiếp và Sắp tới chỉ còn ngày bắt đầu – kết thúc (bỏ đếm ngày, pity, chi phí); thẻ Pull kế tiếp hết lệch lề khi bấm vào; Banners bỏ nhãn đếm ngày và số đợt, sự kiện thu gọn một dòng; bỏ câu mô tả dưới tiêu đề trang và các ghi chú giờ VN.' },
   { 'Phiên bản': 'v6.2', Ngày: 46371, Loại: 'Mới', 'Nội dung': 'Bản xem cho bạn bè: trang /xem/ dùng chung dữ liệu với app, chỉ đọc (không Log, không Settings, không token, không gọi GitHub API, không ghi chú riêng), tự cập nhật mỗi lần đồng bộ điện thoại.' },
   { 'Phiên bản': 'v6.1.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Vá lỗi sau stress test: GitHub quá tải không còn xoá token; dòng hỏng trong nhap.json bị bỏ qua thay vì làm sập app; Log không nhận ngày tương lai; Home báo khi chưa đọc được Log (chờ tối đa 12 giây); ô Uma ở CM chỉ nhận tên có trong danh sách; trần carat 10 triệu, pity 0–5; Escape chỉ đóng sheet trên cùng; màn ≤360px không tràn ngang; mục Kiểm tra có tiếng Anh. Kiểm tra sạch hết: thẻ Daring Tact lấy ID từ game_id của API (#5), banner đã ghi lượt pull không còn bị báo “đã đủ thẻ” (#13).' },
   { 'Phiên bản': 'v6.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Bản gọn: bỏ khoảng 1.300 dòng code và 670 dòng CSS không còn dùng (giao diện banner cũ, thanh trạng thái, ô KPI, ô lối tắt, dữ liệu của trang điện thoại cũ). Không tải ảnh trang trí bị ẩn. summary.json nhẹ hơn 14%. Giao diện giữ nguyên từng điểm ảnh.' },
@@ -3768,13 +3770,9 @@ function renderSoon() {
       d: e.d,
       cls: 'pull',
       th: t ? '<img src="' + cardSrc(t.id) + '" alt="" onerror="this.remove()">' : '',
-      t: '<span class="pill p-pull">PULL</span>' + esc(bnName(p)),
-      s:
-        (p.t == 'U' ? 'Umamusume' : 'Support Cards') +
-        ' · ' +
-        (p.cost != null ? '−' + N(p.cost) + X(' carats', ' carat') : '') +
-        (p.ev.length > 1 ? X(' · split over 2 days', ' · chia 2 ngày') : ''),
-      c: until(e.d, e.d),
+      t: '<span class="tag pl">Pull</span>' + esc(bnName(p)),
+      s: dm(p.s) + ' – ' + dm(p.e),
+      c: '',
     });
   });
   M.B.forEach(function (b) {
@@ -3787,8 +3785,8 @@ function renderSoon() {
       cls: '',
       th: t ? '<img src="' + cardSrc(t.id) + '" alt="" onerror="this.remove()">' : '',
       t: '<span class="tag fr">' + N(b.free) + X(' free pulls', ' lượt miễn phí') + '</span>' + esc(bnName(b)),
-      s: (b.t == 'U' ? 'Umamusume' : 'Support Cards') + ' · ' + span(b.s, b.e),
-      c: until(b.s, b.e),
+      s: dm(b.s) + ' – ' + dm(b.e),
+      c: '',
     });
   });
   D.tblCM.forEach(function (r) {
@@ -3803,13 +3801,8 @@ function renderSoon() {
       th: '<img src="' + UC + 'champions_meetings/cm-' + r['CM'] + '.png" alt="" onerror="this.remove()">',
       t: '<span class="tag cm">CM</span>Champions Meeting ' + r['CM'] + ' · ' + esc(r['Cup'] || ''),
       cm: r['CM'],
-      s: sc
-        ? X('Registration ', 'Mở đăng ký ') +
-          fd(Math.floor(sc[0][1] + 1e-9)) +
-          ' · Finals ' +
-          fd(Math.floor(sc[4][1] + 1e-9))
-        : span(s, e),
-      c: until(sc ? Math.floor(sc[0][1] + 1e-9) : s, e),
+      s: dm(sc ? Math.floor(sc[0][1] + 1e-9) : s) + ' – ' + dm(e),
+      c: '',
     });
   });
   D.tblLoH.forEach(function (r) {
@@ -3821,8 +3814,8 @@ function renderSoon() {
       cls: '',
       th: '',
       t: '<span class="tag loh">LoH</span>League of Heroes ' + r['LoH'],
-      s: [r['Trường đua'], r['Mặt sân'], r['Cự ly'], r['Mét'] ? N(r['Mét']) + 'm' : ''].filter(Boolean).join(' · '),
-      c: until(s, e),
+      s: dm(s) + ' – ' + dm(e),
+      c: '',
     });
   });
   L.sort(function (a, b) {
@@ -5948,7 +5941,7 @@ function renderScn() {
           N(Math.abs(Math.round(dlt))) +
           X(' vs plan', ' so với kế hoạch') +
           '</em>'
-        : '<em>' + X('Current plan', 'Kế hoạch hiện tại') + '</em>') +
+        : '') +
       '</div>'
     );
   };
@@ -10636,9 +10629,8 @@ function v5Next() {
     '<div class="v5h2"><span>' + X('Next pull', 'Pull kế tiếp') + '</span><a href="#/plan">' + X('Plan', 'Kế hoạch') + ' ›</a></div>' +
     '<div class="nx"><a class="art5 ' + (p.t == 'S' ? 'ts' : 'tu') + '" href="#/banners/bn-' + p.s + '">' + v5Art(main, p.t) + '</a>' +
     '<div class="nb"><div class="nt">' + esc(String(title).replace(/ #\d+$/, '')) + '</div>' +
-    '<div class="nm">' + dm(p.s) + ' – ' + dm(p.e) + ' · ' + X('in ' + (b - TODAY) + ' days', 'còn ' + (b - TODAY) + ' ngày') +
-    (p.lp ? ' · pity ' + N(p.lp) : '') + '</div>' +
-    '<div class="fr"><span>' + X('Before', 'Trước') + '</span><span>' + X('After', 'Sau') + ' · −' + N(p.cost) + '</span></div>' +
+    '<div class="nm">' + dm(p.s) + ' – ' + dm(p.e) + '</div>' +
+    '<div class="fr"><span>' + X('Before', 'Trước') + '</span><span>' + X('After', 'Sau') + '</span></div>' +
     '<div class="fv"><span>' + N(p.before) + '</span><span>' + N(p.after) + ' ' + gradeB(p.after) + '</span></div>' +
     '<div class="bar5"><i style="width:' + Math.round(pos * 100) + '%"></i></div></div></div>';
 }
@@ -11293,7 +11285,7 @@ function v6Banners() {
     var live = d <= TODAY;
     h += '<section class="v6day" id="bn-' + d + '"><div class="v6dh"><div class="v6dt"><b>' + dd(d).getUTCDate() + '</b><span>' + MONS[dd(d).getUTCMonth()] + '</span></div><div class="v6dn">' +
       (dot ? '<b>' + esc(dot) + '</b>' : '<b>' + X('New banners', 'Banner mới') + '</b>') + '<small>' + dm(d) + ' – ' + dm(e) + '</small></div>' +
-      '<span class="v6left' + (live ? ' on' : '') + '">' + (live ? X((e - TODAY) + ' days left', 'còn ' + (e - TODAY) + ' ngày') : X('in ' + (d - TODAY) + ' days', 'còn ' + (d - TODAY) + ' ngày nữa')) + '</span></div>' +
+      '</div>' +
       '<div class="v6body"><div class="scrl v5grid" style="--n:' + g.length + '">' + g.map(function (b) {
         var on = nhIsPull(b), p = pk[b.k];
         var foot = on && p && p.after != null
@@ -11303,14 +11295,14 @@ function v6Banners() {
         return v6Card(b, { on: true, date: d, foot: foot, btn: btn, noCal: 1 });
       }).join('') + '</div>';
     var d1 = days[di + 1] != null ? days[di + 1] : d + 14, ev = evRows(di == 0 ? Math.min(d, TODAY) : d, d1);
-    h += (ev ? '<details class="v6ev"' + (v51Mob() ? '' : ' open') + '><summary>' + X('Events & rewards', 'Sự kiện & phần thưởng') + '</summary>' + ev + '</details>' : '') + '</div></section>';
+    h += (ev ? '<details class="v6ev"><summary>' + X('Events & rewards', 'Sự kiện & phần thưởng') + '</summary>' + ev + '</details>' : '') + '</div></section>';
   });
   if (!days.length) h = '<p class="mut">' + X('Nothing matches this filter.', 'Không có banner nào khớp bộ lọc.') + '</p>';
   if (days.length > 10)
     h += '<button class="more" data-more="1">' + (bnMore ? X('Show less', 'Thu gọn') : X('Show ' + (days.length - lim) + ' more dates', 'Xem thêm ' + (days.length - lim) + ' đợt')) + '</button>';
   el.className = 'bnl v6bn';
   el.innerHTML = h;
-  $('bnCount').textContent = X(lim + ' of ' + days.length + ' dates', lim + '/' + days.length + ' đợt');
+  $('bnCount').textContent = '';
   if (!el.dataset.v6) {
     el.dataset.v6 = 1;
     el.addEventListener('click', function (e) {
