@@ -317,6 +317,7 @@ var WN_EN = {
   'v4.0': 'Runs from downloaded game data',
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
+  'v6.0.3': 'CM23 league selection date from Cygames',
   'v6.0.2': 'Every feature on the phone too',
   'v6.0.1': 'Faster phone app, cleaner Log tabs',
   'v6.0': 'One app on PC and phone',
@@ -2118,11 +2119,15 @@ function isoT(ms) {
     d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes())
   );
 }
+/* Lịch chính thức khác lịch thường (giờ VN, số ngày Excel). Lịch thường: mở chọn giải 3 ngày trước Round 1.
+   CM23 Pisces Cup (kỷ niệm 2 năm): Cygames mở chọn giải sớm, 22:00 UTC 14/12/2026 = 05:00 15/12 giờ VN (thông báo @umamusume_eng). */
+var CM_OFFICIAL = { 23: { 'Mở đăng ký': 46371 + 5 / 24 } };
 function cmSched(r) {
   var s = num(r && r['Bắt đầu (Global)']);
   if (s == null) return null;
+  var ov = CM_OFFICIAL[num(r['CM'])] || {};
   var g = function (k, off) {
-    var v = num(r[k]);
+    var v = ov[k] != null ? ov[k] : num(r[k]);
     return v != null ? v : s + off;
   };
   return [
@@ -3696,6 +3701,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
+  { 'Phiên bản': 'v6.0.3', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'CM23 Pisces Cup: chọn giải mở sớm 1 ngày theo thông báo chính thức (05:00 15/12 giờ VN thay vì 16/12). Lịch CM nhận lịch chính thức khi khác lịch thường.' },
   { 'Phiên bản': 'v6.0.2', Ngày: 46371, Loại: 'Thêm', 'Nội dung': 'Điện thoại có đủ tính năng như PC: Veterans, Hall of Fame và biểu đồ trận từ replay CM, khoảnh khắc trong Hành trình. Replay và Veterans lên app thành file riêng, chỉ tải lại khi đổi. Vẫn không có ghi chú riêng và cột mốc tự viết.' },
   { 'Phiên bản': 'v6.0.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'App trên điện thoại mở nhanh hơn (gộp còn 2 file, mở ngay bằng bản lưu). Thanh cuộn tối, mảnh xuyên suốt app thay cho thanh mặc định. Tab trong Log dạng viên nang dễ đọc; trên điện thoại ẩn Cột mốc và ghi chú riêng (chỉ có trên PC).' },
   { 'Phiên bản': 'v6.0', Ngày: 46371, Loại: 'Thêm', 'Nội dung': 'Một app cho PC và điện thoại: trang điện thoại giờ chính là dashboard (cùng giao diện, cùng bộ tính), cài được như app (Thêm vào màn hình chính), mở được khi mất mạng. Banners và CM viết lại theo 5.x. File thời Excel đã cất vào Luu_tru.' },
@@ -3929,10 +3935,10 @@ function renderSoon() {
   D.tblCM.forEach(function (r) {
     var s = num(r['Bắt đầu (Global)']),
       e = num(r['Kết thúc (Global)']);
-    if (!s || e < TODAY || s - 3 > end) return;
-    var sc = cmSched(r);
+    var sc = cmSched(r), rg = sc ? Math.floor(sc[0][1] + 1e-9) : s - 3;
+    if (!s || e < TODAY || rg > end) return;
     L.push({
-      d: Math.max(TODAY, s - 3),
+      d: Math.max(TODAY, rg),
       cls: '',
       w: 1,
       th: '<img src="' + UC + 'champions_meetings/cm-' + r['CM'] + '.png" alt="" onerror="this.remove()">',
