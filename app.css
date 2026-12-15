@@ -7432,8 +7432,47 @@ body.v5 #cm .cmcov img { width: 100%; display: block; }
 /* ===== v6.0 app trên GitHub (body.remote): ẩn phần chỉ PC có thư mục làm được ===== */
 body.remote #btnPhone,
 body.remote #rpBar,
-body.remote #compBar,
-body.remote #vtStage,
-body.remote #vets { display: none !important; }
+body.remote #compBar { display: none !important; }
 body.remote { padding-bottom: env(safe-area-inset-bottom); }
+
+/* ===== v6.0.1: thanh cuộn kiểu Oishi xuyên suốt (không còn thanh xám mặc định có mũi tên) ===== */
+:root { color-scheme: dark; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border: 3px solid transparent; border-radius: 99px; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(255, 255, 255, 0.28); }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.18) transparent; } }
+/* dải cuộn ngang (chip, tab, lịch tuần): vuốt được, không hiện thanh */
+:is(.pnav, .sbar, .nhtabs, .v5wk, .v6tabs, .tabs5, .chips, .bnf) { scrollbar-width: none; }
+:is(.pnav, .sbar, .nhtabs, .v5wk, .v6tabs, .tabs5, .chips, .bnf)::-webkit-scrollbar { display: none; }
+#nh { overflow-x: hidden; }
+
+/* ===== v6.0.1: tab của Log: một viên nang, tab đang chọn là viên trắng, số đếm là huy hiệu hồng ===== */
+body.v5 #nh .nhtabs {
+  display: flex; gap: 4px; margin: 0 -16px; padding: 10px 16px; overflow-x: auto;
+  background: rgba(20, 17, 25, 0.96); border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+body.v5 #nh .nhtabs button {
+  flex: 1 0 auto; padding: 9px 14px; border: 0; border-radius: 99px; gap: 7px;
+  background: rgba(255, 255, 255, 0.05); color: rgba(255, 255, 255, 0.72);
+  font: 500 14px var(--f5, inherit); letter-spacing: 0;
+}
+body.v5 #nh .nhtabs button[aria-selected='true'] { background: #fff; color: #111; }
+body.v5 #nh .nhtabs button small {
+  min-width: 20px; padding: 1px 6px; box-sizing: border-box; border-radius: 99px; text-align: center;
+  background: rgba(255, 95, 162, 0.18); color: var(--pink); font-size: 11px; font-weight: 700; line-height: 16px;
+}
+body.v5 #nh .nhtabs button[aria-selected='true'] small { background: var(--pink); color: #fff; }
+body.v5 #nh { width: min(470px, 100vw); }
+body.v5 #nh .nhtabs button { flex: 1 1 auto; padding: 8px 9px; gap: 5px; font-size: 13px; }
+body.v5 #nh .nhtabs button small { min-width: 18px; padding: 0 5px; }
+@media (max-width: 600px) {
+  body.v5 #nh .nhtabs { margin: 0 -12px; padding: 10px 12px; }
+}
+/* bản trên GitHub: không có thư mục Oishi nên Cột mốc và ghi chú riêng chỉ làm trên PC */
+body.remote #nh .nhtabs [data-t='moc'],
+body.remote #nh section[data-t='moc'],
+body.remote #nh .nhnote,
+body.remote #nh label.nhwide:has(input[name='g']) { display: none !important; }
 

@@ -317,6 +317,8 @@ var WN_EN = {
   'v4.0': 'Runs from downloaded game data',
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
+  'v6.0.2': 'Every feature on the phone too',
+  'v6.0.1': 'Faster phone app, cleaner Log tabs',
   'v6.0': 'One app on PC and phone',
   'v5.1': 'Tap a number to log it',
   'v5.0': 'New ColorOS-style design',
@@ -3694,6 +3696,8 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
+  { 'Phiên bản': 'v6.0.2', Ngày: 46371, Loại: 'Thêm', 'Nội dung': 'Điện thoại có đủ tính năng như PC: Veterans, Hall of Fame và biểu đồ trận từ replay CM, khoảnh khắc trong Hành trình. Replay và Veterans lên app thành file riêng, chỉ tải lại khi đổi. Vẫn không có ghi chú riêng và cột mốc tự viết.' },
+  { 'Phiên bản': 'v6.0.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'App trên điện thoại mở nhanh hơn (gộp còn 2 file, mở ngay bằng bản lưu). Thanh cuộn tối, mảnh xuyên suốt app thay cho thanh mặc định. Tab trong Log dạng viên nang dễ đọc; trên điện thoại ẩn Cột mốc và ghi chú riêng (chỉ có trên PC).' },
   { 'Phiên bản': 'v6.0', Ngày: 46371, Loại: 'Thêm', 'Nội dung': 'Một app cho PC và điện thoại: trang điện thoại giờ chính là dashboard (cùng giao diện, cùng bộ tính), cài được như app (Thêm vào màn hình chính), mở được khi mất mạng. Banners và CM viết lại theo 5.x. File thời Excel đã cất vào Luu_tru.' },
   { 'Phiên bản': 'v5.1', Ngày: 46371, Loại: 'Thêm', 'Nội dung': 'Log nằm sau dữ liệu: bấm Carat hôm nay, Pull kế tiếp, thẻ Plan hoặc CM để nhập ngay tại chỗ; CM nhập theo từng vé (thắng/thua), chung kết theo bảng + hạng. Bỏ nút Log nổi; Log đầy đủ ở nút cài đặt.' },
   { 'Phiên bản': 'v5.0', Ngày: 46371, Loại: 'Thêm', 'Nội dung': 'Giao diện mới theo ColorOS: Home có ngày + âm lịch, thẻ carat lớn, pull kế tiếp; Plan có thẻ ảnh cho từng banner; nút Log nổi, dock trên điện thoại.' },
@@ -8869,6 +8873,16 @@ async function phoneSync(opt) {
     }
     var S = phoneSummary(), gen = S.generated;
     if (typeof UCM != 'undefined') S.ucm = UCM; /* ảnh banner mới nhất (đã cập nhật từ dữ liệu game trên PC) */
+    /* v6.0.2: phần PC đọc từ thư mục (replay CM, Veterans) cũng lên app, thành file riêng để chỉ tải khi đổi.
+       Không có ghi chú riêng / cột mốc tự viết; lineage chỉ giữ "của mình hay mượn", bỏ ID người chơi khác. */
+    if (typeof RACES != 'undefined' && RACES && Object.keys(RACES).length) files['races.json'] = JSON.stringify(RACES);
+    if (typeof VETS != 'undefined' && VETS && VETS.length)
+      files['vets.json'] = JSON.stringify(VETS.map(function (v) {
+        return Object.assign({}, v, { lineage: (v.lineage || []).map(function (p) { return Object.assign({}, p, { owner_viewer_id: p.owner_viewer_id ? 1 : 0 }); }) });
+      }));
+    /* dấu của từng file: điện thoại chỉ tải lại khi dấu đổi */
+    S.xh = {};
+    for (var xn of ['races.json', 'vets.json']) if (files[xn]) S.xh[xn] = (await blobSha(files[xn])).slice(0, 10);
     S.build = build || st.build || null;
     /* "generated" đổi mỗi lần tạo: so dữ liệu với giờ của lần đẩy trước để không commit khi không có gì mới */
     S.generated = st.gen || gen;
@@ -11475,6 +11489,7 @@ async function compRefresh(ask) {
       return;
     }
     if (typeof VETS != 'undefined') VETS = Array.isArray(J.veterans) ? J.veterans : null;
+    if (typeof phoneSyncSoon == 'function') phoneSyncSoon(4000); /* Veterans mới: đẩy lên app điện thoại */
     if (D.eng.__comp == f.lastModified) return typeof renderVets == 'function' && renderVets();
     compApply(D.eng, J);
     D.eng.__comp = f.lastModified;
@@ -12477,6 +12492,25 @@ function remoteShow(pub) {
   out.savedLabel = savedLabel(ms);
   show(out);
 }
+/* replay CM + Veterans: file riêng, tải sau khi trang đã hiện */
+var REMOTE_X = {};
+async function remoteExtras(pub) {
+  var xh = (pub && pub.xh) || {}, ch = 0;
+  for (var n of ['races.json', 'vets.json']) {
+    if (!xh[n] || REMOTE_X[n] === xh[n]) continue;
+    try {
+      /* ?v=<dấu>: service worker giữ bản này, lần sau mở không tải lại */
+      var r = await fetch(n + '?v=' + xh[n]);
+      if (!r.ok) continue;
+      var j = await r.json();
+      if (n == 'races.json') RACES = j || {};
+      else VETS = Array.isArray(j) ? j : null;
+      REMOTE_X[n] = xh[n];
+      ch = 1;
+    } catch (e) {}
+  }
+  if (ch && M) renderAll();
+}
 async function remoteStart(quiet) {
   try {
     var pub = await remoteFetch();
@@ -12486,6 +12520,7 @@ async function remoteStart(quiet) {
       location.reload();
       return;
     }
+    remoteExtras(pub);
     if (REMOTE.gen == pub.generated && M) return;
     remoteShow(pub);
     try { localStorage.setItem('oishi-pub', JSON.stringify(pub)); } catch (e) {}
@@ -12496,6 +12531,7 @@ async function remoteStart(quiet) {
 
 if (REMOTE) {
   document.body.classList.add('remote');
+  if (typeof NH_TAB != 'undefined' && NH_TAB == 'moc') NH_TAB = 'bal'; /* Cột mốc chỉ có trên PC */
   /* không có thư mục Oishi ở đây: tắt những phần chỉ PC làm được */
   window.phoneSyncSoon = function () {};
   window.phoneSync = async function () {};
@@ -12507,7 +12543,7 @@ if (REMOTE) {
   /* mở ngay bằng bản đã lưu lần trước, rồi lấy bản mới phía sau */
   try {
     var c0 = JSON.parse(localStorage.getItem('oishi-pub') || 'null');
-    if (c0 && c0.eng) remoteShow(c0);
+    if (c0 && c0.eng) { remoteShow(c0); remoteExtras(c0); }
   } catch (e) {}
   remoteStart(!!M);
   document.addEventListener('visibilitychange', function () {
