@@ -257,6 +257,61 @@ var EN = {
 
 /* Giá trị trong Excel -> tiếng Anh, hàm V() (02_common.js) */
 var VAL = {
+  /* v6.1.1: tên + cách sửa của 30 mục Kiểm tra (13_engine tinhCheck) */
+  'Uma ID bị trùng': 'Duplicate Uma ID',
+  'Mỗi outfit chỉ có 1 dòng': 'One row per outfit',
+  'Card ID Support bị trùng': 'Duplicate support card ID',
+  'Lỗi nguồn API/GameTora': 'Source data issue (API/GameTora)',
+  'Uma trong banner chưa có ở danh mục Uma': 'Banner Uma missing from the Uma list',
+  'Chờ lần tải dữ liệu game kế tiếp': 'Wait for the next game data download',
+  'Support trong banner không có ở dmSupport': 'Banner support card missing from the card list',
+  'Lỗi nguồn API (tên file ảnh không có ID)': 'Source data issue (image file name has no ID)',
+  'Banner kết thúc trước khi bắt đầu': 'Banner ends before it starts',
+  'Lỗi nguồn API': 'Source data issue',
+  'Banner (không phải banner chọn) không có thẻ nào': 'Banner with no cards (not a choice banner)',
+  'Event kết thúc trước khi bắt đầu': 'Event ends before it starts',
+  'Ngày mốc nằm ngoài sổ carat': 'Latest balance date is outside the ledger',
+  'Ghi số dư mới bằng Log': 'Log a new balance',
+  'Banner chọn Pull nhưng ngày trừ trước ngày mốc (không được tính)': 'Pull banner paid before the latest balance (not counted)',
+  'Bình thường với banner đã qua: carat thật đã nằm trong số dư ngày mốc': 'Normal for past banners: the spend is already in your logged balance',
+  'Actual Pulls lớn hơn số lượt dự kiến': 'Pulls used are more than planned',
+  'Có thể bạn pull thêm sau khi ra thẻ — kiểm tra lại': 'You may have pulled more after getting the card; double-check',
+  'Dữ liệu API có vẻ cũ': 'Game data looks old',
+  'Kiểm tra tác vụ tải dữ liệu game': 'Check the game data download task',
+  'Banner chọn Pull nhưng đã có đủ thẻ': 'Pull banner where you already own the cards',
+  'Có thể bỏ Pull để tiết kiệm carat (banner có thẻ thiếu ID không tính ở đây)': 'You could skip it to save carats (banners with ID-less cards are not counted)',
+  'Ghi hạng cho kỳ chưa kết thúc': 'Rank logged for an event that hasn\'t ended',
+  'Chỉ ghi hạng sau khi kỳ kết thúc': 'Log the rank after the event ends',
+  'Carat hoặc ticket ở dòng mốc bị âm': 'Negative carats or tickets in the latest balance',
+  'Sửa số dư mới nhất': 'Fix the latest balance',
+  'Selector: thẻ chọn không tìm thấy': 'Selector: chosen card not found',
+  'Chọn lại tên thẻ đúng như cột Display Name': 'Pick the card name again from the list',
+  'Hạng ở Nhật ký PvP không hợp lệ': 'Invalid CM/LoH rank',
+  'Chọn hạng trong danh sách': 'Pick a rank from the list',
+  'Uma trong companion chưa có ở danh mục Uma': 'Companion Uma missing from the Uma list',
+  'Dữ liệu companion trống': 'Companion data is empty',
+  'Mở UmaLadder Companion cho nó đồng bộ': 'Open UmaLadder Companion so it syncs',
+  'Nhật ký số dư quá 35 ngày chưa cập nhật': 'No balance logged for over 35 days',
+  'Dòng mốc thiếu ticket': 'Latest balance has no tickets',
+  'Ghi đủ 2 loại ticket ở dòng mới nhất': 'Log both ticket types in the latest balance',
+  'Đội hình: Cup Key không có trong danh mục': 'Team: unknown cup key',
+  'Sửa Cup Key (dạng CM-23)': 'Fix the cup key (like CM-23)',
+  'Wins lớn hơn Races': 'More wins than races',
+  'Sửa Wins / Races': 'Fix wins / races',
+  'Uma ở Slot 1 khác My Uma trong Nhật ký PvP': 'Team slot 1 differs from your ace Uma',
+  'Sửa cho khớp': 'Make them match',
+  'Uma ở Đội hình không có trong danh sách Uma': 'Team Uma not in the Uma list',
+  'Chọn Uma đúng như cột Display Name ở dmUma': 'Pick the Uma from the list',
+  'Có Wins mà thiếu Races (hoặc ngược lại)': 'Wins without races (or the reverse)',
+  'Ghi đủ cả hai': 'Fill in both',
+  'Hằng số bị trống hoặc không phải số': 'A constant is empty or not a number',
+  'Sửa ở Cài đặt → Nâng cao': 'Fix it in Settings → Advanced',
+  'Khoá bị trùng ở bảng nhập (nhPull / nhSelector / nhCup)': 'Duplicate keys in the input tables',
+  'Mỗi khoá chỉ 1 dòng: xoá dòng thừa': 'One row per key: remove the extra row',
+  'Khoá ở bảng nhập không có trong danh mục': 'Input keys not in the catalog',
+  'Banner Key dạng 73-Support, Cup Key dạng CM-23': 'Banner key like 73-Support, cup key like CM-23',
+  'API carat calc thiếu trường Oishi cần': 'Carat calculator API is missing fields Oishi needs',
+  'API carat calc đã đổi tên hoặc bỏ trường': 'The carat calculator API renamed or dropped a field',
   Mới: 'New',
   'Dự kiến': 'Est.',
   Đủ: 'Affordable',
@@ -317,6 +372,8 @@ var WN_EN = {
   'v4.0': 'Runs from downloaded game data',
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
+  'v6.1.1': 'Fixes from the stress test',
+  'v6.1': 'Leaner Oishi, same look',
   'v6.0.4': 'Tidier pages on the phone',
   'v6.0.3': 'CM23 league selection date from Cygames',
   'v6.0.2': 'Every feature on the phone too',
@@ -1071,7 +1128,7 @@ var OE = (function () {
     });
   }
   function tinhDay(S, gBal, dmReward, dmEvent, tPay, tBan, tSel, dmEventPay) {
-    var bal = sortBy(gBal.filter(function (r) { return r.Carats != null; }), [['Date', 1]]);
+    var bal = sortBy(gBal.filter(function (r) { return r.Carats != null && !(S.Today != null && r.Date > S.Today); }), [['Date', 1]]); /* v6.1.1: số dư ghi cho ngày tương lai không làm mốc */
     var last = bal.length ? bal[bal.length - 1] : null;
     var A = last ? last.Date : S.Today, AC = last ? last.Carats : 0;
     var AU = last && last['Uma Tickets'] != null ? last['Uma Tickets'] : 0, AS = last && last['Support Tickets'] != null ? last['Support Tickets'] : 0;
@@ -1246,6 +1303,8 @@ var OE = (function () {
     var ov = function (rows, p) {
       var out = (rows || []).map(function (r) { return Object.assign({}, r); });
       L.filter(function (x) { return String(x.k).slice(0, 2) === p; }).forEach(function (x) {
+        /* v6.1.1: hằng số (C:) phải là số; giá trị hỏng thì giữ mặc định thay vì làm sổ carat về 0 */
+        if (p === 'C:' && (x.v === null || x.v === '' || !isFinite(+x.v))) return;
         var n = String(x.k).slice(2), r = out.filter(function (o) { return String(o.Name) === n; })[0];
         if (r) r.Value = x.v; else out.push({ Name: n, Value: x.v });
       });
@@ -2106,11 +2165,6 @@ function bnName(b) {
 function special(b) {
   return !/^(Thường|Rerun)$/.test(b.kind);
 }
-function isoD(v) {
-  var n = num(v);
-  if (n == null) return null;
-  return new Date((n - 25569) * 864e5).toISOString().slice(0, 10);
-}
 function isoT(ms) {
   var d = new Date(ms),
     p = function (x) {
@@ -2466,21 +2520,8 @@ var cardSrc = function (id) {
 
 /* Xác suất để hiển thị (như carat calc v2.34): không thể xảy ra với số lượt này → "–" (không ghi 0%),
    rất nhỏ → "<1%", gần chắc nhưng chưa chắc → ">99%" */
-function odds(p) {
-  if (p == null || !isFinite(p)) return '';
-  if (p <= 1e-9)
-    return '<span title="' + X("Can't happen with this many pulls", 'Không thể xảy ra với số lượt này') + '">–</span>';
-  if (p < 0.005) return '&lt;1%';
-  if (p < 1 && p > 0.995) return '&gt;99%';
-  return Math.round(p * 100) + '%';
-}
 function pullsOf(c) {
   return Math.max(0, Math.floor((c || 0) / 150));
-}
-function delta(v, unit) {
-  if (v == null || !isFinite(v) || Math.round(v) == 0) return '';
-  var up = v > 0;
-  return '<span class="dl ' + (up ? 'up' : 'dn') + '">' + (up ? '▲ +' : '▼ −') + N(Math.abs(v)) + '</span> ' + unit;
 }
 function gradeB(v) {
   var g = grade(v);
@@ -2539,17 +2580,6 @@ function conf(k, why) {
     L +
     '</span>'
   );
-}
-function srcConf(v) {
-  v = String(v || '');
-  return v == 'Chính thức'
-    ? conf('o')
-    : v == 'Dự kiến'
-      ? conf('e')
-      : conf('q', X('"Nguồn ngày" is empty for this row', 'Dòng này trống cột "Nguồn ngày"'));
-}
-function inDays(n) {
-  return n <= 0 ? X('today', 'hôm nay') : n == 1 ? X('tomorrow', 'ngày mai') : X('in ' + n + ' days', n + ' ngày nữa');
 }
 function dayBox(d) {
   var x = dd(d);
@@ -2626,15 +2656,6 @@ function cardImg(id, cls, extra, big) {
   );
 }
 
-function ucUma(id) {
-  var v = typeof UCM != 'undefined' && UCM.U[id];
-  if (!v) return null;
-  var p = v.split('|');
-  return [
-    UC + 'umas_layered/base/' + id + '-' + p[0] + '.webp',
-    UC + 'umas_layered/foreground/' + id + '-' + (p[1] || p[0]) + '.webp',
-  ];
-}
 function ucSup(id) {
   var v = typeof UCM != 'undefined' && UCM.S[id];
   if (!v) return null;
@@ -2642,32 +2663,11 @@ function ucSup(id) {
     UC + 'support_cards_borderless/' + id + '-' + v + (v.indexOf('.') > 0 && /\.(png|webp|jpg)$/.test(v) ? '' : '.webp')
   );
 }
-window.lpErr = function (im) {
-  var box = im.closest('.lp');
-  if (!box) return;
-  box.classList.add('nolay');
-  var fg = box.querySelector('.fg');
-  if (fg) fg.remove();
-  im.outerHTML = cardImg(+box.dataset.id);
-};
 window.saErr = function (im) {
   var box = im.closest('.sa');
   if (!box) return;
   box.classList.add('noart');
   im.outerHTML = cardImg(+box.dataset.id, '', '', true);
-};
-window.artErr = function (im) {
-  var box = im.parentNode,
-    g = box.dataset.g;
-  if (g && im.src.indexOf('gametora') < 0) {
-    im.src = GT + 'en/gacha/img_bnr_gacha_' + g + '.png';
-    return;
-  }
-  var b = M.B.filter(function (x) {
-    return x.k == box.dataset.fb;
-  })[0];
-  box.classList.add('noart');
-  box.innerHTML = b ? thumbs(b) : '';
 };
 var FAV = 'Agnes Digital',
   RMAP = null;
@@ -2996,6 +2996,9 @@ function stageOrder(list) {
     (i % 2 ? R : L).push(f);
   });
   return L.reverse().concat(list.length ? [list[0]] : [], R);
+}
+function dn0(iso) {
+  return Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 864e5 + 25569;
 }
 
 ;
@@ -3542,166 +3545,13 @@ var OST = (function () {
 /* Trang Home: hero số carat, KPI, thẻ "Next pull", "Coming up" 30 ngày, "What's new in Oishi". */
 'use strict';
 
-function sparkBar() {
-  var n = pullsOf(M.today.bal),
-    f = Math.min(1, n / 200);
-  return (
-    '<div class="spark"><div class="t"><span>' +
-    X('≈ ' + n + ' pulls from carats', '≈ ' + n + ' lượt từ carat') +
-    '</span><span>' +
-    (n >= 200
-      ? X('Spark ready', 'Đủ 1 spark')
-      : X(200 - n + ' to a spark (200)', 'Thiếu ' + (200 - n) + ' lượt tới spark')) +
-    '</span></div><div class="kbar"><i style="width:' +
-    Math.round(f * 100) +
-    '%"></i></div></div>'
-  );
-}
-function hero() {
-  var tr =
-      D.tblSoCarat.filter(function (r) {
-        return num(r['Ngày']) == M.today.d;
-      })[0] || {},
-    n = M.next;
-  $('hero').innerHTML =
-    '<div class="lanes"></div><i class="st a"></i><i class="st b"></i><i class="st c"></i><img class="ag" src="https://media.gametora.com/umamusume/characters/render/trainee/idle/101901.png" alt="" onerror="this.remove()">' +
-    '<div class="k">' +
-    X('Carats today (projected)', 'Carat hôm nay (dự báo)') +
-    '</div><div class="v"><img src="https://umamusu.wiki/w/images/6/6d/Jewel_GameIcon.png" alt="" onerror="this.remove()">' +
-    N(M.today.bal) +
-    '</div>' +
-    '<div class="tix"><span><b>' +
-    N(num(tr['Ticket Uma còn'])) +
-    '</b> ' +
-    X('uma tickets', 'ticket Uma') +
-    '</span><span><b>' +
-    N(num(tr['Ticket Support còn'])) +
-    '</b> ' +
-    X('support tickets', 'ticket Support') +
-    '</span></div>' +
-    sparkBar() +
-    '<div class="hi2">' +
-    (n
-      ? '<span>' + X('Next pull', 'Pull kế tiếp') + ': <b>' + esc(bnName(n)) + '</b> · ' + fdy(n.ntx) + '</span>'
-      : '') +
-    '<span>' +
-    X('Ranks', 'Hạng') +
-    ': CM ' +
-    esc(D.ranks.CM || '—') +
-    ' · LoH ' +
-    esc(D.ranks.LoH || '—') +
-    ' · Club ' +
-    esc(D.ranks.Club || '—') +
-    ' · TT ' +
-    esc(D.ranks.TT || '—') +
-    '</span></div>';
-}
-function kpis() {
-  var P = M.pulls.filter(function (p) {
-      return p.ntx <= TODAY + 183;
-    }),
-    last = P.slice().sort(function (a, b) {
-      return Math.max.apply(null, a.ev) - Math.max.apply(null, b.ev);
-    })[P.length - 1],
-    lastD = last ? Math.max.apply(null, last.ev) : null,
-    leftC = last ? last.after : M.today.bal;
-  var prev = M.S.filter(function (r) {
-      return r.d > TODAY - 30 && r.d <= TODAY;
-    }),
-    thuPrev = prev.reduce(function (a, r) {
-      return a + r.thu;
-    }, 0);
-  var dIn = M.low ? M.low.d - TODAY : 0;
-  var k = [
-    [
-      X('Projected income · 30 days', 'Thu 30 ngày tới'),
-      N(M.thu30),
-      X('About ', 'Trung bình ') +
-        N(M.avg30) +
-        X(' a day', ' / ngày') +
-        (prev.length
-          ? '<br>' +
-            (delta(M.thu30 - thuPrev, X('vs last 30 days', 'so với 30 ngày qua')) ||
-              X('Same as last 30 days', 'Bằng 30 ngày qua'))
-          : ''),
-      '',
-      '',
-      null,
-    ],
-    [
-      X('Lowest balance · 6 months', 'Thấp nhất 6 tháng'),
-      M.low ? N(M.low.bal) + gradeB(M.low.bal) : '—',
-      M.low
-        ? (dIn == 0
-            ? X('Today', 'Hôm nay')
-            : X('On ' + fdy(M.low.d) + ' · in ' + dIn + ' days', fdy(M.low.d) + ' · còn ' + dIn + ' ngày')) +
-          '<br>' +
-          X('≈ ' + pullsOf(M.low.bal) + ' pulls of buffer', '≈ ' + pullsOf(M.low.bal) + ' lượt dự phòng')
-        : '',
-      '',
-      M.low && M.low.bal < 10000 ? 'y' : '',
-      M.low ? Math.min(1, Math.max(0, M.low.bal) / 30000) : null,
-    ],
-    [
-      X('Balance after planned pulls', 'Còn dư sau kế hoạch'),
-      N(leftC) + gradeB(leftC),
-      (last
-        ? X('After the last pull, ' + fdy(lastD), 'Sau lần pull ' + fdy(lastD)) +
-          ' · ' +
-          P.length +
-          X(P.length == 1 ? ' pull planned' : ' pulls planned', ' lần pull')
-        : X('No pulls planned', 'Chưa đánh Pull')) +
-        '<br>' +
-        X('≈ ' + pullsOf(leftC) + ' pulls left', '≈ còn ' + pullsOf(leftC) + ' lượt'),
-      '',
-      leftC < 0 ? 'r' : 'g',
-      Math.min(1, Math.max(0, leftC) / 30000),
-    ],
-    [
-      X('Runs out of carats', 'Âm carat'),
-      M.neg ? fdy(M.neg.d) : X('Never', 'Không'),
-      M.neg
-        ? X(
-            'In ' + (M.neg.d - TODAY) + ' days if the current plan is kept',
-            'Còn ' + (M.neg.d - TODAY) + ' ngày nếu giữ kế hoạch',
-          )
-        : X('Not within the forecast', 'Trong toàn bộ sổ carat'),
-      '',
-      M.neg ? 'r' : 'g',
-      null,
-    ],
-  ];
-  $('kpis').innerHTML = k
-    .map(function (x) {
-      return (
-        '<div class="kpi ' +
-        x[3] +
-        '"><div class="k">' +
-        x[0] +
-        '</div><div class="v ' +
-        x[4] +
-        '">' +
-        x[1] +
-        '</div><div class="s">' +
-        x[2] +
-        '</div>' +
-        (x[5] != null
-          ? '<div class="kbar" title="' +
-            X('Share of one spark (30,000 carats)', 'So với 1 spark (30,000 carat)') +
-            '"><i style="width:' +
-            Math.round(x[5] * 100) +
-            '%"></i></div>'
-          : '') +
-        '</div>'
-      );
-    })
-    .join('');
-}
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
+  { 'Phiên bản': 'v6.1.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Vá lỗi sau stress test: GitHub quá tải không còn xoá token; dòng hỏng trong nhap.json bị bỏ qua thay vì làm sập app; Log không nhận ngày tương lai; Home báo khi chưa đọc được Log (chờ tối đa 12 giây); ô Uma ở CM chỉ nhận tên có trong danh sách; trần carat 10 triệu, pity 0–5; Escape chỉ đóng sheet trên cùng; màn ≤360px không tràn ngang; mục Kiểm tra có tiếng Anh.' },
+  { 'Phiên bản': 'v6.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Bản gọn: bỏ khoảng 1.300 dòng code và 670 dòng CSS không còn dùng (giao diện banner cũ, thanh trạng thái, ô KPI, ô lối tắt, dữ liệu của trang điện thoại cũ). Không tải ảnh trang trí bị ẩn. summary.json nhẹ hơn 14%. Giao diện giữ nguyên từng điểm ảnh.' },
   { 'Phiên bản': 'v6.0.4', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Gọn trên điện thoại: Album 4 cột, hiện 12 thẻ đầu + Xem tất cả; Hall of Fame hiện 4 mùa mỗi năm; thẻ Veterans thu gọn, chạm để xem chỉ số; biểu đồ thu chi tháng vuốt ngang, chữ đủ to; ảnh trong Hành trình nhỏ lại; khung Cần chú ý chỉ ở Trang chủ; ẩn bản xem trước Year in review (vẫn lưu ảnh được).' },
   { 'Phiên bản': 'v6.0.3', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'CM23 Pisces Cup: chọn giải mở sớm 1 ngày theo thông báo chính thức (05:00 15/12 giờ VN thay vì 16/12). Lịch CM nhận lịch chính thức khi khác lịch thường.' },
   { 'Phiên bản': 'v6.0.2', Ngày: 46371, Loại: 'Thêm', 'Nội dung': 'Điện thoại có đủ tính năng như PC: Veterans, Hall of Fame và biểu đồ trận từ replay CM, khoảnh khắc trong Hành trình. Replay và Veterans lên app thành file riêng, chỉ tải lại khi đổi. Vẫn không có ghi chú riêng và cột mốc tự viết.' },
@@ -4037,85 +3887,6 @@ function autoGmap() {
 var bnF = 'all',
   bnMore = false;
 var UC = 'https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/';
-var DOT_IMG = {
-  '0.5th Anniversary': 'anniversary_events/0.5th_anni.jpg',
-  '1st Anniversary': 'anniversary_events/1.0st_anni.jpg',
-  '1.5th Anniversary': 'anniversary_events/HN3auurbIAAx41V.jfif',
-  '2nd Anniversary': 'anniversary_events/2.0nd_anni.jpg',
-  '2.5th Anniversary': 'anniversary_events/2.5th_anni.jpg',
-  '3rd Anniversary': 'anniversary_events/3.0rd_anni.jpg',
-  '3.5th Anniversary': 'anniversary_events/3.5th_anni.jpg',
-  '4th Anniversary': 'anniversary_events/4.0th_anni.jpg',
-  '4.5th Anniversary': 'anniversary_events/4.5th_anni.jpg',
-  '5th Anniversary': 'anniversary_events/5.0th_anni.jpg',
-  '5.5th Anniversary': 'anniversary_events/5.5th_anni.jpg',
-};
-function thumbs(b) {
-  return (
-    '<div class="thumbs">' +
-    b.c
-      .map(function (c) {
-        return c.id;
-      })
-      .filter(Boolean)
-      .slice(0, 4)
-      .map(function (id) {
-        return '<img loading="lazy" src="' + cardSrc(id) + '" alt="" onerror="this.style.visibility=\'hidden\'">';
-      })
-      .join('') +
-    '</div>'
-  );
-}
-function bimg(b) {
-  if (!b.g) return '<div class="bimg">' + thumbs(b) + '</div>';
-  return (
-    '<div class="bimg" data-fb="' +
-    b.k +
-    '"><img loading="lazy" alt="" src="' +
-    GT +
-    'en/gacha/img_bnr_gacha_' +
-    b.g +
-    '.png" onerror="bimgErr(this)"></div>'
-  );
-}
-function bimgErr(i) {
-  /* Không lùi về ảnh /gacha/ bản Nhật (có chữ Nhật): thiếu ảnh Global thì hiện chân dung */
-  var box = i.parentNode,
-    b = M.B.filter(function (x) {
-      return x.k == box.dataset.fb;
-    })[0];
-  box.innerHTML = b ? thumbs(b) : '';
-}
-function side(b) {
-  var st = b.pull ? ['p-pull', 'PULL'] : ['p-skip', X('Skip', 'Bỏ qua')];
-  var pi = [];
-  if (b.pull && b.lp > 0) {
-    pi.push(N(b.lp) + X(' pulls', ' lượt'));
-    if (b.sure != null) pi.push(b.sure + X(' guaranteed', ' bản chắc chắn'));
-    if (b.mlb != null) pi.push(X('MLB chance ', 'Khả năng MLB ') + odds(b.mlb));
-    else if (b.p1 != null) pi.push(X('Extra copy ', 'Thêm bản ') + odds(b.p1));
-  }
-  return (
-    '<div class="side' +
-    (b.pull ? ' pull' : '') +
-    '"><div class="lab">' +
-    (b.t == 'U' ? X('Featured Umamusume', 'Uma rate-up') : X('Featured Support Cards', 'Support rate-up')) +
-    '</div><div class="sr">' +
-    bimg(b) +
-    '<div class="sx"><div class="n">' +
-    esc(bnName(b)) +
-    '</div><div class="m"><span class="pill ' +
-    st[0] +
-    '">' +
-    st[1] +
-    '</span>' +
-    (b.nr ? '<span class="tag">' + esc(V(b.nr)) + '</span>' : '') +
-    (b.free > 0 ? '<span class="tag fr">' + N(b.free) + X(' free pulls', ' lượt miễn phí') + '</span>' : '') +
-    '</div>' +
-    (pi.length ? '<div class="pi">' + pi.join(' · ') + '</div>' : '') +
-    '</div></div></div>'
-  );
-}
 function cardTy(id) {
   var x = M.SP.filter(function (y) {
     return y.id == id;
@@ -4260,43 +4031,8 @@ function evRows(d0, d1) {
     '</div>'
   );
 }
-function ucArt(id) {
-  var v = typeof UCM != 'undefined' && UCM.BT[id];
-  return v ? UC + 'banner_timelines/' + v : null;
-}
-var CLK =
-  '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-var TKT =
-  '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z" opacity=".9"/></svg>';
 function nm(c) {
   return String(c.n || '').replace(/^\[[^\]]*\]\s*/, '');
-}
-function lpUma(c) {
-  var L = ucUma(c.id),
-    cls = rarOf(c.id) || 'u',
-    own = c.own == 'Có';
-  var inner = L
-    ? '<img class="bs" loading="lazy" alt="" src="' +
-      L[0] +
-      '" onerror="lpErr(this)"><img class="fg" loading="lazy" alt="" src="' +
-      L[1] +
-      '" onerror="this.remove()">'
-    : cardImg(c.id);
-  return (
-    '<div class="lp ' +
-    cls +
-    (L ? '' : ' nolay') +
-    '" data-id="' +
-    c.id +
-    '" title="' +
-    esc(c.n || '') +
-    '"><div class="lbx">' +
-    inner +
-    (own ? '<span class="own">' + X('Owned', 'Đã có') + '</span>' : '') +
-    '</div><span class="n">' +
-    esc(nm(c)) +
-    '</span></div>'
-  );
 }
 function saSup(c) {
   var u = ucSup(c.id),
@@ -4324,298 +4060,6 @@ function saSup(c) {
     esc(nm(c)) +
     '</span></div>'
   );
-}
-function bnPanel(b) {
-  var cs = b.c.filter(function (c) {
-      return c.id;
-    }),
-    main = cs.filter(function (c) {
-      return c.tgt;
-    });
-  if (!main.length) main = cs.slice(0, 3);
-  var rest = cs.filter(function (c) {
-    return main.indexOf(c) < 0;
-  });
-  var U = b.t == 'U',
-    pi = [];
-  if (b.pull && b.lp > 0) {
-    pi.push('<b>' + N(b.lp) + '</b>' + X(' pulls planned', ' lượt dự kiến'));
-    if (b.lt != null) pi.push(N(b.lt * 150) + X(' carats', ' carat'));
-    if (b.sure != null) pi.push(b.sure + X(' guaranteed', ' bản chắc chắn'));
-    if (b.mlb != null) pi.push(X('MLB ', 'MLB ') + odds(b.mlb));
-    else if (b.p1 != null) pi.push(X('Extra copy ', 'Thêm bản ') + odds(b.p1));
-  }
-  var chips =
-    (b.free > 0
-      ? '<span class="ck fp" title="' + X('Free pulls', 'Lượt miễn phí') + '">' + TKT + N(b.free) + '</span>'
-      : '') +
-    (b.e >= TODAY ? nhCardBtn(b) : b.pull ? '<span class="ck pl">PULL</span>' : '') +
-    (b.nr ? '<span class="ck">' + esc(V(b.nr)) + '</span>' : '') +
-    (b.src == 'Dự kiến' ? conf('e') : '');
-  return (
-    '<div class="bp ' +
-    (U ? 'pu' : 'ps') +
-    (b.pull ? ' pull' : '') +
-    '"><div class="bph"><span class="lab">' +
-    (U ? X('Umamusume', 'Umamusume') : X('Support Cards', 'Support Cards')) +
-    '</span><span class="cks">' +
-    chips +
-    '</span></div>' +
-    '<div class="' +
-    (U ? 'lps' : 'sas') +
-    '">' +
-    main
-      .slice(0, 4)
-      .map(U ? lpUma : saSup)
-      .join('') +
-    '</div>' +
-    (rest.length
-      ? '<div class="also"><span class="lab">' +
-        X('Other rate-ups', 'Rate-up khác') +
-        '</span>' +
-        rest
-          .map(function (c) {
-            return '<span class="ch">' + cardImg(c.id) + esc(nm(c)) + '</span>';
-          })
-          .join('') +
-        '</div>'
-      : '') +
-    (pi.length ? '<div class="pi">' + pi.join('<i>·</i>') + '</div>' : '') +
-    '</div>'
-  );
-}
-function bnCard(d, g) {
-  var all = g.U.concat(g.S),
-    b0 = all[0],
-    e = Math.max.apply(
-      null,
-      all.map(function (b) {
-        return b.e;
-      }),
-    );
-  var names = [];
-  all.forEach(function (b) {
-    var cs = b.c.filter(function (c) {
-        return c.id;
-      }),
-      mn = cs.filter(function (c) {
-        return c.tgt;
-      });
-    if (!mn.length) mn = cs.slice(0, b.t == 'U' ? 2 : 2);
-    mn.forEach(function (c) {
-      var n = nm(c);
-      if (n && names.indexOf(n) < 0) names.push(n);
-    });
-  });
-  if (!names.length && b0.name) names = [b0.name];
-  var title =
-    names.slice(0, 2).map(esc).join('<i class="dt">·</i>') +
-    (names.length > 2 ? '<span class="more2">+' + (names.length - 2) + '</span>' : '');
-  var gb = all.filter(function (b) {
-      return b.g;
-    })[0],
-    gl = b0.src != 'Dự kiến', /* banner chưa công bố ở Global: ảnh umacarat/GameTora là bản Nhật/Hàn → dùng chân dung */
-    au = gl ? ucArt(b0.id) : null;
-  var src = au || (gl && gb ? GT + 'en/gacha/img_bnr_gacha_' + gb.g + '.png' : null);
-  var art = src
-    ? '<div class="bart" data-fb="' +
-      b0.k +
-      '" data-g="' +
-      (gb ? gb.g : '') +
-      '"><img loading="lazy" alt="" src="' +
-      src +
-      '" onerror="artErr(this)"></div>'
-    : gl
-      ? '<div class="bart noart">' + thumbs(b0) + '</div>'
-      : ''; /* banner chưa công bố ở Global: bỏ hàng ảnh, chân dung ở dưới đã đủ */
-  var soon = d > TODAY,
-    n = soon ? d - TODAY : e - TODAY,
-    pull = all.some(function (b) {
-      return b.pull;
-    });
-  var fav = all.some(function (b) {
-    return b.c.some(function (c) {
-      return String(c.n || '').indexOf(FAV) >= 0;
-    });
-  });
-  var pb = all.filter(function (b) {
-      return b.pull && (b.before != null || b.after != null);
-    }),
-    strip = '';
-  if (pb.length) {
-    var bf = Math.max.apply(
-        null,
-        pb.map(function (b) {
-          return b.before == null ? -1e12 : b.before;
-        }),
-      ),
-      af = Math.min.apply(
-        null,
-        pb.map(function (b) {
-          return b.after == null ? 1e12 : b.after;
-        }),
-      ),
-      ct = pb.reduce(function (a, b) {
-        return a + (b.cost != null ? b.cost : (b.lt || 0) * 150);
-      }, 0),
-      pd = pb
-        .map(function (b) {
-          return b.ntx != null ? b.ntx : b.nt;
-        })
-        .filter(function (x) {
-          return x != null;
-        });
-    strip =
-      '<div class="cstrip"><span class="k">' +
-      X('My carats', 'Carat của mình') +
-      (pd.length ? ' · ' + X('pay on ', 'trừ ngày ') + fd(Math.min.apply(null, pd)) : '') +
-      '</span><span class="v"><b>' +
-      (bf > -1e12 ? N(bf) : '?') +
-      '</b><span class="ar">→</span><b>' +
-      (af < 1e12 ? N(af) : '?') +
-      '</b></span><span class="sp">−' +
-      N(ct) +
-      (pb.some(function (b) {
-        return b.cost == null;
-      })
-        ? conf(
-            'q',
-            X(
-              'Estimated as pulls × 150',
-              'Ước tính số lượt × 150',
-            ),
-          )
-        : '') +
-      '</span>' +
-      gradeB(af < 1e12 ? af : null) +
-      '</div>';
-  } else {
-    var pp = all.filter(function (b) {
-      return b.pull && b.nt != null && b.nt < TODAY;
-    });
-    if (pp.length)
-      strip =
-        '<div class="cstrip done"><span class="k">' +
-        X('Paid on ', 'Đã trừ ngày ') +
-        fd(pp[0].nt) +
-        '</span><span class="v"><b>−' +
-        N(
-          pp.reduce(function (a, b) {
-            return a + (b.lt || 0) * 150;
-          }, 0),
-        ) +
-        '</b><small>' +
-        X(' carats', ' carat') +
-        '</small></span><span class="sp ok">' +
-        X('Done ✓', 'Xong ✓') +
-        '</span></div>';
-  }
-  var cd =
-    '<span class="pill' +
-    (soon ? ' soon' : '') +
-    '">' +
-    CLK +
-    (soon
-      ? X('Opens in ' + n + (n == 1 ? ' day' : ' days'), n + ' ngày nữa mở')
-      : X(n + (n == 1 ? ' day' : ' days') + ' left', 'Còn ' + n + ' ngày')) +
-    '</span>';
-  return (
-    '<article class="bnx' +
-    (pull ? ' pull' : '') +
-    '" id="bn-' + d + '"><div class="bnh"><div><h3>' +
-    title +
-    '</h3><div class="ed">' +
-    fdy(d) +
-    ' – ' +
-    fdy(e) +
-    ' <span class="tz">(' +
-    X('Vietnam Time', 'giờ VN') +
-    ')</span> ' +
-    srcConf(
-      all.some(function (b) {
-        return b.src == 'Dự kiến';
-      })
-        ? 'Dự kiến'
-        : all.some(function (b) {
-              return b.src == 'Chính thức';
-            })
-          ? 'Chính thức'
-          : null,
-    ) +
-    '</div></div><div class="pills">' +
-    (pull ? '<span class="pill pl">' + X('Planned pull', 'Có pull') + '</span>' : '') +
-    cd +
-    '</div></div>' +
-    strip +
-    '<div class="bbody' + (art ? '' : ' na') + '">' +
-    art +
-    g.U.map(bnPanel).join('') +
-    g.S.map(bnPanel).join('') +
-    '</div></article>'
-  );
-}
-function renderBanners() {
-  var L = M.B.filter(function (b) {
-    return b.e >= TODAY && (bnF != 'pull' || b.pull) && (bnF != 'free' || b.free > 0);
-  });
-  var byS = {},
-    days = [];
-  L.forEach(function (b) {
-    if (!byS[b.s]) {
-      byS[b.s] = { U: [], S: [] };
-      days.push(b.s);
-    }
-    byS[b.s][b.t].push(b);
-  });
-  days.sort(function (a, b) {
-    return a - b;
-  });
-  var lim = bnMore ? days.length : Math.min(days.length, 10),
-    h = '',
-    lastM = '',
-    lastD = null;
-  days.slice(0, lim).forEach(function (d, di) {
-    var g = byS[d],
-      all = g.U.concat(g.S),
-      m = monthLabel(d);
-    if (m != lastM) {
-      h += '<div class="mchip"><span>' + m + '</span></div>';
-      lastM = m;
-      lastD = null;
-    }
-    var dot = all[0].dot,
-      kb = all[0].kb;
-    if (dot && dot != lastD) {
-      var im = DOT_IMG[dot],
-        pt = /part\s*(\d+)/i.exec(dot);
-      h +=
-        '<div class="campb"><div class="ct"><div class="cn"><b>' +
-        esc(dot.replace(/[,\s]*part\s*\d+/i, '')) +
-        '</b>' +
-        (pt ? '<span class="pt">Part ' + pt[1] + '</span>' : '') +
-        '</div>' +
-        (kb ? '<small>' + X('Scenario: ', 'Kịch bản: ') + esc(kb) + '</small>' : '') +
-        '</div>' +
-        (im ? '<img class="cimg" loading="lazy" alt="" src="' + UC + im + '" onerror="this.remove()">' : '') +
-        '</div>';
-    }
-    lastD = dot || null;
-    h += bnCard(d, g);
-    var d1 = days[di + 1] != null ? days[di + 1] : d + 14;
-    h += evRows(di == 0 ? Math.min(d, TODAY) : d, d1);
-  });
-  if (!days.length)
-    h = '<p class="mut">' + X('Nothing matches this filter.', 'Không có banner nào khớp bộ lọc.') + '</p>';
-  if (days.length > 10)
-    h +=
-      '<button class="more" data-more="1">' +
-      (bnMore
-        ? X('Show less ▴', 'Thu gọn ▴')
-        : X('Show ' + (days.length - lim) + ' more dates ▾', 'Xem thêm ' + (days.length - lim) + ' ngày ▾')) +
-      '</button>';
-  $('bcols').innerHTML = h;
-  reveal();
-  $('bnCount').textContent = X('Showing ' + lim + ' of ' + days.length, 'Đang xem ' + lim + '/' + days.length + ' đợt');
 }
 
 ;
@@ -8184,443 +7628,13 @@ function renderJourney() {
 /* Trang điện thoại: tạo summary.json, ghi vào thư mục Oishi_phone và đẩy lên GitHub. */
 'use strict';
 
+/* summary.json cho app trên GitHub: chỉ dữ liệu đầu vào đã đóng gói (bộ tính chạy lại trên điện thoại) + giờ dữ liệu game */
 function phoneSummary() {
-  var tr =
-    D.tblSoCarat.filter(function (r) {
-      return num(r['Ngày']) == M.today.d;
-    })[0] || {};
-  var sup = M.SP.filter(function (x) {
-      return x.own;
-    }),
-    ssr = sup.filter(function (x) {
-      return x.r == 'SSR';
-    });
-  var bn = M.B.filter(function (b) {
-    return num(b.e) >= TODAY;
-  }).map(function (b) {
-    return {
-      start: isoD(b.s),
-      end: isoD(b.e),
-      type: b.t == 'U' ? 'Uma' : 'Support',
-      cards: b.c.length
-        ? b.c
-            .map(function (c) {
-              return c.n;
-            })
-            .join(' + ')
-        : b.name,
-      pull: !!b.pull,
-      pulls: b.lp || 0,
-      ids: b.c
-        .map(function (c) {
-          return c.id;
-        })
-        .filter(Boolean),
-      g: b.g || null,
-      est: String(b.src || '').indexOf('Dự kiến') >= 0,
-      dot: b.dot || '',
-      kb: b.kb || '',
-      sure: b.sure,
-      mlb: b.mlb,
-    };
-  });
-  var pv = D.tblCM
-    .filter(function (r) {
-      return num(r['Kết thúc (Global)']) >= TODAY;
-    })
-    .sort(function (a, b) {
-      return a['Bắt đầu (Global)'] - b['Bắt đầu (Global)'];
-    })
-    .slice(0, 2)
-    .map(function (r) {
-      return {
-        kind: 'CM',
-        no: r['CM'],
-        name: r['Cup'] || '',
-        track: [r['Trường đua'], r['Mặt sân'], r['Mét'] ? r['Mét'] + 'm' : ''].filter(Boolean).join(' · '),
-        start: isoD(r['Bắt đầu (Global)']),
-        end: isoD(r['Kết thúc (Global)']),
-        sched: (cmSched(r) || []).map(function (x) {
-          return [x[0], dd(x[1]).toISOString().slice(0, 16)];
-        }),
-      };
-    });
-  var lh = D.tblLoH
-    .filter(function (r) {
-      return num(r['Kết thúc (Global)']) >= TODAY;
-    })
-    .sort(function (a, b) {
-      return a['Bắt đầu (Global)'] - b['Bắt đầu (Global)'];
-    })[0];
-  if (lh)
-    pv.push({
-      kind: 'LoH',
-      no: lh['LoH'],
-      name: 'League of Heroes',
-      track: [lh['Trường đua'], lh['Mặt sân'], lh['Mét'] ? lh['Mét'] + 'm' : ''].filter(Boolean).join(' · '),
-      start: isoD(lh['Bắt đầu (Global)']),
-      end: isoD(lh['Kết thúc (Global)']),
-    });
-  pv.sort(function (a, b) {
-    return a.start < b.start ? -1 : 1;
-  });
   return {
     generated: isoT(Date.now()),
-    excel_saved: lastMod ? isoT(lastMod) : null,
     game_data: D && D.src == 'json' && D.savedMs ? isoT(D.savedMs) : null,
-    carat: Math.round(M.today.bal),
-    ticket_uma: num(tr['Ticket Uma còn']),
-    ticket_sup: num(tr['Ticket Support còn']),
-    uma_owned: M.U.filter(function (x) {
-      return x.own;
-    }).length,
-    uma_global: M.U.length,
-    uma_5star: M.U.filter(function (x) {
-      return x.sao == 5;
-    }).length,
-    sup_total: sup.length,
-    sup_mlb: sup.filter(function (x) {
-      return x.lb == 4;
-    }).length,
-    ssr_total: ssr.length,
-    ssr_mlb: ssr.filter(function (x) {
-      return x.lb == 4;
-    }).length,
-    neg_day: M.neg ? isoD(M.neg.d) : null,
-    low6: M.low ? { day: isoD(M.low.d), bal: Math.round(M.low.bal) } : null,
-    ranks: D.ranks || {},
-    next_pull:
-      bn.filter(function (b) {
-        return b.pull;
-      })[0] || null,
-    banners: bn.slice(0, 8),
-    log: typeof nhPhoneLog == 'function' ? nhPhoneLog() : null,
-    /* đầu vào cho bộ tính trên điện thoại (đã bỏ ghi chú và cột mốc: trang công khai) */
-    eng: D && D.eng && typeof phoneEng == 'function' ? phoneEng(D.eng) : null,
-    goals: [],
-    pvp: pv,
-    new_items: [],
-    series: (function () {
-      var o = [];
-      for (var k = 0; k <= 182; k += 7) {
-        var b = null;
-        M.S.forEach(function (r) {
-          if (r.d <= TODAY + k) b = r;
-        });
-        if (b) o.push([isoD(TODAY + k), Math.round(b.bal)]);
-      }
-      return o;
-    })(),
-    types: (function () {
-      var o = {};
-      M.SP.filter(function (x) {
-        return x.r == 'SSR';
-      }).forEach(function (x) {
-        var t = x.type || '?';
-        o[t] = o[t] || [0, 0];
-        o[t][1]++;
-        if (x.own) o[t][0]++;
-      });
-      return o;
-    })(),
-    cm: (function () {
-      var seen = {};
-      return M.CMS.filter(function (c) {
-        return c.r;
-      })
-        .sort(function (a, b) {
-          return a.id - b.id;
-        })
-        .map(function (c) {
-          var t = typeof cmTitleTier == 'function' ? cmTitleTier(c) : '',
-            k = typeof cupKey == 'function' ? cupKey(c.cup) : '',
-            key = k + '|' + t,
-            st = t && t != 'part' && seen[key];
-          if (t && t != 'part') seen[key] = 1;
-          return { id: c.id, cup: c.cup, g: c.g, r: c.r, t: t, s: st ? 1 : 0 };
-        });
-    })(),
-    cmt: (function () {
-      var L = M.CMS.filter(function (c) {
-        return c.r && typeof cmTitleTier == 'function' && cmTitleTier(c) != 'part';
-      }).sort(function (a, b) {
-        return a.id - b.id;
-      });
-      var c = L[L.length - 1];
-      if (!c) return null;
-      var k = cupKey(c.cup),
-        all = L.filter(function (x) {
-          return cupKey(x.cup) == k && cmTitleTier(x) == cmTitleTier(c);
-        });
-      return {
-        id: c.id,
-        cup: k,
-        g: c.g,
-        r: c.r,
-        t: cmTitleTier(c),
-        s: all.length > 1 ? 1 : 0,
-        med: (window.CM_MED || {})[k] || null,
-      };
-    })(),
-    v: 3,
-    today: isoD(TODAY),
-    np: (function () {
-      var p = M.pulls.filter(function (x) {
-        return Math.max.apply(null, x.ev.length ? x.ev : [x.nt]) >= TODAY;
-      })[0];
-      if (!p) return null;
-      return {
-        name: p.c.length
-          ? p.c
-              .map(function (c) {
-                return c.n;
-              })
-              .join(' + ')
-          : p.name,
-        id: p.id,
-        type: p.t == 'U' ? 'Uma' : 'Support',
-        start: isoD(p.s),
-        end: isoD(p.e),
-        days: (p.ev.length ? p.ev : [p.nt]).map(isoD),
-        pulls: p.lp || 0,
-        free: p.free || 0,
-        cost: Math.round(p.cost || 0),
-        before: p.before == null ? null : Math.round(p.before),
-        after: p.after == null ? null : Math.round(p.after),
-        ids: p.c
-          .filter(function (c) {
-            return c.tgt && c.id;
-          })
-          .map(function (c) {
-            return c.id;
-          })
-          .concat(
-            p.c
-              .filter(function (c) {
-                return !c.tgt && c.id;
-              })
-              .map(function (c) {
-                return c.id;
-              }),
-          )
-          .slice(0, 4),
-        g: p.g || null,
-        sure: p.sure,
-        mlb: p.mlb,
-      };
-    })(),
-    events: (D.tblEvent || [])
-      .map(function (r) {
-        return {
-          d: num(r['Bắt đầu']),
-          n: r['Event'],
-          c: (num(r['Carat nhận ngay']) || 0) + (num(r['Carat trong event']) || 0),
-          tu: num(r['Ticket Uma']) || 0,
-          ts: num(r['Ticket Support']) || 0,
-          est: r['Nguồn ngày'] == 'Dự kiến',
-        };
-      })
-      .filter(function (e) {
-        return e.d != null && e.d >= TODAY && e.d <= TODAY + 14 && (e.c || e.tu || e.ts);
-      })
-      .sort(function (a, b) {
-        return a.d - b.d || b.c - a.c;
-      })
-      .map(function (e) {
-        return { day: isoD(e.d), name: e.n, carat: e.c, tu: e.tu, ts: e.ts, est: e.est };
-      }),
-    x: phExtras(),
+    eng: D && D.eng ? phoneEng(D.eng) : null,
   };
-}
-
-/* ===== Ảnh cho trang điện thoại (v4): banner art, chân dung trong khung, logo event, SSR miễn phí =====
-   Trang điện thoại không có bảng tra ảnh, nên dashboard gửi sẵn đường dẫn ảnh trong summary.json. */
-function phCard(c, t) {
-  if (!c || !c.id) return null;
-  var id = c.id,
-    o = { id: id, n: nm(c), t: t, r: (rarOf(id) || '').split(' ')[0], own: c.own == 'Có' ? 1 : 0 };
-  if (t == 'U') {
-    var L = ucUma(id);
-    o.img = L ? L[0] : null;
-    o.fg = L ? L[1] : null;
-    o.fb = umaRemote(id);
-  } else {
-    o.img = ucSup(id);
-    o.fb = supRemote(id);
-    var x = cardTy(id);
-    if (x) {
-      o.ty = tyIdx(x.type);
-      if (x.own && x.lb != null) o.lb = x.lb;
-    }
-  }
-  return o;
-}
-function phArt(b) {
-  if (b.src == 'Dự kiến') return null; /* chưa có ở Global: ảnh có sẵn là bản Nhật/Hàn */
-  return ucArt(b.id) || (b.g ? GT + 'en/gacha/img_bnr_gacha_' + b.g + '.png' : null);
-}
-function phMain(b) {
-  var cs = b.c.filter(function (c) {
-      return c.id;
-    }),
-    main = cs.filter(function (c) {
-      return c.tgt;
-    });
-  if (!main.length) main = cs.slice(0, 3);
-  return {
-    main: main.slice(0, 4).map(function (c) {
-      return phCard(c, b.t);
-    }),
-    also: cs
-      .filter(function (c) {
-        return main.indexOf(c) < 0;
-      })
-      .map(nm),
-  };
-}
-function phExtras() {
-  /* banner trong 45 ngày tới, gom theo ngày bắt đầu */
-  var L = M.B.filter(function (b) {
-      return num(b.e) >= TODAY && num(b.s) <= TODAY + 45;
-    }).sort(function (a, b) {
-      return a.s - b.s || (a.t == 'U' ? -1 : 1);
-    }),
-    G = [];
-  L.forEach(function (b) {
-    var g = G.filter(function (x) {
-      return x.sN == b.s;
-    })[0];
-    if (!g) G.push((g = { sN: b.s, s: isoD(b.s), e: isoD(b.e), art: null, items: [] }));
-    if (b.e > dn0(g.e)) g.e = isoD(b.e);
-    if (!g.art) g.art = phArt(b);
-    var m = phMain(b);
-    g.items.push({
-      t: b.t,
-      pull: b.pull ? 1 : 0,
-      lp: b.lp || 0,
-      cost: b.lt != null ? b.lt * 150 : null,
-      free: b.free || 0,
-      sure: b.sure,
-      mlb: b.mlb,
-      nr: b.nr || '',
-      est: b.src == 'Dự kiến' ? 1 : 0,
-      main: m.main,
-      also: m.also,
-    });
-  });
-  G.forEach(function (g) {
-    delete g.sN;
-  });
-  /* lần pull kế tiếp */
-  var p = M.pulls.filter(function (x) {
-    return Math.max.apply(null, x.ev.length ? x.ev : [x.nt]) >= TODAY;
-  })[0];
-  var np = p ? { art: phArt(p), main: phMain(p).main } : null;
-  /* event 14 ngày tới, kèm logo và SSR miễn phí nếu có */
-  var SE = typeof UCM != 'undefined' ? UCM.SE : {};
-  var ev = evList(TODAY, TODAY + 15).map(function (e) {
-    var x = SE[e.n],
-      o = { day: isoD(e.d), name: e.n, carat: e.c, tu: e.tu, ts: e.ts, est: e.est ? 1 : 0 };
-    if (x) {
-      if (x[0]) o.logo = UC + (x[0].indexOf('/') > 0 ? x[0] : 'story_events/' + x[0]);
-      if (x[1])
-        o.free = x[1]
-          .split(',')
-          .map(Number)
-          .map(function (id) {
-            var y =
-              M.SP.filter(function (z) {
-                return z.id == id;
-              })[0] || {};
-            return phCard({ id: id, n: y.c || y.n || '', own: y.own ? 'Có' : '' }, 'S');
-          });
-    }
-    return o;
-  });
-  /* kế hoạch pull 6 tháng (giống trang Plan) */
-  var plan = M.pulls
-    .filter(function (q) {
-      return q.ntx <= TODAY + 183 && Math.max.apply(null, q.ev.length ? q.ev : [q.nt]) >= TODAY;
-    })
-    .map(function (q) {
-      var m = phMain(q).main[0];
-      return {
-        k: scnKey(q),
-        name: bnName(q),
-        t: q.t,
-        days: (q.ev.length ? q.ev : [q.nt]).map(isoD),
-        cost: Math.round(q.cost || 0),
-        after: q.after == null ? null : Math.round(q.after),
-        img: m ? m.t == 'U' ? m.fb : m.img || m.fb : null,
-      };
-    });
-  /* banner chưa định pull trong 45 ngày tới, để thử kịch bản trên điện thoại */
-  var other = M.B.filter(function (b) {
-    return !b.pull && num(b.s) >= TODAY && num(b.s) <= TODAY + 45;
-  }).map(function (b) {
-    return { k: scnKey(b), name: bnName(b), t: b.t, day: isoD(b.s), est: scnEst(b) };
-  });
-  /* thu chi 12 tháng (sheet Tháng) */
-  var t0 = dd(TODAY),
-    m0 = Date.UTC(t0.getUTCFullYear(), t0.getUTCMonth(), 1) / 864e5 + 25569;
-  var monthly = M.TH.filter(function (r) {
-    return r['Tháng'] >= m0;
-  })
-    .slice(0, 12)
-    .map(function (r) {
-      return [isoD(r['Tháng']), Math.round(num(r['Tổng thu']) || 0), Math.round(num(r['Chi (carat)']) || 0)];
-    });
-  /* phân tích chung kết từ replay đã nạp trên PC */
-  var an = null,
-    ids = Object.keys(typeof RACES != 'undefined' ? RACES : {});
-  if (ids.length) {
-    var sty = {},
-      fin = 0,
-      won = 0,
-      gaps = [];
-    ids.forEach(function (id) {
-      var R = RACES[id],
-        H = R.horses.slice().sort(function (a, b) {
-          return a.fo - b.fo;
-        }),
-        mine = H.filter(function (h) {
-          return h.mine;
-        });
-      if (!mine.length) return;
-      fin++;
-      if (mine[0].fo == 0) won++;
-      else if (mine[0].t != null && H[0].t != null) gaps.push(mine[0].t - H[0].t);
-      mine.forEach(function (h) {
-        var k = h.rs || 0,
-          a = (sty[k] = sty[k] || { n: 0, w: 0, p: 0, f: 0 });
-        a.n++;
-        if (h.fo == 0) a.w++;
-        if (h.fo < 3) a.p++;
-        a.f += h.fo + 1;
-      });
-    });
-    an = {
-      n: fin,
-      won: won,
-      gap: gaps.length
-        ? Math.round(
-            (gaps.reduce(function (a, b) {
-              return a + b;
-            }, 0) /
-              gaps.length) *
-              100,
-          ) / 100
-        : null,
-      sty: Object.keys(sty).map(function (k) {
-        var a = sty[k];
-        return [RSTY[k] ? RSTY[k][0] : '?', a.n, a.w, a.p, Math.round((a.f / a.n) * 10) / 10];
-      }),
-    };
-  }
-  return { banners: G, np: np, events: ev, plan: plan, other: other, monthly: monthly, an: an };
-}
-function dn0(iso) {
-  return Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 864e5 + 25569;
 }
 /* ===== Token GitHub (localStorage 'oishi-gh', chỉ trong trình duyệt này) ===== */
 var GH_KEY = 'oishi-gh';
@@ -8721,11 +7735,8 @@ function phoneEng(e) {
    - code: dựng lại js/oishi_core.js từ dashboard/js + data (thay cho script tạo bản gộp cũ) và lấy Oishi_phone\index.html;
    - dữ liệu: summary.json.
    Chỉ file nào khác mới được đẩy, tất cả trong MỘT commit (trang điện thoại không bao giờ có nửa cũ nửa mới).
-   index.html được đóng dấu <meta name="oishi-build"> + oishi_core.js?v=<build>, summary.json mang cùng build:
+   index.html được đóng dấu <meta name="oishi-build"> + app.js/app.css?v=<build>, summary.json mang cùng build:
    điện thoại thấy build khác thì tự tải lại bản mới. Nút "Phone" vẫn bấm được để đồng bộ ngay. */
-var CORE_ORDER = ['js/13_engine.js', 'data/text_en.js', 'data/gametora_banners.js', 'data/ucm_map.js', 'js/01_excel.js', 'js/02_common.js',
-  'js/03_home.js', 'js/04_banners.js', 'js/05_cm.js', 'js/07_plan.js', 'js/08_collection.js', 'js/09_journey.js', 'js/10_phone.js', 'js/16_settings.js', 'js/90_phone_calc.js'];
-var CORE_HEAD = '/* oishi_core.js — bộ tính Oishi cho trang điện thoại. TẠO TỰ ĐỘNG từ dashboard/js (13_engine, 01_excel, 02_common, 03-05, 07-10) + data; không sửa tay. */\n(function () {\nvar lastMod = null, handle = null;\n';
 var SYNC_KEY = 'oishi-sync', SYNC_busy = 0, SYNC_again = null, SYNC_tmr = null, SYNC_st = null;
 
 async function fsGet(dir, path) {
@@ -8760,12 +7771,6 @@ async function blobSha(text) {
   all.set(h);
   all.set(b, h.length);
   return hexOf(await crypto.subtle.digest('SHA-1', all));
-}
-function normIndex(html) {
-  return html.replace(/<meta name="oishi-build"[^>]*>\n?/, '').replace(/js\/oishi_core\.js\?v=\w+/, 'js/oishi_core.js');
-}
-function stampIndex(html, build) {
-  return html.replace('<head>', '<head>\n<meta name="oishi-build" content="' + build + '">').replace('src="js/oishi_core.js"', 'src="js/oishi_core.js?v=' + build + '"');
 }
 /* v6.0: trang điện thoại = chính dashboard (một app). Đọc trên máy: Oishi_Dashboard.html + mọi css/js/data nó nạp
    + dashboard/app (manifest, service worker, icon) rồi dựng bản cho GitHub Pages:
@@ -8826,6 +7831,16 @@ async function phoneCode(ask) {
   }
   return { pdir: pdir, app: app, built: !!app };
 }
+/* v6.1.1: GitHub trả 403 cả khi quá giới hạn gọi (không phải token hỏng). Chỉ coi token hỏng khi 401,
+   hoặc 403 mà không phải do giới hạn. Trả về true = token thật sự bị từ chối. */
+async function ghTokBad(r) {
+  if (r.status === 401) return true;
+  if (r.status !== 403) return false;
+  if (r.headers.get('x-ratelimit-remaining') === '0' || r.headers.get('retry-after')) return false;
+  var t = '';
+  try { t = await r.clone().text(); } catch (e) {}
+  return !/rate limit|abuse|try again/i.test(t);
+}
 async function ghApi(cf, method, path, body) {
   var r = await fetch('https://api.github.com/repos/' + cf.repo + '/' + path, {
     method: method,
@@ -8836,6 +7851,7 @@ async function ghApi(cf, method, path, body) {
   if (!r.ok) {
     var e = new Error(path.split('/')[1] + ': HTTP ' + r.status);
     e.status = r.status;
+    e.tokBad = await ghTokBad(r);
     throw e;
   }
   return r.json();
@@ -8952,7 +7968,7 @@ async function phoneSync(opt) {
     syncChip(f.built || (build && st.build == build) ? 'ok' : 'data', st);
     if (opt.manual) phoneNote(f.built ? X('The phone page matches this PC.', 'Trang điện thoại đã khớp với PC.') : X('Data synced. Allow the Oishi folder to sync code too.', 'Đã đồng bộ dữ liệu. Cho phép thư mục Oishi để đồng bộ cả code.'));
   } catch (e) {
-    if (e.status == 401 || e.status == 403) {
+    if (e.tokBad) {
       cf.token = '';
       localStorage.setItem(GH_KEY, JSON.stringify(cf));
       syncChip('err', { msg: X('GitHub refused the token (expired or wrong permission). Click to enter a new one.', 'GitHub từ chối token (hết hạn hoặc thiếu quyền). Bấm để nhập token mới.') });
@@ -8988,12 +8004,41 @@ var NH = { v: 1, sodu: [], pull: [], sel: [], pvp: [], team: [], cfg: [] },
   NH_err = '',
   NH_tmr = null;
 
+/* v6.1.1: làm sạch dữ liệu đọc vào (GitHub / máy). Dòng hỏng bị bỏ qua thay vì làm sập cả app;
+   số dạng chữ "81000" đổi thành số. Trường lạ được giữ nguyên. */
+function nhClean(o) {
+  o = o && typeof o == 'object' ? o : {};
+  var arr = function (x) { return Array.isArray(x) ? x.filter(function (r) { return r && typeof r == 'object'; }) : []; };
+  var num = function (v) { if (v === null || v === undefined || v === '') return null; var n = +v; return isFinite(n) ? n : null; };
+  var isD = function (d) { if (typeof d != 'string' || !/^\d{4}-\d\d-\d\d$/.test(d)) return false; var t = new Date(d + 'T00:00:00Z'); return !isNaN(t) && t.toISOString().slice(0, 10) == d; };
+  var isK = function (r) { return typeof r.k == 'string' && r.k !== ''; };
+  var fix = function (r, ks) { var c = Object.assign({}, r); ks.forEach(function (k) { if (k in c) c[k] = num(c[k]); }); return c; };
+  return {
+    v: 1,
+    sodu: arr(o.sodu).filter(function (r) { return isD(r.d); }).map(function (r) { return fix(r, ['c', 'tu', 'ts', 'pc', 'fc']); }),
+    pull: arr(o.pull).filter(function (r) { return num(r.id) != null; }).map(function (r) { var c = fix(r, ['n', 'pp', 'po']); c.id = +r.id; return c; }),
+    sel: arr(o.sel).filter(isK),
+    pvp: arr(o.pvp).filter(isK).map(function (r) {
+      var c = fix(r, ['w', 'n']);
+      if ('t' in c) c.t = Array.isArray(c.t) ? c.t.slice(0, 2).map(function (R) { return Array.isArray(R) ? R.filter(Array.isArray).map(function (k) { return k.slice(0, 5).map(function (x) { return x === 1 || x === 0 ? x : null; }); }) : []; }) : undefined;
+      if (c.t === undefined) delete c.t;
+      return c;
+    }),
+    team: arr(o.team).filter(isK).map(function (r) {
+      var c = Object.assign({}, r);
+      c.slots = (Array.isArray(r.slots) ? r.slots : []).map(function (x) { return Array.isArray(x) ? [x[0] == null ? '' : String(x[0]), x[1] == null ? '' : String(x[1])] : ['', '']; });
+      return c;
+    }),
+    cfg: arr(o.cfg).filter(isK),
+    dirty: !!o.dirty,
+  };
+}
+
 /* ---------- lưu trên máy ---------- */
 function nhLocal() {
   try {
     var o = JSON.parse(localStorage.getItem(NH_KEY) || 'null');
-    if (o && o.v)
-      NH = { v: 1, sodu: o.sodu || [], pull: o.pull || [], sel: o.sel || [], pvp: o.pvp || [], team: o.team || [], cfg: o.cfg || [], dirty: !!o.dirty };
+    if (o && o.v) NH = nhClean(o);
   } catch (e) {}
 }
 function nhKeep() {
@@ -9054,18 +8099,30 @@ function nhUrl(cf) {
 async function nhGet(cf) {
   var h = { Accept: 'application/vnd.github+json' };
   if (cf.token) h.Authorization = 'Bearer ' + cf.token;
-  var r = await fetch(nhUrl(cf) + '?ref=' + encodeURIComponent(cf.branch) + '&t=' + Date.now(), {
-    headers: h,
-    cache: 'no-store',
-  });
+  /* v6.1.1: GitHub treo thì thôi sau 12 giây (trước đây chờ mãi) */
+  var ac = typeof AbortController == 'function' ? new AbortController() : null,
+    tm = ac && setTimeout(function () { ac.abort(); }, 12000);
+  var r;
+  try {
+    r = await fetch(nhUrl(cf) + '?ref=' + encodeURIComponent(cf.branch) + '&t=' + Date.now(), {
+      headers: h,
+      cache: 'no-store',
+      signal: ac ? ac.signal : undefined,
+    });
+  } catch (e) {
+    throw new Error(e && e.name == 'AbortError' ? X('GitHub did not answer', 'GitHub không trả lời') : X('No connection', 'Không có mạng'));
+  } finally {
+    clearTimeout(tm);
+  }
   if (r.status === 404) return { sha: null, data: { v: 1, sodu: [], pull: [], sel: [], pvp: [], team: [], cfg: [] } };
-  if ((r.status === 401 || r.status === 403) && cf.token) {
+  if ((r.status === 401 || r.status === 403) && cf.token && (await ghTokBad(r))) {
     nhBadTok(cf);
     throw new Error('token');
   }
+  if (r.status === 403 || r.status === 429) throw new Error(X('GitHub is busy, try again later', 'GitHub đang quá tải, thử lại sau'));
   if (!r.ok) throw new Error('HTTP ' + r.status);
   var j = await r.json();
-  return { sha: j.sha, data: JSON.parse(b64dec(j.content) || '{}') };
+  return { sha: j.sha, data: nhClean(JSON.parse(b64dec(j.content) || '{}')) };
 }
 async function nhPull() {
   var cf = ghConf();
@@ -9076,6 +8133,7 @@ async function nhPull() {
     NH = nhMerge(g.data, NH);
     NH.dirty = dirty;
     nhKeep();
+    try { localStorage.setItem('oishi-nhok', String(Date.now())); } catch (e) {}
     if (dirty) nhPush();
     else nhStatus('ok');
     if (before != JSON.stringify([NH.sodu, NH.pull, NH.sel, NH.pvp, NH.team, NH.cfg])) return nhRefresh();
@@ -9105,7 +8163,8 @@ async function nhPush() {
         body: JSON.stringify(body),
       });
       if (r.status === 409 || r.status === 422) continue; /* có máy khác vừa ghi: đọc lại rồi gộp */
-      if (r.status === 401 || r.status === 403) return nhBadTok(cf);
+      if ((r.status === 401 || r.status === 403) && (await ghTokBad(r))) return nhBadTok(cf);
+      if (r.status === 403 || r.status === 429) throw new Error(X('GitHub is busy, try again later', 'GitHub đang quá tải, thử lại sau'));
       if (!r.ok) throw new Error('HTTP ' + r.status);
       NH = out;
       NH.dirty = false;
@@ -9142,6 +8201,7 @@ function nhStatus(s, err) {
   if (b) b.dataset.st = s;
   var t = document.getElementById('nhSync');
   if (t) t.innerHTML = nhStatusTxt();
+  if ((s == 'err' || s == 'badtoken' || s == 'ok') && window.M && typeof staleWarn == 'function') staleWarn();
 }
 function nhStatusTxt() {
   switch (NH_st) {
@@ -9204,13 +8264,6 @@ function nhActual(b) {
   var w = nhPullOf(b);
   if (w) return w.n == null ? null : w.n;
   return num(nhXlRow(b)['Lượt thực tế']);
-}
-/* đã vào Excel chưa: so với bản Excel đang mở */
-function nhPullInXl(w, b) {
-  var x = nhXlRow(b);
-  var xp = x['Nên pull?'] == 'Pull' ? 'Pull' : 'Không';
-  var xn = num(x['Lượt thực tế']);
-  return (w.p || xp) == xp && (w.n == null ? xn == null : xn == w.n);
 }
 function nhSoduInXl(s) {
   if (s.del)
@@ -9294,6 +8347,7 @@ function nhSetPaid(b, pp) {
 }
 /* v4.0: số pity (số bản muốn lấy) cho banner, thay cột Pity Override ở sheet Kế hoạch pull */
 function nhSetPity(b, po) {
+  if (po != null && !(po >= 0 && po <= 5 && po % 1 === 0)) return; /* v6.1.1: pity 0–5 */
   var w = nhPullOf(b),
     loai = b.t == 'U' ? 'Uma' : 'Support';
   var r = { id: b.id, loai: loai, p: 'Pull', n: w ? w.n : nhActual(b), at: new Date().toISOString() };
@@ -9327,10 +8381,11 @@ function nhSaveSodu() {
     pc = f.pc.value === '' ? null : +f.pc.value;
   var bad = [];
   if (!/^\d{4}-\d\d-\d\d$/.test(d)) bad.push(X('date', 'ngày'));
-  if (c == null || !(c >= 0) || c % 1) bad.push(X('carats', 'carat'));
+  else if (d > nhIso(TODAY)) bad.push(X('date (not in the future)', 'ngày (không được sau hôm nay)'));
+  if (c == null || !(c >= 0) || c % 1 || c > 1e7) bad.push(X('carats', 'carat'));
   if (tu == null || !(tu >= 0) || tu % 1) bad.push(X('Uma tickets', 'ticket Uma'));
   if (ts == null || !(ts >= 0) || ts % 1) bad.push(X('Support tickets', 'ticket Support'));
-  if (pc != null && (!(pc >= 0) || pc % 1)) bad.push(X('paid carats', 'carat trả phí'));
+  if (pc != null && (!(pc >= 0) || pc % 1 || pc > 1e7)) bad.push(X('paid carats', 'carat trả phí'));
   var msg = 'nhMsg';
   if (bad.length) {
     nhSay(msg, 'nhm bad', esc(X('Check: ', 'Kiểm tra lại: ') + bad.join(', ')));
@@ -9392,10 +8447,6 @@ function nhSelOf(k) {
 function nhSelState(r) {
   var w = nhSelOf(r['Mã']);
   return w ? { buy: w.buy || 'Không', card: w.card || '', w: w } : { buy: r['Mua?'] || 'Không', card: r['Thẻ chọn'] || '', w: null };
-}
-function nhSelInXl(r) {
-  var w = nhSelOf(r['Mã']);
-  return !w || ((r['Mua?'] || '') == (w.buy || '') && (r['Thẻ chọn'] || '') == (w.card || ''));
 }
 /* Danh sách thẻ chọn được: ra mắt JP trước Ngày chốt JP. Chưa có lên đầu, rồi LB thấp. */
 function nhPool(r) {
@@ -9891,23 +8942,6 @@ function nhChange(e) {
   else nhSetActual(b, v === '' ? null : +v);
   nhRender();
 }
-/* Nút Pull nhỏ trên thẻ banner (trang Banners) */
-function nhCardBtn(b) {
-  if (b.e < TODAY) return '';
-  var p = nhIsPull(b),
-    w = nhPullOf(b);
-  return (
-    '<button class="nhpb' +
-    (p ? ' on' : '') +
-    '" data-nhk="' +
-    b.k +
-    '" title="' +
-    X('Pull / Skip', 'Pull / Bỏ qua') +
-    '">' +
-    (p ? 'PULL' : X('Skip', 'Bỏ qua')) +
-    '</button>'
-  );
-}
 document.addEventListener('click', function (e) {
   var a = e.target.closest('[data-nhk]');
   if (!a || !M) return;
@@ -9920,7 +8954,8 @@ document.addEventListener('click', function (e) {
   nhRender();
 }, true);
 document.addEventListener('keydown', function (e) {
-  if (e.key == 'Escape') nhOpen(false);
+  /* v6.1.1: đang mở sheet thì Escape chỉ đóng sheet (nằm trên cùng) */
+  if (e.key == 'Escape' && !(document.getElementById('v51') && !document.getElementById('v51').hidden)) nhOpen(false);
 });
 
 /* Carat trả phí mới nhất (nhap.json hoặc cột Carat trả phí ở Nhật ký số dư) */
@@ -9935,80 +8970,6 @@ function nhPaid() {
     if (r.pc != null && (!best || d >= best[0])) best = [d, r.pc];
   });
   return best ? best[1] : null;
-}
-/* Dữ liệu cho ô nhập trên trang điện thoại (summary.json → log) */
-function nhPhoneLog() {
-  var bal = [];
-  for (var k = -14; k <= 21; k++) {
-    var v = nhForecast(TODAY + k);
-    if (v != null) bal.push([nhIso(TODAY + k), Math.round(v)]);
-  }
-  return {
-    bal: bal,
-    paid: nhPaid(),
-    /* CM/LoH: không gửi ghi chú (trang điện thoại công khai) */
-    ranks: (D && D.rankList) || { CM: [], LoH: [] },
-    umaMe: nhUmaNames(true),
-    umaAll: nhUmaNames(false),
-    umaIds: (M ? M.U : []).reduce(function (o, u) {
-      o[u.n] = u.id;
-      return o;
-    }, {}),
-    pvp: nhPvpRows().map(function (r) {
-      var k = nhPvpKey(r);
-      return {
-        k: k,
-        loai: r['Loại'],
-        title: nhPvpTitle(r),
-        e: nhIso(num(r['Kết thúc (Global)'])),
-        rank: r['Hạng đạt'] || '',
-        me: r['Uma của tôi'] || '',
-        opp: r['Uma đối thủ'] || '',
-        w: num(r['Thắng']),
-        n: num(r['Số trận']),
-        team: r['Loại'] == 'CM' ? nhTeamXl(k) : null,
-      };
-    }),
-    sel: nhSelRows().map(function (r) {
-      var s = nhSelState(r);
-      return {
-        k: r['Mã'],
-        name: r['Tên'],
-        dot: r['Đợt'] || '',
-        loai: r['Loại'],
-        the: r['Loại thẻ'],
-        s: nhIso(num(r['Mở'])),
-        e: nhIso(num(r['Kết thúc'])),
-        usd: num(r['Giá (USD)']),
-        pc: num(r['Carat trả phí kèm']),
-        steps: num(r['Số bước']),
-        est: r['Dự kiến'] == 'Có',
-        buy: r['Mua?'] || 'Không',
-        card: r['Thẻ chọn'] || '',
-        pool: nhPool(r).map(function (c) {
-          return [c.n, nhPoolTag(c, r['Loại thẻ'] == 'Uma')];
-        }),
-      };
-    }),
-    banners: nhBanners().map(function (b) {
-      return {
-        id: b.id,
-        loai: b.t == 'U' ? 'Uma' : 'Support',
-        name: nhBnName(b),
-        start: nhIso(b.s),
-        end: nhIso(b.e),
-        pull: b.pull ? 'Pull' : 'Không',
-        n: num(nhXlRow(b)['Lượt thực tế']),
-        lp: b.lp,
-        free: b.free,
-        /* pity mặc định riêng của banner trong Excel (cột Pity Override); trống = theo Settings */
-        pox: (function () {
-          var x = nhXlPull(b);
-          return x && x['Pity Override'] != null && x['Pity Override'] !== '' ? x['Pity Override'] : null;
-        })(),
-      };
-    }),
-  };
 }
 
 /* ======================================================================
@@ -10186,23 +9147,6 @@ function nhPvpState(r) {
   e.web = w;
   return e;
 }
-function nhPvpInXl(r) {
-  var k = nhPvpKey(r),
-    w = nhPvpOf(k),
-    t = NH.team.filter(function (x) {
-      return x.k == k;
-    })[0];
-  var ok = true;
-  if (w)
-    ok =
-      (r['Hạng đạt'] || '') == (w.rank || '') &&
-      (r['Uma của tôi'] || '') == (w.me || '') &&
-      (r['Uma đối thủ'] || '') == (w.opp || '') &&
-      num(r['Thắng']) == (w.w == null ? null : w.w) &&
-      num(r['Số trận']) == (w.n == null ? null : w.n);
-  if (ok && t) ok = JSON.stringify(nhTeamXl(k)) == JSON.stringify(t.slots || []);
-  return ok;
-}
 function nhUmaNames(ownOnly) {
   return (M ? M.U : [])
     .filter(function (u) {
@@ -10296,10 +9240,9 @@ function nhSavePvp(f) {
     .filter(function (x) {
       return x && !known[x];
     });
-  var sig = JSON.stringify([v('rank'), w, n, v('me'), v('opp'), slots]);
-  if (odd.length && f.dataset.ok != sig) {
-    f.dataset.ok = sig;
-    nhSay(msg, 'nhm warn', X('Not in the Uma list: ', 'Không có trong danh sách Uma: ') + esc(odd.join(', ')) + '. ' + X('Press <b>Save</b> again to keep it.', 'Bấm <b>Lưu</b> lần nữa nếu đúng.'));
+  /* v6.1.1: nhap.json công khai chỉ nhận tên Uma có thật (không lưu chữ tự do) */
+  if (odd.length) {
+    nhSay(msg, 'nhm bad', X('Not in the Uma list: ', 'Không có trong danh sách Uma: ') + esc(odd.join(', ')) + '. ' + X('Pick a name from the list.', 'Chọn tên trong danh sách.'));
     return;
   }
   var at = new Date().toISOString();
@@ -10341,14 +9284,6 @@ function nhClearPvp(k) {
 var NH_MOC = ['Khởi đầu', 'Uma', 'Support', 'CM', 'LoH', 'Oishi', 'Đời thực', 'Khác'],
   NH_MOC_EN = ['Start', 'Uma', 'Support', 'CM', 'LoH', 'Oishi', 'Real life', 'Other'],
   NH_mocEdit = null;
-function nhMocInXl(m) {
-  var rows = (D && D.tblCotMoc) || [];
-  var x = rows.filter(function (r) {
-    return r['Mã mốc'] == m.id;
-  })[0];
-  if (m.del) return !x;
-  return !!x && x['Tiêu đề'] == m.title && nhIso(num(x['Ngày'])) == m.d;
-}
 function nhMocList() {
   var web = NR.moc.filter(function (m) {
     return !m.del;
@@ -10861,8 +9796,6 @@ var JS_FILES = { api: 'calculator-data.json', gtc: 'gametora_character-cards.jso
 
 function renderAll() {
   $('today').textContent = dmy(TODAY);
-  hero();
-  kpis();
   renderPullCard();
   renderSoon();
   renderBanners();
@@ -10876,7 +9809,6 @@ function renderAll() {
   if (typeof renderVets == 'function') renderVets();
   renderJourney();
   renderRecap();
-  statusBar();
   staleWarn();
   whatsNew();
   renderWeekly();
@@ -10885,88 +9817,6 @@ function renderAll() {
   reveal();
   countUp(document.querySelector('.hero .v'), M.today.bal);
   if (PAGE == 'plan') balChart();
-}
-function statusBar() {
-  var el = $('sbar'),
-    it = [];
-  var g = grade(M.today.bal);
-  it.push(
-    '<a href="#/plan/bal" class="si"><small>' +
-      X('Carats today', 'Carat hôm nay') +
-      '</small><b>' +
-      N(M.today.bal) +
-      '</b><span class="grade ' +
-      g[0] +
-      '">' +
-      g[1] +
-      '</span>' +
-      (typeof nhPaid == 'function' && nhPaid() > 0
-        ? '<span class="mut" title="' + X('Paid carats, not in the forecast', 'Carat trả phí, không tính vào dự báo') + '">+' + N(nhPaid()) + X(' paid', ' trả phí') + '</span>'
-        : '') +
-      '</a>',
-  );
-  var n = M.next;
-  it.push(
-    '<a href="' + (n ? '#/banners/bn-' + n.s : '#/banners') + '" class="si"><small>' +
-      X('Next pull', 'Pull kế tiếp') +
-      '</small>' +
-      (n
-        ? '<b>' +
-          inDays(n.ntx - TODAY) +
-          '</b><span class="mut">' +
-          esc(
-            nm(
-              n.c.filter(function (c) {
-                return c.tgt && c.id;
-              })[0] ||
-                n.c[0] ||
-                {},
-            ) || bnName(n),
-          ) +
-          '</span>'
-        : '<b>—</b>') +
-      '</a>',
-  );
-  var nc = M.nextCM,
-    sc = cmSched(nc),
-    now = nowVN(),
-    st = null;
-  if (sc) {
-    var LB = [
-      X('Registration', 'Mở đăng ký'),
-      'Round 1',
-      'Round 2',
-      X('Finals reg. closes', 'Đóng ĐK Finals'),
-      'Finals',
-    ];
-    sc.forEach(function (x, i) {
-      if (!st && x[1] > now) st = [LB[i], x[1]];
-    });
-  }
-  it.push(
-    '<a href="#/cm/cm" class="si"><small>' +
-      (nc ? 'CM' + nc['CM'] : 'CM') +
-      '</small>' +
-      (st ? '<b>' + st[0] + '</b><span class="mut">' + cmLeft(st[1]) + '</span>' : '<b>—</b>') +
-      '</a>',
-  );
-  var cur =
-    M.B.filter(function (b) {
-      return b.s <= TODAY && b.e >= TODAY && b.dot;
-    })[0] ||
-    M.B.filter(function (b) {
-      return b.s > TODAY && b.dot;
-    })[0];
-  if (cur)
-    it.push(
-      '<a href="#/banners/bn-' + cur.s + '" class="si dt"><small>' +
-        (cur.s <= TODAY ? X('Campaign now', 'Đợt hiện tại') : X('Next campaign', 'Đợt tới')) +
-        '</small><b>' +
-        esc(String(cur.dot).replace(/[,\s]*part\s*\d+/i, '')) +
-        '</b></a>',
-    );
-  el.innerHTML = it.join('');
-  el.hidden = false;
 }
 var STALE_DAYS = 7,
   CK_KNOWN = ['Uma trong banner không có ở sheet Uma', 'Thẻ trong banner thiếu ID'],
@@ -11000,6 +9850,10 @@ function staleWarn() {
     : null;
   if (lastNK != null && TODAY - lastNK > 35)
     W.push(X('No balance logged for ' + (TODAY - lastNK) + ' days.', 'Đã ' + (TODAY - lastNK) + ' ngày chưa ghi số dư.'));
+  /* v6.1.1: không đọc được Log từ GitHub và máy này chưa có bản Log gần đây → số có thể sai */
+  var nhOk = +(localStorage.getItem('oishi-nhok') || 0);
+  if ((NH_st == 'err' || NH_st == 'badtoken') && Date.now() - nhOk > 3 * 864e5)
+    W.push(X("Couldn't read your Log from GitHub", 'Chưa đọc được Log từ GitHub') + (NH_err ? ' (' + esc(NH_err) + ')' : '') + X('. Numbers may be off until it loads.', '. Số có thể chưa đúng cho tới khi đọc được.'));
   var bad = (M.checks || []).filter(function (c) {
     return num(c[1]) > 0 && !KNOWN_CK(c);
   });
@@ -11148,7 +10002,6 @@ function show(data) {
   $('start').hidden = true;
   $('app').hidden = false;
   $('btnPhone').hidden = false;
-  $('btnLog').hidden = false;
   $('fileChip').hidden = false;
   $('fileChip').classList.toggle('off', !!data.cached || jsonBad(data));
   $('fileTxt').textContent = fileLabel(data);
@@ -11194,9 +10047,6 @@ $('btnLang').onclick = function () {
   }
 };
 applyLang();
-$('btnLog').onclick = function () {
-  nhOpen();
-};
 
 $('bcols').onclick = function (e) {
   var b = e.target.closest('[data-more]');
@@ -11401,11 +10251,6 @@ async function jsonRead(dl, n) {
     var f = await (await dl.getFileHandle(n)).getFile();
     return { ms: f.lastModified, j: JSON.parse(await f.text()) };
   } catch (e) { return null; }
-}
-async function jsonWrite(dl, n, o) {
-  var fh = await dl.getFileHandle(n, { create: true }), w = await fh.createWritable();
-  await w.write(JSON.stringify(o));
-  await w.close();
 }
 async function jsonLoad(ask, force) {
   if (typeof OC == 'undefined') return false;
@@ -11952,7 +10797,7 @@ function v51SaveBal() {
   var d = nhIso(TODAY), g = function (n) { return f[n].value === '' ? null : +f[n].value; };
   var c = g('c'), tu = g('tu'), ts = g('ts');
   var bad = [];
-  if (c == null || !(c >= 0) || c % 1) bad.push(X('carats', 'carat'));
+  if (c == null || !(c >= 0) || c % 1 || c > 1e7) bad.push(X('carats', 'carat'));
   if (tu == null || !(tu >= 0) || tu % 1) bad.push(X('Uma tickets', 'ticket Uma'));
   if (ts == null || !(ts >= 0) || ts % 1) bad.push(X('Support tickets', 'ticket Support'));
   if (bad.length) { m.className = 'v51m bad'; m.textContent = X('Check: ', 'Kiểm tra lại: ') + bad.join(', '); return; }
@@ -12102,7 +10947,9 @@ function v51SaveCm() {
     at: new Date().toISOString(),
   });
   if (t[0].length || t[1].length) rec.t = t; else delete rec.t;
-  NH.pvp = NH.pvp.filter(function (x) { return x.k != S.k; }).concat([rec]);
+  /* chỉ sửa đội hình thì không tạo dòng kết quả rỗng */
+  var empty = !rec.rank && !rec.me && !rec.opp && rec.w == null && rec.n == null && !rec.t;
+  if (!(empty && !nhPvpOf(S.k))) NH.pvp = NH.pvp.filter(function (x) { return x.k != S.k; }).concat([rec]);
   var slots = S.team.filter(function (x) { return x[0]; }).map(function (x) { return [x[0], x[1] || '']; });
   if (JSON.stringify(slots) != JSON.stringify(nhTeamOf(S.k).slots))
     NH.team = NH.team.filter(function (x) { return x.k != S.k; }).concat([{ k: S.k, slots: slots, at: rec.at }]);
@@ -12155,18 +11002,28 @@ function v51Input(e) {
   }
   if (V51.kind == 'cm') v51CmField(t);
 }
+/* v6.1.1: ô Uma chỉ nhận tên có trong danh sách (nhap.json công khai, không lưu chữ tự do) */
+function v51UmaOk(t) {
+  var v = t.value.trim(), ok = !v || nhUmaNames(false).indexOf(v) >= 0;
+  t.classList.toggle('bad', !ok);
+  return ok ? v : null;
+}
 function v51CmField(t) {
-  var S = V51.cm;
-  if (t.hasAttribute('data-v51u')) { S.team[+t.getAttribute('data-v51u')][0] = t.value.trim(); V51.dirty = true; }
+  var S = V51.cm, v;
+  if (t.hasAttribute('data-v51u')) { v = v51UmaOk(t); if (v != null) { S.team[+t.getAttribute('data-v51u')][0] = v; V51.dirty = true; } }
   if (t.hasAttribute('data-v51s')) { S.team[+t.getAttribute('data-v51s')][1] = t.value; V51.dirty = true; }
-  if (t.hasAttribute('data-v51f')) { S[t.getAttribute('data-v51f')] = t.value.trim(); V51.dirty = true; }
+  if (t.hasAttribute('data-v51f')) {
+    var f = t.getAttribute('data-v51f');
+    v = f == 'me' || f == 'opp' ? v51UmaOk(t) : t.value.trim();
+    if (v != null) { S[f] = v; V51.dirty = true; }
+  }
 }
 function v51Change(e) {
   var t = e.target;
   if (V51.kind == 'cm') return v51CmField(t);
   if (V51.kind != 'pull' || !t.hasAttribute('data-v51n')) return;
   var k = t.getAttribute('data-v51n'), v = t.value === '' ? null : +t.value;
-  if (v != null && !(v >= 0 && v % 1 === 0)) { t.classList.add('bad'); return; }
+  if (v != null && !(v >= 0 && v % 1 === 0 && v <= (k == 'po' ? 5 : 1e5))) { t.classList.add('bad'); return; }
   t.classList.remove('bad');
   V51.pend = V51.pend || {};
   V51.pend[k] = v;
@@ -12446,9 +11303,8 @@ function v6CM() {
 }
 
 (function () {
-  var _rb = renderBanners;
-  renderBanners = function () {
-    try { v6Banners(); } catch (e) { console.error('v6', e); _rb.apply(this, arguments); }
+  window.renderBanners = function () {
+    try { v6Banners(); } catch (e) { console.error('v6', e); }
     try { v51Hook(); } catch (e) {}
   };
   var _rc = renderCM;
