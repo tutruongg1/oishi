@@ -372,6 +372,7 @@ var WN_EN = {
   'v4.0': 'Runs from downloaded game data',
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
+  'v7.0': 'Real track shapes, owned LB on cards, Veteran image, new-banner dot',
   'v6.6': 'Motion: count-up, reveals and Morph-style tab transitions',
   'v6.5': 'CM replay on an oval track',
   'v6.4': 'Clearer CM: podium, live leaderboard replay, charts that fit the phone',
@@ -3561,6 +3562,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
+  { 'Phiên bản': 'v7.0', Ngày: 46373, Loại: 'Thêm', 'Nội dung': 'Sân oval theo hình trường đua thật của từng CM (khúc cua, đoạn thẳng, dốc lên); LB của Support đã có cạnh tên trên thẻ banner và Plan; nút lưu ảnh cho từng Veteran; chấm hồng ở Banners khi có banner mới.' },
   { 'Phiên bản': 'v6.6', Ngày: 46372, Loại: 'Thêm', 'Nội dung': 'Chuyển động: mở app thì số carat đếm lên, Uma ở Home trồi lên, thẻ và ô số hiện dần khi cuộn tới; đổi tab có chuyển cảnh kiểu Morph (nút tab và tiêu đề trượt sang chỗ mới, nội dung lướt theo hướng tab); thẻ và nút nhún nhẹ khi chạm; bục CM hiện lần lượt hạng 3, 2, 1. Máy bật giảm chuyển động thì tắt hết.' },
   { 'Phiên bản': 'v6.5', Ngày: 46372, Loại: 'Thêm', 'Nội dung': 'Xem lại trận CM trên sân oval nhìn từ trên: mặt Uma chạy vòng quanh, đoạn nước rút sáng hồng, giữa sân là số mét còn lại và nút phát; bên cạnh là top 3 và Uma của bạn. Khoảng cách giữa các Uma trên sân được giãn ra cho dễ nhìn, số mét thật ở bảng.' },
   { 'Phiên bản': 'v6.4', Ngày: 46372, Loại: 'Sửa', 'Nội dung': 'CM dễ hiểu hơn: bục 3 Uma bằng ảnh 3D, xem lại trận dạng bảng xếp hạng chạy trực tiếp (vừa màn hình điện thoại), biểu đồ tốc độ và thể lực vừa khung, kỹ năng thành chấm nhỏ; kỹ năng, kết quả, theo Uma, từng trận thu gọn; bỏ dòng thư mục replay khi đã đọc xong.' },
@@ -4805,11 +4807,93 @@ function ov8U(R, d) {
   return -(R.dist - d) * (OV8.P / OV8.lap);
 }
 function ov8Track(R) {
+  var G = ov9Geo(R);
+  if (G) return ov9Track(R, G);
   var full = '', last = '', u, p;
   for (u = 0; u <= OV8.P; u += 4) { p = ov8Pt(u); full += (full ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
   for (u = R.last; u <= R.dist; u += 8) { p = ov8Pt(ov8U(R, u)); last += (last ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
   var f1 = ov8Pt(0, -21), f2 = ov8Pt(0, 21);
   return '<path class="tr8" d="' + full + 'Z"/><path class="ll8" d="' + last + '"/><line class="fn8" x1="' + f1[0].toFixed(1) + '" y1="' + f1[1].toFixed(1) + '" x2="' + f2[0].toFixed(1) + '" y2="' + f2[1].toFixed(1) + '"/>';
+}
+/* 7.0: hình sân thật. Dữ liệu sân (khúc cua, dốc, chiều đua) lấy từ calculator-data (champions_meeting_data.course):
+   R.cc (đã gắn khi đồng bộ lên app) hoặc D.cmc (PC). Mỗi khúc cua quay 90°, đi ngược từ đích để đoạn thẳng cuối dựng đứng. */
+var OV9 = {};
+function ovCC(cm) {
+  return typeof D != 'undefined' && D && D.cmc ? D.cmc[cm] || null : null;
+}
+function ov9Geo(R) {
+  var cc = R.cc || ovCC(R.cm);
+  if (!cc || !cc.c || !cc.c.length) return null;
+  var key = R.cm + ':' + R.dist;
+  if (OV9[key]) return OV9[key];
+  var st = 2, n = Math.ceil(R.dist / st), P = new Array(n + 1), A = new Array(n + 1), sg = cc.d == 'r' ? 1 : -1;
+  var x = 0, y = 0, a = -Math.PI / 2, k, d;
+  function turn(d0, d1) {
+    var t = 0;
+    cc.c.forEach(function (c) {
+      var lo = Math.max(d0, c[0]), hi = Math.min(d1, c[0] + c[1]);
+      if (hi > lo) t += ((hi - lo) / c[1]) * (Math.PI / 2);
+    });
+    return t;
+  }
+  for (k = n; k >= 0; k--) {
+    P[k] = [x, y];
+    A[k] = a;
+    d = k * st;
+    x -= st * Math.cos(a);
+    y -= st * Math.sin(a);
+    a -= sg * turn(Math.max(0, d - st), d);
+  }
+  /* hơn 1 vòng (hơn 4 khúc cua): chỉ vẽ vòng cuối, đoạn đầu chạy chồng lên cùng vòng đó */
+  var cs = cc.c.slice().sort(function (u, v) { return u[0] - v[0]; }), m = cs.length;
+  var lap = m > 4 ? cs[m - 1][0] - cs[m - 5][0] : 0, k0 = lap ? Math.max(0, Math.floor((R.dist - lap) / st)) : 0;
+  var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  P.slice(k0).forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+  /* vừa khung 3:4; sân quá hẹp thì giãn trục ngắn tối đa ×2.4 để chữ giữa sân không đè lên đường chạy */
+  var pd = OV8.pad, fx = (OV8.W - 2 * pd) / Math.max(1, x1 - x0), fy = (OV8.H - 2 * pd) / Math.max(1, y1 - y0), sc = Math.min(fx, fy);
+  var sx = Math.min(fx, sc * 2.4), sy = Math.min(fy, sc * 2.4);
+  var ox = (OV8.W - (x1 - x0) * sx) / 2 - x0 * sx, oy = (OV8.H - (y1 - y0) * sy) / 2 - y0 * sy;
+  P = P.map(function (p) { return [p[0] * sx + ox, p[1] * sy + oy]; });
+  A = P.map(function (p, i) { var q = P[Math.min(n, i + 1)], o = P[Math.max(0, Math.min(n, i + 1) - 1)]; return Math.atan2(q[1] - o[1], q[0] - o[0]); });
+  sc = (sx + sy) / 2;
+  return (OV9[key] = { P: P, A: A, st: st, n: n, sc: sc, sg: sg, cc: cc, lap: lap, d0: k0 * st });
+}
+function ov9Pt(G, d, off) {
+  if (G.lap && d < G.d0) d += G.lap * Math.ceil((G.d0 - d) / G.lap);
+  var k = d / G.st, i, w, p, a;
+  if (k <= 0) { p = G.P[0]; a = G.A[0]; p = [p[0] + Math.cos(a) * d * G.sc, p[1] + Math.sin(a) * d * G.sc]; }
+  else if (k >= G.n) { p = G.P[G.n]; a = G.A[G.n]; var e = (d - G.n * G.st) * G.sc; p = [p[0] + Math.cos(a) * e, p[1] + Math.sin(a) * e]; }
+  else {
+    i = Math.floor(k); w = k - i;
+    p = [G.P[i][0] + (G.P[i + 1][0] - G.P[i][0]) * w, G.P[i][1] + (G.P[i + 1][1] - G.P[i][1]) * w];
+    a = G.A[i];
+  }
+  off = (off || 0) * -G.sg; /* dương = phía ngoài khúc cua */
+  return [p[0] - Math.sin(a) * off, p[1] + Math.cos(a) * off];
+}
+function ov9Path(G, d0, d1, off, step) {
+  var s = '', d, p;
+  var q = null;
+  for (d = d0; d <= d1 + 0.01; d += step) {
+    p = ov9Pt(G, Math.min(d, d1), off);
+    s += (q && Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) < 30 ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+    q = p;
+  }
+  return s;
+}
+function ov9Track(R, G) {
+  var up = (G.cc.s || []).filter(function (x) { return x[2] > 0 && x[0] >= G.d0; }).map(function (x) {
+    return '<path class="sl8" d="' + ov9Path(G, x[0], Math.min(R.dist, x[0] + x[1]), 27, 4) + '"/>';
+  }).join('');
+  var f1 = ov9Pt(G, R.dist, -21), f2 = ov9Pt(G, R.dist, 21), g1 = ov9Pt(G, 0, -21), g2 = ov9Pt(G, 0, 21);
+  return '<path class="tr8" d="' + ov9Path(G, G.d0, R.dist, 0, 6) + '"/>' + up +
+    '<path class="ll8" d="' + ov9Path(G, R.last, R.dist, 0, 8) + '"/>' +
+    '<line class="st8" x1="' + g1[0].toFixed(1) + '" y1="' + g1[1].toFixed(1) + '" x2="' + g2[0].toFixed(1) + '" y2="' + g2[1].toFixed(1) + '"/>' +
+    '<line class="fn8" x1="' + f1[0].toFixed(1) + '" y1="' + f1[1].toFixed(1) + '" x2="' + f2[0].toFixed(1) + '" y2="' + f2[1].toFixed(1) + '"/>';
+}
+function ovPos(R, d, off) {
+  var G = ov9Geo(R);
+  return G ? ov9Pt(G, d, off) : ov8Pt(ov8U(R, d), off);
 }
 function rpDraw(box, t) {
   var R = RACES[box.dataset.cm];
@@ -4835,7 +4919,7 @@ function rpDraw(box, t) {
     var e = box.querySelector('.u8[data-i="' + x.h.i + '"]');
     if (!e) return;
     var vd = lead - Math.min(260, (lead - x.d) * 6),
-      p = ov8Pt(ov8U(R, vd), ((r % 3) - 1) * 12);
+      p = ovPos(R, vd, ((r % 3) - 1) * 12);
     e.style.left = ((p[0] / OV8.W) * 100).toFixed(2) + '%';
     e.style.top = ((p[1] / OV8.H) * 100).toFixed(2) + '%';
     e.style.zIndex = x.h.mine ? 30 : 20 - r;
@@ -7777,6 +7861,15 @@ function phoneSyncSoon(ms) {
   clearTimeout(SYNC_tmr);
   SYNC_tmr = setTimeout(function () { phoneSync({}); }, ms || 4000);
 }
+/* 7.0: gắn hình sân (R.cc) vào từng trận trước khi đẩy lên app, vì app không có calculator-data */
+function raceOut() {
+  var o = {};
+  Object.keys(RACES).forEach(function (k) {
+    var R = RACES[k], cc = R.cc || (typeof ovCC == 'function' ? ovCC(R.cm) : null);
+    o[k] = cc ? Object.assign({}, R, { cc: cc }) : R;
+  });
+  return o;
+}
 async function phoneSync(opt) {
   opt = opt || {};
   if (!D || !M) return;
@@ -7800,7 +7893,7 @@ async function phoneSync(opt) {
     if (typeof UCM != 'undefined') S.ucm = UCM; /* ảnh banner mới nhất (đã cập nhật từ dữ liệu game trên PC) */
     /* v6.0.2: phần PC đọc từ thư mục (replay CM, Veterans) cũng lên app, thành file riêng để chỉ tải khi đổi.
        Không có ghi chú riêng / cột mốc tự viết; lineage chỉ giữ "của mình hay mượn", bỏ ID người chơi khác. */
-    if (typeof RACES != 'undefined' && RACES && Object.keys(RACES).length) files['races.json'] = JSON.stringify(RACES);
+    if (typeof RACES != 'undefined' && RACES && Object.keys(RACES).length) files['races.json'] = JSON.stringify(raceOut());
     if (typeof VETS != 'undefined' && VETS && VETS.length)
       files['vets.json'] = JSON.stringify(VETS.map(function (v) {
         return Object.assign({}, v, { lineage: (v.lineage || []).map(function (p) { return Object.assign({}, p, { owner_viewer_id: p.owner_viewer_id ? 1 : 0 }); }) });
@@ -9555,6 +9648,7 @@ function vtCard(v, rank) {
     (sp.white ? '<span class="spk w">' + sp.white + X(' white', ' trắng') + ' · ' + sp.whiteStars + '★</span>' : '') +
     '</div><div class="vt-ft"><span>🏆 ' + N((v.wins || []).length) + X(' wins', ' trận thắng') + '</span>' +
     (par.length ? '<span class="vt-par"><small>' + X('Parents', 'Cha mẹ') + '</small>' + par.map(function (p) { return '<span title="' + esc(vtName(p.card_id).c) + '">' + vtImg(p.card_id, 'vt-pf') + '</span>'; }).join('') + '</span>' : '') +
+    '<button class="vt-dl" data-vd="' + v.id + '" title="' + X('Save as image', 'Lưu thành ảnh') + '" aria-label="' + X('Save as image', 'Lưu thành ảnh') + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>' +
     '</div></article>'
   );
 }
@@ -9704,6 +9798,124 @@ document.addEventListener('input', function (e) {
   var i = $('vtQ');
   i.focus();
   i.setSelectionRange(p, p);
+});
+
+/* ===== 7.0: lưu một Veteran thành ảnh PNG 1080×1350 (chỉ số, sân/cự ly, spark, cha mẹ) =====
+   Ảnh chân dung lấy từ CDN của carat calc (cho phép CORS); ảnh nào không tải được thì bỏ qua, ảnh vẫn lưu. */
+function vtPortrait(id) {
+  var v = typeof UCM != 'undefined' && UCM.U && UCM.U[id];
+  if (!v) return [];
+  var p = String(v).split('|');
+  return [UC + 'umas_layered/base/' + id + '-' + p[0] + '.webp'].concat(p[1] ? [UC + 'umas_layered/foreground/' + id + '-' + p[1] + '.webp'] : []);
+}
+function vtLoadImg(src) {
+  return new Promise(function (ok) {
+    var im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = function () { ok(im); };
+    im.onerror = function () { ok(null); };
+    im.src = src;
+    setTimeout(function () { ok(null); }, 8000);
+  });
+}
+async function vtSave(v) {
+  var W = 1080, H = 1350, c = document.createElement('canvas'), g = c.getContext('2d');
+  c.width = W; c.height = H;
+  var F = 'Outfit, "Segoe UI", sans-serif', PK = '#ff6aa9', T1 = '#f4f1f7', T2 = 'rgba(244,241,247,0.62)', T3 = 'rgba(244,241,247,0.38)';
+  try { await document.fonts.load('300 40px Outfit'); await document.fonts.load('600 40px Outfit'); } catch (e) {}
+  g.fillStyle = '#15131a'; g.fillRect(0, 0, W, H);
+  var gl = g.createRadialGradient(270, 250, 0, 270, 250, 620);
+  gl.addColorStop(0, 'rgba(255,106,169,0.22)'); gl.addColorStop(1, 'rgba(255,106,169,0)');
+  g.fillStyle = gl; g.fillRect(0, 0, W, H);
+  function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function tx(t, x, y, sz, wt, col, al) { g.font = (wt || 400) + ' ' + sz + 'px ' + F; g.fillStyle = col || T1; g.textAlign = al || 'left'; g.fillText(t, x, y); }
+  /* chân dung */
+  var L = await Promise.all(vtPortrait(v.card_id).map(vtLoadImg));
+  g.save(); rr(72, 72, 420, 420, 56); g.fillStyle = 'rgba(255,255,255,0.05)'; g.fill(); g.clip();
+  L.forEach(function (im) { if (im) g.drawImage(im, 72, 72, 420, 420); });
+  g.restore();
+  /* tên, kịch bản, điểm */
+  var nm = vtName(v.card_id);
+  tx(nm.c, 540, 150, 54, 600);
+  if (nm.o) tx(nm.o, 540, 200, 30, 400, T2);
+  tx(vtScen(v.scenario_id), 540, 246, 28, 400, T3);
+  tx(N(v.rank_score), 536, 400, 128, 200);
+  tx(X('score', 'điểm') + ' · ' + N((v.wins || []).length) + X(' wins', ' trận thắng'), 540, 450, 28, 400, T2);
+  /* chỉ số */
+  var s = v.stats || {}, y = 590;
+  VT_STAT.forEach(function (k) {
+    var x = s[k[0]] || 0;
+    tx(X(k[1], k[2]), 72, y, 30, 400, T2);
+    rr(300, y - 20, 560, 12, 6); g.fillStyle = 'rgba(255,255,255,0.08)'; g.fill();
+    rr(300, y - 20, Math.max(12, Math.min(1, x / VT_MAX) * 560), 12, 6); g.fillStyle = PK; g.fill();
+    tx(N(x), 1008, y, 34, 500, T1, 'right');
+    y += 64;
+  });
+  /* sân / cự ly / chiến thuật */
+  var ap = v.aptitudes || {}, x0 = 72;
+  y = 940;
+  VT_APT.forEach(function (gp) {
+    gp.forEach(function (a) {
+      var l = vtLetter(ap[a[0]]);
+      tx(a[1], x0 + 45, y, 21, 400, T3, 'center');
+      tx(l, x0 + 45, y + 46, 40, l == 'S' || l == 'A' ? 600 : 300, l == 'S' || l == 'A' ? PK : T1, 'center');
+      x0 += 90;
+    });
+    x0 += 18;
+  });
+  /* spark */
+  var sp = vtSparks(v.factors), chips = [];
+  sp.blue.forEach(function (b) { chips.push(['#5aa9ff', b[0] + ' ' + '★★★'.slice(0, b[1])]); });
+  sp.pink.forEach(function (p) { chips.push([PK, p[0] + ' ' + '★★★'.slice(0, p[1])]); });
+  sp.green.forEach(function (n) { chips.push(['#5fd08a', X('Unique', 'Riêng') + ' ' + '★★★'.slice(0, n)]); });
+  if (sp.white) chips.push(['rgba(255,255,255,0.7)', sp.white + X(' white · ', ' trắng · ') + sp.whiteStars + '★']);
+  x0 = 72; y = 1080;
+  g.font = '400 28px ' + F;
+  chips.forEach(function (ch) {
+    var w = g.measureText(ch[1]).width + 52;
+    if (x0 + w > W - 72) { x0 = 72; y += 66; }
+    rr(x0, y - 36, w, 52, 26); g.fillStyle = 'rgba(255,255,255,0.06)'; g.fill();
+    g.beginPath(); g.arc(x0 + 22, y - 10, 6, 0, 7); g.fillStyle = ch[0]; g.fill();
+    tx(ch[1], x0 + 36, y, 28, 400, T1);
+    x0 += w + 12;
+  });
+  /* cha mẹ */
+  var par = (v.lineage || []).filter(function (p) { return p.position == 10 || p.position == 20; });
+  if (par.length) {
+    var PI = await Promise.all(par.map(function (p) { return Promise.all(vtPortrait(p.card_id).map(vtLoadImg)); }));
+    x0 = 72;
+    tx(X('Parents', 'Cha mẹ'), 72, 1262, 26, 400, T3);
+    PI.forEach(function (ims, i) {
+      var cx = 250 + i * 96;
+      g.save(); g.beginPath(); g.arc(cx, 1252, 40, 0, 7); g.fillStyle = 'rgba(255,255,255,0.06)'; g.fill(); g.clip();
+      ims.forEach(function (im) { if (im) g.drawImage(im, cx - 40, 1212, 80, 80); });
+      g.restore();
+    });
+  }
+  tx('Oishi', 996, 1270, 30, 600, T1, 'right');
+  g.beginPath(); g.arc(1006, 1262, 5, 0, 7); g.fillStyle = PK; g.fill();
+  var fn = 'Oishi_' + nm.c.replace(/[^A-Za-z0-9]+/g, '_') + '_' + v.id + '.png';
+  c.toBlob(async function (b) {
+    if (!b) return;
+    var f = typeof File == 'function' ? new File([b], fn, { type: 'image/png' }) : null;
+    if (f && navigator.canShare && PH_Q && PH_Q.matches && navigator.canShare({ files: [f] })) {
+      try { await navigator.share({ files: [f] }); return; } catch (e) { if (e && e.name == 'AbortError') return; }
+    }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = fn;
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }, 'image/png');
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.vt-dl');
+  if (!b) return;
+  e.stopPropagation();
+  var v = (VETS || []).filter(function (x) { return x.id == b.dataset.vd; })[0];
+  if (!v || b.disabled) return;
+  b.disabled = true;
+  vtSave(v).finally(function () { b.disabled = false; });
 });
 
 ;
@@ -10202,12 +10414,26 @@ function jsonShow(F, ms) {
   out.savedMs = ms.api;
   out.savedLabel = savedLabel(ms.api);
   out.jsonSt = F.st || null;
+  out.cmc = cmCourses(F.api); /* 7.0: hình sân CM cho sân oval */
   out.jsonMs = ms;
   if (ms.comp) out.eng.__comp = ms.comp;
   JS.on = true;
   JS.ms = ms;
   try { localStorage.setItem('oishi3-cache', JSON.stringify(out)); } catch (e) {}
   show(out);
+}
+function cmCourses(api) {
+  var o = {};
+  ((api && api.champions_meeting_data) || []).forEach(function (x) {
+    var c = x.course;
+    if (!c || !x.cm_number || !c.corners) return;
+    o[x.cm_number] = {
+      d: c.direction == 'right' ? 'r' : 'l',
+      c: c.corners.map(function (k) { return [k.start, k.length]; }),
+      s: (c.slopes || []).map(function (k) { return [k.start, k.length, k.slope]; }),
+    };
+  });
+  return o;
 }
 function jsonBad(d) {
   if (!d || d.src != 'json') return false;
@@ -10566,7 +10792,7 @@ function v5Scn() {
       '<button class="scr chk5' + (on ? ' on' : '') + '" data-k="' + esc(scnKey(b)) + '" data-kind="' + kind + '" aria-pressed="' + on + '" title="' +
       (on ? X('Remove from plan', 'Bỏ khỏi kế hoạch') : X('Add to plan', 'Thêm vào kế hoạch')) + '">' + (on ? '✓' : '+') + '</button>' +
       '<div class="pb5"><div class="cal5 ' + (kind == 'pl' ? 'pl' : '') + '"><span>' + MONS[x.getUTCMonth()] + '</span><b>' + x.getUTCDate() + '</b></div>' +
-      '<div class="pn5">' + esc(String(name).replace(/ #\d+$/, '')) + '</div>' +
+      '<div class="pn5">' + esc(String(name).replace(/ #\d+$/, '')) + (typeof v7Lb == 'function' ? v7Lb(b, tg) : '') + '</div>' +
       '<div class="pr5"><span class="pc5' + (on ? '' : ' dim') + '">' + esc(cost) + '</span>' +
       (on ? '<span class="pa5">→ ' + after + '</span>' : '<span class="pa5">' + X('Not planned', 'Chưa định') + '</span>') +
       '</div></div></div></div>'
@@ -11205,6 +11431,13 @@ function v6Stk(b, tg) {
   var u = b.t != 'S', src = u ? V5_RENDER + tg[1].id + '.png' : ucSup(tg[1].id);
   return '<div class="v5pw stk' + (u ? ' u' : '') + '" style="--b:url(' + src + ')">';
 }
+/* 7.0: Support đã có thì hiện LB (4 hình thoi) cạnh tên trên thẻ banner / thẻ Plan, để biết banner nào còn cần */
+function v7Lb(b, tg) {
+  if (b.t != 'S' || !tg[0] || !M || !M.SP) return '';
+  if (!M._lb) { M._lb = {}; M.SP.forEach(function (x) { if (x.own) M._lb[x.id] = x.lb || 0; }); }
+  var lb = M._lb[tg[0].id];
+  return lb == null ? '' : '<span class="lbd l7" title="LB ' + lb + '/4">' + lbInner(lb) + '</span>';
+}
 function v6Tg(b) {
   var tg = b.c.filter(function (c) { return c.tgt && c.id; });
   if (!tg.length) tg = b.c.filter(function (c) { return c.id; });
@@ -11222,7 +11455,7 @@ function v6Card(b, o) {
     '<div class="art6 ' + (b.t == 'S' ? 'ts' : 'tu') + '">' + v6Art(b, tg) + '</div>' +
     (two ? '<span class="dots5"><i class="on"></i><i></i></span>' : '') + (o.btn || '') +
     '<div class="pb5">' + (o.noCal ? '' : '<div class="cal5' + (o.on ? ' pl' : '') + '"><span>' + MONS[x.getUTCMonth()] + '</span><b>' + x.getUTCDate() + '</b></div>') +
-    '<div class="pn5">' + esc(String(v6Name(b, tg)).replace(/ #\d+$/, '')) + '</div>' + (o.foot || '') + '</div></div></div>'
+    '<div class="pn5">' + esc(String(v6Name(b, tg)).replace(/ #\d+$/, '')) + v7Lb(b, tg) + '</div>' + (o.foot || '') + '</div></div></div>'
   );
 }
 
@@ -11346,6 +11579,31 @@ document.addEventListener('click', function (e) {
   if (!v || e.target.closest('button, a, input')) return;
   v.classList.toggle('open');
 });
+
+/* ===== 7.0: banner mới kể từ lần cuối mở trang Banners → chấm hồng ở mục Banners (nav PC + dock điện thoại).
+   Lần đầu chỉ ghi nhớ, không báo. Bản xem cho bạn không hiện. ===== */
+function v7New() {
+  if (!M || !M.B || (typeof REMOTE != 'undefined' && REMOTE && REMOTE.share)) return;
+  var ks = M.B.map(function (b) { return String(b.k); }), seen = null;
+  try { seen = JSON.parse(localStorage.getItem('oishi-seen') || 'null'); } catch (e) {}
+  var onB = /^#\/banners/.test(location.hash);
+  if (!seen || onB) {
+    try { localStorage.setItem('oishi-seen', JSON.stringify(ks)); } catch (e) {}
+    seen = ks;
+  }
+  var S = {};
+  seen.forEach(function (k) { S[k] = 1; });
+  var nw = ks.some(function (k) { return !S[k]; });
+  document.querySelectorAll('a[href="#/banners"]').forEach(function (a) { a.classList.toggle('new7', nw); });
+}
+(function () {
+  var _ra = renderAll;
+  renderAll = function () {
+    _ra.apply(this, arguments);
+    try { v7New(); } catch (e) {}
+  };
+})();
+window.addEventListener('hashchange', function () { try { v7New(); } catch (e) {} });
 
 ;
 /* js/19_app.js */

@@ -6892,6 +6892,9 @@ body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink
 .ov8 .tr8 { fill: none; stroke: #2a2531; stroke-width: 42; stroke-linejoin: round; }
 .ov8 .ll8 { fill: none; stroke: rgba(255, 106, 169, 0.55); stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(255, 106, 169, 0.7)); }
 .ov8 .fn8 { stroke: #fff; stroke-width: 3; }
+.ov8 .tr8 { stroke-linecap: round; }
+.ov8 .st8 { stroke: rgba(255, 255, 255, 0.28); stroke-width: 2; }
+.ov8 .sl8 { fill: none; stroke: rgba(255, 255, 255, 0.16); stroke-width: 3; stroke-linecap: round; }
 .u8 { position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: #2a2531 50% 7% / 330% no-repeat; box-shadow: 0 0 0 2px #15131a, 0 2px 8px rgba(0, 0, 0, 0.5); }
 .u8.me { width: 34px; height: 34px; margin: -17px 0 0 -17px; box-shadow: 0 0 0 2.5px var(--pink), 0 0 14px rgba(255, 106, 169, 0.6); }
 .u8.ld:not(.me) { box-shadow: 0 0 0 2.5px #f0b44c, 0 2px 8px rgba(0, 0, 0, 0.5); }
@@ -6978,4 +6981,16 @@ body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink
 .rpq { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin: -4px 0 10px; font-size: 13px; color: var(--t2); }
 .rpq button { all: unset; cursor: pointer; padding: 6px 14px; border-radius: 99px; background: rgba(255, 255, 255, 0.06); color: #fff; font-size: 13px; }
 .rpq button:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* 7.0: LB của Support đã có, cạnh tên trên thẻ 3:4 */
+.pn5 .lbd.l7 { gap: 3px; margin-left: 8px; padding: 0; vertical-align: 1px; }
+.pn5 .lbd.l7 i { width: 6px; height: 6px; }
+/* 7.0: nút lưu ảnh Veteran */
+.vt-dl { all: unset; flex: none; margin-left: -4px; width: 32px; height: 32px; border-radius: 50%; display: inline-grid; place-items: center; color: var(--t2); cursor: pointer; }
+.vt-dl:hover, .vt-dl:focus-visible { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.vt-dl:disabled { opacity: 0.4; }
+.vt-ft { align-items: center; }
+/* 7.0: chấm banner mới */
+a.new7 { position: relative; }
+a.new7::after { content: ''; position: absolute; top: 6px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 8px rgba(255, 106, 169, 0.8); }
 
