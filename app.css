@@ -6866,3 +6866,53 @@ body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink
 @keyframes oiSwap { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes oiDot { 0% { background: rgba(255, 255, 255, 0.45); } 50% { background: #fff; } }
 
+/* ================= 6.4 CM: bục 3 Uma, replay dạng bảng xếp hạng, biểu đồ vừa khung ================= */
+.pod7 { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 12px; align-items: end; margin: 6px 0 16px; }
+.pf7 { text-align: center; min-width: 0; }
+.pf7 .pfi { position: relative; height: 150px; overflow: hidden; border-radius: 22px; background: radial-gradient(80% 90% at 50% 100%, rgba(255, 255, 255, 0.1), transparent 70%), #1b1820; }
+.pf7.p1 .pfi { height: 190px; background: radial-gradient(80% 90% at 50% 100%, rgba(240, 180, 76, 0.32), transparent 70%), #211b18; }
+.pf7.me .pfi { box-shadow: inset 0 0 0 2px var(--pink); }
+.pf7 .pfi img { position: absolute; left: 50%; top: -15%; height: 300%; width: auto; max-width: none; transform: translateX(-50%); }
+.pf7 .pfn { position: absolute; top: 10px; left: 10px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, 0.5); color: #fff; font-size: 13px; font-weight: 700; }
+.pf7.p1 .pfn { background: #f0b44c; color: #1a140c; }
+.pf7 b { display: block; margin-top: 8px; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf7.me b { color: #ff9fc6; }
+.pf7 small { display: block; font-size: 12px; color: var(--t2); margin-top: 2px; }
+.rp.rp7 { padding: 14px 16px 16px; border-radius: 22px; overflow: visible; margin-bottom: 12px; }
+.rp7c { display: flex; align-items: center; gap: 12px; }
+.rp7 .rpb { all: unset; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--pink); color: #fff; font-size: 14px; cursor: pointer; box-shadow: 0 0 18px rgba(255, 106, 169, 0.35); }
+.rp7t { position: relative; flex: 1; height: 40px; }
+.trk7 { position: absolute; left: 6px; right: 6px; top: 50%; height: 6px; margin-top: -3px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); }
+.trk7 .pt { position: absolute; top: -3px; width: 1px; height: 12px; background: rgba(255, 255, 255, 0.2); }
+.trk7 b { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #8b8794; box-shadow: 0 0 0 2px #15131a; }
+.trk7 b.me { width: 12px; height: 12px; margin: -6px 0 0 -6px; background: var(--pink); }
+.rp7t .rps { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rp7s { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--t2); margin: 10px 0 8px; }
+.rp7s b { color: #fff; font-weight: 600; }
+.rp7l { position: relative; list-style: none; margin: 0; padding: 0; }
+.rp7l li { position: absolute; left: 0; right: 0; top: 0; height: 34px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-radius: 12px; font-size: 14px; transition: transform 0.35s ease; }
+.rp7l li i { font-style: normal; width: 18px; text-align: right; color: var(--t2); font-variant-numeric: tabular-nums; }
+.rp7l li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp7l li em { font-style: normal; font-size: 13px; color: var(--t2); font-variant-numeric: tabular-nums; }
+.rp7l li.me { background: rgba(255, 106, 169, 0.12); }
+.rp7l li.me span { color: #ff9fc6; }
+.rp7l li.w i { color: #f0b44c; font-weight: 700; }
+.m7 .mom { margin: 0 0 12px; }
+.rchsvg, .ansvg { min-width: 0 !important; }
+.rchw, .anw { overflow: visible; }
+.rchsvg .skd { fill: #fff; stroke: #15131a; stroke-width: 1.5; }
+.rchsvg .skd.r2 { fill: #f0b44c; }
+.rchsvg .skd.r3, .rchsvg .skd.r4, .rchsvg .skd.r5 { fill: var(--pink); }
+#cman .rpres { margin-top: 10px; }
+@media (max-width: 700px) {
+  .pod7 { gap: 8px; }
+  .pf7 .pfi { height: 120px; border-radius: 18px; }
+  .pf7.p1 .pfi { height: 150px; }
+  .pf7 b { font-size: 13px; }
+  .rp.rp7 { padding: 12px; }
+  .rp7l li { padding: 0 10px; gap: 10px; }
+  .anst { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .anst > div { padding: 10px; }
+  .anst b { font-size: 18px; }
+}
+
