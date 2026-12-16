@@ -372,6 +372,7 @@ var WN_EN = {
   'v4.0': 'Runs from downloaded game data',
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
+  'v6.5': 'CM replay on an oval track',
   'v6.4': 'Clearer CM: podium, live leaderboard replay, charts that fit the phone',
   'v6.3.1': 'Double Uma banners stack like Supports; events back beside cards',
   'v6.3': 'Calmer details: dates only, no extra lines',
@@ -3559,6 +3560,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
+  { 'Phiên bản': 'v6.5', Ngày: 46372, Loại: 'Thêm', 'Nội dung': 'Xem lại trận CM trên sân oval nhìn từ trên: mặt Uma chạy vòng quanh, đoạn nước rút sáng hồng, giữa sân là số mét còn lại và nút phát; bên cạnh là top 3 và Uma của bạn. Khoảng cách giữa các Uma trên sân được giãn ra cho dễ nhìn, số mét thật ở bảng.' },
   { 'Phiên bản': 'v6.4', Ngày: 46372, Loại: 'Sửa', 'Nội dung': 'CM dễ hiểu hơn: bục 3 Uma bằng ảnh 3D, xem lại trận dạng bảng xếp hạng chạy trực tiếp (vừa màn hình điện thoại), biểu đồ tốc độ và thể lực vừa khung, kỹ năng thành chấm nhỏ; kỹ năng, kết quả, theo Uma, từng trận thu gọn; bỏ dòng thư mục replay khi đã đọc xong.' },
   { 'Phiên bản': 'v6.3.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Banner có 2 Uma giờ xếp chồng như banner 2 Support (rê chuột để đổi, điện thoại tự đổi chậm); Banners trên PC mở lại khung Sự kiện & phần thưởng cạnh thẻ.' },
   { 'Phiên bản': 'v6.3', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Tối giản chi tiết: Pull kế tiếp và Sắp tới chỉ còn ngày bắt đầu – kết thúc (bỏ đếm ngày, pity, chi phí); thẻ Pull kế tiếp hết lệch lề khi bấm vào; Banners bỏ nhãn đếm ngày và số đợt, sự kiện thu gọn một dòng; bỏ câu mô tả dưới tiêu đề trang và các ghi chú giờ VN.' },
@@ -4769,19 +4771,45 @@ function rpMoment(c) {
     (won ? RT('Khoảnh khắc chiến thắng') : RT('Trận chung kết')) +
     '</span><span class="mute">' + R.dist + ' m · ' + gnd + ' · ' + esc(R.cond || '') + '</span></div>' +
     '<div class="pod7">' + podium + '</div>' +
-    '<div class="rp rp7" data-cm="' + c.id + '"><div class="rp7c"><button class="rpb" data-act="play" aria-label="Play">▶</button>' +
-    '<div class="rp7t"><div class="trk7"></div><input type="range" min="0" max="1000" value="1000" class="rps"></div></div>' +
-    '<div class="rp7s"><span class="rph"></span><span class="rpt num"></span></div>' +
-    '<ol class="rp7l" style="height:' + H.length * 38 + 'px">' +
+    '<div class="rp rp8" data-cm="' + c.id + '"><div class="ov8"><svg viewBox="0 0 ' + OV8.W + ' ' + OV8.H + '">' + ov8Track(R) + '</svg>' +
     H.map(function (h) {
-      return '<li data-i="' + h.i + '" class="' + (h.mine ? 'me' : '') + '"><i></i><span>' + esc(h.name) + '</span><em></em></li>';
+      return '<span class="u8' + (h.mine ? ' me' : '') + '" data-i="' + h.i + '" style="background-image:url(' + V5_RENDER + h.card + '.png)"></span>';
     }).join('') +
-    '</ol></div>' +
+    '<div class="cen8"><div class="rph"></div><div class="rpm"></div><button class="rpb" data-act="play" aria-label="Play">▶</button></div></div>' +
+    '<div class="sc8"><b></b><input type="range" min="0" max="1000" value="1000" class="rps" aria-label="Replay"></div>' +
+    '<ol class="rp8l"></ol></div>' +
     '<ul class="mom">' + mom.map(function (m) { return '<li class="i-' + m[0] + '">' + m[1] + '</li>'; }).join('') + '</ul>' +
     rpChartHtml(R, c.id) +
     (nSk ? '<details class="rpres"><summary>' + X('Skills used', 'Kỹ năng đã dùng') + ' · ' + nSk + '</summary><div class="rpsk" data-cm="' + c.id + '"></div></details>' : '') +
     '<details class="rpres"><summary>' + RT('Bảng kết quả đầy đủ') + '</summary><table class="tb"><tbody>' + rows + '</tbody></table></details></div>'
   );
+}
+/* 6.5: sân oval nhìn từ trên (dựng đứng cho màn hình dọc). Vị trí dọc đường đua theo replay; khoảng cách
+   giữa các Uma được giãn ×6 để dễ nhìn (số mét thật ở bảng bên dưới), làn chạy chia 3 theo thứ hạng. */
+var OV8 = { W: 300, H: 400, pad: 26, lap: 2000 };
+OV8.r = OV8.W / 2 - OV8.pad;
+OV8.ls = OV8.H - 2 * OV8.pad - 2 * OV8.r;
+OV8.P = 2 * OV8.ls + 2 * Math.PI * OV8.r;
+function ov8Pt(u, off) {
+  var O = OV8, r = O.r + (off || 0), cx = O.W / 2, y1 = O.pad + O.r, y2 = O.H - O.pad - O.r, k = Math.PI * O.r;
+  u = ((u % O.P) + O.P) % O.P;
+  if (u < k) return [cx + r * Math.cos(u / O.r), y1 - r * Math.sin(u / O.r)];
+  u -= k;
+  if (u < O.ls) return [cx - r, y1 + u];
+  u -= O.ls;
+  if (u < k) { var b = Math.PI + u / O.r; return [cx + r * Math.cos(b), y2 - r * Math.sin(b)]; }
+  u -= k;
+  return [cx + r, y2 - u];
+}
+function ov8U(R, d) {
+  return -(R.dist - d) * (OV8.P / OV8.lap);
+}
+function ov8Track(R) {
+  var full = '', last = '', u, p;
+  for (u = 0; u <= OV8.P; u += 4) { p = ov8Pt(u); full += (full ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+  for (u = R.last; u <= R.dist; u += 8) { p = ov8Pt(ov8U(R, u)); last += (last ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+  var f1 = ov8Pt(0, -21), f2 = ov8Pt(0, 21);
+  return '<path class="tr8" d="' + full + 'Z"/><path class="ll8" d="' + last + '"/><line class="fn8" x1="' + f1[0].toFixed(1) + '" y1="' + f1[1].toFixed(1) + '" x2="' + f2[0].toFixed(1) + '" y2="' + f2[1].toFixed(1) + '"/>';
 }
 function rpDraw(box, t) {
   var R = RACES[box.dataset.cm];
@@ -4801,35 +4829,31 @@ function rpDraw(box, t) {
     return x.d >= D && y.d >= D ? x.h.fo - y.h.fo : y.d - x.d;
   });
   var lead = H[0].d,
-    end = t >= T1 - 0.05;
-  var trk = box.querySelector('.trk7'),
-    s = '';
-  [R.mid, R.end, R.last].forEach(function (p) {
-    if (p > 0 && p < D) s += '<i class="pt" style="left:' + ((p / D) * 100).toFixed(2) + '%"></i>';
-  });
-  H.slice().reverse().forEach(function (x) {
-    s += '<b class="' + (x.h.mine ? 'me' : '') + '" style="left:' + ((x.d / D) * 100).toFixed(2) + '%"></b>';
-  });
-  trk.innerHTML = s;
-  var lis = {};
-  [].forEach.call(box.querySelectorAll('.rp7l li'), function (li) {
-    lis[li.dataset.i] = li;
-  });
+    end = t >= T1 - 0.05,
+    win = R.horses.filter(function (q) { return q.fo == 0; })[0];
   H.forEach(function (x, r) {
-    var li = lis[x.h.i];
-    if (!li) return;
-    li.style.transform = 'translateY(' + r * 38 + 'px)';
-    li.firstChild.textContent = r + 1;
-    li.lastChild.textContent = end
-      ? x.h.fo ? '+' + (x.h.t - R.horses.filter(function (q) { return q.fo == 0; })[0].t).toFixed(2) + ' s' : x.h.t.toFixed(2) + ' s'
-      : r ? '−' + (lead - x.d).toFixed(1) + ' m' : '';
-    li.classList.toggle('w', end && x.h.fo == 0);
+    var e = box.querySelector('.u8[data-i="' + x.h.i + '"]');
+    if (!e) return;
+    var vd = lead - Math.min(260, (lead - x.d) * 6),
+      p = ov8Pt(ov8U(R, vd), ((r % 3) - 1) * 12);
+    e.style.left = ((p[0] / OV8.W) * 100).toFixed(2) + '%';
+    e.style.top = ((p[1] / OV8.H) * 100).toFixed(2) + '%';
+    e.style.zIndex = x.h.mine ? 30 : 20 - r;
+    e.classList.toggle('ld', r == 0);
   });
-  var togo = Math.max(0, D - lead),
-    ph = lead >= D ? X('Finish', 'Về đích') : lead >= R.last ? X('Last leg', 'Nước rút') : lead >= R.end ? X('Late', 'Cuối') : lead >= R.mid ? X('Middle', 'Giữa') : X('Early', 'Đầu');
-  box.querySelector('.rph').innerHTML = '<b>' + ph + '</b>' + (lead < D ? ' · ' + Math.round(togo) + X(' m to go', ' m nữa') : '');
-  var Hs = R.horses.slice().sort(function (x, y) { return x.fo - y.fo; });
-  box.querySelector('.rpt').textContent = (t * (Hs[Hs.length - 1].t / T1)).toFixed(1) + ' s';
+  var rows = [0, 1, 2];
+  H.forEach(function (x, r) { if (r > 2 && x.h.mine) rows.push(r); });
+  box.querySelector('.rp8l').innerHTML = rows.map(function (r) {
+    var x = H[r];
+    if (!x) return '';
+    var g = end ? (x.h.fo ? '+' + (x.h.t - win.t).toFixed(2) + ' s' : x.h.t.toFixed(2) + ' s') : r ? '−' + (lead - x.d).toFixed(1) + ' m' : '';
+    return '<li class="' + (x.h.mine ? 'me' : '') + (end && r == 0 ? ' w' : '') + '"><i>' + (r + 1) + '</i><span class="f" style="background-image:url(' + V5_RENDER + x.h.card + '.png)"></span><span class="n">' + esc(x.h.name) + '</span><em>' + g + '</em></li>';
+  }).join('');
+  var ph = lead >= D ? X('Finish', 'Về đích') : lead >= R.last ? X('Last leg', 'Nước rút') : lead >= R.end ? X('Late', 'Cuối') : lead >= R.mid ? X('Middle', 'Giữa') : X('Early', 'Đầu');
+  box.querySelector('.rph').textContent = ph;
+  box.querySelector('.rpm').innerHTML = lead >= D ? esc(win.name) : Math.round(D - lead) + '<small>' + X(' m to go', ' m nữa') + '</small>';
+  box.querySelector('.rpm').classList.toggle('nm', lead >= D);
+  box.querySelector('.sc8 b').style.width = ((t / T1) * 100).toFixed(2) + '%';
   box.querySelector('.rps').value = Math.round((t / T1) * 1000);
 }
 function rpInit() {
