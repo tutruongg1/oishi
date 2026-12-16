@@ -372,6 +372,7 @@ var WN_EN = {
   'v4.0': 'Runs from downloaded game data',
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
+  'v6.6': 'Motion: count-up, reveals and Morph-style tab transitions',
   'v6.5': 'CM replay on an oval track',
   'v6.4': 'Clearer CM: podium, live leaderboard replay, charts that fit the phone',
   'v6.3.1': 'Double Uma banners stack like Supports; events back beside cards',
@@ -3560,6 +3561,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
+  { 'Phiên bản': 'v6.6', Ngày: 46372, Loại: 'Thêm', 'Nội dung': 'Chuyển động: mở app thì số carat đếm lên, Uma ở Home trồi lên, thẻ và ô số hiện dần khi cuộn tới; đổi tab có chuyển cảnh kiểu Morph (nút tab và tiêu đề trượt sang chỗ mới, nội dung lướt theo hướng tab); thẻ và nút nhún nhẹ khi chạm; bục CM hiện lần lượt hạng 3, 2, 1. Máy bật giảm chuyển động thì tắt hết.' },
   { 'Phiên bản': 'v6.5', Ngày: 46372, Loại: 'Thêm', 'Nội dung': 'Xem lại trận CM trên sân oval nhìn từ trên: mặt Uma chạy vòng quanh, đoạn nước rút sáng hồng, giữa sân là số mét còn lại và nút phát; bên cạnh là top 3 và Uma của bạn. Khoảng cách giữa các Uma trên sân được giãn ra cho dễ nhìn, số mét thật ở bảng.' },
   { 'Phiên bản': 'v6.4', Ngày: 46372, Loại: 'Sửa', 'Nội dung': 'CM dễ hiểu hơn: bục 3 Uma bằng ảnh 3D, xem lại trận dạng bảng xếp hạng chạy trực tiếp (vừa màn hình điện thoại), biểu đồ tốc độ và thể lực vừa khung, kỹ năng thành chấm nhỏ; kỹ năng, kết quả, theo Uma, từng trận thu gọn; bỏ dòng thư mục replay khi đã đọc xong.' },
   { 'Phiên bản': 'v6.3.1', Ngày: 46371, Loại: 'Sửa', 'Nội dung': 'Banner có 2 Uma giờ xếp chồng như banner 2 Support (rê chuột để đổi, điện thoại tự đổi chậm); Banners trên PC mở lại khung Sự kiện & phần thưởng cạnh thẻ.' },
@@ -11096,6 +11098,69 @@ function v51Toast(t) {
   document.addEventListener('visibilitychange', function () { if (document.visibilityState == 'visible') setTimeout(v51Import, 1500); });
 })();
 
+/* ---------- 6.6 chuyển động: mở app mượt kiểu ColorOS (đếm số, hiện dần, Uma trồi lên, chuyển trang) ---------- */
+var V66 = { first: 1, vt: !!document.startViewTransition };
+if (typeof counted != 'undefined') counted = true; /* tắt bộ đếm cũ của 11_app (nó đếm ô số đã bị thay) */
+/* đổi tab: chuyển cảnh kiểu Morph (View Transitions): nút tab đang chọn và tiêu đề trang trượt sang chỗ mới,
+   nội dung cũ lướt ra, nội dung mới lướt vào theo hướng của tab. Máy không hỗ trợ thì dùng hiệu ứng hiện dần thường. */
+var V66_TABS = ['home', 'banners', 'cm', 'plan', 'collection', 'journey'];
+document.addEventListener('click', function (e) {
+  if (!V66.vt || (typeof RM != 'undefined' && RM) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  var a = e.target.closest && e.target.closest('a[href^="#/"]');
+  if (!a) return;
+  var href = a.getAttribute('href');
+  if (!/^#\/\w+$/.test(href)) return;
+  var to = href.slice(2), from = typeof PAGE != 'undefined' ? PAGE : '';
+  if (to == from || !document.querySelector('.page[data-page="' + to + '"]')) return;
+  e.preventDefault();
+  var dir = V66_TABS.indexOf(to) >= V66_TABS.indexOf(from) ? 'f' : 'b';
+  document.documentElement.dataset.vt = dir;
+  var tr = document.startViewTransition(function () {
+    location.hash = href;
+    route();
+    V66.pg = to;
+  });
+  tr.finished.finally(function () { delete document.documentElement.dataset.vt; });
+}, true);
+function v66Motion() {
+  if (typeof RM != 'undefined' && RM) return;
+  var b = document.body;
+  if (V66.first) {
+    V66.first = 0;
+    b.classList.add('m66');
+    /* đếm số carat từ 0 lên; mỗi khung hình tìm lại ô số vì Home có thể được vẽ lại trong lúc đếm */
+    var t0 = performance.now();
+    (function step(t) {
+      var k = Math.min(1, (t - t0) / 1200),
+        e = 1 - Math.pow(1 - k, 4),
+        el = document.querySelector('#hero .v.big'),
+        n = el && [].filter.call(el.childNodes, function (x) { return x.nodeType == 3 && /\d/.test(x.textContent); })[0];
+      if (n && M && M.today) n.textContent = N(Math.round(M.today.bal * e));
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+    setTimeout(function () { b.classList.remove('m66'); }, 2200);
+  }
+  /* thẻ ảnh, ô số: hiện dần từng cái khi cuộn tới */
+  if (typeof revIO != 'undefined' && revIO)
+    [].forEach.call(document.querySelectorAll('.v5pw, .st5, .pf7, #soon .si, .v6d'), function (el) {
+      if (el.classList.contains('rv')) return;
+      el.classList.add('rv');
+      var i = el.parentElement ? [].indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty('--d', Math.min(i, 7) * 60 + 'ms');
+      revIO.observe(el);
+    });
+}
+function v66Page() {
+  if (typeof RM != 'undefined' && RM) return;
+  var pg = document.querySelector('.page:not([hidden])');
+  if (!pg || pg.dataset.page == V66.pg) return;
+  V66.pg = pg.dataset.page;
+  pg.classList.remove('pin66');
+  void pg.offsetWidth;
+  pg.classList.add('pin66');
+}
+window.addEventListener('hashchange', function () { setTimeout(v66Page, 0); });
+
 /* ---------- gắn vào renderAll ---------- */
 (function () {
   var _ra = renderAll;
@@ -11111,6 +11176,7 @@ function v51Toast(t) {
       v5Active();
       v51Hook();
       v51Again();
+      v66Motion();
     } catch (e) {
       console.error('v5', e);
     }
