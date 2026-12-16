@@ -6993,4 +6993,22 @@ body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink
 /* 7.0: chấm banner mới */
 a.new7 { position: relative; }
 a.new7::after { content: ''; position: absolute; top: 6px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 8px rgba(255, 106, 169, 0.8); }
+/* 7.2: sửa hiển thị 375px (bản Gemini) */
+@media (max-width: 700px) {
+  body.v5 .v5hero .v.big { font-size: clamp(52px, 15vw, 64px); }
+  body.v5 .v5hero .ag.uma { right: -80px; }
+  .v5hero .stats:before { content: ""; position: absolute; z-index: -1; left: -22px; right: -22px; top: -18px; bottom: -22px; pointer-events: none;
+    background: linear-gradient(180deg, rgba(12, 10, 16, 0), rgba(12, 10, 16, 0.5) 40%, rgba(12, 10, 16, 0.62)); }
+  .dots5 { left: 12px; top: 14px; transform: none; }
+  .pn5 .lbd.l7 { display: flex; width: max-content; margin: 4px 0 0 0; }
+  .art6:after { background: linear-gradient(180deg, rgba(12, 10, 16, 0) 30%, rgba(12, 10, 16, 0.6) 56%, rgba(12, 10, 16, 0.92)); }
+}
+@media (max-width: 560px) {
+  .stp > .bar + div.s { border-left-color: transparent; }
+  .stp > .bar + div.s:before { content: ""; position: absolute; left: -3px; top: 22px; bottom: 0; width: 3px; background: #262e3a; }
+  .stp > .bar + div.s.done:before { background: var(--au); }
+}
+@media (max-width: 860px) {
+  .cstats > .cstat:nth-child(5) { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; }
+}
 
