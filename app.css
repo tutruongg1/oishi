@@ -6974,3 +6974,8 @@ body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink
 @keyframes vtOutB { to { opacity: 0; transform: translateX(32px) scale(0.985); } }
 @keyframes vtInB { from { opacity: 0; transform: translateX(-48px) scale(0.985); } }
 
+/* 6.6.1 thanh replay CM: một nút nhỏ, không khung */
+.rpq { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin: -4px 0 10px; font-size: 13px; color: var(--t2); }
+.rpq button { all: unset; cursor: pointer; padding: 6px 14px; border-radius: 99px; background: rgba(255, 255, 255, 0.06); color: #fff; font-size: 13px; }
+.rpq button:hover { background: rgba(255, 255, 255, 0.1); }
+

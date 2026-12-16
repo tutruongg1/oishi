@@ -4626,23 +4626,21 @@ function rpBar() {
   var el = $('rpBar');
   if (!el) return;
   var has = Object.keys(RACES).length;
+  /* 6.6.1: gọn — replay đọc bình thường thì ẩn; mất quyền thì chỉ một nút nhỏ; chưa có replay thì một nút chọn thư mục */
   if (has && !RP.need && !RP.err) {
     el.innerHTML = '';
     return;
   }
+  if (!('showDirectoryPicker' in window)) {
+    el.innerHTML = '';
+    return;
+  }
   el.innerHTML =
-    '<div class="rpbar"><svg class="ni"><use href="#i-rosette"/></svg><span>' +
-    (has
-      ? RT('Đã có replay của {n} kỳ CM (thư mục Saved races)', { n: has })
-      : RT('Kết nối thư mục replay để xem khoảnh khắc từng trận CM')) +
-    '</span>' +
-    (RP.need ? '<button id="rpRe">' + RT('Cho phép đọc lại thư mục') + '</button>' : '') +
-    ('showDirectoryPicker' in window
-      ? '<button id="rpPick">' +
-        (has ? RT('Đọc lại / đổi thư mục') : RT('Chọn thư mục Champions meeting')) +
-        '</button>'
-      : '<span class="mute">' + RT('Cần Chrome hoặc Edge') + '</span>') +
-    (RP.err ? '<span class="mute">' + esc(RP.err) + '</span>' : '') +
+    '<div class="rpq">' +
+    (has && RP.need
+      ? '<button id="rpRe">' + X('Read new replays', 'Đọc replay mới') + '</button>'
+      : '<button id="rpPick">' + X('Choose replay folder', 'Chọn thư mục replay') + '</button>') +
+    (RP.err ? '<span>' + esc(RP.err) + '</span>' : '') +
     '</div>';
 }
 async function rpSkills() {
