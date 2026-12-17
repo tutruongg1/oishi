@@ -1637,6 +1637,7 @@ body *:not(th):not(.plt) {
 }
 .cabdet {
   margin-top: 14px;
+  scroll-margin-top: 76px;
 }
 .cabdet.wide {
   display: grid;
@@ -2882,9 +2883,38 @@ body *:not(th):not(.plt) {
   font-weight: 700;
 }
 .hc .bd {
+  position: relative;
   padding: 10px 12px 12px;
   display: grid;
   gap: 6px;
+}
+/* 8.0: ảnh bán thân Uma của bạn (kỳ không có replay), tựa đáy thẻ, chữ chừa chỗ bên trái */
+.hc.bu .bd {
+  min-height: 168px;
+  padding-right: 128px;
+}
+.hc .bst {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  top: 0;
+  width: 124px;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 100%, rgba(255, 255, 255, 0.09), transparent 72%);
+}
+.hc .bst img {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  height: 430px;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+}
+.hc .bst img.fb {
+  top: 6px;
+  height: 330px;
 }
 .hc .co {
   font-size: 12px;
@@ -2959,6 +2989,28 @@ body *:not(th):not(.plt) {
   display: flex;
   align-items: center;
   gap: 8px;
+  padding: 3px 12px 3px 3px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, opacity 0.2s;
+}
+.cabhd .tc:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.05);
+}
+.cabhd .tc.on {
+  border-color: var(--pink);
+  background: rgba(255, 106, 169, 0.1);
+}
+.cabhd:has(.on) .tc:not(.on),
+.cabhd .tc:disabled {
+  opacity: 0.45;
+}
+.cabhd .tc:disabled {
+  cursor: default;
 }
 .cabhd .tc b {
   font-weight: 900;
@@ -5228,6 +5280,39 @@ body *:not(th):not(.plt) {
   font-weight: 500;
   font-size: 12px;
 }
+/* 8.0: ô tìm banner ở tab Banner */
+#nh .nhq {
+  position: relative;
+  display: block;
+  margin: 0 0 10px;
+}
+#nh .nhq input {
+  padding-right: 38px;
+}
+#nh .nhq input::-webkit-search-cancel-button {
+  appearance: none;
+}
+#nh .nhq button {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--t2);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+#nh .nhq0 {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
 .nhs {
   font-size: 12px;
   color: var(--t2);
@@ -6739,13 +6824,22 @@ body.v5 .v5hero.evday:before { background: linear-gradient(145deg, rgba(255, 106
   body.v5 .v5hero .ag.uma { max-height: none; top: auto; bottom: -40px; }
   body.v5 .v5hero:after { right: -60px; top: 40px; width: 280px; height: 280px; }
 }
-.v5tabs { display: flex; gap: 6px; margin: 18px 0 4px; }
+.v5tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 18px 0 4px; }
 .v5tabs button {
   all: unset; cursor: pointer; padding: 8px 16px; border-radius: 99px; font-size: 14px; color: var(--t2);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 .v5tabs button.on { background: #fff; color: #16121a; font-weight: 600; }
 .v5tabs b { font-weight: 600; color: var(--pink); margin-left: 6px; }
+/* 8.0: ô tìm banner cùng hàng tab (điện thoại xuống dòng riêng, rộng hết) */
+.v5q { position: relative; margin-left: auto; flex: 0 1 240px; min-width: 0; }
+.v5q input { width: 100%; height: 36px; padding: 0 34px 0 14px; font: inherit; font-size: 14px; color: var(--tx); }
+.v5q input::-webkit-search-cancel-button { appearance: none; }
+.v5tabs .v5qx { position: absolute; right: 4px; top: 4px; width: 28px; height: 28px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.08); box-shadow: none; font-size: 16px; line-height: 1; color: var(--t2); }
+.v5q0 { grid-column: 1 / -1; padding: 18px 4px; }
+@media (max-width: 700px) {
+  .v5q { flex: 1 1 100%; margin-left: 0; }
+}
 body.v5 .sch small { color: var(--t3); }
 @media (max-width: 700px) {
   body.v5 header { gap: 8px; }
@@ -6817,10 +6911,10 @@ body.v5 .bnx { border-radius: 26px; background-color: rgba(255, 255, 255, 0.035)
 body.v5 .bnx.pull { box-shadow: inset 0 0 0 1px rgba(255, 106, 169, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important; }
 body.v5 :is(.svk button, .apg button, .rchc button) { border: 0 !important; border-radius: 99px; background: rgba(255, 255, 255, 0.06); }
 body.v5 :is(.svk button.on, .apg button.on, .rchc button.on) { background: #fff !important; color: #16121a !important; }
-body.v5 :is(#nh input, #nh select, #nh textarea, .nhsel select, .vt-bar input, .svbar input, #svQ) {
+body.v5 :is(#nh input, #nh select, #nh textarea, .nhsel select, .vt-bar input, .svbar input, #svQ, #scnQ) {
   border: 0 !important; border-radius: 14px; background: rgba(255, 255, 255, 0.07) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
-body.v5 :is(#nh input, #nh select, #nh textarea, .svbar input):focus { box-shadow: inset 0 0 0 1.5px var(--pink); outline: 0; }
+body.v5 :is(#nh input, #nh select, #nh textarea, .svbar input, #scnQ):focus { box-shadow: inset 0 0 0 1.5px var(--pink); outline: 0; }
 body.v5 .tag, body.v5 .pill { border: 0; border-radius: 99px; }
 
 /* ---- biểu đồ tháng: thu = trắng mờ, chi = hồng (một màu nhấn) ---- */
@@ -7120,15 +7214,19 @@ body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink
 /* ================= 6.4 CM: bục 3 Uma, replay dạng bảng xếp hạng, biểu đồ vừa khung ================= */
 .pod7 { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 12px; align-items: end; margin: 6px 0 16px; }
 .pf7 { text-align: center; min-width: 0; }
-.pf7 .pfi { position: relative; height: 150px; overflow: hidden; border-radius: 22px; background: radial-gradient(80% 90% at 50% 100%, rgba(255, 255, 255, 0.1), transparent 70%), #1b1820; }
-.pf7.p1 .pfi { height: 190px; background: radial-gradient(80% 90% at 50% 100%, rgba(240, 180, 76, 0.32), transparent 70%), #211b18; }
-.pf7.me .pfi { box-shadow: inset 0 0 0 2px var(--pink); }
+.pf7 .pfi { position: relative; height: 150px; overflow: hidden; border-radius: 22px; background: radial-gradient(80% 90% at 50% 100%, rgba(255, 255, 255, 0.11), transparent 70%), #1c1922; }
+.pf7.p1 .pfi { height: 190px; background: radial-gradient(80% 90% at 50% 100%, rgba(240, 180, 76, 0.32), transparent 70%), #241d1a; }
+.pf7.p3 .pfi { background: radial-gradient(80% 90% at 50% 100%, rgba(255, 255, 255, 0.06), transparent 70%), #17151b; }
+/* viền hồng vẽ trên ảnh (::after) để ảnh 3D không che mất */
+.pf7.me .pfi::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--pink); pointer-events: none; }
 .pf7 .pfi img { position: absolute; left: 50%; top: -15%; height: 300%; width: auto; max-width: none; transform: translateX(-50%); }
 .pf7 .pfn { position: absolute; top: 10px; left: 10px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, 0.5); color: #fff; font-size: 13px; font-weight: 700; }
 .pf7.p1 .pfn { background: #f0b44c; color: #1a140c; }
 .pf7 b { display: block; margin-top: 8px; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pf7.me b { color: #ff9fc6; }
-.pf7 small { display: block; font-size: 12px; color: var(--t2); margin-top: 2px; }
+.pf7 small { display: block; font-size: 12px; color: var(--t2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf7 .rs7 { font-style: normal; color: var(--t3); }
+.pf7 .rs7::before { content: "·"; margin: 0 5px; }
 .m7 .mom { margin: 0 0 12px; }
 .rchsvg, .ansvg { min-width: 0 !important; }
 .rchw, .anw { overflow: visible; }
@@ -7255,10 +7353,9 @@ body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink
 .pn5 .lbd.l7 { gap: 3px; margin-left: 8px; padding: 0; vertical-align: 1px; }
 .pn5 .lbd.l7 i { width: 6px; height: 6px; }
 @media (max-width: 700px) { .pn5 .lbd.l7 { display: flex; width: max-content; margin: 4px 0 0 0; } }
-/* 7.0: nút lưu ảnh Veteran */
-.vt-dl, .vt-fl { all: unset; flex: none; margin-left: -4px; width: 32px; height: 32px; border-radius: 50%; display: inline-grid; place-items: center; color: var(--t2); cursor: pointer; }
-.vt-dl:hover, .vt-dl:focus-visible, .vt-fl:hover, .vt-fl:focus-visible { background: rgba(255, 255, 255, 0.08); color: #fff; }
-.vt-dl:disabled { opacity: 0.4; }
+/* 7.8: nút lật thẻ Veteran */
+.vt-fl { all: unset; flex: none; margin-left: -4px; width: 32px; height: 32px; border-radius: 50%; display: inline-grid; place-items: center; color: var(--t2); cursor: pointer; }
+.vt-fl:hover, .vt-fl:focus-visible { background: rgba(255, 255, 255, 0.08); color: #fff; }
 .vt-ft .vt-fl { margin-left: auto; }
 .vt-bh .vt-fl { margin: -6px -6px -6px 0; }
 .vt-ft { align-items: center; }
