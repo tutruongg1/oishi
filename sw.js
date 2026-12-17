@@ -28,6 +28,8 @@ self.addEventListener('fetch', function (e) {
     if (res.ok) { var cp = res.clone(); caches.open(C).then(function (c) { c.put(key, cp); }); }
     return res;
   }).catch(function () {
-    return caches.open(C).then(function (c) { return c.match(key); });
+    return caches.open(C).then(function (c) { return c.match(key); }).then(function (hit) {
+      return hit || new Response('', { status: 503, statusText: 'Offline' });
+    });
   }));
 });
