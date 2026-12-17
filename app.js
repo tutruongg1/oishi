@@ -375,8 +375,11 @@ var WN_EN = {
   'v7.1': 'Track shapes always shown, venue name',
   'v7.3': 'Polish: denser dock, motion back on, swipe-down sheets, PC shortcuts',
   'v7.4': 'Fixes: CM replay finish spacing, Log sync on tab return, 375px layout',
+  'v7.5': 'Phone dock: five equal tabs, no More button; tap Oishi. for Home',
   'v7.2': 'Phone layout fixes (Home, Banners, CM, Collection)',
+  'v7.7': 'CM race chart: dashed winner line to compare with your Uma',
   'v7.0': 'Real track shapes, owned LB on cards, Veteran image, new-banner dot',
+  'v7.6': 'Journey CM milestones open that CM, static CM times instead of countdowns, safer public Log, offline font',
   'v6.6': 'Motion: count-up, reveals and Morph-style tab transitions',
   'v6.5': 'CM replay on an oval track',
   'v6.4': 'Clearer CM: podium, live leaderboard replay, charts that fit the phone',
@@ -2225,14 +2228,6 @@ function hm(v) {
 function dmhm(v) {
   return dm(Math.floor(v + 1e-9)) + ' ' + hm(v);
 }
-function cmLeft(v) {
-  var d = v - nowVN();
-  if (d <= 0) return '';
-  var dd_ = Math.floor(d),
-    h = Math.floor((d - dd_) * 24),
-    mi = Math.floor(((d - dd_) * 24 - h) * 60);
-  return dd_ >= 1 ? T('còn {d} ngày {h} giờ', { d: dd_, h: h }) : T('còn {h} giờ {m} phút', { h: h, m: mi });
-}
 function savedLabel(ms) {
   var d = new Date(ms);
   return (
@@ -3572,9 +3567,12 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
   { 'Phiên bản': 'v7.1', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Hình sân CM luôn hiện đúng (dữ liệu sân có sẵn trong app, cả trên điện thoại); giữ gần đúng tỉ lệ sân; tên trường đua cạnh cự ly.' },
+  { 'Phiên bản': 'v7.5', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Dock điện thoại 5 ô đều nhau (Banners, CM, Plan, Sưu tập, Hành trình), bỏ nút Thêm; chạm chữ Oishi. để về Home.' },
   { 'Phiên bản': 'v7.4', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Sửa replay CM (về đích không chồng, ảnh chân dung nhỏ, nhãn biểu đồ), đọc Log khi quay lại tab, app ngoại tuyến ổn hơn, bố cục 375px (tab Log, Plan, Hành trình).' },
   { 'Phiên bản': 'v7.3', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Tinh chỉnh theo bản Gemini: dock đặc hơn, hiệu ứng 6.6 chạy lại, Now Bar tự lùi khi cuộn sâu, kéo tấm nhập xuống để đóng, số carat chạy sau khi lưu, phím tắt PC (1–6, /, Esc), nút Xóa bộ lọc, cân lại Banners/CM/Veterans.' },
+  { 'Phiên bản': 'v7.7', Ngày: 46373, Loại: 'Thêm', 'Nội dung': 'Biểu đồ tốc độ & thể lực trong replay CM: khi xem Uma không về nhất, có thêm đường nét đứt mảnh của Uma về nhất để so trực tiếp.' },
   { 'Phiên bản': 'v7.2', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Điện thoại 375px: số carat không bị ảnh Uma đè, chấm ảnh Banners lên góc trái, LB xuống dòng riêng, vạch CM gọn, Completion một hàng.' },
+  { 'Phiên bản': 'v7.6', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Chạm cột mốc CM ở Hành trình để mở đúng kỳ đó; số kỳ và hạng xuống thân thẻ Hall of Fame; Now Bar và lịch CM ghi ngày giờ thay vì đếm ngược; Log công khai chỉ gửi các trường cho phép; font giữ khi mất mạng; 375px gọn hơn ở Plan và Hành trình.' },
   { 'Phiên bản': 'v7.0', Ngày: 46373, Loại: 'Thêm', 'Nội dung': 'Sân oval theo hình trường đua thật của từng CM (khúc cua, đoạn thẳng, dốc lên); LB của Support đã có cạnh tên trên thẻ banner và Plan; nút lưu ảnh cho từng Veteran; chấm hồng ở Banners khi có banner mới.' },
   { 'Phiên bản': 'v6.6', Ngày: 46372, Loại: 'Thêm', 'Nội dung': 'Chuyển động: mở app thì số carat đếm lên, Uma ở Home trồi lên, thẻ và ô số hiện dần khi cuộn tới; đổi tab có chuyển cảnh kiểu Morph (nút tab và tiêu đề trượt sang chỗ mới, nội dung lướt theo hướng tab); thẻ và nút nhún nhẹ khi chạm; bục CM hiện lần lượt hạng 3, 2, 1. Máy bật giảm chuyển động thì tắt hết.' },
   { 'Phiên bản': 'v6.5', Ngày: 46372, Loại: 'Thêm', 'Nội dung': 'Xem lại trận CM trên sân oval nhìn từ trên: mặt Uma chạy vòng quanh, đoạn nước rút sáng hồng, giữa sân là số mét còn lại và nút phát; bên cạnh là top 3 và Uma của bạn. Khoảng cách giữa các Uma trên sân được giãn ra cho dễ nhìn, số mét thật ở bảng.' },
@@ -4169,9 +4167,9 @@ function renderCM() {
           x[0] +
           '</span><b>' +
           (LANG == 'vi' ? dmhm(x[1]) : fd(Math.floor(x[1] + 1e-9)) + ', ' + hm(x[1]).replace(/^0/, '')) +
-          '</b><span class="c">' +
-          (d ? X('Done', 'Đã qua') : cmLeft(x[1])) +
-          '</span></div>'
+          '</b>' +
+          (d ? '<span class="c">' + X('Done', 'Đã qua') + '</span>' : '') +
+          '</div>'
         );
       })
       .join('') +
@@ -4262,13 +4260,11 @@ function hofCard(c, star) {
     UC +
     'champions_meetings/cm-' +
     c.id +
-    '.png" onerror="this.remove()"><span class="rk ' +
-    rk[0] +
-    '">' +
-    rk[1] +
-    '</span><span class="no">CM ' +
+    '.png" onerror="this.remove()"></div><div class="bd"><div class="hm"><b>CM ' +
     c.id +
-    '</span></div><div class="bd">' +
+    '</b> · ' +
+    rk[1] +
+    '</div>' +
     (c.r ? '<div class="tpl">' + titlePlate(c, star) + '</div>' : '') +
     '<div class="tt">' +
     esc(c.cup) +
@@ -4416,7 +4412,7 @@ function renderHof() {
         );
       })
       .join('') +
-    '</div><div class="cabdet' +
+    '</div><div id="hofDet" class="cabdet' +
     (sel && RACES[sel.id] ? ' wide' : '') +
     '">' +
     hofCard(sel, star[sel.id]) +
@@ -5142,15 +5138,27 @@ function rpChartDraw(box) {
       .filter(function (p, i, a) {
         return i == 0 || p[0] > a[i - 1][0] - 0.01;
       });
+  /* v7.7: đang xem Uma không về nhất thì chồng đường nét đứt của Uma về nhất (cùng thang) */
+  var wn = H[0] && H[0].i != hi ? H[0] : null,
+    wp = wn
+      ? fr
+          .map(function (f) {
+            return [f[1][wn.i], f[2][wn.i], f[3][wn.i]];
+          })
+          .filter(function (p, i, a) {
+            return (i == 0 || p[0] > a[i - 1][0] - 0.01) && p[0] <= D; /* bỏ đoạn giảm tốc sau vạch đích */
+          })
+      : [],
+    all = pts.concat(wp);
   var spMax = Math.max.apply(
       null,
-      pts.map(function (p) {
+      all.map(function (p) {
         return p[1];
       }),
     ),
     spMin = Math.min.apply(
       null,
-      pts
+      all
         .filter(function (p) {
           return p[0] > D * 0.05;
         })
@@ -5160,7 +5168,7 @@ function rpChartDraw(box) {
     );
   spMin = Math.floor(spMin - 0.5);
   spMax = Math.ceil(spMax + 0.3);
-  var hpMax = Math.max(1, pts[0][2]);
+  var hpMax = Math.max(1, pts[0][2], wp.length ? wp[0][2] : 0);
   var N = SKN || {},
     sk = R.ev
       .filter(function (e) {
@@ -5339,6 +5347,37 @@ function rpChartDraw(box) {
     '">' +
     X('Stamina (HP)', 'Thể lực (HP)') +
     '</text>';
+  if (wn) {
+    var line = function (k, f) {
+      return wp
+        .map(function (p, i) {
+          return (i ? 'L' : 'M') + xs(p[0]).toFixed(1) + ' ' + f(p[k]).toFixed(1);
+        })
+        .join('');
+    };
+    s +=
+      '<path class="lsp wn" d="' +
+      line(1, function (v) { return ys(Math.max(spMin, v)); }) +
+      '"/><path class="lhp wn" d="' +
+      line(2, yh) +
+      '"/><line class="wnk" x1="' +
+      (W - Rr - 78) +
+      '" x2="' +
+      (W - Rr - 58) +
+      '" y1="' +
+      (hpY - 12) +
+      '" y2="' +
+      (hpY - 12) +
+      '"/><text class="ax" x="' +
+      (W - Rr) +
+      '" y="' +
+      (hpY - 8) +
+      '" text-anchor="end">' +
+      X('Winner', 'Về nhất') +
+      '<title>' +
+      esc(wn.name) +
+      '</title></text>';
+  }
   s +=
     '<path class="lsp" d="' +
     pts
@@ -7246,12 +7285,31 @@ function recapData(Y) {
     }).length,
   };
 }
-function recapSvg(d) {
+function recapSvg(d, font) {
   var W = 1080,
-    H = 1350,
     P = 72,
     s = '',
-    F = "font-family='Inter,Segoe UI,system-ui,sans-serif'";
+    F = "font-family='Outfit,Segoe UI,system-ui,sans-serif'";
+  /* v7.6: chiều cao theo số hàng huy hiệu (hơn 16 kỳ CM/năm vẫn không tràn) */
+  var hl = [];
+  if (d.won.length)
+    hl.push(
+      X('Biggest win: ', 'Thắng đậm nhất: ') +
+        esc(d.won[0].h.name) +
+        ', CM ' +
+        d.won[0].c.id +
+        ' ' +
+        esc(cupKey(d.won[0].c.cup)) +
+        ' Cup, +' +
+        d.won[0].m.toFixed(2) +
+        's',
+    );
+  if (d.ms) hl.push(d.ms + X(' milestones on your Journey', ' cột mốc trong Hành trình'));
+  hl.push(X('Collection now: ', 'Bộ sưu tập hiện tại: ') + d.uo + ' Uma · ' + d.mlb + ' SSR MLB');
+  var rows = Math.max(1, Math.ceil(d.C.length / 8)),
+    yy = 778 + rows * 142 + 34,
+    hy = yy + 60,
+    H = Math.max(1350, hy + (hl.length - 1) * 46 + 110);
   var tx = function (x, y, t, sz, w, c, a) {
     return (
       '<text x="' +
@@ -7273,6 +7331,7 @@ function recapSvg(d) {
       '</text>'
     );
   };
+  if (font) s += '<defs><style>' + font + '</style></defs>';
   s +=
     '<rect width="' +
     W +
@@ -7368,8 +7427,6 @@ function recapSvg(d) {
         : '') +
       tx(cx, cy + 74, 'CM ' + c.id, 18, 700, '#9aa0a8', 'middle');
   });
-  var rows = Math.max(1, Math.ceil(d.C.length / 8)),
-    yy = y + rows * 142 + 34;
   s += tx(
     P,
     yy,
@@ -7383,22 +7440,6 @@ function recapSvg(d) {
     '#c3c7ce',
   );
   // highlights
-  var hy = yy + 60,
-    hl = [];
-  if (d.won.length)
-    hl.push(
-      X('Biggest win: ', 'Thắng đậm nhất: ') +
-        esc(d.won[0].h.name) +
-        ', CM ' +
-        d.won[0].c.id +
-        ' ' +
-        esc(cupKey(d.won[0].c.cup)) +
-        ' Cup, +' +
-        d.won[0].m.toFixed(2) +
-        's',
-    );
-  if (d.ms) hl.push(d.ms + X(' milestones on your Journey', ' cột mốc trong Hành trình'));
-  hl.push(X('Collection now: ', 'Bộ sưu tập hiện tại: ') + d.uo + ' Uma · ' + d.mlb + ' SSR MLB');
   hl.forEach(function (h, i) {
     s +=
       '<circle cx="' +
@@ -7451,14 +7492,35 @@ function renderRecap() {
     svg +
     '</div>';
 }
-function recapSave() {
-  var svg = recapSvg(recapData(RC_Y)),
+/* ảnh SVG vẽ lên canvas không dùng được font của trang: nhúng Outfit (base64) vào SVG khi lưu.
+   Mất mạng thì app (sw.js) lấy font từ bộ nhớ đệm; không có thì dùng font hệ thống. */
+var RC_FONT = null;
+async function recapFont() {
+  if (RC_FONT != null) return RC_FONT;
+  var out = '';
+  try {
+    var css = await (await fetch('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap')).text();
+    var bl = css.match(/@font-face\s*\{[^}]+\}/g) || [];
+    for (var i = 0; i < bl.length; i++) {
+      var u = (bl[i].match(/url\(([^)]+)\)/) || [])[1];
+      if (!u) continue;
+      var a = new Uint8Array(await (await fetch(u)).arrayBuffer()),
+        bin = '';
+      for (var j = 0; j < a.length; j += 0x8000) bin += String.fromCharCode.apply(null, a.subarray(j, j + 0x8000));
+      out += bl[i].replace(/url\([^)]+\)/, 'url(data:font/woff2;base64,' + btoa(bin) + ')');
+    }
+    RC_FONT = out;
+  } catch (e) {}
+  return out;
+}
+async function recapSave() {
+  var svg = recapSvg(recapData(RC_Y), await recapFont()),
     img = new Image(),
     url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
   img.onload = function () {
     var c = document.createElement('canvas');
     c.width = 1080;
-    c.height = 1350;
+    c.height = +(svg.match(/height="(\d+)"/) || [0, 1350])[1];
     c.getContext('2d').drawImage(img, 0, 0);
     URL.revokeObjectURL(url);
     c.toBlob(function (b) {
@@ -7586,7 +7648,9 @@ function renderJourney() {
       D1.concat(U)
         .map(function (x) {
           return (
-            '<tr><td class="nw">' +
+            '<tr' +
+            (x.cm ? ' class="jcm" data-cm="' + x.cm + '"' : '') +
+            '><td class="nw">' +
             (x.d != null ? fdy(x.d) : '—') +
             '</td><td>' +
             tag(x) +
@@ -7623,6 +7687,7 @@ function renderJourney() {
       h +=
         '<div class="ji' +
         (x.hl ? ' hl' : '') +
+        (x.cm ? ' jcm" data-cm="' + x.cm : '') +
         '" style="--jc:' +
         (JC[x.type] || '#8b93a1') +
         '"><i class="dot"></i><div class="bx">' +
@@ -8140,15 +8205,30 @@ function nhMerge(a, b) {
   return { v: 1, sodu: s, pull: p, sel: se, pvp: mg(a.pvp, b.pvp, byK), team: mg(a.team, b.team, byK), cfg: mg(a.cfg, b.cfg, byK).sort(function (x, y) { return x.k < y.k ? -1 : 1; }) };
 }
 
-/* repo công khai: không bao giờ gửi chữ tự do (ghi chú g). Ghi chú nằm ở nhap_rieng.json trên máy */
+/* repo công khai: không bao giờ gửi chữ tự do (ghi chú g). Ghi chú nằm ở nhap_rieng.json trên máy.
+   v7.6: chỉ giữ đúng các trường trong danh sách dưới đây (whitelist), trường lạ hay thêm sau này đều bị bỏ.
+   Thêm trường mới cho nhap.json thì phải thêm vào đây và DATA.md. */
+var NH_PUB = {
+  sodu: ['d', 'c', 'tu', 'ts', 'pc', 'fc'],
+  pull: ['id', 'loai', 'p', 'n', 'pp', 'po'],
+  sel: ['k', 'buy', 'card'],
+  pvp: ['k', 'rank', 'me', 'opp', 'w', 'n', 't'],
+  team: ['k', 'slots'],
+  cfg: ['k', 'v'],
+};
 function nhPublic(o) {
-  return Object.assign({}, o, {
-    sodu: (o.sodu || []).map(function (r) {
-      var c = Object.assign({}, r);
-      delete c.g;
+  var out = { v: 1 };
+  Object.keys(NH_PUB).forEach(function (t) {
+    var ks = NH_PUB[t].concat(['at', 'del']);
+    out[t] = (o[t] || []).map(function (r) {
+      var c = {};
+      ks.forEach(function (k) {
+        if (k in r) c[k] = r[k];
+      });
       return c;
-    }),
+    });
   });
+  return out;
 }
 
 /* ---------- GitHub ---------- */
@@ -10369,6 +10449,14 @@ $('jView').onclick = function (e) {
   jState.v = b.dataset.v;
   renderJourney();
 };
+/* v7.6: cột mốc gắn với 1 kỳ CM: chạm để mở đúng kỳ đó ở Hall of Fame (trang CM) */
+$('jOut').addEventListener('click', function (e) {
+  var x = e.target.closest('.jcm');
+  if (!x) return;
+  hofSel = +x.dataset.cm;
+  renderHof();
+  location.hash = '#/cm/hofDet';
+});
 $('jType').onclick = function (e) {
   var b = e.target.closest('button');
   if (!b) return;
@@ -10699,18 +10787,18 @@ function v5Shell() {
   th.innerHTML =
     '<a class="v5now le" id="v5Now" href="#/cm/cm"></a>' +
     '<nav class="v5dock le" id="v5Dock">' +
-    ['home', 'banners'].map(function (k) { return '<a href="#/' + k + '" data-p="' + k + '">' + v5svg(k) + '<span>' + v5Lbl(k) + '</span></a>'; }).join('') +
-    ['plan'].map(function (k) { return '<a href="#/' + k + '" data-p="' + k + '">' + v5svg(k) + '<span>' + v5Lbl(k) + '</span></a>'; }).join('') +
-    '<button class="v5more" data-p="more">' + v5svg('more') + '<span>' + X('More', 'Thêm') + '</span></button>' +
-    '</nav>' +
-    '<div class="v5sheet le" id="v5Sheet" hidden>' +
-    ['cm', 'collection', 'journey'].map(function (k) { return '<a href="#/' + k + '" data-p="' + k + '">' + v5svg(k) + '<span>' + v5Lbl(k) + '</span></a>'; }).join('') +
-    '<button class="v5full" type="button">' + v5svg('log') + '<span>' + X('Log & settings', 'Nhật ký & cài đặt') + '</span></button>' +
-    '</div>';
+    ['banners', 'cm', 'plan', 'collection', 'journey'].map(function (k) { return '<a href="#/' + k + '" data-p="' + k + '">' + v5svg(k) + '<span>' + v5Lbl(k) + '</span></a>'; }).join('') +
+    '</nav>';
   document.body.appendChild(th);
-  th.querySelector('.v5full').onclick = function () { $('v5Sheet').hidden = true; v51Full(); };
-  th.querySelector('.v5more').onclick = function (e) { e.stopPropagation(); $('v5Sheet').hidden = !$('v5Sheet').hidden; };
-  document.addEventListener('click', function (e) { if (!e.target.closest('#v5Sheet')) $('v5Sheet').hidden = true; });
+  /* chữ Oishi. ở góc trái là Home (thay ô Home cũ trong dock) */
+  var lg = document.querySelector('header .logo');
+  if (lg) {
+    lg.setAttribute('role', 'link');
+    lg.tabIndex = 0;
+    lg.title = 'Home';
+    lg.onclick = function () { location.hash = '#/home'; };
+    lg.onkeydown = function (e) { if (e.key == 'Enter') location.hash = '#/home'; };
+  }
   /* cụm công cụ góc phải: dữ liệu · tải lại · ngôn ngữ · điện thoại trong 1 khối kính */
   var tools = document.createElement('div');
   tools.className = 'v5tools';
@@ -10738,12 +10826,13 @@ function v5Lbl(k) {
 function v5Active() {
   var pg = (location.hash.replace('#/', '').split('/')[0]) || 'home';
   [].forEach.call(document.querySelectorAll('#v5Dock [data-p]'), function (a) {
-    var on = a.getAttribute('data-p') == pg || (a.getAttribute('data-p') == 'more' && /^(cm|collection|journey)$/.test(pg));
-    a.classList.toggle('on', on);
+    a.classList.toggle('on', a.getAttribute('data-p') == pg);
   });
+  var lg = document.querySelector('header .logo');
+  if (lg) lg.classList.toggle('on', pg == 'home');
 }
 
-/* Now Bar: bước CM kế tiếp (đếm ngược) */
+/* Now Bar: bước CM kế tiếp (ngày giờ) */
 function v5Now() {
   var el = $('v5Now');
   if (!el) return;
@@ -10753,10 +10842,10 @@ function v5Now() {
     sc.forEach(function (x, i) { if (!st && x[1] > now) st = [LB[i], x[1]]; });
   }
   if (!st) { el.hidden = true; return; }
-  var d = st[1] - now, dd_ = Math.floor(d), h = Math.floor((d - dd_) * 24), mi = Math.floor(((d - dd_) * 24 - h) * 60);
+  /* v7.6: mốc ngày giờ tĩnh, không đếm ngược */
   el.hidden = false;
   el.innerHTML = '<i class="dotp"></i><span>CM' + esc(String(nc['CM'])) + ' · ' + st[0] + '</span><b>' +
-    (dd_ ? dd_ + X('d ', ' ngày ') : '') + ('0' + h).slice(-2) + ':' + ('0' + mi).slice(-2) + '</b>';
+    (LANG == 'vi' ? dmhm(st[1]) : fd(Math.floor(st[1] + 1e-9)) + ', ' + hm(st[1]).replace(/^0/, '')) + '</b>';
 }
 
 /* ---------- Home ---------- */
@@ -11512,10 +11601,9 @@ function v66Count(from, to, ms) {
   }, { passive: true });
 })();
 
-/* PC: phím tắt ẩn. 1–6 chuyển trang, / tìm trong Collection, Esc đóng menu Thêm (sheet và Log tự đóng bằng Esc) */
+/* PC: phím tắt ẩn. 1–6 chuyển trang, / tìm trong Collection, Esc: sheet và Log tự đóng */
 document.addEventListener('keydown', function (e) {
   if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || v51Mob()) return;
-  if (e.key == 'Escape') { var sh = $('v5Sheet'); if (sh && !sh.hidden) sh.hidden = true; return; }
   var t = e.target;
   if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
   if (($('v51') && !$('v51').hidden) || ($('nh') && !$('nh').hidden)) return;
