@@ -373,6 +373,7 @@ var WN_EN = {
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
   'v7.1': 'Track shapes always shown, venue name',
+  'v7.3': 'Polish: denser dock, motion back on, swipe-down sheets, PC shortcuts',
   'v7.2': 'Phone layout fixes (Home, Banners, CM, Collection)',
   'v7.0': 'Real track shapes, owned LB on cards, Veteran image, new-banner dot',
   'v6.6': 'Motion: count-up, reveals and Morph-style tab transitions',
@@ -3570,6 +3571,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
   { 'Phiên bản': 'v7.1', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Hình sân CM luôn hiện đúng (dữ liệu sân có sẵn trong app, cả trên điện thoại); giữ gần đúng tỉ lệ sân; tên trường đua cạnh cự ly.' },
+  { 'Phiên bản': 'v7.3', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Tinh chỉnh theo bản Gemini: dock đặc hơn, hiệu ứng 6.6 chạy lại, Now Bar tự lùi khi cuộn sâu, kéo tấm nhập xuống để đóng, số carat chạy sau khi lưu, phím tắt PC (1–6, /, Esc), nút Xóa bộ lọc, cân lại Banners/CM/Veterans.' },
   { 'Phiên bản': 'v7.2', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Điện thoại 375px: số carat không bị ảnh Uma đè, chấm ảnh Banners lên góc trái, LB xuống dòng riêng, vạch CM gọn, Completion một hàng.' },
   { 'Phiên bản': 'v7.0', Ngày: 46373, Loại: 'Thêm', 'Nội dung': 'Sân oval theo hình trường đua thật của từng CM (khúc cua, đoạn thẳng, dốc lên); LB của Support đã có cạnh tên trên thẻ banner và Plan; nút lưu ảnh cho từng Veteran; chấm hồng ở Banners khi có banner mới.' },
   { 'Phiên bản': 'v6.6', Ngày: 46372, Loại: 'Thêm', 'Nội dung': 'Chuyển động: mở app thì số carat đếm lên, Uma ở Home trồi lên, thẻ và ô số hiện dần khi cuộn tới; đổi tab có chuyển cảnh kiểu Morph (nút tab và tiêu đề trượt sang chỗ mới, nội dung lướt theo hướng tab); thẻ và nút nhún nhẹ khi chạm; bục CM hiện lần lượt hạng 3, 2, 1. Máy bật giảm chuyển động thì tắt hết.' },
@@ -6757,7 +6759,9 @@ function renderColl() {
     $('svOut').innerHTML =
       '<p class="mut" style="text-align:center">' +
       X('No cards match this filter.', 'Không có thẻ nào khớp bộ lọc.') +
-      '</p>';
+      '</p><button type="button" class="phmore" data-svclr="1">' +
+      X('Clear filters', 'Xóa bộ lọc') +
+      '</button>';
     return;
   }
   if (S) {
@@ -6811,6 +6815,19 @@ function renderColl() {
           '</p>'
         : '');
 }
+/* 0 kết quả: nút Xóa bộ lọc đưa sở hữu, loại thẻ, năng lực và ô tìm về mặc định */
+document.addEventListener('click', function (e) {
+  if (!e.target.closest || !e.target.closest('[data-svclr]')) return;
+  svState.o = 'all';
+  svState.q = '';
+  svState.t = 'all';
+  svState.ap = {};
+  $('svQ').value = '';
+  [].forEach.call($('svOwn').children, function (x) {
+    x.classList.toggle('on', x.dataset.o == 'all');
+  });
+  renderColl();
+});
 
 ;
 /* js/09_journey.js */
@@ -9713,8 +9730,8 @@ function renderVetStage(L) {
     return (seen[v.card_id] = 1);
   }).slice(0, 3);
   val = function (v) {
-    if (c == 'white') { var s = vtSparks(v.factors); return s.white + X(' white · ', ' trắng · ') + s.whiteStars + '★'; }
-    if (c == 'par') return X('Parent ×', 'Làm cha mẹ ×') + pc[v.id] + ' · ' + N(v.rank_score);
+    if (c == 'white') { var s = vtSparks(v.factors); return s.white + X(' white\u2009·\u2009', ' trắng\u2009·\u2009') + s.whiteStars + '★'; }
+    if (c == 'par') return X('Parent ×', 'Làm cha mẹ ×') + pc[v.id] + '\u2009·\u2009' + N(v.rank_score);
     return N(v.rank_score) + X(' pts', ' điểm');
   };
   var figs = P.map(function (v, i) {
@@ -10870,7 +10887,35 @@ function v51Box() {
   });
   window.addEventListener('resize', v51Place);
   window.addEventListener('scroll', v51Place, { passive: true });
+  v51Drag(w.querySelector('.v51p'));
   return w;
+}
+/* điện thoại: kéo thanh trên cùng của tấm xuống để đóng (tấm đi theo ngón tay, quá ngưỡng hoặc vuốt nhanh thì đóng) */
+function v51Drag(p) {
+  var y0 = null, dy = 0, t0 = 0, id = null;
+  p.addEventListener('pointerdown', function (e) {
+    if (!v51Mob() || !e.target.closest('.v51grab, .v51h, .v51bn') || e.target.closest('button, input, select, a')) return;
+    y0 = e.clientY; dy = 0; t0 = performance.now(); id = e.pointerId;
+    try { p.setPointerCapture(id); } catch (er) {}
+    p.style.transition = 'none';
+  });
+  p.addEventListener('pointermove', function (e) {
+    if (y0 == null || e.pointerId != id) return;
+    dy = Math.max(0, e.clientY - y0);
+    p.style.transform = 'translateY(' + dy + 'px)';
+  });
+  function end(e) {
+    if (y0 == null || e.pointerId != id) return;
+    var fast = dy > 30 && dy / Math.max(1, performance.now() - t0) > 0.6;
+    y0 = null;
+    p.style.transition = '';
+    if (dy > Math.min(140, p.offsetHeight * 0.3) || fast) {
+      p.style.transform = 'translateY(' + p.offsetHeight + 'px)';
+      setTimeout(function () { v51Close(); p.style.transform = ''; }, 180);
+    } else p.style.transform = '';
+  }
+  p.addEventListener('pointerup', end);
+  p.addEventListener('pointercancel', end);
 }
 function v51Open(kind, anchor, arg) {
   if (NH_SHARE) return; /* bản xem: không nhập */
@@ -10977,8 +11022,10 @@ function v51SaveBal() {
     return;
   }
   var r = { d: d, c: c, tu: tu, ts: ts, pc: pc == null ? null : pc, fc: fc0, at: new Date().toISOString() };
+  var b0 = M && M.today ? M.today.bal : null;
   NH.sodu = NH.sodu.filter(function (x) { return x.d != d; }).concat([r]);
   nhQueue();
+  if (M && M.today) v66Count(b0, M.today.bal, 250);
   m.className = 'v51m ok';
   m.textContent = (old ? X('Updated', 'Đã sửa') : X('Saved', 'Đã ghi')) + ' ✓';
   setTimeout(function () { if (V51.kind == 'bal') v51Close(); }, 650);
@@ -11399,6 +11446,48 @@ function v66Page() {
   pg.classList.add('pin66');
 }
 window.addEventListener('hashchange', function () { setTimeout(v66Page, 0); });
+/* số carat chạy ngắn từ số cũ sang số mới sau khi lưu ở tấm nhập */
+function v66Count(from, to, ms) {
+  if ((typeof RM != 'undefined' && RM) || from == null || !isFinite(from) || from == to) return;
+  var t0 = performance.now();
+  (function step(t) {
+    var k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3),
+      el = document.querySelector('#hero .v.big'),
+      n = el && [].filter.call(el.childNodes, function (x) { return x.nodeType == 3 && /\d/.test(x.textContent); })[0];
+    if (n) n.textContent = N(Math.round(from + (to - from) * e));
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* điện thoại: cuộn xuống sâu thì Now Bar lùi sau dock, cuộn lên là hiện lại */
+(function () {
+  var last = 0, Q = window.matchMedia('(max-width: 700px)');
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY, b = document.body;
+    if (!Q.matches || y < 600) { b.classList.remove('v5nowoff'); last = y; return; }
+    if (y > last + 8) b.classList.add('v5nowoff');
+    else if (y < last - 8) b.classList.remove('v5nowoff');
+    else return;
+    last = y;
+  }, { passive: true });
+})();
+
+/* PC: phím tắt ẩn. 1–6 chuyển trang, / tìm trong Collection, Esc đóng menu Thêm (sheet và Log tự đóng bằng Esc) */
+document.addEventListener('keydown', function (e) {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || v51Mob()) return;
+  if (e.key == 'Escape') { var sh = $('v5Sheet'); if (sh && !sh.hidden) sh.hidden = true; return; }
+  var t = e.target;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if (($('v51') && !$('v51').hidden) || ($('nh') && !$('nh').hidden)) return;
+  if (/^[1-6]$/.test(e.key)) {
+    e.preventDefault();
+    location.hash = '#/' + V66_TABS[+e.key - 1];
+  } else if (e.key == '/' && $('svQ')) {
+    e.preventDefault();
+    if (PAGE != 'collection') location.hash = '#/collection';
+    setTimeout(function () { var q = $('svQ'); q.focus({ preventScroll: true }); q.scrollIntoView({ block: 'center' }); }, 60);
+  }
+});
 
 /* ---------- gắn vào renderAll ---------- */
 (function () {
@@ -11539,7 +11628,7 @@ function v6CM() {
     b = document.createElement('button');
     b.id = 'v6cmLog';
     b.className = 'v6pill';
-    h2.parentNode.insertBefore(b, h2.nextSibling);
+    h2.appendChild(b); /* cùng hàng tiêu đề, bên phải; màn hẹp thì xuống dòng */
     b.onclick = function () { var x = M.nextCM || v51CmNow(); if (x) v51Open('cm', b, x['CM']); };
   }
   var w = nhPvpOf('CM-' + r['CM']), T = w && w.n ? ' · ' + w.w + '/' + w.n : '';
