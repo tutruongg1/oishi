@@ -372,6 +372,7 @@ var WN_EN = {
   'v4.0': 'Runs from downloaded game data',
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
+  'v8.1': 'Collection album as 3:4 glass cards, missing cards dimmed, aptitude filters behind one Filters button',
   'v8.0': 'Filter the CM trophy case by title, Uma busts on cards without replay, running style on the podium, banner search in Plan and Log; Veteran image export removed',
   'v7.1': 'Track shapes always shown, venue name',
   'v7.3': 'Polish: denser dock, motion back on, swipe-down sheets, PC shortcuts',
@@ -3569,6 +3570,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
+  { 'Phiên bản': 'v8.1', Ngày: 46374, Loại: 'Sửa', 'Nội dung': 'Collection: album thành thẻ kính 3:4 (Uma ảnh 3D tựa đáy, Support art không viền), thẻ chưa có xám mờ, bộ lọc năng lực gom sau nút Bộ lọc.' },
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v7.1', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Hình sân CM luôn hiện đúng (dữ liệu sân có sẵn trong app, cả trên điện thoại); giữ gần đúng tỉ lệ sân; tên trường đua cạnh cự ly.' },
   { 'Phiên bản': 'v7.5', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Dock điện thoại 5 ô đều nhau (Banners, CM, Plan, Sưu tập, Hành trình), bỏ nút Thêm; chạm chữ Oishi. để về Home.' },
@@ -6892,9 +6894,13 @@ function renderColl() {
     $('svType').hidden = false;
   } else $('svType').hidden = true;
   $('svApt').style.display = S ? 'none' : '';
+  /* 8.1: lọc năng lực gom sau 1 nút Bộ lọc (số chấm hồng = số điều kiện đang bật) */
+  var nAp = aptKeys().length;
   if (!S)
     $('svApt').innerHTML =
-      APT_G.map(function (g) {
+      '<button type="button" class="aptg' + (svState.fo ? ' on' : '') + '" data-fo="1" aria-expanded="' + !!svState.fo + '">' +
+      X('Filters', 'Bộ lọc') + (nAp ? '<b>' + nAp + '</b>' : '') + '</button>' +
+      (!svState.fo ? (nAp ? '<button type="button" class="apclr" data-clr="1">' + X('Clear', 'Bỏ lọc') + '</button>' : '') : APT_G.map(function (g) {
         return (
           '<div class="apg"><span class="k">' +
           X(g[2][0], g[2][1]) +
@@ -6927,7 +6933,7 @@ function renderColl() {
         })
         .join('') +
       (aptKeys().length ? '<button class="apclr" data-clr="1">' + X('Clear', 'Bỏ lọc') + '</button>' : '') +
-      '</div>';
+      '</div>');
   var q = svState.q.toLowerCase(),
     list = (S ? M.SP : M.U)
       .filter(function (x) {
@@ -6940,6 +6946,16 @@ function renderColl() {
         return (b.gl || 0) - (a.gl || 0) || b.id - a.id;
       });
   $('svSum').textContent = list.length + X(list.length == 1 ? ' card' : ' cards', ' thẻ');
+  /* 8.1: thẻ kính 3:4. Uma = ảnh 3D bán thân tựa đáy (lỗi thì ảnh đứng), Support = art không viền; chưa có thì xám mờ, không chữ đè lên ảnh */
+  var art = function (x) {
+    if (!S)
+      return (
+        '<img class="r3" loading="lazy" alt="" src="' + V5_RENDER + x.id + '.png" onerror="this.onerror=function(){this.remove()};this.className=\'fb\';this.src=\'' +
+        cardSrc(x.id) + '\'">'
+      );
+    var a = ucSup(x.id);
+    return '<img loading="lazy" alt="" src="' + (a || cardSrc(x.id)) + '"' + (a ? ' onerror="this.onerror=function(){this.remove()};this.src=\'' + cardSrc(x.id) + '\'"' : ' onerror="this.remove()"') + '>';
+  };
   var it = function (x) {
     return (
       '<div class="it' +
@@ -6947,14 +6963,10 @@ function renderColl() {
       '" title="' +
       esc(x.n) +
       (x.type ? ' · ' + esc(T(x.type)) : '') +
-      '">' +
-      (x.own ? '<span class="own">' + X('Owned', 'Có') + '</span>' : '') +
-      fr(
-        x.id,
-        cardImg(x.id) + (S && x.src && x.src != 'Gacha' ? '<span class="srcb">' + esc(T(x.src)) + '</span>' : ''),
-      ) +
+      '"><div class="c3 ' + (S ? 's' : 'u') + '">' +
+      art(x) +
       (S ? tyIco(x.type, 'tyb') : '') +
-      '<div class="nm">' +
+      '</div><div class="nm">' +
       esc(x.c) +
       '</div>' +
       (!S && aptKeys().length && x.apt
@@ -6969,6 +6981,7 @@ function renderColl() {
       (S
         ? '<div class="ft">' +
           (x.own ? '<span class="lbd" title="LB ' + (x.lb || 0) + '/4">' + lbInner(x.lb) + '</span>' : '') +
+          (x.src && x.src != 'Gacha' ? '<span class="srcb">' + esc(T(x.src)) + '</span>' : '') +
           '</div>'
         : '') +
       '</div>'
@@ -10548,7 +10561,8 @@ $('svQ').oninput = function () {
 $('svApt').onclick = function (e) {
   var b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.clr) svState.ap = {};
+  if (b.dataset.fo) svState.fo = !svState.fo;
+  else if (b.dataset.clr) svState.ap = {};
   else if (b.dataset.th) svState.th = b.dataset.th;
   else {
     var g = b.dataset.g;
