@@ -4910,6 +4910,26 @@ function ovPos(R, d, off) {
   var G = ov9Geo(R);
   return G ? ov9Pt(G, d, off) : ov8Pt(ov8U(R, d), off);
 }
+/* lúc (giây mô phỏng) từng Uma qua vạch đích, nội suy giữa 2 khung; lưu riêng, không ghi vào RACES */
+var RP_TC = typeof WeakMap == 'function' ? new WeakMap() : null;
+function rpCross(R) {
+  var c = RP_TC && RP_TC.get(R);
+  if (c) return c;
+  c = {};
+  var fr = R.fr, D = R.dist;
+  R.horses.forEach(function (h) {
+    for (var k = 0; k < fr.length; k++) {
+      var d1 = fr[k][1][h.i];
+      if (d1 >= D) {
+        var p = fr[k - 1], d0 = p ? p[1][h.i] : d1;
+        c[h.i] = p && d1 > d0 ? p[0] + ((D - d0) / (d1 - d0)) * (fr[k][0] - p[0]) : fr[k][0];
+        return;
+      }
+    }
+  });
+  if (RP_TC) RP_TC.set(R, c);
+  return c;
+}
 function rpDraw(box, t) {
   var R = RACES[box.dataset.cm];
   if (!R) return;
@@ -4922,11 +4942,12 @@ function rpDraw(box, t) {
     b = fr[k + 1] || a,
     w = b[0] > a[0] ? Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))) : 0;
   var win = R.horses.filter(function (q) { return q.fo == 0; })[0],
-    vs = win && win.t > 0 ? D / win.t : 16;
-  /* Đã qua đích: quãng ảo = D + (t − giờ về đích) × tốc độ TB, để người về sau vẫn lùi sau vạch theo độ trễ, không chồng 1 điểm */
+    tc = rpCross(R),
+    vs = tc[win.i] > 0 ? D / tc[win.i] : 16;
+  /* Đã qua đích: quãng ảo = D + (t − lúc qua vạch) × tốc độ TB, để người về sau vẫn lùi sau vạch theo độ trễ, không chồng 1 điểm */
   var H = R.horses.map(function (h) {
     var d = Math.min(D, a[1][h.i] + (b[1][h.i] - a[1][h.i]) * w);
-    return { h: h, d: d, v: d >= D && h.t > 0 ? D + Math.max(0, t - h.t) * vs : d };
+    return { h: h, d: d, v: d >= D && tc[h.i] != null ? D + Math.max(0, t - tc[h.i]) * vs : d };
   });
   H.sort(function (x, y) {
     return y.v - x.v || x.h.fo - y.h.fo;
@@ -5231,7 +5252,10 @@ function rpChartDraw(box) {
     });
   // spurt
   if (h.lsd > 0) {
-    var xl = xs(h.lsd);
+    /* màn hẹp: nhãn ngắn; chỉ neo phải khi chữ tràn mép phải (ước 6.5px/ký tự) */
+    var xl = xs(h.lsd),
+      spT = (nar ? X('Spurt ', 'Rút ') : X('Spurt ', 'Nước rút ')) + Math.round(h.lsd) + ' m',
+      spE = xl + 4 + spT.length * 6.5 > W - Rr;
     s +=
       '<line class="spl" x1="' +
       xl +
@@ -5242,11 +5266,11 @@ function rpChartDraw(box) {
       '" y2="' +
       (hpY + hpH) +
       '"/><text class="spt" ' +
-      (xl > W - Rr - 110 ? 'text-anchor="end" x="' + (xl - 4) : 'x="' + (xl + 4)) +
+      (spE ? 'text-anchor="end" x="' + (xl - 4) : 'x="' + (xl + 4)) +
       '" y="' +
       (spY - 6) +
       '">' +
-      X('Spurt ' + Math.round(h.lsd) + ' m', 'Nước rút ' + Math.round(h.lsd) + ' m') +
+      spT +
       '</text>';
   }
   // skills (vẽ sau đường tốc độ, xem bên dưới)

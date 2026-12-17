@@ -6891,8 +6891,8 @@ body.v5 #nh { width: min(470px, 100vw); }
 body.v5 #nh .nhtabs button { flex: 1 1 auto; padding: 8px 9px; gap: 5px; font-size: 13px; }
 body.v5 #nh .nhtabs button small { min-width: 18px; padding: 0 5px; }
 @media (max-width: 600px) {
-  body.v5 #nh .nhtabs { margin: 0 -12px; padding: 10px 12px; gap: 3px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
-  body.v5 #nh .nhtabs button { padding: 8px 7px; gap: 4px; }
+  body.v5 #nh .nhtabs { margin: 0 -12px; padding: 10px 12px; gap: 3px; background: #141119; }
+  body.v5 #nh .nhtabs button { padding: 7px 6px; gap: 4px; font-size: 12px; }
 }
 /* bản trên GitHub: không có thư mục Oishi nên Cột mốc và ghi chú riêng chỉ làm trên PC */
 body.remote #nh .nhtabs [data-t='moc'],
