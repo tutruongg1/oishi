@@ -373,6 +373,7 @@ var WN_EN = {
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
   'v8.1': 'Collection album as 3:4 glass cards, missing cards dimmed, aptitude filters behind one Filters button',
+  'v8.3': 'Oishi Extra: save a CM / LoH result report as a 1080×1350 image (Night or Newsprint); simpler Veterans list, Veteran memories on the back of Collection Uma cards; Veteran scenario names fixed',
   'v8.2': 'CM replay as a 3D diorama with real slopes, standing Uma pins, 3D / 2D switch',
   'v8.0': 'Filter the CM trophy case by title, Uma busts on cards without replay, running style on the podium, banner search in Plan and Log; Veteran image export removed',
   'v7.1': 'Track shapes always shown, venue name',
@@ -3572,6 +3573,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
   { 'Phiên bản': 'v8.1', Ngày: 46374, Loại: 'Sửa', 'Nội dung': 'Collection: album thành thẻ kính 3:4 (Uma ảnh 3D tựa đáy, Support art không viền), thẻ chưa có xám mờ, bộ lọc năng lực gom sau nút Bộ lọc.' },
+  { 'Phiên bản': 'v8.3', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Oishi Extra: lưu báo cáo CM / LoH thành ảnh 1080×1350 (Bản Đêm hoặc Báo giấy). Veterans tinh giản (bục Top 3 + danh sách 1 dòng); ký ức Veteran (làm cha mẹ, chung kết CM, cha mẹ) chuyển sang mặt sau thẻ Uma ở Collection. Sửa tên kịch bản Veteran (Grand Live và Trackblazer bị tráo).' },
   { 'Phiên bản': 'v8.2', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'Replay CM: sa bàn 3D có độ dốc thật, Uma dạng ghim đứng, nút chuyển 3D / 2D.' },
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v7.1', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Hình sân CM luôn hiện đúng (dữ liệu sân có sẵn trong app, cả trên điện thoại); giữ gần đúng tỉ lệ sân; tên trường đua cạnh cự ly.' },
@@ -4247,6 +4249,7 @@ function tierChip(t, n, lb) {
     '</b></button>'
   );
 }
+var OX_ICO = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 var hofSel = null,
   hofTier = null;
 function hofCard(c, star) {
@@ -4324,6 +4327,7 @@ function hofCard(c, star) {
         '</div></div>'
       : '') +
     (c.m ? '<div class="nt">' + esc(c.m) + '</div>' : '') +
+    (c.r ? '<button type="button" class="oxb" data-ox="cm" data-id="' + c.id + '">' + OX_ICO + X('Save report', 'Lưu báo cáo') + '</button>' : '') +
     '</div></article>'
   );
 }
@@ -4468,6 +4472,424 @@ function renderHof() {
   rpChartInit();
   renderCmAn();
 }
+
+/* ===== 8.3: Oishi Extra: báo cáo kết quả CM / LoH (PNG 1080×1350, vẽ bằng canvas, 100% dữ liệu thật) =====
+   Mở từ nút "Lưu báo cáo" ở thẻ kỳ CM đã có kết quả (#hofDet) và ở khung LoH của Log.
+   2 phong cách: Bản Đêm (mặc định) và Báo giấy. Kỳ không có replay / không có ghi chú thì tự ẩn phần tương ứng.
+   Ảnh Uma: lớp umas_layered của carat calc (có CORS); lỗi hoặc quá 8 giây thì bỏ ảnh, vẫn lưu được. */
+var OX = {
+  st: (function () {
+    try { return localStorage.getItem('oishi-ox') == 'paper' ? 'paper' : 'night'; } catch (e) { return 'night'; }
+  })(),
+  img: {},
+  W: 1080,
+  H: 1350,
+};
+var OX_PAL = {
+  night: { bg: '#0b0a0f', ink: '#ffffff', mute: 'rgba(255,255,255,.58)', faint: 'rgba(255,255,255,.06)', rule: 'rgba(255,255,255,.16)', acc: '#ff6aa9', me: '#ff6aa9', tr: 'rgba(255,255,255,.18)', sf: "'Outfit','Segoe UI',system-ui,sans-serif" },
+  paper: { bg: '#f2ece0', ink: '#141210', mute: 'rgba(20,18,16,.6)', faint: 'rgba(20,18,16,.07)', rule: '#141210', acc: '#d62872', me: '#d62872', tr: 'rgba(20,18,16,.2)', sf: "Georgia,'Noto Serif JP','Yu Mincho','Times New Roman',serif" },
+};
+function oxData(kind, id) {
+  var cupNm = function (s) { return String(s || '').replace(/\s*\[.*$/, ''); },
+    ofit = function (s) { return (String(s || '').match(/\[(.*)\]/) || [])[1] || ''; },
+    idOf = function (n) { return n ? M.dispId[n] || M.charId[cupNm(n)] || 0 : 0; },
+    sty = function (t) { return t ? T(t) : ''; };
+  if (kind == 'cm') {
+    var c = M.CMS.filter(function (x) { return x.id == id; })[0];
+    if (!c || !c.r) return null;
+    var k = 'CM-' + c.id, R = RACES[c.id] || null, sc = (M.sched || {})[c.id] || {},
+      pv = typeof nhPvpOf == 'function' ? nhPvpOf(k) : null,
+      team = typeof nhTeamOf == 'function' ? nhTeamOf(k).slots : [],
+      tier = cmTitleTier(c),
+      grp = c.g == 'A' ? 'A Finals' : c.g == 'Open' ? 'Open League' : c.g ? X('Group ' + c.g, 'Nhóm ' + c.g) : '',
+      me = c.o1 == 'Me' ? c.w1 : c.w2,
+      Q = R ? rpMom(R) : null,
+      cc = ovCC(c.id);
+    var d = {
+      kind: 'cm', no: c.id, tag: 'CM ' + c.id, file: 'CM' + c.id,
+      date: c.s ? fd(c.s) + (c.e ? ' – ' + fdy(c.e) : '') : '',
+      cup: c.cup || '', med: CM_MED[cupKey(c.cup)] || '',
+      title: [grp, TIER_NM[tier] ? X(TIER_NM[tier][0], TIER_NM[tier][1]) : ordn(c.r)].filter(Boolean).join(' · '),
+      kick: c.g == 'A' && c.r == 1 ? X('Champion', 'Vô địch') : grp + ' · ' + ordn(c.r),
+      course: [sc['Trường đua'], sc['Mét'] ? N(sc['Mét']) + ' m' : '', sc['Mặt sân']].filter(Boolean).join(' · '),
+      note: c.m || '', rows: [], story: [], badge: '', res: '',
+    };
+    if (Q && Q.my) {
+      d.hero = { id: Q.my.card, n: Q.my.name, o: ofit(M.umaName[Q.my.card]) };
+      if (Q.gap != null && Q.gap <= 0.05 && Q.my.fo <= 1) d.badge = 'Photo Finish';
+      else if (Q.p0 >= 6 && Q.my.fo <= 2) d.badge = 'Comeback';
+    } else if (me) d.hero = { id: idOf(me), n: cupNm(me), o: ofit(me) };
+    if (Q) {
+      var top = Q.H.slice(0, 3);
+      if (Q.my && Q.my.fo > 2) top.push(Q.my);
+      d.rows = top.map(function (h) {
+        return { rk: h.fo + 1, n: h.name, s: RS_SHORT[h.rs] || '', t: h.fo ? '+' + (h.t - Q.win.t).toFixed(2) + ' s' : h.t.toFixed(2) + ' s', me: !!h.mine };
+      });
+      d.head = '着順';
+      d.headT = X('Finish order', 'Thứ tự về đích');
+      var pick = ['up', 'flag', 'bolt'];
+      d.story = Q.mom
+        .filter(function (m) { return pick.indexOf(m[0]) >= 0; })
+        .sort(function (a, b) { return pick.indexOf(a[0]) - pick.indexOf(b[0]); })
+        .slice(0, 2)
+        .map(function (m) { return m[1].replace(/<b class="me">[^<]*<\/b>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim(); });
+    } else if (team.length) {
+      d.rows = team.map(function (t, i) {
+        return { rk: i + 1, n: cupNm(t[0]), s: sty(t[1]), t: '', me: false };
+      });
+      d.head = '出走';
+      d.headT = X('Your team', 'Đội hình của bạn');
+    } else {
+      /* không replay, không đội hình: chỉ kết quả thật (người về nhất + hạng của bạn) */
+      var op = c.o1 == 'Me' ? null : c.w1;
+      if (op) d.rows.push({ rk: 1, n: cupNm(op), s: X('Winner', 'Về nhất'), t: '', me: false });
+      d.rows.push({ rk: c.r, n: me ? cupNm(me) : X('You', 'Bạn'), s: me ? X('Your Uma', 'Uma của bạn') : '', t: '', me: true });
+      d.head = '結果';
+      d.headT = X('Result', 'Kết quả');
+    }
+    if (pv && pv.n) d.res = X('Wins', 'Thắng') + ' ' + pv.w + ' / ' + pv.n;
+    if (cc && cc.c && cc.c.length) d.geo = ov9Geo(R || { cm: c.id, dist: cc.L, last: (cc.L * 5) / 6 });
+    if (d.geo) d.lastD = R ? R.last : (cc.L * 5) / 6;
+    return d;
+  }
+  /* LoH: hạng + đội hình từ Log (Heroes Special Issue) */
+  var r = ((D && D.tblNhatKy) || []).filter(function (x) { return x['Loại'] == 'LoH' && nhPvpKey(x) == id; })[0];
+  if (!r) return null;
+  var s = nhPvpState(r);
+  if (!s.rank || /Không tham gia|None|Not entered/.test(s.rank)) return null;
+  var tm = nhTeamOf(s.k).slots, e = num(r['Kết thúc (Global)']), b = num(r['Bắt đầu (Global)']);
+  if (!tm.length && s.me) tm = [[s.me, '']];
+  return {
+    kind: 'loh', no: r['Kỳ'], tag: 'LoH ' + r['Kỳ'], file: 'LoH' + r['Kỳ'],
+    date: b ? fd(b) + (e ? ' – ' + fdy(e) : '') : e ? fdy(e) : '',
+    cup: 'League of Heroes', med: '', title: String(s.rank), kick: 'Heroes Special Issue', course: '',
+    note: (typeof nrNote == 'function' && nrNote('pvp', s.k)) || r['Ghi chú'] || '',
+    hero: s.me || tm[0] ? { id: idOf(s.me || tm[0][0]), n: cupNm(s.me || tm[0][0]), o: ofit(s.me || tm[0][0]) } : null,
+    rows: tm.map(function (t, i) { return { rk: i + 1, n: cupNm(t[0]), s: sty(t[1]), t: '', me: false }; }),
+    head: '出走', headT: X('Your team', 'Đội hình của bạn'),
+    res: s.n ? X('Wins', 'Thắng') + ' ' + s.w + ' / ' + s.n : '', story: [], badge: '',
+  };
+}
+/* ảnh chân dung 2 lớp (nền + tai phá khung); hẹn giờ 8 s, lỗi thì null */
+function oxImg(id) {
+  if (!id) return Promise.resolve(null);
+  if (OX.img[id]) return OX.img[id];
+  var v = typeof UCM != 'undefined' && UCM.U[id];
+  if (!v) return (OX.img[id] = Promise.resolve(null));
+  var p = String(v).split('|'),
+    one = function (u) {
+      return new Promise(function (ok) {
+        var im = new Image(), t = setTimeout(function () { im.src = ''; ok(null); }, 8000);
+        im.crossOrigin = 'anonymous';
+        im.onload = function () { clearTimeout(t); ok(im); };
+        im.onerror = function () { clearTimeout(t); ok(null); };
+        im.src = u;
+      });
+    };
+  return (OX.img[id] = Promise.all([
+    one(UC + 'umas_layered/base/' + id + '-' + p[0] + '.webp'),
+    one(UC + 'umas_layered/foreground/' + id + '-' + (p[1] || p[0]) + '.webp'),
+  ]).then(function (a) { return a[0] ? { b: a[0], f: a[1] } : null; }));
+}
+function oxWrap(g, t, w) {
+  var out = [], ln = '';
+  String(t).split(/\s+/).forEach(function (wd) {
+    var tt = ln ? ln + ' ' + wd : wd;
+    if (ln && g.measureText(tt).width > w) { out.push(ln); ln = wd; } else ln = tt;
+  });
+  if (ln) out.push(ln);
+  return out;
+}
+/* chữ vừa khung: thu cỡ chữ đến khi đủ rộng */
+function oxFit(g, t, w, sz, min, wt, ff) {
+  for (; sz > min; sz -= 2) { g.font = wt + ' ' + sz + 'px ' + ff; if (g.measureText(t).width <= w) break; }
+  return sz;
+}
+function oxDraw(cv, d, st, im) {
+  var g = cv.getContext('2d'), W = OX.W, H = OX.H, P = 64, C = OX_PAL[st], pap = st == 'paper',
+    SF = "'Outfit','Segoe UI',system-ui,sans-serif", HF = C.sf, i, y;
+  var ls = function (v) { if ('letterSpacing' in g) g.letterSpacing = v; };
+  var line = function (x0, y0, x1, y1, c, w) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = c; g.lineWidth = w || 1; g.stroke(); };
+  var txt = function (t, x, y, f, c, a) { g.font = f; g.fillStyle = c; g.textAlign = a || 'left'; g.fillText(t, x, y); };
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  ls('0px');
+  g.textBaseline = 'alphabetic';
+  g.fillStyle = C.bg;
+  g.fillRect(0, 0, W, H);
+  /* 1) măng-sét */
+  var mx = P;
+  if (pap) {
+    g.fillStyle = C.acc;
+    g.fillRect(P, 44, 66, 128);
+    txt('号', P + 33, 100, '800 46px ' + HF, '#fff', 'center');
+    txt('外', P + 33, 156, '800 46px ' + HF, '#fff', 'center');
+    mx = P + 92;
+  }
+  var mr = W - P;
+  if (d.med && im && im.med) { g.drawImage(im.med, W - P - 112, 46, 112, 112); mr = W - P - 132; }
+  txt(d.tag, mr, 92, '700 34px ' + SF, C.ink, 'right');
+  var rw = g.measureText(d.tag).width;
+  if (d.date) { txt(d.date, mr, 132, '500 22px ' + SF, C.mute, 'right'); rw = Math.max(rw, g.measureText(d.date).width); }
+  ls(pap ? '2px' : '6px');
+  var msz = oxFit(g, 'OISHI EXTRA', mr - rw - 32 - mx, pap ? 76 : 64, 40, pap ? 900 : 800, HF);
+  txt('OISHI EXTRA', mx, 132, (pap ? '900 ' : '800 ') + msz + 'px ' + HF, C.ink);
+  ls('0px');
+  y = 192;
+  if (pap) { line(P, y, W - P, y, C.rule, 4); line(P, y + 8, W - P, y + 8, C.rule, 1); y += 8; }
+  else line(P, y, W - P, y, C.rule, 1);
+  /* dải tên giải + danh hiệu */
+  var cupT = d.cup + (d.course ? '  ·  ' + d.course : '');
+  g.font = '700 24px ' + SF;
+  var tw = g.measureText(d.title).width + 44;
+  oxFit(g, cupT, W - 2 * P - tw - 24, 26, 16, 600, SF);
+  g.fillStyle = C.ink;
+  g.textAlign = 'left';
+  g.fillText(cupT, P, y + 52);
+  g.save();
+  g.translate(W - P - tw / 2, y + 43);
+  if (pap) g.rotate(-0.05);
+  g.beginPath();
+  if (g.roundRect) g.roundRect(-tw / 2, -24, tw, 48, pap ? 4 : 24); else g.rect(-tw / 2, -24, tw, 48);
+  if (pap) { g.strokeStyle = C.acc; g.lineWidth = 4; g.stroke(); }
+  else { g.fillStyle = 'rgba(255,106,169,.14)'; g.fill(); g.strokeStyle = C.acc; g.lineWidth = 1.5; g.stroke(); }
+  txt(d.title, 0, 9, '700 24px ' + SF, C.acc, 'center');
+  g.restore();
+  y += 82;
+  line(P, y, W - P, y, C.rule, pap ? 2 : 1);
+  /* 2) bìa hero: số kỳ chìm, ảnh Uma phá khung, tít chính */
+  var hy0 = y, hy1 = 812, fs = 470, fx = W - P - fs, fy = hy1 - 36 - fs;
+  g.save();
+  g.beginPath();
+  g.rect(0, hy0 + 1, W, hy1 - hy0 - 2);
+  g.clip();
+  txt(String(d.no), W - P + 20, hy1 - 20, '800 520px ' + SF, C.faint, 'right');
+  if (im && im.u) {
+    var s = fs / 360;
+    g.drawImage(im.u.b, fx, fy, fs, fs);
+    if (im.u.f) g.drawImage(im.u.f, fx - 16 * s, fy - 60 * s, 392 * s, 420 * s);
+    line(fx, fy + fs, fx + fs, fy + fs, C.rule, pap ? 3 : 1);
+  }
+  g.restore();
+  var hw = im && im.u ? fx - P - 28 : W - 2 * P;
+  ls('4px');
+  txt(d.kick.toUpperCase(), P, hy0 + 78, '700 22px ' + SF, C.acc);
+  ls('0px');
+  y = hy0 + 78;
+  var hn = d.hero ? d.hero.n : d.cup;
+  if (hn) {
+    var nsz = oxFit(g, hn.split(' ').sort(function (a, b) { return b.length - a.length; })[0], hw, 92, 52, pap ? 900 : 800, HF);
+    g.font = (pap ? '900 ' : '800 ') + nsz + 'px ' + HF;
+    var nl = oxWrap(g, hn, hw).slice(0, 3);
+    nl.forEach(function (t) { y += nsz * 1.02; txt(t, P, y, (pap ? '900 ' : '800 ') + nsz + 'px ' + HF, C.ink); });
+    if (d.hero && d.hero.o) {
+      y += 10;
+      g.font = '500 24px ' + SF;
+      oxWrap(g, '[' + d.hero.o + ']', hw).slice(0, 2).forEach(function (t) { y += 34; txt(t, P, y, '500 24px ' + SF, C.mute); });
+    }
+  }
+  y += 62;
+  g.font = '700 38px ' + HF;
+  if (d.hero) oxWrap(g, d.kind == 'loh' ? d.title : d.cup, hw).slice(0, 2).forEach(function (t) { txt(t, P, y, '700 38px ' + HF, C.ink); y += 46; });
+  if (d.badge && y < hy1 - 40) {
+    g.font = '700 22px ' + SF;
+    var bw = g.measureText(d.badge.toUpperCase()).width + 64;
+    g.fillStyle = C.acc;
+    g.beginPath();
+    if (g.roundRect) g.roundRect(P, y - 8, bw, 46, pap ? 2 : 23); else g.rect(P, y - 8, bw, 46);
+    g.fill();
+    ls('3px');
+    txt(d.badge.toUpperCase(), P + bw / 2, y + 23, '700 22px ' + SF, '#fff', 'center');
+    ls('0px');
+  }
+  line(P, hy1, W - P, hy1, C.rule, pap ? 3 : 1);
+  /* 3) lưới 2 cột bất đối xứng */
+  var side = d.story.length || d.note || d.geo, LW = side ? 560 : W - 2 * P, RX = P + LW + 40, RW = W - P - RX, top = hy1 + 50;
+  var hd = function (jp, t, x, w) {
+    txt(jp, x, top, '800 26px ' + HF, C.acc);
+    g.font = '800 26px ' + HF;
+    ls('3px');
+    txt(t.toUpperCase(), x + g.measureText(jp).width + 14, top - 2, '700 17px ' + SF, C.mute);
+    ls('0px');
+    line(x, top + 16, x + w, top + 16, C.rule, pap ? 2 : 1);
+  };
+  hd(d.head, d.headT, P, LW);
+  y = top + 16;
+  var rh = d.rows.length > 3 ? 74 : 84;
+  d.rows.forEach(function (r, k) {
+    var cy = y + rh / 2 + 10;
+    if (r.me && !pap) { g.fillStyle = 'rgba(255,106,169,.08)'; g.fillRect(P, y + 1, LW, rh - 1); }
+    if (r.me) { g.fillStyle = C.me; g.fillRect(P, y + 12, 4, rh - 24); }
+    txt(String(r.rk), P + 44, cy + 6, '800 42px ' + SF, r.me ? C.me : C.ink, 'center');
+    var nw = LW - 96 - (r.t ? 150 : 0);
+    oxFit(g, r.n, nw, 30, 18, 700, SF);
+    g.fillStyle = r.me ? C.me : C.ink;
+    g.textAlign = 'left';
+    g.fillText(r.n, P + 90, cy - (r.s ? 4 : -6));
+    if (r.s) txt(r.s, P + 90, cy + 24, '500 19px ' + SF, C.mute);
+    if (r.t) txt(r.t, P + LW - 14, cy + 6, '600 24px ' + SF, r.me ? C.me : C.ink, 'right');
+    y += rh;
+    if (k < d.rows.length - 1 || d.res) line(P, y, P + LW, y, C.tr, 1);
+  });
+  if (d.res) txt(d.res, P + 14, y + 44, '600 24px ' + SF, C.mute);
+  if (!d.rows.length) txt('—', P, y + 50, '600 26px ' + SF, C.mute);
+  /* cột phải: phóng sự + bản đồ sân (không có gì thì bỏ cả cột) */
+  if (side) hd(d.kind == 'loh' ? '記事' : '実況', X('Report', 'Phóng sự'), RX, RW);
+  y = top + 56;
+  d.story.forEach(function (t) {
+    g.font = '500 22px ' + SF;
+    oxWrap(g, t, RW).slice(0, 3).forEach(function (l) { txt(l, RX, y, '500 22px ' + SF, C.ink); y += 31; });
+    y += 10;
+  });
+  if (d.note) {
+    g.font = 'italic 500 22px ' + HF;
+    var nl2 = oxWrap(g, '“' + d.note + '”', RW - 20).slice(0, d.geo ? 3 : 8), ny = y;
+    nl2.forEach(function (l) { txt(l, RX + 20, y, 'italic 500 22px ' + HF, C.ink); y += 31; });
+    g.fillStyle = C.acc;
+    g.fillRect(RX, ny - 22, 3, y - ny + 2);
+    y += 12;
+  }
+  if (d.geo) {
+    var G = d.geo, by0 = Math.max(y, top + 40), by1 = H - 132, prof = 54;
+    var pts = [], x0 = 1e9, x1 = -1e9, ya = 1e9, yb = -1e9, dist = G.n * G.st;
+    for (var q = G.d0; q <= dist + 0.01; q += 8) {
+      var p = ov9Pt(G, Math.min(q, dist), 0);
+      pts.push([q, p[0], p[1]]);
+      x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); ya = Math.min(ya, p[1]); yb = Math.max(yb, p[1]);
+    }
+    var mh = by1 - by0 - prof - 30, sc2 = Math.min(RW / (x1 - x0), mh / (yb - ya)) * 0.9,
+      ox = RX + (RW - (x1 - x0) * sc2) / 2 - x0 * sc2, oy = by0 + (mh - (yb - ya) * sc2) / 2 - ya * sc2;
+    var path = function (from, c, w) {
+      g.beginPath();
+      var pv0 = null;
+      pts.forEach(function (p) {
+        if (p[0] < from - 4) return;
+        var X1 = p[1] * sc2 + ox, Y1 = p[2] * sc2 + oy;
+        if (pv0 && Math.abs(p[1] - pv0[1]) + Math.abs(p[2] - pv0[2]) < 30) g.lineTo(X1, Y1); else g.moveTo(X1, Y1);
+        pv0 = p;
+      });
+      g.strokeStyle = c;
+      g.lineWidth = w;
+      g.lineCap = g.lineJoin = 'round';
+      g.stroke();
+    };
+    path(G.d0, C.tr, 12);
+    path(d.lastD, C.acc, 12);
+    var fp = ov9Pt(G, dist, 0);
+    g.fillStyle = C.ink;
+    g.beginPath();
+    g.arc(fp[0] * sc2 + ox, fp[1] * sc2 + oy, 7, 0, 7);
+    g.fill();
+    /* đường cắt độ dốc mini: cao độ thật tích phân từ dốc cc.s */
+    var py1 = by1, py0 = py1 - prof, zm = 0, zs = [];
+    for (q = 0; q <= dist; q += 10) { var z = ovZ(G, q); zs.push([q, z]); zm = Math.max(zm, z); }
+    var zx = function (q) { return RX + (q / dist) * RW; }, zy = function (z) { return py1 - (zm ? (z / zm) * prof : 0) - 2; };
+    g.beginPath();
+    g.moveTo(RX, py1);
+    zs.forEach(function (a) { g.lineTo(zx(a[0]), zy(a[1])); });
+    g.lineTo(RX + RW, py1);
+    g.closePath();
+    g.fillStyle = C.faint;
+    g.fill();
+    g.beginPath();
+    zs.forEach(function (a, j) { if (j) g.lineTo(zx(a[0]), zy(a[1])); else g.moveTo(zx(a[0]), zy(a[1])); });
+    g.strokeStyle = C.tr;
+    g.lineWidth = 3;
+    g.stroke();
+    g.beginPath();
+    zs.filter(function (a) { return a[0] >= d.lastD - 10; }).forEach(function (a, j) { if (j) g.lineTo(zx(a[0]), zy(a[1])); else g.moveTo(zx(a[0]), zy(a[1])); });
+    g.strokeStyle = C.acc;
+    g.lineWidth = 4;
+    g.stroke();
+    line(RX, py1, RX + RW, py1, C.tr, 1);
+    txt(X('Elevation', 'Độ cao'), RX, py1 + 28, '500 17px ' + SF, C.mute);
+    txt(X('Last leg', 'Nước rút'), RX + RW, py1 + 28, '600 17px ' + SF, C.acc, 'right');
+  }
+  /* chân trang */
+  line(P, H - 92, W - P, H - 92, C.rule, pap ? 2 : 1);
+  ls('3px');
+  txt('OISHI', P, H - 50, '800 20px ' + SF, C.ink);
+  ls('0px');
+  txt(d.kind == 'loh' ? 'League of Heroes' : 'Champions Meeting', W - P, H - 50, '500 20px ' + SF, C.mute, 'right');
+}
+function oxMed(src) {
+  if (!src) return Promise.resolve(null);
+  return new Promise(function (ok) {
+    var im = new Image();
+    im.onload = function () { ok(im); };
+    im.onerror = function () { ok(null); };
+    im.src = src;
+  });
+}
+/* chờ font Outfit (tối đa 3 s), ảnh huy hiệu (data URI) và ảnh Uma; trả về bộ ảnh để vẽ */
+function oxAssets(d) {
+  var fo = document.fonts && document.fonts.load
+    ? Promise.race([Promise.all(['800 64px Outfit', '700 24px Outfit', '500 22px Outfit'].map(function (f) { return document.fonts.load(f); })), new Promise(function (ok) { setTimeout(ok, 3000); })]).catch(function () {})
+    : Promise.resolve();
+  return Promise.all([fo, oxMed(d.med), oxImg(d.hero && d.hero.id)]).then(function (a) { return { med: a[1], u: a[2] }; });
+}
+function oxSheet() {
+  var d = V51.ox;
+  if (!d) return '<div class="v51h"><div><b>Oishi Extra</b></div><button class="v51x" data-v51="x" aria-label="Close">×</button></div>';
+  var share = oxCanShare();
+  return (
+    '<div class="v51h"><div><b>Oishi Extra</b><small>' + esc(d.tag + ' · ' + d.cup) + '</small></div><button class="v51x" data-v51="x" aria-label="Close">×</button></div>' +
+    '<div class="v51seg sm" role="group">' +
+    [['night', X('Night', 'Bản Đêm')], ['paper', X('Newsprint', 'Báo giấy')]].map(function (s) {
+      return '<button type="button" data-v51="oxs" data-s="' + s[0] + '"' + (OX.st == s[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + s[1] + '</button>';
+    }).join('') +
+    '</div><div class="oxpv"><canvas width="' + OX.W + '" height="' + OX.H + '" aria-label="Oishi Extra"></canvas></div>' +
+    '<button type="button" class="v51go" data-v51="oxsave">' + (share ? X('Share image', 'Chia sẻ ảnh') : X('Save PNG', 'Lưu PNG')) + '</button>'
+  );
+}
+function oxCanShare() {
+  return !!(navigator.canShare && window.matchMedia('(pointer: coarse)').matches && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] }));
+}
+function oxPaint() {
+  var w = $('v51'), cv = w && w.querySelector('.oxpv canvas'), d = V51.ox;
+  if (!cv || !d) return Promise.resolve();
+  oxDraw(cv, d, OX.st, null);
+  return oxAssets(d).then(function (im) {
+    if (V51.ox != d || !cv.isConnected) return;
+    oxDraw(cv, d, OX.st, im);
+  });
+}
+function oxOpen(kind, id, anchor) {
+  var d = null;
+  try { d = oxData(kind, id); } catch (e) { console.log('ox', e); }
+  if (!d) return;
+  v51Open('ox', anchor, { kind: kind, id: id, d: d });
+}
+function oxSave() {
+  var d = V51.ox, cv = document.createElement('canvas');
+  if (!d) return;
+  cv.width = OX.W;
+  cv.height = OX.H;
+  var name = 'Oishi_Extra_' + d.file + (OX.st == 'paper' ? '_paper' : '') + '.png';
+  oxAssets(d).then(function (im) {
+    oxDraw(cv, d, OX.st, im);
+    var out = function (b) {
+      if (!b) return;
+      var f = typeof File == 'function' ? new File([b], name, { type: 'image/png' }) : null;
+      if (f && oxCanShare() && navigator.canShare({ files: [f] }))
+        return navigator.share({ files: [f], title: 'Oishi Extra' }).catch(function () {});
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    };
+    try { cv.toBlob(out, 'image/png'); }
+    catch (e) { oxDraw(cv, d, OX.st, { med: im.med, u: null }); cv.toBlob(out, 'image/png'); } /* ảnh lỗi CORS: lưu bản không ảnh */
+  });
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-ox]');
+  if (!b) return;
+  e.preventDefault();
+  oxOpen(b.getAttribute('data-ox'), b.getAttribute('data-id'), b);
+});
 
 ;
 /* js/06_races.js */
@@ -4725,9 +5147,9 @@ async function rpSkills() {
   return SKN;
 }
 var RPLAY = { raf: 0, t: 0, playing: false, pt: null };
-function rpMoment(c) {
-  var R = RACES[c.id];
-  if (!R) return '';
+/* các khoảnh khắc của trận chung kết (dùng ở chi tiết kỳ CM và báo cáo Oishi Extra).
+   Trả về { H, win, my, won, gap, p0, mom: [[icon, html]] }; p0 = hạng của Uma bạn lúc vào chặng cuối */
+function rpMom(R) {
   var H = R.horses.slice().sort(function (a, b) {
       return a.fo - b.fo;
     }),
@@ -4746,8 +5168,7 @@ function rpMoment(c) {
     if (lead(fr[k][1]) != win.i) break;
     took = k;
   }
-  var won = my && my.fo == 0,
-    gnd = R.ground == 2 ? 'Dirt' : 'Turf';
+  var won = my && my.fo == 0;
   var pos = function (k, idx) {
     var ds = fr[k][1],
       v = ds[idx];
@@ -4804,6 +5225,13 @@ function rpMoment(c) {
         : RT('Kém người thắng {s} giây', { s: gap.toFixed(2) }),
     ]);
   }
+  return { H: H, win: win, my: my, won: won, gap: my ? gap : null, p0: my && kEnd ? pos(kEnd, my.i) : null, mom: mom };
+}
+function rpMoment(c) {
+  var R = RACES[c.id];
+  if (!R) return '';
+  var Q = rpMom(R), H = Q.H, win = Q.win, my = Q.my, won = Q.won, mom = Q.mom,
+    gnd = R.ground == 2 ? 'Dirt' : 'Turf';
   /* 6.4: bục 3 Uma (ảnh 3D bán thân), replay dạng bảng xếp hạng trực tiếp, kỹ năng + kết quả thu gọn */
   var podium = [H[1], H[0], H[2]]
     .filter(Boolean)
@@ -7105,16 +7533,22 @@ function renderColl() {
     var a = ucSup(x.id);
     return '<img loading="lazy" alt="" src="' + (a || cardSrc(x.id)) + '"' + (a ? ' onerror="this.onerror=function(){this.remove()};this.src=\'' + cardSrc(x.id) + '\'"' : ' onerror="this.remove()"') + '>';
   };
+  /* 8.3: Uma có ký ức Veteran (làm cha mẹ, chung kết CM, cha mẹ) thì chạm thẻ để lật xem mặt sau */
+  var mem = !S && typeof vtMem == 'function' ? vtMem() : {};
+  if (typeof VT_COLL != 'undefined') VT_COLL = VETS;
   var it = function (x) {
+    var bk = mem[x.id] ? vtBack(mem[x.id]) : '';
     return (
       '<div class="it' +
       (x.own ? '' : ' no') +
+      (bk ? ' vm" role="button" tabindex="0" aria-pressed="false' : '') +
       '" title="' +
       esc(x.n) +
       (x.type ? ' · ' + esc(T(x.type)) : '') +
       '"><div class="c3 ' + (S ? 's' : 'u') + '">' +
       art(x) +
       (S ? tyIco(x.type, 'tyb') : '') +
+      (bk ? '<span class="fl3">' + VT_FLIP + '</span><div class="b3">' + bk + '</div>' : '') +
       '</div><div class="nm">' +
       esc(x.c) +
       '</div>' +
@@ -7208,6 +7642,21 @@ document.addEventListener('click', function (e) {
     x.classList.toggle('on', x.dataset.o == 'all');
   });
   renderColl();
+});
+/* 8.3: lật thẻ Uma có ký ức Veteran (chạm / Enter / Space) */
+function svFlip(t) {
+  var on = t.classList.toggle('flip');
+  t.setAttribute('aria-pressed', on);
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('#svOut .it.vm');
+  if (t) svFlip(t);
+});
+document.addEventListener('keydown', function (e) {
+  if ((e.key == 'Enter' || e.key == ' ') && e.target.matches && e.target.matches('#svOut .it.vm')) {
+    e.preventDefault();
+    svFlip(e.target);
+  }
 });
 
 ;
@@ -9733,7 +10182,9 @@ function nhPvpRow(r) {
     '</div>' +
     (cm ? '<div class="nhteam"><span>' + X('Team', 'Đội hình') + '</span>' + slot(0) + slot(1) + slot(2) + '</div>' : '') +
     '<input class="nhnote" name="g" type="text" placeholder="' + X('Private note (stays on this PC)', 'Ghi chú riêng (chỉ lưu trên máy)') + '" value="' + esc(nrNote('pvp', s.k) || r['Ghi chú'] || '') + '">' +
-    '<div class="nhact"><button class="btn p" type="submit">' + X('Save', 'Lưu') + '</button><button class="btn" type="button" data-nh="pclr">' + X('Clear', 'Xoá') + '</button><span class="nhm" id="pm-' + esc(s.k) + '"></span></div>' +
+    '<div class="nhact"><button class="btn p" type="submit">' + X('Save', 'Lưu') + '</button><button class="btn" type="button" data-nh="pclr">' + X('Clear', 'Xoá') + '</button>' +
+    (!cm && s.rank && !/Không tham gia|None|Not entered/.test(s.rank) && typeof OX_ICO != 'undefined' ? '<button class="btn oxb" type="button" data-ox="loh" data-id="' + esc(s.k) + '">' + OX_ICO + X('Save report', 'Lưu báo cáo') + '</button>' : '') +
+    '<span class="nhm" id="pm-' + esc(s.k) + '"></span></div>' +
     '</form>'
   );
 }
@@ -10098,21 +10549,13 @@ nrLocal();
 /* js/14_veterans.js */
 /* ===== Veterans: tủ trưng bày Uma đã train xong (từ file UmaLadder Companion) =====
    Nguồn: VETS = account.json .veterans (11_app.js compRefresh đọc bản chép du_lieu\companion_account.json).
-   Chỉ có trên PC (không đẩy lên trang điện thoại). UmaLadder Companion lo phần phân tích spark,
-   ở đây chỉ trưng bày: ảnh, điểm, chỉ số, sân/cự ly/chiến thuật, spark, cha mẹ. */
-var VETS = null, VT_MAX = 1200;
-var vtState = { sort: 'score', sc: 'all', lock: 0, q: '', all: 0 };
-var VT_STAT = [['speed', 'Speed', 'Tốc độ'], ['stamina', 'Stamina', 'Sức bền'], ['power', 'Power', 'Sức mạnh'], ['guts', 'Guts', 'Ý chí'], ['wiz', 'Wit', 'Trí tuệ']];
-var VT_APT = [
-  [['turf', 'Turf'], ['dirt', 'Dirt']],
-  [['short', 'Sprint'], ['mile', 'Mile'], ['medium', 'Medium'], ['long', 'Long']],
-  [['front', 'Front'], ['pace', 'Pace'], ['late', 'Late'], ['end', 'End']],
-];
+   8.3: tinh giản. UmaLadder Companion lo chỉ số + spark; ở đây chỉ còn bục Top 3 và danh sách 1 dòng
+   (ảnh, tên, kịch bản, điểm). Ký ức của từng trang phục (làm cha mẹ, chung kết CM, cha mẹ) nằm ở mặt sau
+   thẻ Uma trong Collection (vtMem, 08_collection.js). */
+var VETS = null;
+var vtState = { sc: 'all', lock: 0, q: '', all: 0 };
 var VT_BLUE = { 1: 'Speed', 2: 'Stamina', 3: 'Power', 4: 'Guts', 5: 'Wit' };
 var VT_PINK = { 11: 'Turf', 12: 'Dirt', 21: 'Sprint', 22: 'Mile', 23: 'Medium', 24: 'Long', 31: 'Front', 32: 'Pace', 33: 'Late', 34: 'End' };
-function vtLetter(n) {
-  return 'GFEDCBAS'.charAt(Math.max(0, Math.min(7, (n || 1) - 1)));
-}
 /* spark: <1000 xanh (chỉ số), 1000-9999 hồng (sân/cự ly/chiến thuật), 8 chữ số = spark riêng (xanh lá), còn lại = trắng */
 function vtSparks(fs) {
   var o = { blue: [], pink: [], green: [], white: 0, whiteStars: 0 };
@@ -10128,12 +10571,13 @@ function vtSparks(fs) {
   });
   return o;
 }
-function vtStars(n) {
-  return '<i class="vt-st">' + '★★★'.slice(0, n) + '</i>';
-}
+/* scenario_id của game không theo thứ tự ra mắt: 3 = Grand Live, 4 = Make a New Track (Trackblazer).
+   Đối chiếu bằng spark kịch bản (factor 30003xx = Trackblazer có trên Veteran id 4, 30004xx = Grand Live trên id 3).
+   Nên đổi id sang thứ tự ra mắt trước khi tra danh sách kịch bản xếp theo ngày. */
+var VT_SCN_ORD = { 3: 4, 4: 3 };
 function vtScen(id) {
   var L = (D && D.eng && D.eng.dmScenario) || [];
-  var r = L.slice().sort(function (a, b) { return (a.Start || 0) - (b.Start || 0); })[id - 1];
+  var r = L.slice().sort(function (a, b) { return (a.Start || 0) - (b.Start || 0); })[(VT_SCN_ORD[id] || id) - 1];
   return r ? r.Scenario : X('Scenario ', 'Kịch bản ') + id;
 }
 function vtName(id) {
@@ -10161,50 +10605,45 @@ function vtCmMed(cm) {
   var md = typeof CM_MED != 'undefined' && typeof cupKey == 'function' ? CM_MED[cupKey(r['Cup'])] : '';
   return md ? '<img alt="" src="' + md + '">' : '';
 }
-var VT_FLIP = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>';
-/* mặt sau thẻ: số lần làm cha mẹ, các kỳ CM đã vào chung kết, cặp cha mẹ */
-function vtBack(v, par, pcn, cms) {
+var VT_FLIP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>';
+/* 8.3: ký ức theo trang phục (card id) cho mặt sau thẻ Collection:
+   pc = số lần các Veteran của trang phục này làm cha mẹ, cms = các kỳ CM vào chung kết, par = cha mẹ của Veteran điểm cao nhất */
+function vtMem() {
+  var o = {};
+  if (!VETS || !VETS.length) return o;
+  var pc = vtParentCount(VETS), cmh = vtCmHist();
+  VETS.forEach(function (v) {
+    var m = o[v.card_id] || (o[v.card_id] = { pc: 0, cms: cmh[v.card_id] || [], par: [], best: -1 });
+    m.pc += pc[v.id] || 0;
+    if ((v.rank_score || 0) > m.best) {
+      m.best = v.rank_score || 0;
+      m.par = (v.lineage || []).filter(function (p) { return p.position == 10 || p.position == 20; });
+    }
+  });
+  Object.keys(cmh).forEach(function (c) { if (!o[c]) o[c] = { pc: 0, cms: cmh[c], par: [], best: -1 }; });
+  return o;
+}
+/* mặt sau thẻ Uma ở Collection */
+function vtBack(m) {
   var rows = '';
-  if (pcn > 0) rows += '<div class="vt-br"><small>' + X('Parent', 'Làm cha mẹ') + '</small><b class="num">×' + pcn + '</b></div>';
-  if (cms && cms.length)
+  if (m.pc > 0) rows += '<div class="vt-br h"><small>' + X('Parent', 'Làm cha mẹ') + '</small><b class="num">×' + m.pc + '</b></div>';
+  if (m.cms.length)
     rows += '<div class="vt-br"><small>' + X('CM finals', 'Chung kết CM') + '</small><span class="vt-cms">' +
-      cms.map(function (c) { return '<span class="vt-cm' + (c.fo == 0 ? ' w' : '') + '">' + vtCmMed(c.cm) + 'CM' + c.cm + '</span>'; }).join('') + '</span></div>';
-  if (par.length)
+      m.cms.slice(-3).map(function (c) { return '<span class="vt-cm' + (c.fo == 0 ? ' w' : '') + '" title="CM ' + c.cm + '">' + vtCmMed(c.cm) + '<i>' + c.cm + '</i></span>'; }).join('') +
+      (m.cms.length > 3 ? '<span class="vt-cm">+' + (m.cms.length - 3) + '</span>' : '') + '</span></div>';
+  if (m.par.length)
     rows += '<div class="vt-br"><small>' + X('Parents', 'Cha mẹ') + '</small><span class="vt-pp">' +
-      par.map(function (p) { return '<span>' + vtImg(p.card_id, 'vt-pf') + '<b>' + esc(vtName(p.card_id).c) + '</b></span>'; }).join('') + '</span></div>';
+      m.par.map(function (p) { return '<span title="' + esc(vtName(p.card_id).c) + '">' + vtImg(p.card_id, 'vt-pf') + '</span>'; }).join('') + '</span></div>';
   return rows;
 }
-function vtCard(v, rank, pcn, cms) {
-  var nm = vtName(v.card_id), sp = vtSparks(v.factors), s = v.stats || {}, ap = v.aptitudes || {};
-  var mx = VT_MAX; /* cùng một thang cho mọi thẻ để so được với nhau */
-  var par = (v.lineage || []).filter(function (p) { return p.position == 10 || p.position == 20; });
-  var bk = vtBack(v, par, pcn, cms),
-    fl = function (t) { return '<button class="vt-fl" title="' + t + '" aria-label="' + t + '">' + VT_FLIP + '</button>'; };
+/* 8.3: Veteran 1 dòng: ảnh, tên + trang phục, kịch bản, điểm */
+function vtCard(v, rank) {
+  var nm = vtName(v.card_id);
   return (
-    '<article class="vt' + (rank <= 3 ? ' top t' + rank : '') + '"><div class="vt-in"><div class="vt-fc">' +
-    '<div class="vt-top">' + vtImg(v.card_id, 'vt-f') +
-    '<div class="vt-id"><b>' + esc(nm.c) + '</b>' + (nm.o ? '<small>' + esc(nm.o) + '</small>' : '') + '<span class="vt-scn">' + esc(vtScen(v.scenario_id)) + '</span></div>' +
-    '<div class="vt-score">' + (rank <= 3 ? '<span class="vt-rk">#' + rank + '</span>' : '') + '<b class="num">' + N(v.rank_score) + '</b><small>' + X('score', 'điểm') + (v.locked ? ' · 🔒' : '') + '</small></div></div>' +
-    '<div class="vt-stats">' +
-    VT_STAT.map(function (k) {
-      var x = s[k[0]] || 0;
-      return '<div class="vt-s"><span>' + X(k[1], k[2]) + '</span><i><em style="width:' + Math.round((x / mx) * 100) + '%"></em></i><b class="num">' + N(x) + '</b></div>';
-    }).join('') +
-    '</div><div class="vt-apt">' +
-    VT_APT.map(function (g) {
-      return '<span class="vt-ag">' + g.map(function (a) { var l = vtLetter(ap[a[0]]); return '<span class="vt-a l' + l + '" title="' + a[1] + '"><small>' + a[1] + '</small>' + l + '</span>'; }).join('') + '</span>';
-    }).join('') +
-    '</div><div class="vt-sp">' +
-    sp.blue.map(function (b) { return '<span class="spk b">' + b[0] + vtStars(b[1]) + '</span>'; }).join('') +
-    sp.pink.map(function (p) { return '<span class="spk p">' + p[0] + vtStars(p[1]) + '</span>'; }).join('') +
-    sp.green.map(function (g) { return '<span class="spk g">' + X('Unique', 'Riêng') + vtStars(g) + '</span>'; }).join('') +
-    (sp.white ? '<span class="spk w">' + sp.white + X(' white', ' trắng') + ' · ' + sp.whiteStars + '★</span>' : '') +
-    '</div><div class="vt-ft"><span>🏆 ' + N((v.wins || []).length) + X(' wins', ' trận thắng') + '</span>' +
-    (par.length ? '<span class="vt-par"><small>' + X('Parents', 'Cha mẹ') + '</small>' + par.map(function (p) { return '<span title="' + esc(vtName(p.card_id).c) + '">' + vtImg(p.card_id, 'vt-pf') + '</span>'; }).join('') + '</span>' : '') +
-    (bk ? fl(X('Flip', 'Lật thẻ')) : '') +
-    '</div></div>' +
-    (bk ? '<div class="vt-bk" aria-hidden="true"><div class="vt-bh"><b>' + esc(nm.c) + '</b>' + fl(X('Flip back', 'Lật lại')) + '</div>' + bk + '</div>' : '') +
-    '</div></article>'
+    '<article class="vt' + (rank <= 3 ? ' top t' + rank : '') + '">' + vtImg(v.card_id, 'vt-f') +
+    '<div class="vt-id"><b>' + esc(nm.c) + '</b><small>' + esc([nm.o, vtScen(v.scenario_id)].filter(Boolean).join(' · ')) + '</small></div>' +
+    '<div class="vt-score">' + (rank <= 3 ? '<span class="vt-rk">#' + rank + '</span>' : '') + '<b class="num">' + N(v.rank_score) + '</b>' + (v.locked ? '<small>🔒</small>' : '') + '</div>' +
+    '</article>'
   );
 }
 /* ===== Top 3 kiểu winning live (ảnh chibi), 4 hạng mục ===== */
@@ -10283,16 +10722,21 @@ function renderVetStage(L) {
       ? '<div class="sg vt3"><div class="sg-g"><div class="sg-row">' + stageOrder(figs).join('') + '</div></div></div>'
       : '<p class="mut">' + X('Nothing to show yet.', 'Chưa có gì để trưng bày.') + '</p>');
 }
+var VT_COLL = null;
 function renderVets() {
   var box = $('vtBox');
   if (!box) return;
+  /* Veterans đổi (Companion mới, app điện thoại tải vets.json): vẽ lại mặt sau thẻ Collection */
+  if (VT_COLL !== VETS && typeof renderColl == 'function' && typeof M != 'undefined' && M) {
+    VT_COLL = VETS;
+    renderColl();
+  }
   if (!VETS || !VETS.length) {
     box.hidden = true;
     return;
   }
   box.hidden = false;
   var L = VETS.slice();
-  VT_MAX = Math.max.apply(null, [1200].concat(L.map(function (v) { var s = v.stats || {}; return Math.max(s.speed || 0, s.stamina || 0, s.power || 0, s.guts || 0, s.wiz || 0); })));
   var scs = {};
   L.forEach(function (v) { scs[v.scenario_id] = (scs[v.scenario_id] || 0) + 1; });
   var q = vtState.q.trim().toLowerCase();
@@ -10302,33 +10746,24 @@ function renderVets() {
     if (q) { var n = vtName(v.card_id); if ((n.c + ' ' + n.o).toLowerCase().indexOf(q) < 0) return false; }
     return true;
   });
-  var key = {
-    score: function (v) { return v.rank_score || 0; },
-    speed: function (v) { return (v.stats || {}).speed || 0; },
-    stamina: function (v) { return (v.stats || {}).stamina || 0; },
-    wins: function (v) { return (v.wins || []).length; },
-    sparks: function (v) { var s = vtSparks(v.factors); return s.blue.concat(s.pink).reduce(function (a, b) { return a + b[1]; }, 0) * 10 + s.whiteStars; },
-  }[vtState.sort];
-  F.sort(function (a, b) { return key(b) - key(a) || b.rank_score - a.rank_score; });
+  F.sort(function (a, b) { return (b.rank_score || 0) - (a.rank_score || 0); });
   var byScore = L.slice().sort(function (a, b) { return b.rank_score - a.rank_score; }).map(function (v) { return v.id; });
-  var shown = vtState.all ? F : F.slice(0, 12), pc = vtParentCount(L), cmh = vtCmHist();
+  var shown = vtState.all ? F : F.slice(0, 12);
   var chip = function (attr, val, on, label) { return '<button data-' + attr + '="' + val + '"' + (on ? ' class="on"' : '') + '>' + label + '</button>'; };
   renderVetStage(L);
   $('vtCnt').textContent = N(L.length);
   $('vtBar').innerHTML =
-    '<div class="tabs">' +
-    [['score', X('Score', 'Điểm')], ['speed', 'Speed'], ['stamina', 'Stamina'], ['sparks', X('Sparks', 'Spark')], ['wins', X('Wins', 'Thắng')]].map(function (s) { return chip('vs', s[0], vtState.sort == s[0], s[1]); }).join('') +
-    '</div><div class="tabs">' + chip('vc', 'all', vtState.sc == 'all', X('All scenarios', 'Mọi kịch bản')) +
+    '<div class="tabs">' + chip('vc', 'all', vtState.sc == 'all', X('All scenarios', 'Mọi kịch bản')) +
     Object.keys(scs).sort(function (a, b) { return b - a; }).map(function (k) { return chip('vc', k, vtState.sc == k, esc(vtScen(+k)) + ' <small>' + scs[k] + '</small>'); }).join('') +
     chip('vl', 1, vtState.lock, '🔒 ' + X('Locked', 'Đã khoá')) + '</div>' +
     '<input id="vtQ" type="search" value="' + esc(vtState.q) + '" placeholder="' + X('Search Uma', 'Tìm Uma') + '">';
   $('vtOut').innerHTML = F.length
-    ? '<div class="vt-grid">' + shown.map(function (v) { return vtCard(v, byScore.indexOf(v.id) + 1, pc[v.id] || 0, cmh[v.card_id]); }).join('') + '</div>' +
+    ? '<div class="vt-grid">' + shown.map(function (v) { return vtCard(v, byScore.indexOf(v.id) + 1); }).join('') + '</div>' +
       (F.length > shown.length ? '<button class="btn vt-more" data-vm="1">' + X('Show all ', 'Xem tất cả ') + F.length + '</button>' : '')
     : '<p class="mut">' + X('No Veteran matches.', 'Không có Veteran nào khớp.') + '</p>';
 }
 document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('#vtBox [data-vs],#vtBox [data-vc],#vtBox [data-vl],#vtBox [data-vm],#vtBox [data-vsc],#vtBox [data-vss],#vtBox [data-vq]');
+  var b = e.target.closest && e.target.closest('#vtBox [data-vc],#vtBox [data-vl],#vtBox [data-vm],#vtBox [data-vsc],#vtBox [data-vss],#vtBox [data-vq]');
   if (!b) return;
   var d = b.dataset;
   if (d.vsc) vtShow.cat = d.vsc;
@@ -10339,7 +10774,6 @@ document.addEventListener('click', function (e) {
     $('vtOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
-  if (d.vs) vtState.sort = d.vs;
   if (d.vc) vtState.sc = d.vc;
   if (d.vl) vtState.lock = vtState.lock ? 0 : 1;
   if (d.vm) vtState.all = 1;
@@ -10354,53 +10788,6 @@ document.addEventListener('input', function (e) {
   i.focus();
   i.setSelectionRange(p, p);
 });
-
-/* 7.8: lật thẻ (nút ở chân thẻ; PC bấm vào thẻ cũng lật; mặt sau bấm đâu cũng lật lại) */
-document.addEventListener('click', function (e) {
-  var t = e.target;
-  if (!t.closest) return;
-  var a = t.closest('#vtBox article.vt');
-  if (!a || !a.querySelector('.vt-bk')) return;
-  var b = t.closest('.vt-fl'), back = t.closest('.vt-bk');
-  if (!b && !back) {
-    if (t.closest('button, a, input') || (typeof PH_Q != 'undefined' && PH_Q.matches)) return;
-  }
-  var on = a.classList.toggle('flip');
-  a.querySelector('.vt-bk').setAttribute('aria-hidden', on ? 'false' : 'true');
-});
-/* 7.8: nghiêng 3D nhẹ theo chuột (chỉ máy có chuột, tắt khi giảm chuyển động) */
-var VT_TILT = { el: null, raf: 0, x: 0.5, y: 0.5 };
-function vtTiltOff() {
-  var a = VT_TILT.el;
-  if (!a) return;
-  VT_TILT.el = null;
-  a.classList.remove('tl');
-  a.style.removeProperty('--rx');
-  a.style.removeProperty('--ry');
-}
-document.addEventListener('pointermove', function (e) {
-  if (e.pointerType != 'mouse' || RM || !window.matchMedia('(hover: hover)').matches) return;
-  var a = e.target.closest && e.target.closest('#vtBox article.vt');
-  if (a != VT_TILT.el) vtTiltOff();
-  if (!a) return;
-  var r = a.getBoundingClientRect();
-  VT_TILT.el = a;
-  VT_TILT.x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-  VT_TILT.y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-  if (VT_TILT.raf) return;
-  VT_TILT.raf = requestAnimationFrame(function () {
-    VT_TILT.raf = 0;
-    var el = VT_TILT.el;
-    if (!el) return;
-    el.classList.add('tl');
-    el.style.setProperty('--rx', ((0.5 - VT_TILT.y) * 8).toFixed(2) + 'deg');
-    el.style.setProperty('--ry', ((VT_TILT.x - 0.5) * 8).toFixed(2) + 'deg');
-    el.style.setProperty('--mx', (VT_TILT.x * 100).toFixed(1) + '%');
-    el.style.setProperty('--my', (VT_TILT.y * 100).toFixed(1) + '%');
-  });
-});
-document.addEventListener('pointerleave', vtTiltOff);
-window.addEventListener('blur', vtTiltOff);
 
 ;
 /* js/11_app.js */
@@ -11455,9 +11842,10 @@ function v51Drag(p) {
   p.addEventListener('pointercancel', end);
 }
 function v51Open(kind, anchor, arg) {
-  if (NH_SHARE) return; /* bản xem: không nhập */
+  if (NH_SHARE && kind != 'ox') return; /* bản xem: không nhập (báo cáo Oishi Extra vẫn xem được) */
   var w = v51Box();
   if (kind == 'cm') V51 = { kind: kind, anchor: anchor, arg: arg, cm: v51CmLoad(arg), tab: null, dirty: false };
+  else if (kind == 'ox') V51 = { kind: kind, anchor: anchor, arg: arg, ox: arg.d };
   else V51 = { kind: kind, anchor: anchor, arg: arg };
   v51Draw();
   w.hidden = false;
@@ -11488,7 +11876,8 @@ function v51Again() {
 }
 function v51Draw() {
   var p = $('v51').querySelector('.v51p');
-  p.innerHTML = '<i class="v51grab"></i>' + (V51.kind == 'bal' ? v51Bal() : V51.kind == 'pull' ? v51Pull() : v51Cm());
+  p.innerHTML = '<i class="v51grab"></i>' + (V51.kind == 'bal' ? v51Bal() : V51.kind == 'pull' ? v51Pull() : V51.kind == 'ox' ? oxSheet() : v51Cm());
+  if (V51.kind == 'ox') oxPaint();
 }
 function v51Place() {
   var w = $('v51');
@@ -11716,6 +12105,15 @@ function v51Click(e) {
     var bn = v51Bn(V51.arg);
     if (!bn) return;
     if (a == 'pull' || a == 'skip') { nhSetPull(bn, a == 'pull' ? 'Pull' : 'Không'); return; }
+  }
+  if (V51.kind == 'ox') {
+    if (a == 'oxsave') return oxSave();
+    if (a != 'oxs') return;
+    OX.st = b.getAttribute('data-s');
+    try { localStorage.setItem('oishi-ox', OX.st); } catch (er) {}
+    [].forEach.call(b.parentNode.children, function (x) { x.classList.toggle('on', x == b); x.setAttribute('aria-pressed', x == b); });
+    oxPaint();
+    return;
   }
   if (V51.kind != 'cm') return;
   if (a == 'done') return v51Close();
@@ -12212,12 +12610,6 @@ function phTidy() {
     try { phTidy(); } catch (e) {}
     return r;
   };
-});
-document.addEventListener('click', function (e) {
-  if (!PH_Q.matches) return;
-  var v = e.target.closest && e.target.closest('#vtBox article.vt');
-  if (!v || v.classList.contains('flip') || e.target.closest('button, a, input, .vt-bk')) return;
-  v.classList.toggle('open');
 });
 
 /* ===== 7.0: banner mới kể từ lần cuối mở trang Banners → chấm hồng ở mục Banners (nav PC + dock điện thoại).
