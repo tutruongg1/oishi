@@ -4611,7 +4611,7 @@ body *:not(th):not(.plt) {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.alb .c3 > img {
+.alb .c3 > img:not(.tyb) {
   position: absolute;
   left: 50%;
   translate: -50% 0;
@@ -4627,14 +4627,14 @@ body *:not(th):not(.plt) {
   height: 150%;
   width: auto;
 }
-.alb .c3.s > img {
+.alb .c3.s > img:not(.tyb) {
   inset: 0 auto auto 50%;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 15%;
 }
-.alb .it.no .c3 > img {
+.alb .it.no .c3 > img:not(.tyb) {
   filter: grayscale(1) brightness(0.6);
   opacity: 0.45;
 }
