@@ -4351,6 +4351,11 @@ function hofCard(c, star) {
 /* 8.6: tủ cúp nhật ký: mỗi kỳ là 1 thẻ 3:4. Trên = kính tối ánh theo hạng + Uma của bạn (ảnh 3D bán thân tựa đáy),
    góc trái = chỉ phần huy hiệu tròn (không kèm thanh chữ), góc phải = ▶ nếu có replay; chân thẻ = tên cúp + CM · nhóm · hạng.
    Uma của bạn: theo kết quả (w1/w2), không có thì lấy Uma của bạn về đích tốt nhất trong replay. */
+/* kệ năm của một kỳ CM: ngày bắt đầu, thiếu thì ngày kết thúc; không có ngày thì '—' */
+function hofYear(c) {
+  var d = num(c.s) || num(c.e);
+  return d ? dd(d).getUTCFullYear() : '—';
+}
 function hofMine(c) {
   var me = c.o1 == 'Me' ? c.w1 : c.w2,
     id = me ? M.dispId[me] || M.charId[String(me).replace(/\s*\[.*$/, '')] : 0,
@@ -4427,8 +4432,7 @@ function renderHof() {
   var yrs = {},
     order = [];
   C.forEach(function (c) {
-    var d = num(c.s) || num(c.e),
-      y = d ? dd(d).getUTCFullYear() : '—';
+    var y = hofYear(c);
     if (!yrs[y]) {
       yrs[y] = [];
       order.push(y);
