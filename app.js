@@ -373,10 +373,13 @@ var WN_EN = {
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
   'v8.1': 'Collection album as 3:4 glass cards, missing cards dimmed, aptitude filters behind one Filters button',
+  'v8.5': 'New Oval Spurt logo: an O-shaped track with a pink final spurt, in the header, browser tab and app icon',
   'v8.4': 'Collection: Support type icon no longer covers the card art',
   'v8.3': 'Oishi Extra: save a CM / LoH result report as a 1080×1350 image (Night or Newsprint); simpler Veterans list, Veteran memories on the back of Collection Uma cards; Veteran scenario names fixed',
+  'v8.6': 'CM trophy diary: each season is a 3:4 card with your Uma, the round medallion, cup name and result, on a glass shelf per year',
   'v8.2': 'CM replay as a 3D diorama with real slopes, standing Uma pins, 3D / 2D switch',
   'v8.0': 'Filter the CM trophy case by title, Uma busts on cards without replay, running style on the podium, banner search in Plan and Log; Veteran image export removed',
+  'v8.7': 'Collection: every owned Uma flips; the back shows CM · LoH, personal best, Unique skill and growth, birthday (pink dot on the day). Uma profiles refresh daily from GameTora',
   'v7.1': 'Track shapes always shown, venue name',
   'v7.3': 'Polish: denser dock, motion back on, swipe-down sheets, PC shortcuts',
   'v7.4': 'Fixes: CM replay finish spacing, Log sync on tab return, 375px layout',
@@ -831,6 +834,11 @@ var CM_MED = {"Capricorn": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD8AAA
 /* data/cm_san.js */
 /* Tự tạo bởi tools/du_lieu/san.py (Action "Dữ liệu game"). Không sửa tay. */
 var CM_SAN = {"1":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"2":{"n":"Kyoto","g":"t","v":"outer","L":3200,"d":"r","c":[[458,250],[708,250],[1450,200],[1650,200],[2300,250],[2550,247]],"s":[[208,100,20000],[308,225,10000],[533,150,-20000],[2050,100,20000],[2150,225,10000],[2375,150,-20000]]},"3":{"n":"Tokyo","g":"t","v":"","L":1600,"d":"l","c":[[550,275],[825,250]],"s":[[325,75,20000],[450,250,-15000],[1150,150,15000]]},"4":{"n":"Hanshin","g":"t","v":"inner","L":2200,"d":"r","c":[[520,190],[710,190],[1250,300],[1550,294]],"s":[[0,290,-10000],[295,125,20000],[1400,595,-10000],[2000,125,20000]]},"5":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"6":{"n":"Kyoto","g":"t","v":"outer","L":3000,"d":"r","c":[[261,250],[511,250],[1250,200],[1450,200],[2100,250],[2350,247]],"s":[[11,100,20000],[111,225,10000],[336,150,-20000],[1850,100,20000],[1950,225,10000],[2175,150,-20000]]},"7":{"n":"Tokyo","g":"t","v":"","L":2000,"d":"l","c":[[200,200],[950,275],[1225,250]],"s":[[725,75,20000],[850,250,-15000],[1550,150,15000]]},"8":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"9":{"n":"Chukyo","g":"t","v":"","L":1200,"d":"l","c":[[300,250],[550,238]],"s":[[100,775,-10000],[875,100,20000]]},"10":{"n":"Tokyo","g":"d","v":"","L":1600,"d":"l","c":[[650,225],[875,224]],"s":[[575,200,-10000],[1100,250,15000]]},"11":{"n":"Hanshin","g":"t","v":"outer_inner","L":3200,"d":"r","c":[[370,350],[720,350],[1520,190],[1710,190],[2250,300],[2550,294]],"s":[[870,400,-10000],[1325,120,20000],[2400,595,-10000],[3000,125,20000]]},"12":{"n":"Nakayama","g":"t","v":"inner","L":2000,"d":"r","c":[[375,250],[625,250],[1200,250],[1450,240]],"s":[[125,110,20000],[325,200,15000],[625,400,-15000],[1825,110,20000]]},"13":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"14":{"n":"Tokyo","g":"t","v":"","L":1600,"d":"l","c":[[550,275],[825,250]],"s":[[325,75,20000],[450,250,-15000],[1150,150,15000]]},"15":{"n":"Hanshin","g":"t","v":"inner","L":2200,"d":"r","c":[[520,190],[710,190],[1250,300],[1550,294]],"s":[[0,290,-10000],[295,125,20000],[1400,595,-10000],[2000,125,20000]]},"16":{"n":"Nakayama","g":"t","v":"outer","L":1200,"d":"r","c":[[300,350],[650,240]],"s":[[0,200,-15000],[1025,110,20000]]},"17":{"n":"Oi","g":"d","v":"","L":2000,"d":"r","c":[[500,150],[650,150],[1300,150],[1450,164]],"s":[]},"18":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"19":{"n":"Kyoto","g":"t","v":"outer","L":2200,"d":"r","c":[[400,200],[600,200],[1300,250],[1550,247]],"s":[[1050,100,20000],[1150,225,10000],[1375,150,-20000]]},"20":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"21":{"n":"Chukyo","g":"t","v":"","L":1200,"d":"l","c":[[300,250],[550,238]],"s":[[100,775,-10000],[875,100,20000]]},"22":{"n":"Tokyo","g":"d","v":"","L":1600,"d":"l","c":[[650,225],[875,224]],"s":[[575,200,-10000],[1100,250,15000]]},"23":{"n":"Nakayama","g":"t","v":"inner","L":2000,"d":"r","c":[[375,250],[625,250],[1200,250],[1450,240]],"s":[[125,110,20000],[325,200,15000],[625,400,-15000],[1825,110,20000]]},"24":{"n":"Kyoto","g":"t","v":"outer","L":3200,"d":"r","c":[[458,250],[708,250],[1450,200],[1650,200],[2300,250],[2550,247]],"s":[[208,100,20000],[308,225,10000],[533,150,-20000],[2050,100,20000],[2150,225,10000],[2375,150,-20000]]},"25":{"n":"Tokyo","g":"t","v":"","L":1600,"d":"l","c":[[550,275],[825,250]],"s":[[325,75,20000],[450,250,-15000],[1150,150,15000]]},"26":{"n":"Funabashi","g":"d","v":"","L":1600,"d":"l","c":[[260,180],[440,160],[970,170],[1140,152]],"s":[]},"27":{"n":"Longchamp","g":"t","v":"","L":2400,"d":"r","c":[[1000,417],[1417,200]],"s":[[400,600,20000],[1017,383,-20000],[1400,217,-15000]]},"28":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"29":{"n":"Hanshin","g":"t","v":"inner","L":1400,"d":"r","c":[[450,300],[750,294]],"s":[[600,595,-10000],[1200,125,20000]]},"30":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"31":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"32":{"n":"Chukyo","g":"d","v":"","L":1800,"d":"l","c":[[270,165],[435,165],[1000,200],[1200,190]],"s":[[0,50,15000],[825,600,-15000],[1425,150,15000]]},"33":{"n":"Tokyo","g":"t","v":"","L":2000,"d":"l","c":[[200,200],[950,275],[1225,250]],"s":[[725,75,20000],[850,250,-15000],[1550,150,15000]]},"34":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"35":{"n":"Hanshin","g":"t","v":"outer","L":2400,"d":"r","c":[[370,190],[560,190],[1250,350],[1600,327]],"s":[[0,115,-10000],[170,120,20000],[1750,400,-10000],[2205,120,20000]]},"36":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"37":{"n":"Kyoto","g":"t","v":"outer","L":3200,"d":"r","c":[[458,250],[708,250],[1450,200],[1650,200],[2300,250],[2550,247]],"s":[[208,100,20000],[308,225,10000],[533,150,-20000],[2050,100,20000],[2150,225,10000],[2375,150,-20000]]},"38":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"39":{"n":"Hanshin","g":"t","v":"inner","L":2200,"d":"r","c":[[520,190],[710,190],[1250,300],[1550,294]],"s":[[0,290,-10000],[295,125,20000],[1400,595,-10000],[2000,125,20000]]},"40":{"n":"Kyoto","g":"t","v":"inner","L":2000,"d":"r","c":[[400,185],[585,185],[1120,275],[1395,277]],"s":[[970,175,15000],[1270,150,-15000]]},"41":{"n":"Niigata","g":"t","v":"inner","L":1200,"d":"l","c":[[450,200],[650,192]],"s":[]},"42":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"43":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"44":{"n":"Del Mar","g":"t","v":"","L":2200,"d":"l","c":[[141,185],[326,185],[861,185],[1046,185],[1581,185],[1766,185]],"s":[]},"45":{"n":"Del Mar","g":"d","v":"","L":2000,"d":"l","c":[[500,210],[710,210],[1300,210],[1510,210]],"s":[]},"46":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"47":{"n":"Nakayama","g":"t","v":"inner","L":3600,"d":"r","c":[[290,250],[540,250],[1115,250],[1365,250],[1975,250],[2225,250],[2800,250],[3050,240]],"s":[[40,110,20000],[240,200,15000],[540,400,-15000],[1740,110,20000],[1925,200,15000],[2225,400,-15000],[3425,110,20000]]},"48":{"n":"Tokyo","g":"t","v":"","L":1800,"d":"l","c":[[75,250],[750,275],[1025,250]],"s":[[525,75,20000],[650,250,-15000],[1350,150,15000]]},"49":{"n":"Longchamp","g":"t","v":"","L":2400,"d":"r","c":[[1000,417],[1417,200]],"s":[[400,600,20000],[1017,383,-20000],[1400,217,-15000]]},"50":{"n":"Kyoto","g":"t","v":"outer","L":2200,"d":"r","c":[[400,200],[600,200],[1300,250],[1550,247]],"s":[[1050,100,20000],[1150,225,10000],[1375,150,-20000]]},"51":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"52":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]}};
+
+;
+/* data/uma_meta.js */
+/* Tự tạo bởi tools/du_lieu/meta.py (Action "Dữ liệu game"). Không sửa tay. */
+var UMA_META = {"100101":{"gr":[["sta",20],["wit",10]]},"100102":{"gr":[["sta",10],["pow",10],["gut",10]]},"100201":{"gr":[["spd",20],["gut",10]]},"100301":{"gr":[["spd",20],["sta",10]]},"100302":{"gr":[["spd",10],["sta",10],["gut",10]]},"100401":{"gr":[["spd",10],["wit",20]]},"100402":{"gr":[["spd",15],["wit",15]]},"100501":{"gr":[["pow",20],["wit",10]]},"100601":{"gr":[["spd",20],["pow",10]]},"100701":{"gr":[["sta",20],["pow",10]]},"100801":{"gr":[["spd",10],["pow",20]]},"100901":{"gr":[["spd",10],["gut",20]]},"101001":{"gr":[["spd",20],["wit",10]]},"101101":{"gr":[["spd",20],["pow",10]]},"101102":{"gr":[["sta",15],["wit",15]]},"101201":{"gr":[["pow",20],["gut",10]]},"101301":{"gr":[["sta",20],["wit",10]]},"101302":{"gr":[["sta",10],["pow",10],["wit",10]]},"101401":{"gr":[["spd",20],["wit",10]]},"101402":{"gr":[["spd",15],["gut",15]]},"101501":{"gr":[["sta",20],["wit",10]]},"101601":{"gr":[["spd",10],["sta",20]]},"101701":{"gr":[["sta",20],["gut",10]]},"101801":{"gr":[["spd",10],["pow",20]]},"101802":{"gr":[["spd",10],["pow",10],["gut",10]]},"101901":{"gr":[["spd",8],["sta",8],["pow",7],["wit",7]]},"102001":{"gr":[["sta",10],["wit",20]]},"102301":{"gr":[["gut",10],["wit",20]]},"102401":{"gr":[["sta",20],["gut",10]]},"102402":{"gr":[["spd",10],["sta",10],["wit",10]]},"102601":{"gr":[["sta",20],["pow",10]]},"102701":{"gr":[["pow",20],["wit",10]]},"102801":{"gr":[["pow",20],["gut",10]]},"103001":{"gr":[["sta",10],["gut",20]]},"103201":{"gr":[["spd",20],["gut",10]]},"103501":{"gr":[["sta",10],["pow",20]]},"103701":{"gr":[["pow",10],["wit",20]]},"103801":{"gr":[["spd",10],["pow",20]]},"104001":{"gr":[["pow",10],["gut",20]]},"104101":{"gr":[["spd",20],["wit",10]]},"104501":{"gr":[["sta",10],["wit",20]]},"104601":{"gr":[["spd",20],["pow",10]]},"105001":{"gr":[["spd",10],["gut",20]]},"105201":{"gr":[["pow",10],["gut",20]]},"105601":{"gr":[["sta",20],["pow",10]]},"105602":{"gr":[["sta",10],["gut",10],["wit",10]]},"105801":{"gr":[["sta",20],["gut",10]]},"106001":{"gr":[["pow",20],["wit",10]]},"106101":{"gr":[["pow",20],["gut",10]]},"103002":{"gr":[["sta",15],["pow",15]]},"104502":{"gr":[["spd",14],["sta",8],["gut",8]]},"103901":{"gr":[["pow",10],["gut",20]]},"102501":{"gr":[["sta",30]]},"101702":{"gr":[["spd",8],["sta",14],["wit",8]]},"104002":{"gr":[["spd",8],["pow",8],["wit",14]]},"104801":{"gr":[["spd",10],["pow",10],["gut",10]]},"105901":{"gr":[["spd",10],["wit",20]]},"100602":{"gr":[["spd",15],["sta",15]]},"102302":{"gr":[["sta",12],["pow",12],["wit",6]]},"102201":{"gr":[["pow",15],["wit",15]]},"102101":{"gr":[["sta",20],["pow",10]]},"101502":{"gr":[["spd",14],["sta",8],["wit",8]]},"105202":{"gr":[["pow",20],["gut",10]]},"106901":{"gr":[["spd",10],["gut",10],["wit",10]]},"102602":{"gr":[["spd",10],["sta",10],["pow",10]]},"103702":{"gr":[["sta",8],["pow",8],["wit",14]]},"107101":{"gr":[["spd",10],["wit",20]]},"103301":{"gr":[["spd",10],["pow",20]]},"106201":{"gr":[["sta",20],["gut",10]]},"106801":{"gr":[["spd",20],["sta",10]]},"106701":{"gr":[["sta",15],["wit",15]]},"107401":{"gr":[["sta",14],["gut",8],["wit",8]]},"100502":{"gr":[["spd",8],["pow",14],["wit",8]]},"102002":{"gr":[["spd",8],["pow",8],["gut",14]]},"105101":{"gr":[["spd",15],["pow",15]]},"107201":{"gr":[["pow",20],["gut",10]]},"106002":{"gr":[["sta",10],["pow",10],["wit",10]]},"106102":{"gr":[["spd",10],["pow",10],["gut",10]]},"103101":{"gr":[["spd",15],["gut",15]]},"106401":{"gr":[["spd",10],["sta",10],["gut",10]]},"102202":{"gr":[["gut",10],["wit",20]]},"103802":{"gr":[["spd",10],["pow",10],["wit",10]]},"103401":{"gr":[["sta",10],["pow",20]]},"104401":{"gr":[["spd",10],["pow",20]]},"101002":{"gr":[["pow",30]]},"105902":{"gr":[["spd",20],["wit",10]]},"103601":{"gr":[["wit",30]]},"100103":{"gr":[["spd",10],["sta",10],["wit",10]]},"100702":{"gr":[["pow",20],["wit",10]]},"101303":{"gr":[["spd",8],["sta",8],["wit",14]]},"105301":{"gr":[["spd",10],["pow",10],["gut",10]]},"109801":{"gr":[["pow",10],["wit",20]]},"104602":{"gr":[["spd",20],["gut",10]]},"103502":{"gr":[["spd",8],["pow",14],["gut",8]]},"105002":{"gr":[["sta",8],["gut",8],["wit",14]]},"102901":{"gr":[["spd",10],["gut",20]]},"104201":{"gr":[["spd",10],["wit",20]]},"101902":{"gr":[["spd",7],["sta",7],["pow",8],["gut",8]]},"105802":{"gr":[["pow",15],["wit",15]]},"108701":{"gr":[["spd",20],["gut",10]]},"107801":{"gr":[["spd",10],["gut",10],["wit",10]]},"102102":{"gr":[["spd",14],["sta",8],["gut",8]]},"103402":{"gr":[["spd",14],["pow",8],["wit",8]]},"104901":{"gr":[["spd",10],["sta",10],["pow",10]]},"110001":{"gr":[["gut",15],["wit",15]]},"100802":{"gr":[["spd",20],["gut",10]]},"100902":{"gr":[["spd",20],["wit",10]]},"104701":{"gr":[["sta",10],["wit",20]]},"101602":{"gr":[["spd",10],["sta",10],["gut",10]]},"106702":{"gr":[["spd",15],["sta",15]]},"106802":{"gr":[["spd",10],["pow",10],["wit",10]]},"109901":{"gr":[["spd",10],["sta",10],["wit",10]]},"106501":{"gr":[["spd",15],["pow",15]]},"102702":{"gr":[["spd",20],["wit",10]]},"103102":{"gr":[["spd",14],["gut",8],["wit",8]]},"104301":{"gr":[["spd",10],["pow",10],["gut",10]]},"105701":{"gr":[["spd",10],["sta",10],["wit",10]]},"106601":{"gr":[["spd",30]]},"108501":{"gr":[["pow",20],["wit",10]]},"108301":{"gr":[["sta",15],["pow",15]]},"106902":{"gr":[["spd",8],["pow",14],["wit",8]]},"107102":{"gr":[["spd",8],["sta",8],["wit",14]]},"107601":{"gr":[["sta",20],["pow",10]]},"110501":{"gr":[["wit",30]]},"104102":{"gr":[["spd",14],["pow",8],["wit",8]]},"106202":{"gr":[["spd",10],["pow",20]]},"110601":{"gr":[["spd",7],["sta",8],["pow",7],["gut",8]]},"108401":{"gr":[["pow",30]]},"101202":{"gr":[["spd",10],["pow",10],["wit",10]]},"105102":{"gr":[["spd",10],["wit",20]]},"105501":{"gr":[["pow",15],["wit",15]]},"104802":{"gr":[["spd",8],["sta",8],["pow",14]]},"105302":{"gr":[["spd",14],["pow",8],["gut",8]]},"110401":{"gr":[["spd",10],["pow",10],["gut",10]]},"107001":{"gr":[["pow",10],["wit",20]]},"100202":{"gr":[["spd",15],["sta",15]]},"103202":{"gr":[["spd",8],["pow",8],["wit",14]]},"107701":{"gr":[["spd",20],["sta",10]]},"100703":{"gr":[["spd",8],["sta",14],["pow",8]]},"106703":{"gr":[["spd",8],["sta",14],["gut",8]]},"109301":{"gr":[["spd",15],["gut",15]]},"103602":{"gr":[["sta",14],["pow",8],["wit",8]]},"108302":{"gr":[["spd",15],["pow",15]]},"108601":{"gr":[["spd",15],["wit",15]]},"100303":{"gr":[["spd",10],["sta",10],["wit",10]]},"103902":{"gr":[["sta",8],["pow",8],["gut",14]]},"110701":{"gr":[["spd",10],["pow",10],["gut",10]]},"106402":{"gr":[["spd",10],["sta",20]]},"107402":{"gr":[["sta",20],["wit",10]]},"108801":{"gr":[["pow",15],["gut",15]]},"108901":{"gr":[["sta",10],["gut",10],["wit",10]]},"106803":{"gr":[["spd",10],["gut",20]]},"106003":{"gr":[["spd",14],["pow",8],["wit",8]]},"109101":{"gr":[["spd",10],["pow",10],["wit",10]]},"102502":{"gr":[["sta",20],["pow",10]]},"102902":{"gr":[["spd",8],["pow",8],["gut",14]]},"105401":{"gr":[["spd",10],["pow",10],["gut",10]]},"106301":{"gr":[["gut",20],["wit",10]]},"110801":{"gr":[["spd",20],["pow",10]]},"108001":{"gr":[["spd",10],["pow",10],["wit",10]]},"110901":{"gr":[["pow",15],["gut",15]]},"106502":{"gr":[["spd",8],["pow",14],["gut",8]]},"108502":{"gr":[["spd",6],["pow",12],["wit",12]]},"103503":{"gr":[["spd",10],["sta",10],["pow",10]]},"110201":{"gr":[["sta",10],["pow",10],["gut",10]]},"104503":{"gr":[["spd",10],["sta",13],["wit",7]]},"107202":{"gr":[["sta",6],["pow",12],["gut",12]]},"103203":{"gr":[["spd",14],["pow",8],["wit",8]]},"108201":{"gr":[["spd",20],["wit",10]]},"104402":{"gr":[["spd",10],["pow",10],["gut",10]]},"106103":{"gr":[["pow",10],["gut",10],["wit",10]]},"109401":{"gr":[["spd",10],["sta",10],["pow",10]]},"111901":{"gr":[["sta",10],["pow",10],["wit",10]]},"103003":{"gr":[["sta",20],["gut",10]]},"112001":{"gr":[["spd",15],["pow",15]]},"103703":{"gr":[["sta",10],["gut",10],["wit",10]]},"109902":{"gr":[["spd",15],["sta",10],["wit",5]]},"111601":{"gr":[["spd",10],["sta",10],["pow",10]]},"104702":{"gr":[["spd",10],["pow",10],["wit",10]]},"110502":{"gr":[["pow",7],["gut",10],["wit",13]]},"111001":{"gr":[["spd",10],["pow",10],["wit",10]]},"112101":{"gr":[["spd",20],["pow",10]]},"102403":{"gr":[["spd",8],["sta",15],["wit",7]]},"104202":{"gr":[["spd",10],["pow",13],["wit",7]]},"112401":{"gr":[["spd",20],["gut",10]]},"102303":{"gr":[["sta",10],["pow",10],["gut",10]]},"105003":{"gr":[["pow",20],["wit",10]]},"111101":{"gr":[["pow",15],["wit",15]]},"103302":{"gr":[["spd",10],["pow",20]]},"107702":{"gr":[["sta",10],["pow",20]]},"111701":{"gr":[["spd",10],["pow",10],["gut",10]]},"101103":{"gr":[["gut",20],["wit",10]]},"105702":{"gr":[["spd",20],["pow",10]]},"110402":{"gr":[["spd",5],["pow",10],["gut",15]]},"100403":{"gr":[["spd",15],["pow",15]]},"107901":{"gr":[["spd",20],["gut",10]]},"107802":{"gr":[["pow",15],["gut",15]]},"108702":{"gr":[["spd",10],["pow",10],["gut",10]]},"107301":{"gr":[["pow",20],["gut",10]]},"111501":{"gr":[["spd",10],["sta",10],["pow",10]]},"113101":{"gr":[["pow",10],["gut",20]]},"109601":{"gr":[["sta",20],["wit",10]]},"108402":{"gr":[["spd",10],["pow",10],["gut",10]]},"110702":{"gr":[["spd",10],["gut",20]]},"107002":{"gr":[["pow",10],["gut",20]]},"112701":{"gr":[["sta",10],["gut",20]]},"104603":{"gr":[["sta",10],["pow",10],["gut",10]]},"109802":{"gr":[["sta",10],["pow",5],["gut",10],["wit",5]]},"109001":{"gr":[["pow",15],["gut",15]]},"113201":{"gr":[["spd",10],["sta",10],["gut",10]]},"108602":{"gr":[["pow",15],["gut",5],["wit",10]]},"111002":{"gr":[["pow",10],["gut",20]]},"113301":{"gr":[["spd",10],["sta",10],["gut",10]]},"104003":{"gr":[["sta",10],["gut",15],["wit",5]]},"103103":{"gr":[["spd",12],["pow",10],["gut",8]]},"110902":{"gr":[["spd",5],["pow",15],["wit",10]]},"111301":{"gr":[["sta",10],["gut",10],["wit",10]]},"108802":{"gr":[["sta",10],["pow",6],["gut",14]]},"108902":{"gr":[["sta",10],["gut",20]]},"109102":{"gr":[["spd",10],["gut",10],["wit",10]]},"109701":{"gr":[["sta",10],["pow",10],["gut",10]]},"109302":{"gr":[["spd",15],["pow",15]]},"110602":{"gr":[["sta",14],["pow",8],["gut",8]]},"108101":{"gr":[["pow",10],["gut",20]]},"109501":{"gr":[["pow",10],["gut",10],["wit",10]]},"102802":{"gr":[["pow",30]]},"105502":{"gr":[["sta",16],["pow",7],["gut",7]]},"104803":{"gr":[["sta",10],["pow",10],["gut",10]]},"109201":{"gr":[["sta",10],["gut",20]]},"108002":{"gr":[["pow",15],["wit",15]]},"110002":{"gr":[["sta",10],["pow",10],["gut",10]]},"111401":{"gr":[["spd",10],["pow",10],["wit",10]]},"104902":{"gr":[["spd",10],["pow",10],["gut",10]]},"111902":{"gr":[["spd",20],["sta",10]]},"100603":{"gr":[["spd",8],["pow",8],["gut",14]]},"113501":{"gr":[["sta",10],["gut",20]]},"106302":{"gr":[["sta",10],["pow",10],["gut",10]]},"107602":{"gr":[["sta",10],["gut",20]]},"112402":{"gr":[["pow",10],["gut",20]]},"113701":{"gr":[["spd",10],["gut",10],["wit",10]]},"101003":{"gr":[["pow",10],["gut",20]]},"110202":{"gr":[["sta",14],["pow",8],["gut",8]]},"110301":{"gr":[["pow",10],["wit",20]]},"112901":{"gr":[["spd",10],["sta",10],["pow",10]]},"113202":{"gr":[["sta",10],["gut",10],["wit",10]]},"114301":{"gr":[["sta",10],["gut",10],["wit",10]]},"104103":{"gr":[["spd",10],["pow",15],["wit",5]]},"108202":{"gr":[["spd",15],["wit",15]]},"113001":{"gr":[["pow",10],["gut",10],["wit",10]]},"111801":{"gr":[["spd",10],["gut",10],["wit",10]]},"100503":{"gr":[["sta",10],["gut",13],["wit",7]]},"109402":{"gr":[["sta",7],["pow",10],["gut",13]]},"111201":{"gr":[["gut",20],["wit",10]]},"113601":{"gr":[["spd",10],["gut",10],["wit",10]]},"102503":{"gr":[["sta",5],["pow",10],["gut",5],["wit",10]]},"111602":{"gr":[["pow",10],["gut",10],["wit",10]]},"113401":{"gr":[["sta",10],["gut",10],["wit",10]]},"107703":{"gr":[["sta",5],["pow",10],["wit",15]]},"102203":{"gr":[["pow",10],["gut",10],["wit",10]]},"114501":{"gr":[["sta",10],["pow",10],["wit",10]]},"102003":{"gr":[["pow",5],["gut",10],["wit",15]]},"107403":{"gr":[["spd",5],["sta",10],["gut",5],["wit",10]]},"111302":{"gr":[["pow",14],["gut",8],["wit",8]]},"114101":{"gr":[["sta",10],["pow",10],["wit",10]]},"104302":{"gr":[["spd",8],["pow",8],["gut",14]]},"112702":{"gr":[["spd",10],["sta",10],["gut",10]]},"114901":{"gr":[["sta",10],["pow",10],["gut",10]]},"114401":{"gr":[["pow",10],["gut",10],["wit",10]]},"101703":{"gr":[["sta",10],["gut",10],["wit",10]]},"101803":{"gr":[["spd",8],["gut",8],["wit",14]]},"110802":{"gr":[["spd",8],["gut",8],["wit",14]]},"100903":{"gr":[["sta",5],["pow",10],["wit",15]]},"102903":{"gr":[["spd",15],["pow",5],["gut",10]]},"107501":{"gr":[["pow",10],["gut",10],["wit",10]]},"111102":{"gr":[["sta",8],["gut",8],["wit",14]]},"112102":{"gr":[["spd",10],["pow",10],["gut",10]]}};
 
 ;
 /* js/13_engine.js */
@@ -3574,10 +3582,13 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
   { 'Phiên bản': 'v8.1', Ngày: 46374, Loại: 'Sửa', 'Nội dung': 'Collection: album thành thẻ kính 3:4 (Uma ảnh 3D tựa đáy, Support art không viền), thẻ chưa có xám mờ, bộ lọc năng lực gom sau nút Bộ lọc.' },
+  { 'Phiên bản': 'v8.5', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Logo mới Oval Spurt: đường đua chữ O với vệt nước rút hồng, ở đầu trang, tab trình duyệt và icon app.' },
   { 'Phiên bản': 'v8.4', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'Collection: biểu tượng loại Support không còn phủ kín ảnh thẻ.' },
   { 'Phiên bản': 'v8.3', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Oishi Extra: lưu báo cáo CM / LoH thành ảnh 1080×1350 (Bản Đêm hoặc Báo giấy). Veterans tinh giản (bục Top 3 + danh sách 1 dòng); ký ức Veteran (làm cha mẹ, chung kết CM, cha mẹ) chuyển sang mặt sau thẻ Uma ở Collection. Sửa tên kịch bản Veteran (Grand Live và Trackblazer bị tráo).' },
+  { 'Phiên bản': 'v8.6', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'CM: tủ cúp nhật ký, mỗi kỳ là thẻ 3:4 có Uma của bạn, huy hiệu tròn, tên cúp và kết quả ở chân thẻ, kệ kính theo năm.' },
   { 'Phiên bản': 'v8.2', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'Replay CM: sa bàn 3D có độ dốc thật, Uma dạng ghim đứng, nút chuyển 3D / 2D.' },
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
+  { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v7.1', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Hình sân CM luôn hiện đúng (dữ liệu sân có sẵn trong app, cả trên điện thoại); giữ gần đúng tỉ lệ sân; tên trường đua cạnh cự ly.' },
   { 'Phiên bản': 'v7.5', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Dock điện thoại 5 ô đều nhau (Banners, CM, Plan, Sưu tập, Hành trình), bỏ nút Thêm; chạm chữ Oishi. để về Home.' },
   { 'Phiên bản': 'v7.9', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'Home: Hero có chiều sâu theo chuột (PC), viền kính ánh hồng vào ngày sự kiện. Hành trình: trục dọc sáng dần theo cuộn trang. Plan: biểu đồ số dư và 2 số tổng kết chuyển mượt khi thử bật/tắt banner.' },
@@ -4333,6 +4344,36 @@ function hofCard(c, star) {
     '</div></article>'
   );
 }
+/* 8.6: tủ cúp nhật ký: mỗi kỳ là 1 thẻ 3:4. Trên = kính tối ánh theo hạng + Uma của bạn (ảnh 3D bán thân tựa đáy),
+   góc trái = chỉ phần huy hiệu tròn (không kèm thanh chữ), góc phải = ▶ nếu có replay; chân thẻ = tên cúp + CM · nhóm · hạng.
+   Uma của bạn: theo kết quả (w1/w2), không có thì lấy Uma của bạn về đích tốt nhất trong replay. */
+function hofMine(c) {
+  var me = c.o1 == 'Me' ? c.w1 : c.w2,
+    id = me ? M.dispId[me] || M.charId[String(me).replace(/\s*\[.*$/, '')] : 0,
+    best = null;
+  if (id || !RACES[c.id]) return id || 0;
+  (RACES[c.id].horses || []).forEach(function (h) {
+    if (h.mine && h.card && (!best || h.fo < best.fo)) best = h;
+  });
+  return best ? best.card : 0;
+}
+function hofTro(c, star) {
+  var t = cmTitleTier(c),
+    md = CM_MED[cupKey(c.cup)],
+    mid = c.r ? hofMine(c) : 0,
+    grp = c.g == 'A' ? 'A Finals' : c.g == 'Open' ? 'Open League' : c.g ? X('Group ' + c.g, 'Nhóm ' + c.g) : '',
+    sub = 'CM ' + c.id + ' · ' + (!c.r ? X('Upcoming', 'Sắp diễn ra') : (grp ? grp + ' · ' : '') + ordn(c.r));
+  return (
+    '<button type="button" class="tro t-' + t + (hofSel == c.id ? ' sel' : '') + '" data-id="' + c.id + '" aria-pressed="' + (hofSel == c.id) + '">' +
+    '<span class="tv">' +
+    (mid
+      ? '<img class="tb" alt="" loading="lazy" src="' + V5_RENDER + mid + '.png" onerror="this.onerror=function(){this.remove()};this.className=\'tb fb\';this.src=\'' + cardSrc(mid) + '\'">'
+      : '') +
+    (md ? '<img class="tm' + (mid ? '' : ' big') + '" alt="" src="' + md + '">' : '') +
+    (RACES[c.id] ? '<i class="rpdot" title="' + X('Replay available', 'Có replay') + '">▶</i>' : '') +
+    '</span><span class="tf"><b>' + esc(c.cup || 'CM ' + c.id) + (star ? ' ★' : '') + '</b><small>' + sub + '</small></span></button>'
+  );
+}
 function renderHof() {
   var C = M.CMS.filter(function (c) {
     return c.r || c.m || (num(c.e) != null && c.e >= TODAY);
@@ -4432,34 +4473,10 @@ function renderHof() {
               return !hofTier || cmTitleTier(c) == hofTier;
             })
             .map(function (c) {
-              var lb = !c.r
-                ? X('Upcoming', 'Sắp diễn ra')
-                : (c.g == 'A'
-                    ? 'A Finals'
-                    : c.g == 'Open'
-                      ? 'Open League'
-                      : c.g
-                        ? X('Group ' + c.g, 'Nhóm ' + c.g)
-                        : '') +
-                  ' · ' +
-                  ordn(c.r);
-              return (
-                '<button class="tro' +
-                (hofSel == c.id ? ' sel' : '') +
-                '" data-id="' +
-                c.id +
-                '">' +
-                titlePlate(c, star[c.id]) +
-                '<span class="cap"><b>CM ' +
-                c.id +
-                '</b> · ' +
-                lb +
-                (RACES[c.id] ? '<i class="rpdot" title="' + X('Replay available', 'Có replay') + '">▶</i>' : '') +
-                '</span></button>'
-              );
+              return hofTro(c, star[c.id]);
             })
             .join('') +
-          '</div></div>'
+          '</div><div class="ledge" aria-hidden="true"></div></div>'
         );
       })
       .join('') +
@@ -7535,11 +7552,11 @@ function renderColl() {
     var a = ucSup(x.id);
     return '<img loading="lazy" alt="" src="' + (a || cardSrc(x.id)) + '"' + (a ? ' onerror="this.onerror=function(){this.remove()};this.src=\'' + cardSrc(x.id) + '\'"' : ' onerror="this.remove()"') + '>';
   };
-  /* 8.3: Uma có ký ức Veteran (làm cha mẹ, chung kết CM, cha mẹ) thì chạm thẻ để lật xem mặt sau */
+  /* 8.7: mọi Uma đã có đều lật được: mặt sau = CM · LoH, kỷ lục cá nhân, hồ sơ Uma (vtBack) */
   var mem = !S && typeof vtMem == 'function' ? vtMem() : {};
   if (typeof VT_COLL != 'undefined') VT_COLL = VETS;
   var it = function (x) {
-    var bk = mem[x.id] ? vtBack(mem[x.id]) : '';
+    var bk = !S && x.own && typeof vtBack == 'function' ? vtBack(mem[x.id], x) : '';
     return (
       '<div class="it' +
       (x.own ? '' : ' no') +
@@ -7549,6 +7566,7 @@ function renderColl() {
       (x.type ? ' · ' + esc(T(x.type)) : '') +
       '"><div class="c3 ' + (S ? 's' : 'u') + '">' +
       art(x) +
+      (bk && vtBday(x.id) ? '<i class="bd3" aria-hidden="true"></i>' : '') +
       (S ? tyIco(x.type, 'tyb') : '') +
       (bk ? '<span class="fl3">' + VT_FLIP + '</span><div class="b3">' + bk + '</div>' : '') +
       '</div><div class="nm">' +
@@ -10552,8 +10570,8 @@ nrLocal();
 /* ===== Veterans: tủ trưng bày Uma đã train xong (từ file UmaLadder Companion) =====
    Nguồn: VETS = account.json .veterans (11_app.js compRefresh đọc bản chép du_lieu\companion_account.json).
    8.3: tinh giản. UmaLadder Companion lo chỉ số + spark; ở đây chỉ còn bục Top 3 và danh sách 1 dòng
-   (ảnh, tên, kịch bản, điểm). Ký ức của từng trang phục (làm cha mẹ, chung kết CM, cha mẹ) nằm ở mặt sau
-   thẻ Uma trong Collection (vtMem, 08_collection.js). */
+   (ảnh, tên, kịch bản, điểm). Ký ức của từng trang phục (CM · LoH, kỷ lục, hồ sơ Uma) nằm ở mặt sau
+   thẻ Uma trong Collection (vtMem / vtBack, 08_collection.js). */
 var VETS = null;
 var vtState = { sc: 'all', lock: 0, q: '', all: 0 };
 var VT_BLUE = { 1: 'Speed', 2: 'Stamina', 3: 'Power', 4: 'Guts', 5: 'Wit' };
@@ -10608,35 +10626,57 @@ function vtCmMed(cm) {
   return md ? '<img alt="" src="' + md + '">' : '';
 }
 var VT_FLIP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>';
-/* 8.3: ký ức theo trang phục (card id) cho mặt sau thẻ Collection:
-   pc = số lần các Veteran của trang phục này làm cha mẹ, cms = các kỳ CM vào chung kết, par = cha mẹ của Veteran điểm cao nhất */
+/* 8.7: ký ức theo trang phục (card id) cho mặt sau thẻ Collection, 3 khối:
+   1) CM · LoH: cms = các kỳ CM vào chung kết (fo 0 = về nhất), loh = chỗ sẵn cho LoH (chưa có dữ liệu, rỗng thì ẩn)
+   2) Kỷ lục: best = điểm Veteran cao nhất, scen = kịch bản của Veteran đó, cnt = số Veteran đã train
+   3) Hồ sơ Uma: UMA_META (data/uma_meta.js, Action tạo) bday / uniq / gr */
 function vtMem() {
-  var o = {};
-  if (!VETS || !VETS.length) return o;
-  var pc = vtParentCount(VETS), cmh = vtCmHist();
-  VETS.forEach(function (v) {
-    var m = o[v.card_id] || (o[v.card_id] = { pc: 0, cms: cmh[v.card_id] || [], par: [], best: -1 });
-    m.pc += pc[v.id] || 0;
+  var o = {}, cmh = vtCmHist(),
+    get = function (c) { return o[c] || (o[c] = { cms: cmh[c] || [], loh: [], best: -1, scen: '', cnt: 0 }); };
+  (VETS || []).forEach(function (v) {
+    var m = get(v.card_id);
+    m.cnt++;
     if ((v.rank_score || 0) > m.best) {
       m.best = v.rank_score || 0;
-      m.par = (v.lineage || []).filter(function (p) { return p.position == 10 || p.position == 20; });
+      m.scen = vtScen(v.scenario_id);
     }
   });
-  Object.keys(cmh).forEach(function (c) { if (!o[c]) o[c] = { pc: 0, cms: cmh[c], par: [], best: -1 }; });
+  Object.keys(cmh).forEach(get);
   return o;
 }
-/* mặt sau thẻ Uma ở Collection */
-function vtBack(m) {
-  var rows = '';
-  if (m.pc > 0) rows += '<div class="vt-br h"><small>' + X('Parent', 'Làm cha mẹ') + '</small><b class="num">×' + m.pc + '</b></div>';
-  if (m.cms.length)
-    rows += '<div class="vt-br"><small>' + X('CM finals', 'Chung kết CM') + '</small><span class="vt-cms">' +
-      m.cms.slice(-3).map(function (c) { return '<span class="vt-cm' + (c.fo == 0 ? ' w' : '') + '" title="CM ' + c.cm + '">' + vtCmMed(c.cm) + '<i>' + c.cm + '</i></span>'; }).join('') +
-      (m.cms.length > 3 ? '<span class="vt-cm">+' + (m.cms.length - 3) + '</span>' : '') + '</span></div>';
-  if (m.par.length)
-    rows += '<div class="vt-br"><small>' + X('Parents', 'Cha mẹ') + '</small><span class="vt-pp">' +
-      m.par.map(function (p) { return '<span title="' + esc(vtName(p.card_id).c) + '">' + vtImg(p.card_id, 'vt-pf') + '</span>'; }).join('') + '</span></div>';
-  return rows;
+var VT_GR = { spd: 'SPD', sta: 'STA', pow: 'POW', gut: 'GUT', wit: 'WIT' };
+function vtMeta(id) {
+  return (typeof UMA_META != 'undefined' && UMA_META && UMA_META[id]) || {};
+}
+/* sinh nhật trùng hôm nay (theo ngày của Oishi, TODAY) */
+function vtBday(id) {
+  var b = vtMeta(id).bday, t = typeof TODAY != 'undefined' ? dd(TODAY) : null;
+  return !!(b && t && b == ('0' + (t.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + t.getUTCDate()).slice(-2));
+}
+/* mặt sau thẻ Uma ở Collection (mọi Uma đã có đều lật được) */
+function vtBack(m, x) {
+  m = m || { cms: [], loh: [], best: -1, scen: '', cnt: 0 };
+  var me = vtMeta(x.id), o = vtName(x.id).o || x.c, h = '';
+  h += '<div class="vb-h"><b>' + esc(o) + '</b>' +
+    (me.bday ? '<span class="vb-bd' + (vtBday(x.id) ? ' on' : '') + '">' + me.bday.slice(3) + '/' + me.bday.slice(0, 2) + '</span>' : '') + '</div>';
+  if (m.cms.length || m.loh.length)
+    h += '<div class="vb"><small>CM · LoH</small><span class="vt-cms">' +
+      m.cms.slice(-3).map(function (c) {
+        return '<span class="vt-cm' + (c.fo == 0 ? ' w' : '') + '" title="CM ' + c.cm + ' · ' + ordn(c.fo + 1) + '">' + vtCmMed(c.cm) + '<i>' + c.cm + '</i></span>';
+      }).join('') +
+      m.loh.slice(-Math.max(0, 3 - Math.min(3, m.cms.length))).map(function (l) {
+        return '<span class="vt-cm loh' + (l.r == 1 ? ' w' : '') + '">LoH <i>' + l.n + '</i></span>';
+      }).join('') + '</span></div>';
+  if (m.cnt)
+    h += '<div class="vb"><small>' + X('Personal best', 'Kỷ lục cá nhân') + '</small><div class="vb-2">' +
+      '<span><small>' + esc(m.scen) + '</small><b class="num">' + N(m.best) + '</b></span>' +
+      '<span><small>' + X('Trained', 'Đã train') + '</small><b class="num">' + m.cnt + '<i>' + X(m.cnt == 1 ? ' time' : ' times', ' lần') + '</i></b></span></div></div>';
+  if (me.uniq || (me.gr && me.gr.length))
+    h += '<div class="vb"><small>Unique · Growth</small>' +
+      (me.uniq ? '<span class="vb-u" title="' + esc(me.uniq) + '">' + esc(me.uniq) + '</span>' : '') +
+      (me.gr && me.gr.length ? '<span class="vb-g">' + me.gr.slice(0, 3).map(function (g) { return '<i class="g-' + g[0] + '">' + VT_GR[g[0]] + ' ' + g[1] + '<s>%</s></i>'; }).join('') + '</span>' : '') +
+      '</div>';
+  return h;
 }
 /* 8.3: Veteran 1 dòng: ảnh, tên + trang phục, kịch bản, điểm */
 function vtCard(v, rank) {
@@ -12602,7 +12642,6 @@ function phCut(key, items, n) {
 }
 function phTidy() {
   [].forEach.call(document.querySelectorAll('#svOut .alb'), function (a, i) { phCut('alb' + i, a.children, 12); });
-  [].forEach.call(document.querySelectorAll('#hof .shelf .row'), function (r, i) { phCut('hof' + i, r.children, 4); });
 }
 ['renderColl', 'renderHof'].forEach(function (fn) {
   var f = window[fn];
