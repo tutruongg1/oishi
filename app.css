@@ -4373,6 +4373,68 @@ body *:not(th):not(.plt) {
     grid-column: 1/-1;
   }
 }
+/* 8.9: điểm chạm đáy Carat trên biểu đồ số dư */
+#balChart .bdip-h {
+  fill: rgba(255, 106, 169, 0.18);
+}
+#balChart .bdip-c {
+  fill: #ff6aa9;
+  stroke: #15131a;
+  stroke-width: 2;
+}
+#balChart .bdip text {
+  fill: #fff;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #15131a;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+#balChart .bdip.neg text {
+  fill: #ff6aa9;
+}
+/* 8.9: bảng phụ (tuần, dự báo, kiểm tra) gọn trong details kính tối */
+.pdet > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+  color: var(--t2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pdet > summary::-webkit-details-marker {
+  display: none;
+}
+.pdet > summary:after {
+  content: "›";
+  margin-left: auto;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--t3);
+}
+.pdet[open] > summary {
+  margin-bottom: 10px;
+}
+.pdet[open] > summary:after {
+  transform: rotate(90deg);
+}
+.pdet > summary b {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pdet > summary:after {
+    transition: transform 0.2s;
+  }
+}
 #fvr td {
   white-space: nowrap;
 }
@@ -5121,17 +5183,21 @@ body *:not(th):not(.plt) {
   height: 14px;
   border-radius: 50%;
   background: var(--jc, #8b93a1);
-  border: 3px solid #151a21;
+  border: 3px solid #15131a;
   box-shadow: 0 0 0 2px var(--jc, #8b93a1);
 }
 .ji .bx {
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  background: #151a21;
-  border: 1px solid #232a35;
-  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
   padding: 11px 13px;
+}
+/* mốc bạn tự viết và cúp Platinum: viền mảnh ánh hồng dịu */
+.ji.you .bx {
+  border-color: rgba(255, 106, 169, 0.22);
 }
 /* v7.6: cột mốc CM chạm được (mở kỳ CM đó) */
 .ji.jcm .bx,
@@ -5231,9 +5297,9 @@ body *:not(th):not(.plt) {
   margin-bottom: 16px;
 }
 .jstats div {
-  background: #151a21;
-  border: 1px solid #232a35;
-  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
   padding: 10px 14px;
 }
 .jstats b {
@@ -5273,7 +5339,7 @@ body *:not(th):not(.plt) {
   content: "";
   flex: 1;
   height: 1px;
-  background: #262e3a;
+  background: rgba(255, 255, 255, 0.08);
 }
 .jyr:first-child {
   margin-top: 4px;
@@ -5289,7 +5355,7 @@ body *:not(th):not(.plt) {
   top: 6px;
   bottom: 6px;
   width: 2px;
-  background: linear-gradient(#3a4250, #232a35);
+  background: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
 }
 /* 7.9: tia sáng hồng điền theo cuộn trang (--jp từ 0 đến 1), chỉ khi JS bật .live */
 .jl.live:after {
@@ -5343,11 +5409,11 @@ body *:not(th):not(.plt) {
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 999px;
-  background: #1d242e;
+  background: rgba(255, 255, 255, 0.06);
   color: var(--t3);
 }
 .jsrc.you {
-  background: rgba(230, 210, 138, 0.15);
+  background: rgba(255, 106, 169, 0.14);
   color: var(--au);
 }
 .jnow .bx {
@@ -5360,8 +5426,8 @@ body *:not(th):not(.plt) {
 }
 .jund {
   margin-top: 14px;
-  border: 1px dashed #39424f;
-  border-radius: 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
   padding: 10px 14px;
 }
 .jund .lab {
@@ -5384,8 +5450,8 @@ body *:not(th):not(.plt) {
   white-space: nowrap;
 }
 .ji.hl .bx {
-  background: var(--c2);
-  border-color: rgba(255, 106, 169, 0.5);
+  border-color: rgba(255, 106, 169, 0.42);
+  box-shadow: 0 0 18px -8px rgba(255, 106, 169, 0.5);
 }
 .rcb {
   display: flex;
@@ -7281,7 +7347,7 @@ body.v5 .v5tools .chip { border: 0 !important; }
 .art6 .rend { height: 560px !important; top: -20px !important; }
 
 /* ---- ô con bên trong thẻ: bo tròn mềm, không viền xám ---- */
-body.v5 :is(.ji .bx, .tl, .jstats div, .vt, .sg, .ev, .wv, .legend.st3 > div, .campb, .bnx, .also .ch, .evs, .bart, .bp, .cstrip,
+body.v5 :is(.tl, .vt, .sg, .ev, .wv, .legend.st3 > div, .campb, .bnx, .also .ch, .evs, .bart, .bp, .cstrip,
   .hc, .cab, .cmtop .cmcov, .cmf div, .moment, .rpbar, .rp, .sk, .rch, .anst > div, .fvs > div, .scs > div, .cstat, .scc, .nhb) {
   border: 0 !important;
   border-radius: 20px;

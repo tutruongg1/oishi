@@ -381,6 +381,7 @@ var WN_EN = {
   'v8.0': 'Filter the CM trophy case by title, Uma busts on cards without replay, running style on the podium, banner search in Plan and Log; Veteran image export removed',
   'v8.7': 'Collection: every owned Uma flips; the back shows CM · LoH, personal best, Unique skill and growth, birthday (pink dot on the day). Uma profiles refresh daily from GameTora',
   'v8.8': 'Journey: Year in review is now a season almanac (cover with your most-used Uma, 12-month rhythm, 3 key numbers, moment of the year, medals), Night / Print styles, save as PNG; the 2025 tab marks the start of your CM journey',
+  'v8.9': 'Journey: milestone cards and the 5 stats move to dark glass; your own notes and Platinum cups get a soft pink edge. Plan: the lowest carat point of the next 6 months is marked on the balance chart; weekly, forecast and checks tables fold into one-line sections',
   'v7.1': 'Track shapes always shown, venue name',
   'v7.3': 'Polish: denser dock, motion back on, swipe-down sheets, PC shortcuts',
   'v7.4': 'Fixes: CM replay finish spacing, Log sync on tab return, 375px layout',
@@ -3591,6 +3592,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
+  { 'Phiên bản': 'v8.9', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'Journey: thẻ cột mốc và 5 ô thống kê sang kính tối, mốc bạn viết và cúp Platinum viền hồng dịu. Plan: chấm điểm chạm đáy Carat 6 tháng tới trên biểu đồ số dư; bảng tuần, dự báo, kiểm tra gọn trong mục mở/đóng.' },
   { 'Phiên bản': 'v7.1', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Hình sân CM luôn hiện đúng (dữ liệu sân có sẵn trong app, cả trên điện thoại); giữ gần đúng tỉ lệ sân; tên trường đua cạnh cự ly.' },
   { 'Phiên bản': 'v7.5', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Dock điện thoại 5 ô đều nhau (Banners, CM, Plan, Sưu tập, Hành trình), bỏ nút Thêm; chạm chữ Oishi. để về Home.' },
   { 'Phiên bản': 'v7.9', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'Home: Hero có chiều sâu theo chuột (PC), viền kính ánh hồng vào ngày sự kiện. Hành trình: trục dọc sáng dần theo cuộn trang. Plan: biểu đồ số dư và 2 số tổng kết chuyển mượt khi thử bật/tắt banner.' },
@@ -6861,24 +6863,37 @@ function balChart() {
     })
     .join('');
   var pv = BAL_TW.prev, tw = pv && pv.n == R.length && pv.W == W && !(typeof RM != 'undefined' && RM);
-  var lw = M.low,
-    lab = '';
-  if (lw && lw.d <= x1) {
-    var lx = X_(lw.d),
-      ly = Y_(lw.bal),
-      lf = lx > L + 110;
+  /* 8.9: điểm chạm đáy Carat trong 6 tháng: chấm hồng + nhãn 1 dòng (ngày · số dư thấp nhất) */
+  var iLo = 0;
+  R.forEach(function (r, i) {
+    if (r.bal < R[iLo].bal) iLo = i;
+  });
+  var lx = xs[iLo],
+    lUp = yM[iLo] - Tp > 22,
+    lOff = lUp ? -12 : 20,
     lab =
-      '<text x="' +
-      (lf ? lx - 10 : lx + 10) +
+      '<g class="bdip' +
+      (R[iLo].bal < 0 ? ' neg' : '') +
+      '"><circle class="bdip-h" cx="' +
+      lx.toFixed(1) +
+      '" cy="' +
+      yM[iLo].toFixed(1) +
+      '" r="10"/><circle class="bdip-c" cx="' +
+      lx.toFixed(1) +
+      '" cy="' +
+      yM[iLo].toFixed(1) +
+      '" r="5"/><text x="' +
+      lx.toFixed(1) +
       '" y="' +
-      (ly + 4) +
+      (yM[iLo] + lOff).toFixed(1) +
       '" text-anchor="' +
-      (lf ? 'end' : 'start') +
-      '" style="fill:#eef1f5;font-weight:700">' +
-      X('Lowest ', 'Thấp nhất ') +
-      N(lw.bal) +
-      '</text>';
-  }
+      (lx > W - Rr - 70 ? 'end' : lx < L + 70 ? 'start' : 'middle') +
+      '">' +
+      fd(R[iLo].d) +
+      ' · ' +
+      (R[iLo].bal < 0 ? '−' : '') +
+      N(Math.abs(R[iLo].bal)) +
+      '</text></g>';
   box.innerHTML =
     '<div class="lg"><span><i style="width:16px;height:2px;background:#ff6aa9"></i>' +
     X('Projected balance', 'Số dư dự báo') +
@@ -6930,7 +6945,7 @@ function balChart() {
   if (tw) {
     var from = BAL_TW.cur || pv,
       eA = svg.querySelector('.barea'), eM = svg.querySelector('.bmain'), eS = svg.querySelector('.bscn'),
-      eD = svg.querySelectorAll('.bdot'), t0 = performance.now(),
+      eD = svg.querySelectorAll('.bdot'), eL = svg.querySelector('.bdip'), t0 = performance.now(),
       lerp = function (a, b, e) { return a.map(function (v, i) { return v + (b[i] - v) * e; }); };
     (function step(t) {
       var k = Math.min(1, (t - t0) / 320), e = 1 - Math.pow(1 - k, 3);
@@ -6939,6 +6954,9 @@ function balChart() {
       eM.setAttribute('points', ptsOf(m).join(' '));
       if (eS) eS.setAttribute('points', ptsOf(sy).join(' '));
       [].forEach.call(eD, function (c, j) { c.setAttribute('cy', m[dotI[j]].toFixed(1)); });
+      [].forEach.call(eL.children, function (c) {
+        c.setAttribute(c.tagName == 'text' ? 'y' : 'cy', (m[iLo] + (c.tagName == 'text' ? lOff : 0)).toFixed(1));
+      });
       BAL_TW.cur = k < 1 ? { n: R.length, W: W, m: m, s: sy, b: b, sc: from.sc || !!SC } : null;
       if (k < 1) BAL_TW.raf = requestAnimationFrame(step);
       else if (eS && !SC) eS.remove();
@@ -7043,6 +7061,20 @@ function renderPlan() {
     }).join('') +
     '</tbody></table>';
 }
+/* 8.9: bảng phụ gọn trong <details> có tiêu đề 1 dòng: điện thoại đóng sẵn, PC mở sẵn; nhớ lựa chọn trong phiên */
+var PDET = {};
+function pDet(k, sum, body) {
+  var op = k in PDET ? PDET[k] : !(typeof v51Mob == 'function' ? v51Mob() : innerWidth <= 700);
+  return '<details class="pdet" data-k="' + k + '"' + (op ? ' open' : '') + '><summary>' + sum + '</summary>' + body + '</details>';
+}
+document.addEventListener(
+  'toggle',
+  function (e) {
+    var d = e.target;
+    if (d.classList && d.classList.contains('pdet')) PDET[d.dataset.k] = d.open;
+  },
+  true,
+);
 function renderChecks() {
   var C = M.checks || [],
     bad = C.filter(function (c) {
@@ -7054,7 +7086,13 @@ function renderChecks() {
       ? '<p class="ok" style="margin:0">' +
         X('All OK (' + C.length + ' checks).', 'Tất cả OK (' + C.length + ' phép kiểm tra).') +
         '</p>'
-      : '<table><tbody>' +
+      : pDet(
+          'kt',
+          X(
+            bad.length + ' of ' + C.length + ' checks to review',
+            bad.length + '/' + C.length + ' mục cần xem',
+          ),
+          '<table><tbody>' +
         bad
           .map(function (c) {
             var known = KNOWN_CK(c);
@@ -7066,7 +7104,8 @@ function renderChecks() {
             );
           })
           .join('') +
-        '</tbody></table>';
+        '</tbody></table>',
+        );
 }
 /* ===== Companion pass 2: weekly net, forecast vs real ===== */
 function renderWeekly() {
@@ -7107,7 +7146,15 @@ function renderWeekly() {
         return Math.max(W[k].thu, W[k].chi);
       }),
     ) || 1;
-  $('weekly').innerHTML =
+  var cur = W[cw],
+    cn = cur ? cur.thu - cur.chi : 0;
+  $('weekly').innerHTML = pDet(
+    'wk',
+    cur && cur.bal != null
+      ? X('This week', 'Tuần này') +
+          ' <b class="' + (cn < 0 ? 'bad' : 'ok') + '">' + (cn > 0 ? '+' : cn < 0 ? '−' : '') + N(Math.abs(cn)) + '</b> · ' +
+          X('balance ', 'số dư ') + N(cur.bal)
+      : order.length + X(' weeks', ' tuần'),
     '<div class="tw"><table class="wk"><thead><tr><th>' +
     X('Week of', 'Tuần từ') +
     '</th><th class="r">' +
@@ -7146,7 +7193,8 @@ function renderWeekly() {
         );
       })
       .join('') +
-    '</tbody></table></div>';
+    '</tbody></table></div>',
+  );
 }
 function renderFvr() {
   var R = (M.NK || [])
@@ -7198,8 +7246,12 @@ function renderFvr() {
             'Bạn nhận ít hơn dự báo. Nên chừa dư trước các lần pull lớn.',
           )) +
     '</div></div>';
+  var nR = Math.min(8, R.length);
   $('fvr').innerHTML =
     sum +
+    pDet(
+      'fvr',
+      X('Last ' + nR + ' balance checks', nR + ' lần ghi số dư gần nhất'),
     '<div class="tw"><table><thead><tr><th>' +
     X('Date', 'Ngày') +
     '</th><th class="r">' +
@@ -7234,7 +7286,8 @@ function renderFvr() {
         );
       })
       .join('') +
-    '</tbody></table></div>';
+    '</tbody></table></div>',
+    );
 }
 function renderMonthly() {
   var t0 = dd(TODAY),
@@ -8734,6 +8787,7 @@ function renderJourney() {
       h +=
         '<div class="ji' +
         (x.hl ? ' hl' : '') +
+        (x.you ? ' you' : '') +
         (x.cm ? ' jcm" data-cm="' + x.cm : '') +
         '" style="--jc:' +
         (JC[x.type] || '#8b93a1') +
