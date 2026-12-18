@@ -373,6 +373,7 @@ var WN_EN = {
   'v4.1': 'Settings on PC and phone',
   'v4.2': 'Excel-free, cleaner interface',
   'v8.1': 'Collection album as 3:4 glass cards, missing cards dimmed, aptitude filters behind one Filters button',
+  'v8.2': 'CM replay as a 3D diorama with real slopes, standing Uma pins, 3D / 2D switch',
   'v8.0': 'Filter the CM trophy case by title, Uma busts on cards without replay, running style on the podium, banner search in Plan and Log; Veteran image export removed',
   'v7.1': 'Track shapes always shown, venue name',
   'v7.3': 'Polish: denser dock, motion back on, swipe-down sheets, PC shortcuts',
@@ -3571,6 +3572,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
   { 'Phiên bản': 'v8.1', Ngày: 46374, Loại: 'Sửa', 'Nội dung': 'Collection: album thành thẻ kính 3:4 (Uma ảnh 3D tựa đáy, Support art không viền), thẻ chưa có xám mờ, bộ lọc năng lực gom sau nút Bộ lọc.' },
+  { 'Phiên bản': 'v8.2', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'Replay CM: sa bàn 3D có độ dốc thật, Uma dạng ghim đứng, nút chuyển 3D / 2D.' },
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v7.1', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Hình sân CM luôn hiện đúng (dữ liệu sân có sẵn trong app, cả trên điện thoại); giữ gần đúng tỉ lệ sân; tên trường đua cạnh cự ly.' },
   { 'Phiên bản': 'v7.5', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Dock điện thoại 5 ô đều nhau (Banners, CM, Plan, Sưu tập, Hành trình), bỏ nút Thêm; chạm chữ Oishi. để về Home.' },
@@ -4821,14 +4823,14 @@ function rpMoment(c) {
     );
   }).join('');
   var nSk = R.ev.filter(function (e) { return my && e[1] == my.i; }).length,
-    fp = ovPos(R, R.dist, 0); /* tâm vạch đích: vòng gợn sóng khi người thắng cán đích */
+    g3 = !!ov9Geo(R);
   return (
     '<div class="moment m7"><div class="mh"><span class="mt">' +
     (won ? RT('Khoảnh khắc chiến thắng') : RT('Trận chung kết')) +
     '</span><span class="mute">' + ((ovCC(R.cm) || {}).n ? esc(ovCC(R.cm).n) + ' ' : '') + R.dist + ' m · ' + gnd + ' · ' + esc(R.cond || '') + '</span></div>' +
     '<div class="pod7">' + podium + '</div>' +
-    '<div class="rp rp8" data-cm="' + c.id + '"><div class="ov8"><svg viewBox="0 0 ' + OV8.W + ' ' + OV8.H + '">' + ov8Track(R) +
-    '<path class="mt8" d=""/><circle class="rip8" cx="' + fp[0].toFixed(1) + '" cy="' + fp[1].toFixed(1) + '" r="10"/></svg>' +
+    '<div class="rp rp8" data-cm="' + c.id + '"><div class="ov8' + (g3 ? ' h3' : '') + (ov3On(R) ? ' d3' : '') + '"><svg viewBox="0 0 ' + OV8.W + ' ' + OV8.H + '">' + rpSvg(R) + '</svg>' +
+    (g3 ? '<div class="v3t" role="group" aria-label="3D / 2D"><button data-v="1"' + (RP3D ? ' class="on"' : '') + '>3D</button><button data-v="0"' + (RP3D ? '' : ' class="on"') + '>2D</button></div>' : '') +
     H.map(function (h) {
       return '<span class="u8' + (h.mine ? ' me' : '') + '" data-i="' + h.i + '" style="background-image:url(' + cardSrc(h.card) + ')"></span>';
     }).join('') +
@@ -4863,7 +4865,7 @@ function ov8U(R, d) {
 }
 function ov8Track(R) {
   var G = ov9Geo(R);
-  if (G) return ov9Track(R, G);
+  if (G) return RP3D ? ov3Track(R, ov3Geo(G)) : ov9Track(R, G);
   var full = '', last = '', u, p;
   for (u = 0; u <= OV8.P; u += 4) { p = ov8Pt(u); full += (full ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
   for (u = R.last; u <= R.dist; u += 8) { p = ov8Pt(ov8U(R, u)); last += (last ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
@@ -4906,6 +4908,14 @@ function ov9Geo(R) {
   var lap = m > 4 ? cs[m - 1][0] - cs[m - 5][0] : 0, k0 = lap ? Math.max(0, Math.floor((R.dist - lap) / st)) : 0;
   var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   P.slice(k0).forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+  /* 8.2: 1 vòng (4 khúc cua) mà vạch xuất phát nằm trên đoạn thẳng về đích: đoạn đầu chạy chồng lên đoạn cuối.
+     Tìm độ dài vòng zl để đoạn đầu dùng chung cao độ với đoạn cuối (không thành 2 lớp sân lệch cao ở 3D). */
+  var zl = lap, e, eb = 70;
+  if (!lap && m == 4)
+    for (k = Math.ceil(800 / st); k <= n; k++) {
+      e = Math.hypot(P[k][0] - P[0][0], P[k][1] - P[0][1]);
+      if (e < eb) { eb = e; zl = k * st; }
+    }
   /* vừa khung 3:4; sân quá hẹp thì giãn trục ngắn tối đa ×1.4 để chữ giữa sân không đè lên đường chạy */
   var pd = OV8.pad, fx = (OV8.W - 2 * pd) / Math.max(1, x1 - x0), fy = (OV8.H - 2 * pd) / Math.max(1, y1 - y0), sc = Math.min(fx, fy);
   var sx = Math.min(fx, sc * 1.4), sy = Math.min(fy, sc * 1.4);
@@ -4913,7 +4923,47 @@ function ov9Geo(R) {
   P = P.map(function (p) { return [p[0] * sx + ox, p[1] * sy + oy]; });
   A = P.map(function (p, i) { var q = P[Math.min(n, i + 1)], o = P[Math.max(0, Math.min(n, i + 1) - 1)]; return Math.atan2(q[1] - o[1], q[0] - o[0]); });
   sc = (sx + sy) / 2;
-  return (OV9[key] = { P: P, A: A, st: st, n: n, sc: sc, sg: sg, cc: cc, lap: lap, d0: k0 * st });
+  /* 8.2: cao độ thật z(d) (m) tích phân từ dốc cc.s ([đầu, dài, dốc]; 10000 = 1 %). Có vòng thì trải đều độ lệch
+     để cao độ khép kín ở vạch đích. Đổi sang px: tối đa 9 px/m, biên độ không quá 32 px trên khung 300×400
+     (dốc thật chỉ vài mét nên sa bàn phóng đại) */
+  var Z = new Array(n + 1), h = 0, zk = zl ? Math.max(0, Math.round((R.dist - zl) / st)) : 0, z0 = 1e9, z1 = -1e9;
+  function slope(d) {
+    var v = 0;
+    (cc.s || []).forEach(function (s) { if (d >= s[0] && d < s[0] + s[1]) v += s[2] / 1e6; });
+    return v;
+  }
+  for (k = 0; k <= n; k++) {
+    if (k) h += st * slope((k - 0.5) * st);
+    Z[k] = h;
+  }
+  var dr = zl && n > zk ? (Z[n] - Z[zk]) / (n - zk) : 0;
+  for (k = zk; k <= n; k++) {
+    Z[k] -= dr * (k - zk);
+    z0 = Math.min(z0, Z[k]); z1 = Math.max(z1, Z[k]);
+  }
+  var kz = z1 > z0 ? Math.min(9, 32 / (z1 - z0)) : 0;
+  Z = Z.map(function (v) { return Math.max(0, (v - z0) * kz); });
+  if (zl) for (k = zk - 1; k >= 0; k--) Z[k] = Z[Math.min(n, k + Math.round(zl / st))];
+  /* đoạn đầu chạy trên chính đoạn thẳng về đích nhưng hình dựng từ khúc cua lệch vài px: kéo về đúng đường và
+     cao độ của đoạn thẳng đó, rồi trả dần về hình thật trong 120 m sau, để không lộ 2 lớp sân hay bậc ở chỗ nối */
+  var kf = Math.ceil(Math.max.apply(null, cs.map(function (c) { return c[0] + c[1]; })) / st), kl = -1, ka = -1, dx = 0, dz = 0, j, w;
+  for (k = k0; k < kf && kf < n; k++) {
+    if (Math.abs(P[k][0] - P[n][0]) < 20 && Math.abs(A[k] - A[n]) < 0.05 && P[k][1] >= P[n][1] && P[k][1] <= P[kf][1]) {
+      j = kf + Math.round(((P[kf][1] - P[k][1]) / Math.max(1, P[kf][1] - P[n][1])) * (n - kf));
+      dx = P[n][0] - P[k][0];
+      dz = Z[j] - Z[k];
+      P[k] = [P[n][0], P[k][1]];
+      Z[k] = Z[j];
+      if (ka < 0) ka = k;
+      kl = k;
+    } else if (kl >= 0 && k - kl < 60) {
+      w = 1 - (k - kl) / 60;
+      P[k] = [P[k][0] + dx * w, P[k][1]];
+      Z[k] += dz * w;
+    } else if (kl >= 0) break;
+  }
+  if (ka >= 0) for (k = ka; k <= Math.min(n, kl + 61); k++) A[k] = Math.atan2(P[Math.min(n, k + 1)][1] - P[k][1], P[Math.min(n, k + 1)][0] - P[k][0]);
+  return (OV9[key] = { P: P, A: A, Z: Z, zl: zl, dup: ka < 0 ? null : [ka * st, kl * st], st: st, n: n, sc: sc, sg: sg, cc: cc, lap: lap, d0: k0 * st });
 }
 function ov9Pt(G, d, off) {
   if (G.lap && d < G.d0) d += G.lap * Math.ceil((G.d0 - d) / G.lap);
@@ -4932,11 +4982,14 @@ function ov9Path(G, d0, d1, off, step) {
   var s = '', d, p;
   var q = null;
   for (d = d0; d <= d1 + 0.01; d += step) {
-    p = ov9Pt(G, Math.min(d, d1), off);
+    p = ovGP(G, Math.min(d, d1), off);
     s += (q && Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) < 30 ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
     q = p;
   }
   return s;
+}
+function ovGP(G, d, off) {
+  return G.g ? ov3Pt(G, d, off) : ov9Pt(G, d, off);
 }
 function ov9Track(R, G) {
   var up = (G.cc.s || []).filter(function (x) { return x[2] > 0 && x[0] >= G.d0; }).map(function (x) {
@@ -4948,9 +5001,80 @@ function ov9Track(R, G) {
     '<line class="st8" x1="' + g1[0].toFixed(1) + '" y1="' + g1[1].toFixed(1) + '" x2="' + g2[0].toFixed(1) + '" y2="' + g2[1].toFixed(1) + '"/>' +
     '<line class="fn8" x1="' + f1[0].toFixed(1) + '" y1="' + f1[1].toFixed(1) + '" x2="' + f2[0].toFixed(1) + '" y2="' + f2[1].toFixed(1) + '"/>';
 }
+/* 8.2: sa bàn 3D. Mặt sân phẳng ở trên nghiêng 48° (nén trục Y theo cos 48°) rồi nâng lên theo cao độ Z;
+   căn lại vào khung 300×400. Tuỳ chọn 3D/2D lưu ở localStorage 'oishi-rp3d' (mặc định 3D khi có hình sân). */
+var RP3D = (function () {
+  try { return localStorage.getItem('oishi-rp3d') != '0'; } catch (e) { return true; }
+})();
+function ovZ(G, d) {
+  if (G.lap && d < G.d0) d += G.lap * Math.ceil((G.d0 - d) / G.lap);
+  var k = Math.max(0, Math.min(G.n, d / G.st)), i = Math.min(G.n - 1, Math.floor(k));
+  return G.Z[i] + (G.Z[i + 1] - G.Z[i]) * (k - i);
+}
+function ov3Geo(G) {
+  if (G.g3) return G.g3;
+  var c = Math.cos((48 * Math.PI) / 180), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, d, p, z, j;
+  for (d = G.d0; d <= G.n * G.st; d += 6)
+    for (j = -1; j <= 1; j += 2) {
+      p = ov9Pt(G, d, j * 24);
+      z = ovZ(G, d);
+      x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]);
+      y0 = Math.min(y0, p[1] * c - z); y1 = Math.max(y1, p[1] * c + 5);
+    }
+  y0 -= 40; /* chừa chỗ phía trên cho ghim Uma ở đoạn sân xa nhất */
+  var pd = 6, s = Math.min((OV8.W - 2 * pd) / (x1 - x0), (OV8.H - 2 * pd) / (y1 - y0));
+  return (G.g3 = { g: G, c: c, s: s, ox: (OV8.W - (x1 - x0) * s) / 2 - x0 * s, oy: (OV8.H - (y1 - y0) * s) / 2 - y0 * s });
+}
+/* điểm trên sân 3D; gd = 1: điểm ở mặt đáy z = 0 */
+function ov3Pt(T, d, off, gd) {
+  var p = ov9Pt(T.g, d, off), z = gd ? 0 : ovZ(T.g, d);
+  return [p[0] * T.s + T.ox, (p[1] * T.c - z) * T.s + T.oy];
+}
+/* khối sân 3 lớp: bóng mặt đáy, rồi từng đoạn 12 m vẽ từ xa đến gần (thành dốc 2 mép rồi mặt đường) để đoạn gần
+   luôn che đoạn xa; các đoạn liền nhau cùng loại gộp vào 1 path. Chỉ vẽ 1 lần khi mở kỳ CM. */
+function ov3Track(R, T) {
+  var G = T.g, W = 21, st = 12, D = R.dist, segs = [], d, a, b, f = function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); };
+  var up = function (d) { return (G.cc.s || []).some(function (x) { return x[2] > 0 && d >= x[0] && d < x[0] + x[1]; }); };
+  var quad = function (p, q, r, u) { return 'M' + f(p) + 'L' + f(q) + 'L' + f(r) + 'L' + f(u) + 'Z'; };
+  for (a = G.d0; a < D - 0.01; a = b) {
+    b = Math.min(D, a + st);
+    if (G.dup && (a + b) / 2 >= G.dup[0] && (a + b) / 2 <= G.dup[1]) continue; /* đã có đoạn thẳng về đích vẽ ở đây */
+    var L0 = ov3Pt(T, a, -W), L1 = ov3Pt(T, b, -W), R0 = ov3Pt(T, a, W), R1 = ov3Pt(T, b, W), o = [];
+    if (ovZ(G, a) + ovZ(G, b) > 0.6)
+      o.push(['sk8', quad(L0, L1, ov3Pt(T, b, -W, 1), ov3Pt(T, a, -W, 1)) + quad(R0, R1, ov3Pt(T, b, W, 1), ov3Pt(T, a, W, 1))]);
+    o.push(['tp8', quad(L0, L1, R1, R0)]);
+    if (up((a + b) / 2)) o.push(['sl8', 'M' + f(R0) + 'L' + f(R1)]);
+    segs.push({ y: ov9Pt(G, (a + b) / 2, 0)[1], o: o });
+  }
+  /* gộp theo dải chiều sâu 20 px: trong mỗi dải vẽ thành dốc rồi mặt đường rồi viền dốc lên (~40 path thay vì ~300) */
+  var band = {}, out = [];
+  segs.forEach(function (g) {
+    var b = Math.floor(g.y / 20), B = band[b] || (band[b] = {});
+    g.o.forEach(function (e) { B[e[0]] = (B[e[0]] || '') + e[1]; });
+  });
+  Object.keys(band).sort(function (u, v) { return u - v; }).forEach(function (b) {
+    ['sk8', 'tp8', 'sl8'].forEach(function (c) { if (band[b][c]) out.push([c, band[b][c]]); });
+  });
+  var base = '', bk = '';
+  for (d = G.d0; d <= D + 0.01; d += 8) { base += (base ? 'L' : 'M') + f(ov3Pt(T, Math.min(d, D), -W, 1)); bk = 'L' + f(ov3Pt(T, Math.min(d, D), W, 1)) + bk; }
+  var f1 = ov3Pt(T, D, -W), f2 = ov3Pt(T, D, W), g1 = ov3Pt(T, 0, -W), g2 = ov3Pt(T, 0, W);
+  return '<path class="bs8" d="' + base + bk + 'Z"/>' +
+    out.map(function (e) { return '<path class="' + e[0] + '" d="' + e[1] + '"/>'; }).join('') +
+    '<path class="ll8" d="' + ov9Path(T, R.last, D, 0, 8) + '"/>' +
+    '<line class="st8" x1="' + g1[0].toFixed(1) + '" y1="' + g1[1].toFixed(1) + '" x2="' + g2[0].toFixed(1) + '" y2="' + g2[1].toFixed(1) + '"/>' +
+    '<line class="fn8" x1="' + f1[0].toFixed(1) + '" y1="' + f1[1].toFixed(1) + '" x2="' + f2[0].toFixed(1) + '" y2="' + f2[1].toFixed(1) + '"/>';
+}
+function ov3On(R) {
+  return RP3D && !!ov9Geo(R);
+}
 function ovPos(R, d, off) {
   var G = ov9Geo(R);
-  return G ? ov9Pt(G, d, off) : ov8Pt(ov8U(R, d), off);
+  return !G ? ov8Pt(ov8U(R, d), off) : RP3D ? ov3Pt(ov3Geo(G), d, off) : ov9Pt(G, d, off);
+}
+/* nội dung SVG của sân (vẽ lại khi đổi 3D/2D): sân, vệt nước rút, vòng gợn sóng ở tâm vạch đích */
+function rpSvg(R) {
+  var fp = ovPos(R, R.dist, 0);
+  return ov8Track(R) + '<path class="mt8" d=""/><circle class="rip8" cx="' + fp[0].toFixed(1) + '" cy="' + fp[1].toFixed(1) + '" r="10"/>';
 }
 /* lúc (giây mô phỏng) từng Uma qua vạch đích, nội suy giữa 2 khung; lưu riêng, không ghi vào RACES */
 var RP_TC = typeof WeakMap == 'function' ? new WeakMap() : null;
@@ -4998,7 +5122,11 @@ function rpDraw(box, t) {
     lv = H[0].v,
     end = t >= T1 - 0.05,
     fly = RPLAY.playing && !RM,
-    tr = '';
+    tr = '',
+    ov = box.querySelector('.ov8'),
+    bw = ov.clientWidth,
+    bh = ov.clientHeight,
+    d3 = ov.classList.contains('d3');
   H.forEach(function (x, r) {
     var e = box.querySelector('.u8[data-i="' + x.h.i + '"]');
     if (!e) return;
@@ -5011,9 +5139,9 @@ function rpDraw(box, t) {
         var q = ovPos(R, vd - j * 11, off);
         tr += (j ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1);
       }
-    e.style.left = ((p[0] / OV8.W) * 100).toFixed(2) + '%';
-    e.style.top = ((p[1] / OV8.H) * 100).toFixed(2) + '%';
-    e.style.zIndex = 50 - 2 * r + (x.h.mine ? 1 : 0);
+    /* 8.2: dịch bằng transform (GPU), không đổi left/top mỗi khung. 3D: Uma gần mép dưới (gần mắt) đứng trước */
+    e.style.transform = 'translate3d(' + ((p[0] * bw) / OV8.W).toFixed(1) + 'px,' + ((p[1] * bh) / OV8.H).toFixed(1) + 'px,0)';
+    e.style.zIndex = d3 ? 100 + Math.round(p[1] * 2) + (x.h.mine ? 5 : 0) : 50 - 2 * r + (x.h.mine ? 1 : 0);
     e.classList.toggle('ld', r == 0);
   });
   var rows = [0, 1, 2];
@@ -5029,7 +5157,7 @@ function rpDraw(box, t) {
     if (tr) mt.setAttribute('d', tr); /* tắt thì giữ đường cũ để vệt mờ dần */
     mt.classList.toggle('on', !!tr);
   }
-  box.querySelector('.ov8').classList.toggle('spurt', lead >= R.last);
+  ov.classList.toggle('spurt', lead >= R.last);
   RPLAY.pt = t;
   if (rip && fly && pt != null && pt < tc[win.i] && t >= tc[win.i]) {
     rip.classList.remove('go');
@@ -5082,6 +5210,27 @@ function rpInit() {
     stop();
     rpDraw(box, (+sl.value / 1000) * T1);
   };
+  /* 8.2: nút 3D / 2D: vẽ lại sân (giữ nguyên thời điểm đang xem), lưu lựa chọn */
+  var ov = box.querySelector('.ov8'), tg = box.querySelector('.v3t');
+  if (tg)
+    tg.onclick = function (e) {
+      var b = e.target.closest('button');
+      if (!b || +b.dataset.v == +RP3D) return;
+      RP3D = b.dataset.v == '1';
+      try { localStorage.setItem('oishi-rp3d', RP3D ? '1' : '0'); } catch (x) {}
+      [].forEach.call(tg.children, function (c) { c.classList.toggle('on', c == b); });
+      ov.classList.toggle('d3', RP3D);
+      ov.querySelector('svg').innerHTML = rpSvg(R);
+      rpDraw(box, RPLAY.pt == null ? T1 : RPLAY.pt);
+    };
+  /* khung đổi cỡ (xoay máy, kéo cửa sổ) khi đang dừng: đặt lại vị trí Uma theo px mới */
+  if (typeof ResizeObserver == 'function') {
+    if (RPLAY.ro) RPLAY.ro.disconnect();
+    RPLAY.ro = new ResizeObserver(function () {
+      if (!RPLAY.playing && box.isConnected) rpDraw(box, RPLAY.pt == null ? T1 : RPLAY.pt);
+    });
+    RPLAY.ro.observe(ov);
+  }
   var sk = document.querySelector('#hof .rpsk');
   if (sk)
     rpSkills().then(function (N) {

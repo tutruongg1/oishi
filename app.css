@@ -7268,9 +7268,26 @@ body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink
 .ov8 .tr8 { stroke-linecap: round; }
 .ov8 .st8 { stroke: rgba(255, 255, 255, 0.28); stroke-width: 2; }
 .ov8 .sl8 { fill: none; stroke: rgba(255, 255, 255, 0.32); stroke-width: 3; stroke-linecap: round; }
-.u8 { position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: #2a2531 50% 0 / cover no-repeat; box-shadow: 0 0 0 2px #15131a, 0 2px 8px rgba(0, 0, 0, 0.5); }
+/* 8.2 sa bàn 3D: bóng mặt đáy, thành dốc, mặt đường (viền mảnh cùng màu để khít mép các đoạn) */
+.ov8 .bs8 { fill: rgba(0, 0, 0, 0.45); transform: translateY(4px); }
+.ov8 .sk8 { fill: #1d1924; stroke: #1d1924; stroke-width: 0.6; stroke-linejoin: round; }
+.ov8 .tp8 { fill: #35303d; stroke: #35303d; stroke-width: 0.6; stroke-linejoin: round; }
+.ov8.d3 .sl8 { stroke: rgba(255, 255, 255, 0.5); stroke-width: 1.4; }
+.ov8.h3 { margin-top: 30px; }
+.v3t { position: absolute; top: -30px; right: 0; z-index: 990; display: flex; padding: 2px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); }
+.v3t button { all: unset; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--t2); cursor: pointer; }
+.v3t button.on { background: rgba(255, 106, 169, 0.16); color: var(--pink); }
+.u8 { position: absolute; left: 0; top: 0; will-change: transform; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: #2a2531 50% 0 / cover no-repeat; box-shadow: 0 0 0 2px #15131a, 0 2px 8px rgba(0, 0, 0, 0.5); }
 .u8.me { width: 34px; height: 34px; margin: -17px 0 0 -17px; box-shadow: 0 0 0 2.5px var(--pink), 0 0 14px rgba(255, 106, 169, 0.6); }
 .u8.ld:not(.me) { box-shadow: 0 0 0 2.5px #f0b44c, 0 2px 8px rgba(0, 0, 0, 0.5); }
+/* 8.2 ghim đứng ở 3D: chấm bóng trên mặt đường, chân ghim mảnh, avatar nâng lên */
+.ov8.d3 .u8 { margin-top: -46px; }
+.ov8.d3 .u8.me { margin-top: -53px; }
+.ov8.d3 .u8:before, .ov8.d3 .u8:after { content: ""; position: absolute; left: 50%; }
+.ov8.d3 .u8:before { top: 100%; width: 2px; height: 18px; margin-left: -1px; border-radius: 1px; background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.15)); }
+.ov8.d3 .u8:after { top: calc(100% + 18px); width: 10px; height: 5px; margin: -2.5px 0 0 -5px; border-radius: 50%; background: rgba(0, 0, 0, 0.6); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22); }
+.ov8.d3 .u8.me:before { height: 19px; background: linear-gradient(var(--pink), rgba(255, 106, 169, 0.2)); }
+.ov8.d3 .u8.me:after { top: calc(100% + 19px); box-shadow: 0 0 0 1px var(--pink); }
 .cen8 { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; width: 52%; }
 .cen8 .rph { font-size: 13px; color: var(--t2); }
 .cen8 .rpm { font-size: 42px; font-weight: 300; line-height: 1.1; white-space: nowrap; }
