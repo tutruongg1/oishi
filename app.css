@@ -1833,7 +1833,7 @@ body.v5 table td, body.v5 table th { border-color: rgba(255, 255, 255, 0.06); }
 body.v5 .sch small { color: var(--t3); }
 /* ---- ô con bên trong thẻ: bo tròn mềm, không viền xám ---- */
 body.v5 :is(.tl, .vt, .sg, .ev, .wv, .legend.st3 > div, .campb, .bnx, .also .ch, .evs, .bart, .bp, .cstrip,
-  .hc, .cab, .cmtop .cmcov, .cmf div, .moment, .rpbar, .rp, .sk, .rch, .anst > div, .fvs > div, .scs > div, .cstat, .scc, .nhb) {
+  .hc, .cab, .cmtop .cmcov, .cmf div, .moment, .rpbar, .rp, .sk, .rch, .anst > div, .anr > div, .fvs > div, .scs > div, .cstat, .scc, .nhb) {
   border: 0;
   border-radius: 20px;
   background-color: rgba(255, 255, 255, 0.045);
@@ -2296,6 +2296,18 @@ body.v5 .v5hero .ag.uma { position: absolute; right: 40px; bottom: -70px; height
 body.v5 .soon .tag, body.v5 .soon .pill { border-radius: 99px; }
 body.v5 .v5hero .ag.uma { max-height: none; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5)); translate: calc(var(--px, 0) * 4px) 0; }
 body.v5 .v5hero:after { content: ""; position: absolute; right: 60px; top: 40px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 106, 169, 0.32), transparent 65%); pointer-events: none; translate: calc(var(--px, 0) * -8px) calc(var(--py, 0) * -8px); }
+/* 9.1: Ngày này năm ngoái: 1 dải kính mảnh, chấm hồng đầu dòng, 1 dòng (cắt … khi hẹp) */
+.otd {
+  display: flex; align-items: center; gap: 10px; min-width: 0; margin-top: 12px; padding: 11px 16px; border-radius: 99px;
+  font-size: 13px; color: var(--t2); text-decoration: none;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+.otd[hidden] { display: none; }
+.otd i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #ff6aa9; }
+.otd span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.otd:hover { color: #fff; }
+.otd:focus-visible { outline: 1.5px solid var(--pink); outline-offset: 2px; }
 /* 7.9: ngày sự kiện, viền kính ánh hồng (tĩnh khi giảm chuyển động, thở nhẹ khi không) */
 body.v5 .v5hero.evday:before { background: linear-gradient(145deg, rgba(255, 106, 169, 0.85), rgba(255, 106, 169, 0.14) 35%, rgba(255, 106, 169, 0) 65%, rgba(255, 106, 169, 0.4)); }
 @media (max-width: 700px) {
@@ -4330,6 +4342,17 @@ body.v5 #cm .cmcov img { width: 100%; display: block; }
   font-size: 22px;
   font-weight: 800;
 }
+/* 9.1: Duyên nợ & Kỷ lục: 3 thẻ kính (ô kính chung ở 3_components) */
+.anr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.anr > div { display: flex; flex-direction: column; gap: 8px; padding: 12px; min-width: 0; }
+.anr small { font-size: 12px; color: var(--tx2); }
+.anrr { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.anrr .f { flex: none; width: 38px; height: 38px; border-radius: 50%; background: #2a2531 50% 0 / cover no-repeat; }
+.anrr .n { display: flex; flex-direction: column; min-width: 0; font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.anrr em { font-style: normal; font-weight: 500; font-size: 12px; color: var(--tx2); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
+.anr .go { cursor: pointer; }
+.anr .go em { color: var(--pink); }
+.anr .go:focus-visible { outline: 1.5px solid var(--pink); outline-offset: 2px; }
 .ank {
   font-size: 13px;
   font-weight: 800;
@@ -4579,6 +4602,10 @@ body.v5 #cm .cmcov img { width: 100%; display: block; }
 .rpk { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
 .rpc8 { font-size: 13px; color: var(--t2); font-variant-numeric: tabular-nums; }
 .rpk .v3t { position: static; }
+.rpkr { display: flex; align-items: center; gap: 8px; }
+.rpsx { all: unset; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: var(--t2); background: rgba(255, 255, 255, 0.06); cursor: pointer; }
+.rpsx.on { color: var(--pink); background: rgba(255, 106, 169, 0.16); }
+.rpsx:focus-visible { outline: 1.5px solid var(--pink); outline-offset: 2px; }
 .rp8.gl .rp8l { grid-row: 3; grid-column: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; margin-top: 10px; }
 @media (max-width: 900px) {
   .sc8w { max-width: 340px; width: 100%; margin: 0 auto; }
@@ -4592,6 +4619,7 @@ body.v5 #cm .cmcov img { width: 100%; display: block; }
   .ov8.gl .cen8 .rpm { font-size: 15px; }
   .ov8.gl .cen8 .rpm small { font-size: 10px; }
   .rp8.gl .rp8l { grid-template-columns: minmax(0, 1fr); }
+  .anr { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 
 /* css/8_plan.css */
