@@ -380,6 +380,7 @@ var WN_EN = {
   'v8.2': 'CM replay as a 3D diorama with real slopes, standing Uma pins, 3D / 2D switch',
   'v8.0': 'Filter the CM trophy case by title, Uma busts on cards without replay, running style on the podium, banner search in Plan and Log; Veteran image export removed',
   'v8.7': 'Collection: every owned Uma flips; the back shows CM · LoH, personal best, Unique skill and growth, birthday (pink dot on the day). Uma profiles refresh daily from GameTora',
+  'v8.8': 'Journey: Year in review is now a season almanac (cover with your most-used Uma, 12-month rhythm, 3 key numbers, moment of the year, medals), Night / Print styles, save as PNG; the 2025 tab marks the start of your CM journey',
   'v7.1': 'Track shapes always shown, venue name',
   'v7.3': 'Polish: denser dock, motion back on, swipe-down sheets, PC shortcuts',
   'v7.4': 'Fixes: CM replay finish spacing, Log sync on tab return, 375px layout',
@@ -2157,8 +2158,8 @@ function build(D) {
         o2: thang ? 'Opponent' : 'Me',
         m: r['Ghi chú'] || '',
         sc: r['Kịch bản'] || '',
-        s: sc['Bắt đầu (Global)'],
-        e: sc['Kết thúc (Global)'],
+        s: num(sc['Bắt đầu (Global)']) || num(r['Bắt đầu (Global)']) || null,
+        e: num(sc['Kết thúc (Global)']) || num(r['Kết thúc (Global)']) || null,
         surf: sc['Mặt sân'] || '',
         dist: sc['Cự ly'] || '',
       };
@@ -3589,6 +3590,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.2', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'Replay CM: sa bàn 3D có độ dốc thật, Uma dạng ghim đứng, nút chuyển 3D / 2D.' },
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
+  { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
   { 'Phiên bản': 'v7.1', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Hình sân CM luôn hiện đúng (dữ liệu sân có sẵn trong app, cả trên điện thoại); giữ gần đúng tỉ lệ sân; tên trường đua cạnh cự ly.' },
   { 'Phiên bản': 'v7.5', Ngày: 46373, Loại: 'Sửa', 'Nội dung': 'Dock điện thoại 5 ô đều nhau (Banners, CM, Plan, Sưu tập, Hành trình), bỏ nút Thêm; chạm chữ Oishi. để về Home.' },
   { 'Phiên bản': 'v7.9', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'Home: Hero có chiều sâu theo chuột (PC), viền kính ánh hồng vào ngày sự kiện. Hành trình: trục dọc sáng dần theo cuộn trang. Plan: biểu đồ số dư và 2 số tổng kết chuyển mượt khi thử bật/tắt banner.' },
@@ -4423,14 +4425,18 @@ function renderHof() {
   var yrs = {},
     order = [];
   C.forEach(function (c) {
-    var y = c.s ? dd(c.s).getUTCFullYear() : '—';
+    var d = num(c.s) || num(c.e),
+      y = d ? dd(d).getUTCFullYear() : '—';
     if (!yrs[y]) {
       yrs[y] = [];
       order.push(y);
     }
     yrs[y].push(c);
   });
-  order.reverse();
+  /* kệ năm mới nhất lên trước (2027, 2026, 2025…), kỳ chưa có ngày xuống cuối */
+  order.sort(function (a, b) {
+    return (b == '—' ? -1 : +b) - (a == '—' ? -1 : +a);
+  });
   if (
     hofSel == null ||
     !C.some(function (c) {
@@ -7964,8 +7970,32 @@ function jItems() {
     });
   return L;
 }
-/* ===== Year in review (poster drawn as SVG so it can be saved as a PNG) ===== */
+/* ===== Year in review: "Niên giám mùa giải" (v8.8) =====
+   Vẽ thẳng bằng HTML/CSS trên trang (đọc được ở 375px); nút Lưu thành ảnh vẽ lại đúng bố cục đó thành SVG → PNG 1080×1350.
+   2 phong cách: Bản Đêm (mặc định) / Bản Ấn Phẩm, dùng chung lựa chọn với Oishi Extra (localStorage 'oishi-ox').
+   100% dữ liệu thật: năm không có replay thì bỏ ảnh Uma và Khoảnh khắc; năm sổ carat chưa ghi thì bỏ Carat đã chi và vạch pull. */
 var RC_Y = null;
+var RC_TR = ['plat', 'gold', 'silver', 'bronze'];
+var RC_TC = { plat: '#c59cf5', gold: '#f4c542', silver: '#c9cdea', bronze: '#d49a7b' };
+function rcDay(c) {
+  return num(c.s) || num(c.e);
+}
+function rcFirst() {
+  var c = M.CMS.filter(function (x) {
+      return x.r;
+    }).sort(function (a, b) {
+      return a.id - b.id;
+    })[0],
+    sc = c && M.sched ? M.sched[c.id] || {} : {},
+    reg = num(sc['Mở đăng ký']);
+  if (!c || reg == null) return null;
+  return {
+    c: c,
+    reg: Math.floor(reg),
+    me: c.r == 1 ? c.w1 : c.w2,
+    trk: [sc['Trường đua'], c.surf, sc['Mét'] ? sc['Mét'] + 'm' : ''].filter(Boolean).join(' · '),
+  };
+}
 function recapData(Y) {
   var y0 = Date.UTC(Y, 0, 1) / 864e5 + 25569,
     y1 = Date.UTC(Y + 1, 0, 1) / 864e5 + 25569,
@@ -7979,11 +8009,17 @@ function recapData(Y) {
     spd = S.reduce(function (a, r) {
       return a + (r.chi || 0);
     }, 0);
+  /* sổ carat bắt đầu 11/2026: chỉ tính từ dòng đầu tiên có số dư thật; kỳ pull trước đó chưa có số liệu chi */
+  var led = S.filter(function (r) {
+    return r.bal != null;
+  })[0];
+  led = led ? led.d : null;
   var PB = M.B.filter(function (b) {
-    return b.pull && b.nt != null && b.nt >= y0 && b.nt <= upto;
+    return led != null && b.pull && b.nt != null && b.nt >= led && b.nt <= upto;
   });
   var C = M.CMS.filter(function (c) {
-    return c.r && c.s >= y0 && c.s < y1;
+    var d = rcDay(c);
+    return c.r && d != null && d >= y0 && d < y1;
   }).sort(function (a, b) {
     return a.id - b.id;
   });
@@ -8016,29 +8052,69 @@ function recapData(Y) {
     .sort(function (a, b) {
       return b.m - a.m;
     });
-  var use = {};
+  var use = {},
+    card = {};
   reps.forEach(function (r) {
     r.mine.forEach(function (h) {
       use[h.name] = (use[h.name] || 0) + 1;
+      if (h.card && !card[h.name]) card[h.name] = h.card;
     });
   });
   var top = Object.keys(use).sort(function (a, b) {
     return use[b] - use[a];
   })[0];
+  var topId = top ? card[top] || M.dispId[top] || M.charId[String(top).replace(/\s*\[.*$/, '')] || 0 : 0;
   var ms = (typeof jItems == 'function' ? jItems() : []).filter(function (x) {
     return x.d != null && x.d >= y0 && x.d < y1;
   }).length;
   var pod = reps.filter(function (r) {
     return r.mine.length && r.mine[0].fo < 3;
   }).length;
+  /* nhịp 12 tháng: hạng CM cao nhất trong tháng, carat đã chi, số kỳ pull */
+  var mon = function (d) {
+    return dd(d).getUTCMonth();
+  };
+  var months = [];
+  for (var i = 0; i < 12; i++) months.push({ t: '', c: 0, p: 0 });
+  C.forEach(function (c) {
+    var t = cmTitleTier(c),
+      o = months[mon(rcDay(c))];
+    if (RC_TR.indexOf(t) >= 0 && (!o.t || RC_TR.indexOf(t) < RC_TR.indexOf(o.t))) o.t = t;
+  });
+  S.forEach(function (r) {
+    months[mon(r.d)].c += r.chi || 0;
+  });
+  PB.forEach(function (b) {
+    months[mon(b.nt)].p++;
+  });
+  /* khoảnh khắc: trận thắng sát nút nhất (≤ 0.05s), không có thì trận thắng đậm nhất */
+  var close = won
+    .filter(function (w) {
+      return w.m <= 0.05;
+    })
+    .sort(function (a, b) {
+      return a.m - b.m;
+    })[0];
+  var mo = close || won[0] || null;
+  /* năm chưa có kỳ CM nào: nếu kỳ CM đầu tiên của bạn mở đăng ký trong năm này thì đó là trang "Bắt đầu hành trình CM" */
+  var f = rcFirst(),
+    start = !C.length && f && f.reg >= y0 && f.reg < y1 ? f : null;
+  if (start && !topId) {
+    top = start.me;
+    topId = top ? M.dispId[top] || M.charId[String(top).replace(/\s*\[.*$/, '')] || 0 : 0;
+    top = null;
+  }
   return {
+    start: start,
     pod: pod,
     umaN: Object.keys(use).length,
     Y: Y,
+    y0: y0,
     partial: upto < y1 - 1,
     upto: upto,
     inc: inc,
     spd: spd,
+    led: led,
     pulls: PB.length,
     pu: PB.filter(function (b) {
       return b.t == 'U';
@@ -8053,9 +8129,12 @@ function recapData(Y) {
     tiers: tiers,
     won: won,
     top: top,
+    topId: topId,
     topN: top ? use[top] : 0,
     reps: reps.length,
     ms: ms,
+    months: months,
+    moment: mo ? { c: mo.c, h: mo.h, m: mo.m, close: !!close, note: mo.c.m || '' } : null,
     uo: M.U.filter(function (x) {
       return x.own;
     }).length,
@@ -8064,200 +8143,358 @@ function recapData(Y) {
     }).length,
   };
 }
-function recapSvg(d, font) {
-  var W = 1080,
-    P = 72,
-    s = '',
-    F = "font-family='Outfit,Segoe UI,system-ui,sans-serif'";
-  /* v7.6: chiều cao theo số hàng huy hiệu (hơn 16 kỳ CM/năm vẫn không tràn) */
-  var hl = [];
-  if (d.won.length)
-    hl.push(
-      X('Biggest win: ', 'Thắng đậm nhất: ') +
-        esc(d.won[0].h.name) +
-        ', CM ' +
-        d.won[0].c.id +
-        ' ' +
-        esc(cupKey(d.won[0].c.cup)) +
-        ' Cup, +' +
-        d.won[0].m.toFixed(2) +
-        's',
-    );
-  if (d.ms) hl.push(d.ms + X(' milestones on your Journey', ' cột mốc trong Hành trình'));
-  hl.push(X('Collection now: ', 'Bộ sưu tập hiện tại: ') + d.uo + ' Uma · ' + d.mlb + ' SSR MLB');
-  var rows = Math.max(1, Math.ceil(d.C.length / 8)),
-    yy = 778 + rows * 142 + 34,
-    hy = yy + 60,
-    H = Math.max(1350, hy + (hl.length - 1) * 46 + 110);
-  var tx = function (x, y, t, sz, w, c, a) {
-    return (
-      '<text x="' +
-      x +
-      '" y="' +
-      y +
-      '" ' +
-      F +
-      ' font-size="' +
-      sz +
-      '" font-weight="' +
-      (w || 600) +
-      '" fill="' +
-      (c || '#eef1f5') +
-      '"' +
-      (a ? ' text-anchor="' + a + '"' : '') +
-      '>' +
-      t +
-      '</text>'
-    );
+/* chữ dùng chung cho bản trên trang và ảnh PNG */
+function rcText(d) {
+  var T = {
+    kick: X('OISHI · ALMANAC', 'OISHI · NIÊN GIÁM'),
+    title: X(d.Y + ' in review', d.Y + ' nhìn lại'),
+    range:
+      (d.partial ? dm(d.y0) + ' – ' + dmy(d.upto) : X('The whole year', 'Cả năm')) +
+      (d.ms ? ' · ' + d.ms + X(d.ms == 1 ? ' milestone' : ' milestones', ' cột mốc') : ''),
+    topK: X('Most often by your side', 'Đồng hành nhiều nhất'),
+    topV: d.top ? cupNmRc(d.top) + ' · ' + d.topN + X(d.topN == 1 ? ' final' : ' finals', ' lần đá chung kết') : '',
+    months: (LANG == 'vi'
+      ? ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12']
+      : ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']),
+    led: [],
+    tally: RC_TR.map(function (t) {
+      return d.tiers[t] + ' ' + X(TIER_NM[t][0], TIER_NM[t][1]);
+    }).join(' · '),
+    coll: X('Collection: ', 'Bộ sưu tập: ') + d.uo + ' Uma · ' + d.mlb + ' SSR MLB',
+    sign: 'Oishi · ' + d.Y,
   };
-  if (font) s += '<defs><style>' + font + '</style></defs>';
-  s +=
-    '<rect width="' +
-    W +
-    '" height="' +
-    H +
-    '" fill="#0e1115"/><rect x="0" y="0" width="' +
-    W +
-    '" height="10" fill="#ff6aa9"/>';
-  s +=
-    tx(P, 128, 'Oishi', 34, 800, '#ff6aa9') +
-    tx(P, 205, esc(String(d.Y)) + X(' in review', ' nhìn lại'), 68, 800) +
-    tx(
-      P,
-      250,
-      d.partial ? X('Up to ' + fdy(d.upto), 'Tính đến ' + dmy(d.upto)) : X('The whole year', 'Cả năm'),
-      24,
-      500,
-      '#9aa0a8',
-    );
-  var box = function (x, y, w, h, k, v, sub) {
+  T.led.push({
+    k: 'Champions Meeting',
+    v: d.C.length + '',
+    u: X(d.C.length == 1 ? ' season' : ' seasons', ' mùa'),
+    s: d.A + X(' A Finals', ' lần A Finals'),
+  });
+  if (d.reps)
+    T.led.push({
+      k: X('Finals won', 'Chung kết thắng'),
+      v: d.won.length + ' / ' + d.reps,
+      u: '',
+      s: d.pod + X(' podiums', ' lần lên bục'),
+    });
+  /* chưa ghi được carat chi nào trong năm thì ẩn hẳn, không hiện 0 */
+  if (d.led != null && d.spd > 0)
+    T.led.push({
+      k: X('Carats spent', 'Carat đã chi'),
+      v: N(d.spd),
+      u: '',
+      s:
+        (d.led > d.y0 ? X('From ', 'Từ ') + dm(d.led) + ' · ' : '') +
+        d.pulls + X(d.pulls == 1 ? ' pull' : ' pulls', ' kỳ pull') + ' · ' + d.pu + ' Uma · ' + d.ps + ' Support',
+    });
+  var f = d.start;
+  if (f) {
+    var g = f.c.g == 'A' ? 'A Finals' : f.c.g == 'Open' ? 'Open League' : X('Group ', 'Nhóm ') + f.c.g;
+    T.title = X(d.Y + ' · The CM journey begins', d.Y + ' · Bắt đầu hành trình CM');
+    T.range = X('Registration for CM ' + f.c.id + ' opened ', 'CM ' + f.c.id + ' mở đăng ký ') + dmy(f.reg);
+    T.first = {
+      k: X('Your first Champions Meeting', 'Champions Meeting đầu tiên'),
+      t: 'CM ' + f.c.id + ' · ' + cupKey(f.c.cup) + ' Cup',
+      s: f.trk,
+      r: g + ' · ' + X(ordn(f.c.r), 'hạng ' + f.c.r) + (f.me ? ' · ' + cupNmRc(f.me) : ''),
+      md: CM_MED[cupKey(f.c.cup)] || '',
+      tc: RC_TC[cmTitleTier(f.c)] || '',
+    };
+  }
+  var m = d.moment;
+  if (m) {
+    T.mom = {
+      k: X('Moment of the year', 'Khoảnh khắc của năm'),
+      t: 'CM ' + m.c.id + ' · ' + cupKey(m.c.cup) + ' Cup',
+      s: cupNmRc(m.h.name) + ' · ' + X(m.close ? 'photo finish ' : 'won by ', m.close ? 'thắng sát nút ' : 'thắng cách ') + '+' + m.m.toFixed(2) + 's',
+      q: m.note,
+    };
+  }
+  return T;
+}
+function cupNmRc(n) {
+  return String(n || '').replace(/\s*\[.*$/, '');
+}
+function rcStyle() {
+  try {
+    return localStorage.getItem('oishi-ox') == 'paper' ? 'paper' : 'night';
+  } catch (e) {
+    return 'night';
+  }
+}
+function recapHtml(d) {
+  var T = rcText(d),
+    h = '';
+  var bust = d.topId
+    ? '<span class="alm-bust"><img alt="" src="' +
+      V5_RENDER +
+      d.topId +
+      '.png" onerror="this.onerror=function(){this.parentNode.remove()};this.className=\'fb\';this.src=\'' +
+      cardSrc(d.topId) +
+      '\'"></span>'
+    : '';
+  h +=
+    '<div class="alm-hero' +
+    (bust ? ' has-b' : '') +
+    '"><span class="alm-yr" aria-hidden="true">' +
+    d.Y +
+    '</span>' +
+    bust +
+    '<div class="alm-ht"><small class="alm-k">' +
+    T.kick +
+    '</small><h3>' +
+    esc(T.title) +
+    '</h3><p class="alm-mut">' +
+    esc(T.range) +
+    '</p>' +
+    (d.top ? '<p class="alm-top"><small>' + T.topK + '</small><b>' + esc(T.topV) + '</b></p>' : '') +
+    '</div></div>';
+  if (T.first)
     return (
-      '<rect x="' +
-      x +
-      '" y="' +
-      y +
-      '" width="' +
-      w +
-      '" height="' +
-      h +
-      '" rx="22" fill="#171b22" stroke="#262b35"/>' +
-      tx(x + 28, y + 46, k, 22, 600, '#9aa0a8') +
-      tx(x + 28, y + 112, v, 54, 800) +
-      (sub ? tx(x + 28, y + 150, sub, 20, 500, '#9aa0a8') : '')
+      '<div class="almanac' + (rcStyle() == 'paper' ? ' paper' : '') + '">' + h +
+      '<div class="alm-mom alm-first">' +
+      (T.first.md ? '<img alt="" src="' + T.first.md + '" style="--tc:' + (T.first.tc || 'transparent') + '">' : '') +
+      '<div><small class="alm-k">' + T.first.k + '</small><b>' + esc(T.first.t) + '</b><span class="alm-mut">' + esc(T.first.s) +
+      '</span><span>' + esc(T.first.r) + '</span></div></div>' +
+      '<div class="alm-ft"><span>' + T.coll + '</span><span>' + T.sign + '</span></div></div>'
     );
-  };
-  var bw = (W - P * 2 - 24) / 2;
-  s += box(P, 300, bw, 180, X('Champions Meetings', 'Champions Meeting'), d.C.length + '', d.A + ' A Finals');
-  s += box(
-    P + bw + 24,
-    300,
-    bw,
-    180,
-    X('Finals won', 'Chung kết thắng'),
-    d.reps ? d.won.length + ' / ' + d.reps : '—',
-    d.reps ? X('from your replays', 'theo replay của bạn') : X('connect the replay folder', 'kết nối thư mục replay'),
-  );
-  s += box(
-    P,
-    504,
-    bw,
-    180,
-    X('Podium in the final', 'Lên bục chung kết'),
-    d.reps ? d.pod + ' / ' + d.reps : '—',
-    X('best Uma in the top 3', 'Uma tốt nhất vào top 3'),
-  );
-  s += box(
-    P + bw + 24,
-    504,
-    bw,
-    180,
-    X('Umas sent to finals', 'Số Uma đã đi chung kết'),
-    d.reps ? d.umaN + '' : '—',
-    d.top ? X('most often: ', 'nhiều nhất: ') + esc(d.top) : '',
-  );
-  // titles row
-  s += tx(P, 748, X('Titles earned', 'Danh hiệu giành được'), 26, 800);
-  var TC = { plat: '#c59cf5', gold: '#f4c542', silver: '#c9cdea', bronze: '#d49a7b' },
-    x = P,
-    y = 778;
-  d.C.forEach(function (c, i) {
-    var t = cmTitleTier(c),
-      md = CM_MED[cupKey(c.cup)],
-      cx = P + 44 + (i % 8) * 118,
-      cy = y + 50 + Math.floor(i / 8) * 142;
-    s +=
-      '<circle cx="' +
-      cx +
-      '" cy="' +
-      cy +
-      '" r="47" fill="none" stroke="' +
-      (TC[t] || '#3a404b') +
-      '" stroke-width="5"/>' +
-      (md
-        ? '<image href="' +
-          md +
-          '" x="' +
-          (cx - 40) +
-          '" y="' +
-          (cy - 40) +
-          '" width="80" height="80"' +
-          (TC[t] ? '' : ' opacity=".35"') +
-          '/>'
-        : '') +
-      tx(cx, cy + 74, 'CM ' + c.id, 18, 700, '#9aa0a8', 'middle');
-  });
-  s += tx(
-    P,
-    yy,
-    ['plat', 'gold', 'silver', 'bronze']
-      .map(function (t) {
-        return d.tiers[t] + ' ' + X(TIER_NM[t][0], TIER_NM[t][1]);
-      })
-      .join('   ·   '),
-    24,
-    700,
-    '#c3c7ce',
-  );
-  // highlights
-  hl.forEach(function (h, i) {
-    s +=
-      '<circle cx="' +
-      (P + 8) +
-      '" cy="' +
-      (hy + i * 46 - 8) +
-      '" r="6" fill="#ff6aa9"/>' +
-      tx(P + 28, hy + i * 46, h, 26, 600);
-  });
-  s += tx(W - P, H - 48, X('Made with Oishi', 'Tạo bằng Oishi'), 20, 600, '#5b6270', 'end');
-  return (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' +
-    W +
-    ' ' +
-    H +
-    '" width="' +
-    W +
-    '" height="' +
-    H +
+  h +=
+    '<div class="alm-arc' +
+    (d.led != null ? '' : ' nop') +
     '">' +
-    s +
-    '</svg>'
+    d.months
+      .map(function (o, i) {
+        return (
+          '<div' +
+          (o.t ? ' class="t-' + o.t + '"' : '') +
+          '><i class="dt"></i>' +
+          (d.led != null && o.p ? '<i class="pl"></i>' : '') +
+          '<span>' +
+          T.months[i] +
+          '</span></div>'
+        );
+      })
+      .join('') +
+    '</div>';
+  h +=
+    '<div class="alm-led">' +
+    T.led
+      .map(function (x) {
+        return (
+          '<div><small>' +
+          x.k +
+          '</small><b>' +
+          x.v +
+          (x.u ? '<em>' + x.u + '</em>' : '') +
+          '</b><span class="alm-mut">' +
+          esc(x.s) +
+          '</span></div>'
+        );
+      })
+      .join('') +
+    '</div>';
+  if (T.mom)
+    h +=
+      '<div class="alm-mom"><small class="alm-k">' +
+      T.mom.k +
+      '</small><b>' +
+      esc(T.mom.t) +
+      '</b><span class="alm-mut">' +
+      esc(T.mom.s) +
+      '</span>' +
+      (T.mom.q ? '<q>' + esc(T.mom.q) + '</q>' : '') +
+      '</div>';
+  if (d.C.length)
+    h +=
+      '<div class="alm-meds"><div class="alm-mr">' +
+      d.C.map(function (c) {
+        var t = cmTitleTier(c),
+          md = CM_MED[cupKey(c.cup)];
+        return (
+          '<figure style="--tc:' +
+          (RC_TC[t] || 'transparent') +
+          '">' +
+          (md ? '<img alt="" src="' + md + '">' : '<i></i>') +
+          '<figcaption>CM ' +
+          c.id +
+          '</figcaption></figure>'
+        );
+      }).join('') +
+      '</div><p>' +
+      T.tally +
+      '</p></div>';
+  h += '<div class="alm-ft"><span>' + T.coll + '</span><span>' + T.sign + '</span></div>';
+  return '<div class="almanac' + (rcStyle() == 'paper' ? ' paper' : '') + '">' + h + '</div>';
+}
+/* ảnh PNG: cùng bố cục, vẽ bằng SVG. bust = ảnh Uma đã đổi sang data URI (không có thì bỏ) */
+function recapSvg(d, font, bust) {
+  var T = rcText(d),
+    paper = rcStyle() == 'paper',
+    P = paper
+      ? { bg: '#f3ede2', ink: '#141210', mute: 'rgba(20,18,16,.6)', line: 'rgba(20,18,16,.18)', faint: 'rgba(20,18,16,.06)', acc: '#d62872', card: 'rgba(20,18,16,.04)' }
+      : { bg: '#0b0a0f', ink: '#ffffff', mute: 'rgba(255,255,255,.58)', line: 'rgba(255,255,255,.14)', faint: 'rgba(255,255,255,.05)', acc: '#ff6aa9', card: 'rgba(255,255,255,.04)' },
+    W = 1080,
+    X0 = 80,
+    s = '',
+    SF = paper ? "Georgia,'Times New Roman',serif" : 'Outfit,Segoe UI,system-ui,sans-serif',
+    F = "font-family=\"Outfit,Segoe UI,system-ui,sans-serif\"";
+  var tx = function (x, y, t, sz, w, c, a, ff, ex) {
+    return (
+      '<text x="' + x + '" y="' + y + '" ' + (ff ? 'font-family="' + ff + '"' : F) + ' font-size="' + sz + '" font-weight="' + (w || 600) +
+      '" fill="' + (c || P.ink) + '"' + (a ? ' text-anchor="' + a + '"' : '') + (ex || '') + '>' + t + '</text>'
+    );
+  };
+  /* hero */
+  s += tx(W - X0 + 20, 430, d.Y, 300, 800, P.faint, 'end', SF, ' letter-spacing="-8"');
+  /* chân dung (nền 360 + lớp tai 392×420) tựa đáy phần bìa, ngay trên đường kẻ */
+  if (bust) {
+    var bs = 380 / 360;
+    s += '<image href="' + bust + '" x="' + (W - X0 - 380 - 16 * bs) + '" y="' + (470 - 380 - 60 * bs) + '" width="' + 392 * bs + '" height="' + 420 * bs + '"/>';
+  }
+  s += tx(X0, 130, T.kick, 22, 700, P.acc, '', '', ' letter-spacing="3"');
+  /* tiêu đề dài (trang Bắt đầu hành trình) xuống dòng để không đè ảnh Uma */
+  var tl = [],
+    tw = '';
+  T.title.split(' ').forEach(function (w) {
+    if (tw && (tw + ' ' + w).length > 15) {
+      tl.push(tw);
+      tw = w;
+    } else tw = tw ? tw + ' ' + w : w;
+  });
+  tl.push(tw);
+  tl.forEach(function (l, i) {
+    s += tx(X0, 210 + i * 76, esc(l), 72, 800, P.ink, '', SF);
+  });
+  s += tx(X0, 258 + (tl.length - 1) * 76, esc(T.range), 24, 500, P.mute);
+  if (d.top) {
+    s += tx(X0, 360, T.topK, 20, 600, P.mute);
+    s += tx(X0, 400, esc(T.topV), 28, 700);
+  }
+  s += '<rect x="' + X0 + '" y="470" width="' + (W - 2 * X0) + '" height="1" fill="' + P.line + '"/>';
+  if (T.first) {
+    var fy = 580;
+    s += '<rect x="' + X0 + '" y="' + fy + '" width="' + (W - 2 * X0) + '" height="220" rx="' + (paper ? 4 : 28) + '" fill="' + P.card + '" stroke="' + P.line + '"/>';
+    s += '<rect x="' + X0 + '" y="' + (fy + 28) + '" width="5" height="164" rx="2" fill="' + P.acc + '"/>';
+    if (T.first.tc) s += '<circle cx="' + (X0 + 120) + '" cy="' + (fy + 110) + '" r="64" fill="none" stroke="' + T.first.tc + '" stroke-width="4"/>';
+    if (T.first.md) s += '<image href="' + T.first.md + '" x="' + (X0 + 66) + '" y="' + (fy + 56) + '" width="108" height="108"/>';
+    s += tx(X0 + 220, fy + 64, T.first.k, 20, 700, P.acc, '', '', ' letter-spacing="1"');
+    s += tx(X0 + 220, fy + 112, esc(T.first.t), 34, 800, P.ink, '', SF);
+    s += tx(X0 + 220, fy + 150, esc(T.first.s), 22, 500, P.mute);
+    s += tx(X0 + 220, fy + 186, esc(T.first.r), 22, 600, P.ink);
+    /* trang mở đầu chỉ có 1 kỳ CM: ảnh vuông 1080×1080 để không trống nửa dưới */
+    s += '<rect x="' + X0 + '" y="1000" width="' + (W - 2 * X0) + '" height="1" fill="' + P.line + '"/>';
+    s += tx(X0, 1040, T.coll, 20, 600, P.mute) + tx(W - X0, 1040, T.sign, 20, 700, P.acc, 'end');
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' 1080" width="' + W + '" height="1080">' +
+      (font ? '<defs><style>' + font + '</style></defs>' : '') +
+      '<rect width="' + W + '" height="1080" fill="' + P.bg + '"/>' + s + '</svg>'
+    );
+  }
+  /* 12 tháng */
+  var cw = (W - 2 * X0) / 12;
+  d.months.forEach(function (o, i) {
+    var cx = X0 + cw * i + cw / 2;
+    s += o.t
+      ? '<circle cx="' + cx + '" cy="528" r="11" fill="' + RC_TC[o.t] + '"/>'
+      : '<circle cx="' + cx + '" cy="528" r="10" fill="none" stroke="' + P.line + '" stroke-width="2"/>';
+    if (d.led != null && o.p) s += '<rect x="' + (cx - 2) + '" y="548" width="4" height="26" rx="2" fill="' + P.acc + '"/>';
+    s += tx(cx, 596, T.months[i], 18, 600, P.mute, 'middle');
+  });
+  /* 3 con số */
+  var L = T.led,
+    lw = (W - 2 * X0) / L.length,
+    y = 636;
+  L.forEach(function (x, i) {
+    var lx = X0 + lw * i + (i ? 28 : 0);
+    if (i) s += '<rect x="' + (X0 + lw * i) + '" y="' + y + '" width="1" height="140" fill="' + P.line + '"/>';
+    s += tx(lx, y + 26, x.k, 20, 600, P.mute);
+    s += tx(lx, y + 92, x.v + (x.u ? '<tspan font-size="24" font-weight="600" fill="' + P.mute + '">' + x.u + '</tspan>' : ''), L.length > 2 ? 52 : 60, 800, P.ink, '', SF);
+    var sub = esc(x.s), lim = Math.floor((lw - 36) / 10.5);
+    if (sub.length > lim) {
+      var cut = sub.lastIndexOf(' · ', lim);
+      s += tx(lx, y + 128, sub.slice(0, cut > 0 ? cut : lim), 19, 500, P.mute);
+      s += tx(lx, y + 154, sub.slice(cut > 0 ? cut + 3 : lim), 19, 500, P.mute);
+    } else s += tx(lx, y + 128, sub, 19, 500, P.mute);
+  });
+  y = 808;
+  /* khoảnh khắc */
+  if (T.mom) {
+    var q = T.mom.q ? '“' + T.mom.q + '”' : '',
+      ql = [];
+    while (q && ql.length < 3) {
+      if (q.length <= 62) { ql.push(q); break; }
+      var c2 = q.lastIndexOf(' ', 62);
+      if (c2 < 20) c2 = 62;
+      ql.push(q.slice(0, c2));
+      q = q.slice(c2).trim();
+      if (ql.length == 3 && q) ql[2] = ql[2].replace(/.$/, '…');
+    }
+    var mh = 150 + ql.length * 36;
+    s += '<rect x="' + X0 + '" y="' + y + '" width="' + (W - 2 * X0) + '" height="' + mh + '" rx="' + (paper ? 4 : 28) + '" fill="' + P.card + '" stroke="' + P.line + '"/>';
+    s += '<rect x="' + X0 + '" y="' + (y + 28) + '" width="5" height="' + (mh - 56) + '" rx="2" fill="' + P.acc + '"/>';
+    s += tx(X0 + 36, y + 50, T.mom.k, 20, 700, P.acc, '', '', ' letter-spacing="1"');
+    s += tx(X0 + 36, y + 94, esc(T.mom.t), 32, 800, P.ink, '', SF);
+    s += tx(X0 + 36, y + 130, esc(T.mom.s), 22, 500, P.mute);
+    ql.forEach(function (l, i) {
+      s += tx(X0 + 36, y + 176 + i * 36, esc(l), 24, 500, P.ink, '', SF, ' font-style="italic"');
+    });
+    y += mh + 36;
+  } else y += 10;
+  /* huy chương */
+  if (d.C.length) {
+    var per = 10,
+      gw = (W - 2 * X0) / per;
+    d.C.forEach(function (c, i) {
+      var t = cmTitleTier(c),
+        md = CM_MED[cupKey(c.cup)],
+        cx = X0 + gw * (i % per) + gw / 2,
+        cy = y + 38 + Math.floor(i / per) * 108;
+      if (RC_TC[t]) s += '<circle cx="' + cx + '" cy="' + cy + '" r="37" fill="none" stroke="' + RC_TC[t] + '" stroke-width="3"/>';
+      if (md) s += '<image href="' + md + '" x="' + (cx - 31) + '" y="' + (cy - 31) + '" width="62" height="62"/>';
+      s += tx(cx, cy + 62, 'CM ' + c.id, 16, 600, P.mute, 'middle');
+    });
+    y += Math.ceil(d.C.length / per) * 108 + 34;
+    s += tx(X0, y, T.tally, 22, 700, P.ink);
+  }
+  var H = Math.max(1350, y + 90);
+  s += '<rect x="' + X0 + '" y="' + (H - 80) + '" width="' + (W - 2 * X0) + '" height="1" fill="' + P.line + '"/>';
+  s += tx(X0, H - 40, T.coll, 20, 600, P.mute);
+  s += tx(W - X0, H - 40, T.sign, 20, 700, P.acc, 'end');
+  return (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">' +
+    (font ? '<defs><style>' + font + '</style></defs>' : '') +
+    '<rect width="' + W + '" height="' + H + '" fill="' + P.bg + '"/>' + s + '</svg>'
   );
+}
+/* năm có dữ liệu thật: CM có kết quả, kỳ pull đã qua, cột mốc; cộng năm hiện tại */
+function recapYears() {
+  var ys = {},
+    add = function (d) {
+      if (d != null && d <= TODAY) ys[dd(d).getUTCFullYear()] = 1;
+    };
+  M.CMS.forEach(function (c) {
+    if (c.r) add(rcDay(c));
+  });
+  M.B.forEach(function (b) {
+    if (b.pull) add(b.nt);
+  });
+  (typeof jItems == 'function' ? jItems() : []).forEach(function (x) {
+    add(x.d);
+  });
+  var f = rcFirst();
+  if (f) add(f.reg);
+  ys[dd(TODAY).getUTCFullYear()] = 1;
+  return Object.keys(ys).map(Number).sort();
 }
 function renderRecap() {
   var el = $('recap');
   if (!el) return;
-  var ys = {};
-  M.CMS.forEach(function (c) {
-    if (c.r && c.s) ys[dd(c.s).getUTCFullYear()] = 1;
-  });
-  ys[dd(TODAY).getUTCFullYear()] = 1;
-  var yl = Object.keys(ys).map(Number).sort();
+  var yl = recapYears();
   if (RC_Y == null || yl.indexOf(RC_Y) < 0) RC_Y = yl[yl.length - 1];
-  var svg = recapSvg(recapData(RC_Y));
+  var st = rcStyle();
   el.innerHTML =
     '<div class="rcb">' +
     (yl.length > 1
-      ? '<div class="tabs" id="rcY" style="margin:0">' +
+      ? '<div class="tabs" id="rcY">' +
         yl
           .map(function (y) {
             return '<button data-y="' + y + '"' + (y == RC_Y ? ' class="on"' : '') + '>' + y + '</button>';
@@ -8265,11 +8502,23 @@ function renderRecap() {
           .join('') +
         '</div>'
       : '') +
-    '<button class="rcsave">' +
+    '<div class="tabs" role="group">' +
+    [['night', X('Night', 'Bản Đêm')], ['paper', X('Print', 'Bản Ấn Phẩm')]]
+      .map(function (x) {
+        return '<button data-rcs="' + x[0] + '" aria-pressed="' + (st == x[0]) + '"' + (st == x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>';
+      })
+      .join('') +
+    '</div><button class="rcsave">' +
     X('Save as image', 'Lưu thành ảnh') +
-    '</button></div><div class="rcp">' +
-    svg +
-    '</div>';
+    '</button></div>' +
+    recapHtml(recapData(RC_Y));
+}
+function rcSetStyle(s) {
+  try {
+    localStorage.setItem('oishi-ox', s);
+  } catch (e) {}
+  if (typeof OX != 'undefined') OX.st = s;
+  renderRecap();
 }
 /* ảnh SVG vẽ lên canvas không dùng được font của trang: nhúng Outfit (base64) vào SVG khi lưu.
    Mất mạng thì app (sw.js) lấy font từ bộ nhớ đệm; không có thì dùng font hệ thống. */
@@ -8292,8 +8541,27 @@ async function recapFont() {
   } catch (e) {}
   return out;
 }
+/* ảnh Uma cho PNG: ảnh 3D GameTora không cho vẽ vào canvas (không có CORS), nên dùng chân dung 2 lớp
+   như Oishi Extra (oxImg, nền + tai phá khung), gộp thành 1 data URI 392×420. Lỗi hoặc quá 8 giây thì bỏ ảnh. */
+async function recapBust(id) {
+  if (!id || typeof oxImg != 'function') return '';
+  try {
+    var im = await oxImg(id);
+    if (!im) return '';
+    var c = document.createElement('canvas');
+    c.width = 392;
+    c.height = 420;
+    var g = c.getContext('2d');
+    g.drawImage(im.b, 16, 60, 360, 360);
+    if (im.f) g.drawImage(im.f, 0, 0, 392, 420);
+    return c.toDataURL('image/png');
+  } catch (e) {
+    return '';
+  }
+}
 async function recapSave() {
-  var svg = recapSvg(recapData(RC_Y), await recapFont()),
+  var d = recapData(RC_Y),
+    svg = recapSvg(d, await recapFont(), await recapBust(d.topId)),
     img = new Image(),
     url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
   img.onload = function () {
@@ -11188,6 +11456,8 @@ $('recap').addEventListener('click', function (e) {
     RC_Y = +y.dataset.y;
     renderRecap();
   }
+  var st = e.target.closest('[data-rcs]');
+  if (st) rcSetStyle(st.dataset.rcs);
   if (e.target.closest('.rcsave')) recapSave();
 });
 $('cman').addEventListener('click', function (e) {
@@ -12155,6 +12425,7 @@ function v51Click(e) {
     try { localStorage.setItem('oishi-ox', OX.st); } catch (er) {}
     [].forEach.call(b.parentNode.children, function (x) { x.classList.toggle('on', x == b); x.setAttribute('aria-pressed', x == b); });
     oxPaint();
+    if (typeof renderRecap == 'function') renderRecap();
     return;
   }
   if (V51.kind != 'cm') return;

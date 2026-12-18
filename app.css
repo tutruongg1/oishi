@@ -5391,19 +5391,340 @@ body *:not(th):not(.plt) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 8px 10px;
+  margin-bottom: 14px;
 }
-.rcp {
-  max-width: 540px;
+.rcb .tabs {
+  margin: 0;
+}
+/* v8.8: Niên giám mùa giải (Year in review vẽ bằng HTML; Bản Đêm mặc định, .paper = Bản Ấn Phẩm) */
+.almanac {
+  --al-bg: #0b0a0f;
+  --al-ink: #fff;
+  --al-mut: rgba(255, 255, 255, 0.58);
+  --al-ln: rgba(255, 255, 255, 0.12);
+  --al-fa: rgba(255, 255, 255, 0.05);
+  --al-cd: rgba(255, 255, 255, 0.04);
+  --al-ac: #ff6aa9;
+  --al-sf: var(--f5, 'Outfit', system-ui, sans-serif);
+  max-width: 720px;
   margin: 0 auto;
+  padding: 28px 28px 20px;
+  border-radius: 26px;
+  border: 1px solid var(--al-ln);
+  background: var(--al-bg);
+  color: var(--al-ink);
+  overflow: hidden;
 }
-.rcp svg {
-  width: 100%;
-  height: auto;
+.almanac.paper {
+  --al-bg: #f3ede2;
+  --al-ink: #141210;
+  --al-mut: rgba(20, 18, 16, 0.6);
+  --al-ln: rgba(20, 18, 16, 0.16);
+  --al-fa: rgba(20, 18, 16, 0.06);
+  --al-cd: rgba(20, 18, 16, 0.035);
+  --al-ac: #d62872;
+  --al-sf: Georgia, 'Times New Roman', serif;
+  border-radius: 6px;
+}
+.almanac .alm-mut {
+  color: var(--al-mut);
+}
+.almanac .alm-k {
   display: block;
-  border-radius: 14px;
-  border: 1px solid var(--ln);
+  color: var(--al-ac);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.alm-hero {
+  position: relative;
+  min-height: 190px;
+  margin: -4px 0 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--al-ln);
+  overflow: hidden;
+}
+.alm-yr {
+  position: absolute;
+  right: -6px;
+  bottom: -26px;
+  font: 800 150px/1 var(--al-sf);
+  letter-spacing: -0.04em;
+  color: var(--al-fa);
+  pointer-events: none;
+}
+/* ảnh Uma bán thân: nửa trên ảnh toàn thân, cắt sát đáy phần bìa */
+.alm-bust {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 190px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.alm-bust img {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  height: 470px;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+}
+.alm-bust img.fb {
+  height: 360px;
+}
+.alm-ht {
+  position: relative;
+  max-width: 62%;
+}
+.alm-hero:not(.has-b) .alm-ht {
+  max-width: none;
+}
+.almanac .alm-ht h3 {
+  margin: 8px 0 4px;
+  font: 800 34px/1.1 var(--al-sf);
+  color: var(--al-ink);
+}
+.alm-ht p {
+  margin: 0;
+  font-size: 13px;
+}
+.alm-ht .alm-top {
+  margin-top: 22px;
+}
+.alm-top small {
+  display: block;
+  color: var(--al-mut);
+  font-size: 11.5px;
+}
+.alm-top b {
+  font-size: 15px;
+  font-weight: 700;
+}
+/* nhịp 12 tháng: chấm = hạng CM cao nhất, vạch hồng = tháng có pull */
+.alm-arc {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  padding: 18px 0 14px;
+  text-align: center;
+}
+.alm-arc > div {
+  display: grid;
+  justify-items: center;
+  grid-template-rows: 14px 20px auto;
+}
+.alm-arc.nop > div {
+  grid-template-rows: 14px auto;
+  row-gap: 8px;
+}
+.alm-arc .dt {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--al-ln);
+}
+.alm-arc .t-plat .dt { background: #c59cf5; border-color: #c59cf5; }
+.alm-arc .t-gold .dt { background: #f4c542; border-color: #f4c542; }
+.alm-arc .t-silver .dt { background: #c9cdea; border-color: #c9cdea; }
+.alm-arc .t-bronze .dt { background: #d49a7b; border-color: #d49a7b; }
+.alm-arc .pl {
+  grid-row: 2;
+  width: 2px;
+  height: 14px;
+  margin-top: 3px;
+  border-radius: 2px;
+  background: var(--al-ac);
+}
+.alm-arc span {
+  grid-row: -2;
+  font-size: 10.5px;
+  color: var(--al-mut);
+}
+.alm-arc:not(.nop) span {
+  grid-row: 3;
+}
+/* 3 con số biên tập, ngăn bằng đường mảnh */
+.alm-led {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  border-top: 1px solid var(--al-ln);
+}
+.alm-led > div {
+  padding: 14px 16px 16px;
+  min-width: 0;
+}
+.alm-led > div:first-child {
+  padding-left: 0;
+}
+.alm-led > div + div {
+  border-left: 1px solid var(--al-ln);
+}
+.alm-led small {
+  display: block;
+  color: var(--al-mut);
+  font-size: 11.5px;
+}
+.alm-led b {
+  display: block;
+  margin: 4px 0 3px;
+  font: 800 30px/1.1 var(--al-sf);
+}
+.alm-led em {
+  font: 600 13px var(--f5, system-ui);
+  font-style: normal;
+  color: var(--al-mut);
+}
+.alm-led span {
+  font-size: 12px;
+}
+.alm-mom {
+  margin: 6px 0 4px;
+  padding: 16px 18px 16px 20px;
+  border: 1px solid var(--al-ln);
+  border-left: 3px solid var(--al-ac);
+  border-radius: 18px;
+  background: var(--al-cd);
+}
+.almanac.paper .alm-mom {
+  border-radius: 3px;
+}
+.alm-mom b {
+  display: block;
+  margin: 6px 0 2px;
+  font: 800 19px/1.25 var(--al-sf);
+}
+.alm-mom span {
+  font-size: 12.5px;
+}
+.alm-first {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+}
+.alm-first > img {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--tc);
+}
+.alm-first span {
+  display: block;
+}
+.alm-first span + span {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.alm-mom q {
+  display: block;
+  margin-top: 10px;
+  font: italic 500 15px/1.45 var(--al-sf);
+}
+/* huy chương năm: không đè chữ lên hình, tên kỳ ở dưới */
+.alm-meds {
+  padding: 18px 0 6px;
+}
+.alm-mr {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  gap: 12px 6px;
+}
+.alm-mr figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+.alm-mr img,
+.alm-mr i {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--tc);
+}
+.alm-mr figcaption {
+  font-size: 10.5px;
+  color: var(--al-mut);
+}
+.alm-meds p {
+  margin: 14px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.alm-ft {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--al-ln);
+  font-size: 11.5px;
+  color: var(--al-mut);
+}
+.alm-ft span:last-child {
+  color: var(--al-ac);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .almanac {
+    animation: almIn 0.32s ease-out;
+  }
+  @keyframes almIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+@media (max-width: 600px) {
+  .almanac {
+    padding: 20px 16px 14px;
+    border-radius: 22px;
+  }
+  .alm-hero {
+    min-height: 160px;
+  }
+  .alm-yr {
+    font-size: 104px;
+    bottom: -18px;
+  }
+  .alm-bust {
+    width: 128px;
+    right: -8px;
+  }
+  .alm-bust img {
+    height: 390px;
+  }
+  .almanac .alm-ht h3 {
+    font-size: 27px;
+  }
+  .alm-led {
+    grid-template-columns: 1fr;
+  }
+  .alm-led > div {
+    padding: 12px 0;
+  }
+  .alm-led > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--al-ln);
+  }
+  .alm-led b {
+    font-size: 26px;
+  }
+  .alm-first {
+    gap: 14px;
+    padding-left: 16px;
+  }
+  .alm-first > img {
+    width: 48px;
+    height: 48px;
+  }
 }
 
 /* css/11_nhap.css */
@@ -7222,12 +7543,6 @@ body.remote #nh label.nhwide:has(input[name='g']) { display: none !important; }
   [data-page='journey'] .ji .bx:has(.im.cm) { flex-direction: column; }
   [data-page='journey'] .ji .im.cm { width: 100% !important; height: auto; flex: none !important; }
   [data-page='journey'] .ji .im.cm img { width: 100%; height: auto; }
-  /* Year in review: bản xem trước chữ quá nhỏ trên điện thoại, chỉ giữ nút lưu ảnh */
-  #recap .rcp { display: none; }
-  /* v7.6: còn mỗi tiêu đề + nút: gộp thành 1 hàng */
-  .card:has(> #recap) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .card:has(> #recap) > h2 { margin: 0; flex: 1; }
-  #recap .rcb { margin: 0; }
 }
 
 /* v6.1.1: màn hẹp (≤420px, gồm 375px): chú thích tiêu đề xuống dòng thay vì đẩy trang tràn ngang */
