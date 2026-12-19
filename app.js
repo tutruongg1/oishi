@@ -381,6 +381,7 @@ var WN_EN = {
   'v8.0': 'Filter the CM trophy case by title, Uma busts on cards without replay, running style on the podium, banner search in Plan and Log; Veteran image export removed',
   'v8.7': 'Collection: every owned Uma flips; the back shows CM · LoH, personal best, Unique skill and growth, birthday (pink dot on the day). Uma profiles refresh daily from GameTora',
   'v8.8': 'Journey: Year in review is now a season almanac (cover with your most-used Uma, 12-month rhythm, 3 key numbers, moment of the year, medals), Night / Print styles, save as PNG; the 2025 tab marks the start of your CM journey',
+  'v9.7': 'CM: team filled in from replays, the 3 Uma that ran the most races this season (still right if you swap an Uma mid-season), style from the latest race. A team you edit mid-season is kept. A per-race log from replays is saved quietly for win-rate stats later',
   'v9.6': 'CM: manual entries with only a win/race total (no tickets) are now added to replays instead of making them be skipped',
   'v9.5': 'CM: Hall of Fame shows Choose replay folder when no folder is linked (it was hidden because old replays still showed from cache), so auto-logging races could not run',
   'v9.4': 'CM: wins and losses from replays are logged as soon as the dashboard opens. Races entered by hand on the phone are added on top, and re-reading never counts a race twice',
@@ -3599,6 +3600,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
+  { 'Phiên bản': 'v9.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'CM: đội hình tự lấy từ replay, là 3 Uma đua nhiều trận nhất mùa (đổi Uma giữa mùa vẫn đúng đội chính), chiến thuật theo trận gần nhất. Tự sửa đội giữa mùa thì giữ đội bạn nhập. Lưu ngầm nhật ký từng trận từ replay để sau tính WR.' },
   { 'Phiên bản': 'v9.6', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'CM: số nhập tay chỉ có tổng thắng/trận (không theo vé) giờ cũng được cộng với replay, trước đây làm replay bị bỏ qua.' },
   { 'Phiên bản': 'v9.5', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'CM: Hall of Fame hiện nút Chọn thư mục replay khi chưa nối thư mục (trước đây bị ẩn vì replay cũ vẫn hiện từ bộ nhớ đệm), nên tự ghi trận không chạy.' },
   { 'Phiên bản': 'v9.4', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'CM: mở dashboard là tự ghi thắng/thua từ replay ngay. Trận nhập tay trên điện thoại được cộng thêm, chạy lại không bị cộng trùng.' },
@@ -10382,7 +10384,7 @@ function exportPhone(ev) {
 var NH_SHARE = !!document.querySelector('meta[name="oishi-app"][content="share"]');
 var NH_KEY = 'oishi-nhap',
   NH_FILE = 'nhap.json';
-var NH = { v: 1, sodu: [], pull: [], sel: [], pvp: [], team: [], cfg: [] },
+var NH = { v: 1, sodu: [], pull: [], sel: [], pvp: [], team: [], cfg: [], cmr: [] },
   NH_st = 'idle', // idle | wait | sync | ok | err | notoken
   NH_err = '',
   NH_tmr = null;
@@ -10413,6 +10415,7 @@ function nhClean(o) {
       return c;
     }),
     cfg: arr(o.cfg).filter(isK),
+    cmr: arr(o.cmr).filter(isK),
     dirty: !!o.dirty,
   };
 }
@@ -10463,7 +10466,7 @@ function nhMerge(a, b) {
     return r.k;
   };
   /* v4.0: cfg = Cài đặt / Hằng số sửa ở tab Settings (khoá "S:Tên" / "C:Tên") */
-  return { v: 1, sodu: s, pull: p, sel: se, pvp: mg(a.pvp, b.pvp, byK), team: mg(a.team, b.team, byK), cfg: mg(a.cfg, b.cfg, byK).sort(function (x, y) { return x.k < y.k ? -1 : 1; }) };
+  return { v: 1, sodu: s, pull: p, sel: se, pvp: mg(a.pvp, b.pvp, byK), team: mg(a.team, b.team, byK), cmr: mg(a.cmr, b.cmr, byK).sort(function (x, y) { return String(x.d) < String(y.d) ? -1 : String(x.d) > String(y.d) ? 1 : 0; }), cfg: mg(a.cfg, b.cfg, byK).sort(function (x, y) { return x.k < y.k ? -1 : 1; }) };
 }
 
 /* repo công khai: không bao giờ gửi chữ tự do (ghi chú g). Ghi chú nằm ở nhap_rieng.json trên máy.
@@ -10476,6 +10479,7 @@ var NH_PUB = {
   pvp: ['k', 'rank', 'me', 'opp', 'w', 'n', 't'],
   team: ['k', 'slots'],
   cfg: ['k', 'v'],
+  cmr: ['k', 'c', 'r', 'd', 'w', 'u', 'f'], /* 9.7: nhật ký từng trận CM từ replay (để sau tính WR) */
 };
 function nhPublic(o) {
   var out = { v: 1 };
@@ -13815,6 +13819,15 @@ function v51Plan(k, rds, own) {
   rec.t = t; rec.w = T.w; rec.n = T.n; rec.at = new Date().toISOString();
   return { rec: rec, own: o2 };
 }
+/* 9.7: đội hình CM = 3 Uma đua nhiều trận nhất trong mùa (bằng nhau thì Uma dùng gần nhất), chiến thuật theo trận gần nhất.
+   Bạn tự sửa đội trong mùa (sau trận replay đầu tiên) thì đội nhập tay thắng, kỳ đó thôi tự điền. */
+function v51Team(list) {
+  var c = {};
+  list.forEach(function (a) { (a.tm || []).forEach(function (x) { if (!x[0]) return; var o = c[x[0]] = c[x[0]] || { id: x[0], n: 0, ms: 0, rs: 0 }; o.n++; if (a.ms >= o.ms) { o.ms = a.ms; o.rs = x[1]; } }); });
+  var L = Object.keys(c).map(function (k) { return c[k]; }).sort(function (a, b) { return b.n - a.n || b.ms - a.ms; }).slice(0, 3);
+  var sl = L.map(function (o) { return [(M.umaName || {})[o.id] || '', NH_STY[o.rs - 1] || '']; }).filter(function (x) { return x[0]; });
+  return sl.length ? sl : null;
+}
 async function v51Import() {
   if (V51I.busy || typeof RP == 'undefined' || !RP.dir || !window.M || !D || !D.tblCM) return;
   V51I.busy = true;
@@ -13822,7 +13835,7 @@ async function v51Import() {
     if ((await RP.dir.queryPermission({ mode: 'read' })) != 'granted') return;
     var st = {};
     try { st = JSON.parse(localStorage.getItem('oishi-cmimp') || '{}') || {}; } catch (e) {}
-    if (st.v != 2) st = { v: 2 };
+    if (st.v != 4) st = { v: 4, own: st.own, tmk: st.tmk }; /* v4: thêm đội hình (tm) + hạng về đích (f) từng trận */
     st.files = st.files || {}; st.races = st.races || {};
     var fresh = {};
     for await (var ent of RP.dir.values()) {
@@ -13847,30 +13860,62 @@ async function v51Import() {
       var win = d.raceHorse.some(function (h) { return mine[h.horseIndex] && h.finishOrder === 0; }) ? 1 : 0;
       var seed = String(d.randomSeed);
       st.files[fk] = seed;
-      if (!st.races[seed]) st.races[seed] = { k: 'CM-' + hit[0]['CM'], r: rd, w: win, ms: f.lastModified };
+      var fo = {};
+      d.raceHorse.forEach(function (h) { fo[h.horseIndex] = h.finishOrder; });
+      var pm = d.playerTeamMemberArray || [];
+      var tm = pm.map(function (h) { var rh = h.responseHorseData || {}; return [rh.card_id || 0, rh.running_style || 0]; });
+      var fp = pm.map(function (h) { return fo[h.horseIndex] != null ? fo[h.horseIndex] + 1 : null; });
+      if (!st.races[seed]) st.races[seed] = { k: 'CM-' + hit[0]['CM'], r: rd, w: win, ms: f.lastModified, tm: tm, f: fp };
     }
     Object.keys(st.files).forEach(function (k) { if (!fresh[k]) delete st.files[k]; });
     localStorage.setItem('oishi-cmimp', JSON.stringify(st));
-    var byK = {};
+    var byK = {}, byT = {};
     Object.keys(st.races).map(function (s) { return st.races[s]; })
       .sort(function (a, b) { return a.ms - b.ms; })
-      .forEach(function (a) { (byK[a.k] = byK[a.k] || [[], []])[a.r].push(a.w); });
+      .forEach(function (a) { (byK[a.k] = byK[a.k] || [[], []])[a.r].push(a.w); (byT[a.k] = byT[a.k] || []).push(a); });
     st.own = st.own || {};
     var plan = function () {
       return Object.keys(byK).map(function (k) { var p = v51Plan(k, byK[k], st.own[k]); if (p) p.k = k; return p; })
         .filter(function (p) { if (p && !p.rec) st.own[p.k] = p.own; return p && p.rec; });
     };
-    var ps = plan();
+    /* đội nhập tay giữa mùa (sau trận replay đầu tiên, khác đội tự điền lần trước) thì giữ nguyên, thôi tự điền kỳ đó */
+    st.tmk = st.tmk || {};
+    var teams = function () {
+      return Object.keys(byT).map(function (k) {
+        var sl = v51Team(byT[k]), cur = nhTeamOf(k), cj = JSON.stringify(cur.slots);
+        if (!sl || JSON.stringify(sl) == cj) return null;
+        var manual = cur.w && cur.slots.length && cj != st.tmk[k] && Date.parse(cur.w.at || 0) > byT[k][0].ms;
+        return manual ? null : { k: k, slots: sl };
+      }).filter(Boolean);
+    };
+    /* 9.7: nhật ký từng trận (cmr) cho WR sau này: chỉ thêm trận chưa có */
+    var logs = function () {
+      var have = {};
+      (NH.cmr || []).forEach(function (z) { have[z.k] = 1; });
+      return Object.keys(st.races).filter(function (s) { return !have[s] && st.races[s].tm; }).map(function (s) {
+        var a = st.races[s];
+        return { k: s, c: a.k, r: a.r, d: new Date(a.ms + 7 * 36e5).toISOString().slice(0, 10), w: a.w,
+          u: a.tm.map(function (x) { return [(M.umaName || {})[x[0]] || String(x[0]), NH_STY[x[1] - 1] || '']; }), f: a.f || [] };
+      });
+    };
+    var ps = plan(), ts = teams(), ls = logs();
     localStorage.setItem('oishi-cmimp', JSON.stringify(st));
-    if (!ps.length) return;
+    if (!ps.length && !ts.length && !ls.length) return;
     /* lấy số mới nhất (có thể vừa nhập tay trên điện thoại) rồi mới so */
-    if (typeof nhPull == 'function' && typeof NH_SHARE != 'undefined' && !NH_SHARE) { try { await nhPull(); } catch (e) {} ps = plan(); }
-    if (!ps.length) return;
+    if (typeof nhPull == 'function' && typeof NH_SHARE != 'undefined' && !NH_SHARE) { try { await nhPull(); } catch (e) {} ps = plan(); ts = teams(); ls = logs(); }
+    if (!ps.length && !ts.length && !ls.length) return;
     var msg = [];
     ps.forEach(function (p) {
       NH.pvp = NH.pvp.filter(function (z) { return z.k != p.k; }).concat([p.rec]);
       st.own[p.k] = p.own;
       msg.push(p.k.replace('-', ' ') + ': ' + p.rec.n + X(' races', ' trận'));
+    });
+    var at = new Date().toISOString();
+    if (ls.length) NH.cmr = (NH.cmr || []).concat(ls.map(function (z) { z.at = at; return z; }));
+    ts.forEach(function (t) {
+      NH.team = NH.team.filter(function (z) { return z.k != t.k; }).concat([{ k: t.k, slots: t.slots, at: at }]);
+      st.tmk[t.k] = JSON.stringify(t.slots);
+      if (!ps.some(function (p) { return p.k == t.k; })) msg.push(t.k.replace('-', ' ') + ': ' + X('team', 'đội hình'));
     });
     localStorage.setItem('oishi-cmimp', JSON.stringify(st));
     nhQueue();
