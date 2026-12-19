@@ -381,6 +381,7 @@ var WN_EN = {
   'v8.0': 'Filter the CM trophy case by title, Uma busts on cards without replay, running style on the podium, banner search in Plan and Log; Veteran image export removed',
   'v8.7': 'Collection: every owned Uma flips; the back shows CM · LoH, personal best, Unique skill and growth, birthday (pink dot on the day). Uma profiles refresh daily from GameTora',
   'v8.8': 'Journey: Year in review is now a season almanac (cover with your most-used Uma, 12-month rhythm, 3 key numbers, moment of the year, medals), Night / Print styles, save as PNG; the 2025 tab marks the start of your CM journey',
+  'v9.2': '3D race view: Uma are now small 3D figures (round portrait in close-ups), the grandstand no longer blocks the camera, close-ups keep the runners in frame past the finish, smooth camera moves, no more flickering blocks',
   'v9.1': 'Home: an "On this day" strip when today matches a CM or milestone from a past year. CM: Ace, Nemesis and Biggest comeback cards (tap to jump the replay to the last leg). 3D replay: speaker button with a soft chime on your Unique skill and a shutter click on photo finishes (off by default)',
   'v9.0': 'CM replay: 3D race view (WebGL) with real slopes, grandstand, Turf Vision, trees by season and sky by the CM weather; camera follows the race phase, close-ups in the last leg, skill names over your Uma, slow motion on photo finishes; clock matches the results, 1× · 3× · 6× speed, key moments on the scrubber',
   'v8.9': 'Journey: milestone cards and the 5 stats move to dark glass; your own notes and Platinum cups get a soft pink edge. Plan: the lowest carat point of the next 6 months is marked on the balance chart; weekly, forecast and checks tables fold into one-line sections',
@@ -3594,6 +3595,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
+  { 'Phiên bản': 'v9.2', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'Sân 3D: Uma thành khối 3D dễ nhìn (ảnh tròn khi cận cảnh), camera không còn bị khán đài che, cận cảnh luôn thấy đoàn chạy kể cả sau vạch đích, chuyển cảnh lướt mượt, hết nhấp nháy khối.' },
   { 'Phiên bản': 'v9.1', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Home: dải "Ngày này năm ngoái" khi hôm nay trùng ngày một kỳ CM hoặc cột mốc năm trước. CM: thẻ Át chủ bài, Khắc tinh, Lội ngược dòng (chạm để tua replay tới mốc nước rút). Replay 3D: nút loa, tiếng chime khi Uma của bạn dùng Unique, tiếng chụp ảnh khi về sát nút (mặc định tắt).' },
   { 'Phiên bản': 'v9.0', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Replay CM: sân đấu 3D (WebGL) với dốc thật, khán đài, Turf Vision, cây theo mùa và trời theo thời tiết của kỳ CM; camera đổi theo chặng, cận cảnh nước rút, tên skill trên Uma, tua chậm khi về sát nút; đồng hồ khớp bảng, tốc độ 1× · 3× · 6×, mốc trên thanh tua.' },
   { 'Phiên bản': 'v8.9', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'Journey: thẻ cột mốc và 5 ô thống kê sang kính tối, mốc bạn viết và cúp Platinum viền hồng dịu. Plan: chấm điểm chạm đáy Carat 6 tháng tới trên biểu đồ số dư; bảng tuần, dự báo, kiểm tra gọn trong mục mở/đóng.' },
@@ -5667,14 +5669,19 @@ function rpDraw(box, t) {
     e.style.zIndex = d3 ? 100 + Math.round(p[1] * 2) + (x.h.mine ? 5 : 0) : 50 - 2 * r + (x.h.mine ? 1 : 0);
     e.classList.toggle('ld', r == 0);
   });
-  var rows = [0, 1, 2];
+  var rows = [0, 1, 2], lnow = performance.now();
   H.forEach(function (x, r) { if (r > 2 && x.h.mine) rows.push(r); });
-  box.querySelector('.rp8l').innerHTML = rows.map(function (r) {
-    var x = H[r];
-    if (!x) return '';
-    var g = end ? (x.h.fo ? '+' + (x.h.t - win.t).toFixed(2) + ' s' : x.h.t.toFixed(2) + ' s') : r ? '−' + (lead - x.d).toFixed(1) + ' m' : '';
-    return '<li class="' + (x.h.mine ? 'me' : '') + (end && r == 0 ? ' w' : '') + '"><i>' + (r + 1) + '</i><span class="f" style="background-image:url(' + cardSrc(x.h.card) + ')"></span><span class="n">' + esc(x.h.name) + '</span><em>' + g + '</em></li>';
-  }).join('');
+  /* 9.1: đang chạy thì bảng thứ tự cập nhật ~8 lần/giây (dựng lại HTML mỗi khung làm giật khung 3D trên điện thoại) */
+  var lst = box.querySelector('.rp8l');
+  if (!RPLAY.playing || end || lnow - (RPLAY.lt || 0) >= 120) {
+    RPLAY.lt = lnow;
+    lst.innerHTML = rows.map(function (r) {
+      var x = H[r];
+      if (!x) return '';
+      var g = end ? (x.h.fo ? '+' + (x.h.t - win.t).toFixed(2) + ' s' : x.h.t.toFixed(2) + ' s') : r ? '−' + (lead - x.d).toFixed(1) + ' m' : '';
+      return '<li class="' + (x.h.mine ? 'me' : '') + (end && r == 0 ? ' w' : '') + '"><i>' + (r + 1) + '</i><span class="f" style="background-image:url(' + cardSrc(x.h.card) + ')"></span><span class="n">' + esc(x.h.name) + '</span><em>' + g + '</em></li>';
+    }).join('');
+  }
   /* 9.0: sân WebGL dùng quãng thật (x.v), không giãn khoảng cách như sơ đồ 2D */
   if (gl) rp3Draw(box, t, H, { playing: RPLAY.playing, T1: T1 });
   RPLAY.lead = lead;
@@ -7076,7 +7083,7 @@ function rp3Build(R) {
   fA[1] = 0; fN[1] = 0; fA = v3n(fA); fN = v3n(fN);
   /* vạch đích + cột đích, cọc 600/400/200 m (đỏ trắng), cổng xuất phát */
   var e0 = pos(D - 0.25, -W), e1 = pos(D + 0.25, -W), e2 = pos(D + 0.25, W), e3 = pos(D - 0.25, W);
-  quad(v3a(e0, [0, 0.03, 0]), v3a(e1, [0, 0.03, 0]), v3a(e2, [0, 0.03, 0]), v3a(e3, [0, 0.03, 0]), C.rail, 1);
+  quad(v3a(e0, [0, 0.08, 0]), v3a(e1, [0, 0.08, 0]), v3a(e2, [0, 0.08, 0]), v3a(e3, [0, 0.08, 0]), C.rail, 1);
   var fp = pos(D, W + 1.4);
   box(fp, fA, fN, -0.12, 0.12, -0.12, 0.12, 0, 4.2, C.rail);
   box(fp, fA, fN, -0.06, 0.06, -0.9, 0.9, 3.6, 5.4, C.rail, 1);
@@ -7103,7 +7110,7 @@ function rp3Build(R) {
   for (var ti = 0; ti < 5; ti++) {
     var y0 = sy + 0.8 + ti * 4.2, n0 = 3 + ti * 7;
     for (var bs = -230; bs < 230; bs += 46) box(so, fA, fN, bs, bs + 46, n0, 60, y0, y0 + 4.2, mix3(seat[ti], [1, 1, 1], hash(ti * 9 + bs) * 0.08));
-    box(so, fA, fN, -230, 230, n0 - 0.05, n0 + 0.25, y0 + 3.7, y0 + 4.2, ti == 1 ? C.pink : C.con, ti == 1);
+    box(so, fA, fN, -230, 230, n0 - 0.35, n0 + 0.25, y0 + 3.7, y0 + 4.2, ti == 1 ? C.pink : C.con, ti == 1);
   }
   var top = sy + 0.8 + 5 * 4.2;
   box(so, fA, fN, -200, 200, 40, 58, top, top + 8, C.glass, 1);
@@ -7131,7 +7138,7 @@ function rp3Build(R) {
   var ti2 = 0;
   for (d = G.d0; d < D; d += 38) {
     var far = pos(d, W + 26 + 8 * hash(d)), fs = v3d(v3s(far, so), fA), fn = v3d(v3s(far, so), fN);
-    if (!(fs > -250 && fs < 250 && fn > -20)) tree(far, 1 + hash(d + 1) * 0.6, ti2++);
+    if (!(fs > -250 && fs < 250 && fn > -20) && Math.hypot(far[0] - tv[0], far[2] - tv[2]) > 170) tree(far, 1 + hash(d + 1) * 0.6, ti2++);
   }
   /* nét riêng theo sân (chỉ khi đúng sân): Tokyo = Phú Sĩ xa + cây keyaki lớn ở cua 3; Kyoto = hồ sân trong; Oi = đua đêm */
   var cc = G.cc, csr = cc.c.slice().sort(function (u, v) { return u[0] - v[0]; }), lights = [];
@@ -7162,7 +7169,7 @@ function rp3Build(R) {
       box(lp, [1, 0, 0], [0, 0, 1], -2, 2, -0.6, 0.6, 30, 32, [1, 0.97, 0.9], 1);
       lights.push([lp[0], 31, lp[2]]);
     }
-  return { V: new Float32Array(V), n: V.length / 6, E: E, pos: pos, fA: fA, fN: fN, scr: scr, tv: v3a(tv, [0, 11.5, 0]), poles: poles, lights: lights, G: G };
+  return { V: new Float32Array(V), n: V.length / 6, E: E, pos: pos, fA: fA, fN: fN, scr: scr, st: { o: so, h: top + 16 }, tv: v3a(tv, [0, 11.5, 0]), poles: poles, lights: lights, G: G };
 }
 
 /* ---------- WebGL ---------- */
@@ -7216,6 +7223,27 @@ function rp3Init(box, R) {
   S.ring = g.createBuffer();
   g.bindBuffer(g.ARRAY_BUFFER, S.ring);
   g.bufferData(g.ARRAY_BUFFER, new Float32Array(rv), g.STATIC_DRAW);
+  /* 9.1: Uma là 1 khối 3D nhỏ (thân trụ thon + đầu), ánh sáng theo thời tiết của trận; tô màu bằng K */
+  var fb = [], fh = [], E0 = B.E, lit = function (n) { var k = E0.amb + E0.dif * Math.max(0.15, v3d(v3n(n), E0.L)); return Math.min(1, k + 0.12); };
+  var ftri = function (o, a, b, c) { var k = lit(v3c(v3s(b, a), v3s(c, a))); [a, b, c].forEach(function (v) { o.push(v[0], v[1], v[2], k, k, k); }); };
+  var ring = function (r, y, j) { var u = (j / 10) * Math.PI * 2; return [Math.cos(u) * r, y, Math.sin(u) * r]; };
+  for (i = 0; i < 10; i++) {
+    ftri(fb, ring(0.5, 0.1, i), ring(0.36, 1.3, i + 1), ring(0.36, 1.3, i));
+    ftri(fb, ring(0.5, 0.1, i), ring(0.5, 0.1, i + 1), ring(0.36, 1.3, i + 1));
+    ftri(fb, [0, 1.3, 0], ring(0.36, 1.3, i), ring(0.36, 1.3, i + 1));
+    ftri(fh, [0, 1.38, 0], ring(0.36, 1.66, i), ring(0.36, 1.66, i + 1));
+    ftri(fh, ring(0.36, 1.66, i), ring(0.28, 1.94, i + 1), ring(0.28, 1.94, i));
+    ftri(fh, ring(0.36, 1.66, i), ring(0.36, 1.66, i + 1), ring(0.28, 1.94, i + 1));
+    ftri(fh, [0, 2.05, 0], ring(0.28, 1.94, i), ring(0.28, 1.94, i + 1));
+  }
+  S.fb = g.createBuffer();
+  g.bindBuffer(g.ARRAY_BUFFER, S.fb);
+  g.bufferData(g.ARRAY_BUFFER, new Float32Array(fb), g.STATIC_DRAW);
+  S.fbn = fb.length / 6;
+  S.fh = g.createBuffer();
+  g.bindBuffer(g.ARRAY_BUFFER, S.fh);
+  g.bufferData(g.ARRAY_BUFFER, new Float32Array(fh), g.STATIC_DRAW);
+  S.fhn = fh.length / 6;
   /* màn hình Turf Vision: texture vẽ từ canvas 2D (cùng nguồn, không tải ảnh ngoài) */
   S.tvc = document.createElement('canvas');
   S.tvc.width = 512; S.tvc.height = 224;
@@ -7256,21 +7284,41 @@ function rp3Lane(h, n, d) {
   var W = RP3_W, s0 = -W + 1.2 + ((h.post || 1) - 1) * ((2 * W - 2.4) / Math.max(1, n - 1)), s1 = -W + 2.2 + (((h.post || 1) - 1) % 5) * 2.6, k = Math.max(0, Math.min(1, d / 300));
   return s0 + (s1 - s0) * k;
 }
-/* camera theo chặng (kiểu game). Trả [mắt, điểm nhìn, tên cảnh, fov] */
-function rp3Shot(S, X3, lead, tail, myd, end) {
+/* camera theo chặng (kiểu game). lv = quãng ảo của người dẫn (đã qua đích vẫn chạy tiếp), để khung luôn bám đoàn
+   chạy kể cả khi người dẫn đã qua vạch mà người sau chưa. Trả [mắt, điểm nhìn, tên cảnh, fov] */
+function rp3Shot(S, lv, lead, tail, myd, end) {
   var B = S.B, R = S.R, D = R.dist, W = RP3_W, P = B.pos, up = function (p, y) { return [p[0], p[1] + y, p[2]]; };
-  var mode = RP3.mode, span = Math.max(20, Math.min(220, lead - tail)), mid = (lead + tail) / 2;
-  if (mode == 'mine' && myd != null) return [up(P(myd - 24, -(W + 9)), 6.5), up(P(myd + 12, 0), 1), 'mine', 44];
-  if (mode == 'wide' || (mode == 'auto' && lead < R.end && lead >= 150)) {
+  var mode = RP3.mode, span = Math.max(20, Math.min(220, lead - tail)), mid = (lead + tail) / 2, f = Math.min(lv, D + 38);
+  var heli = function (sd) {
     var dist = 70 + span * 1.1;
-    return [up(P(mid - dist * 0.72, W + dist * 0.42), dist * 0.3), up(P(mid + span * 0.2 + 25, -W * 0.4), 0), mode == 'wide' ? 'wide' : 'heli', 42];
-  }
+    return [up(P(mid - dist * 0.72, sd * (W + dist * 0.42)), dist * 0.3), up(P(mid + span * 0.2 + 25, -sd * W * 0.4), 0)];
+  };
+  var sh;
+  if (mode == 'mine' && myd != null) sh = [up(P(myd - 24, -(W + 9)), 6.5), up(P(myd + 12, 0), 1), 'mine', 44];
+  else if (mode == 'wide' || (mode == 'auto' && lead < R.end && lead >= 150)) sh = heli(1).concat([mode == 'wide' ? 'wide' : 'heli', 42]);
   /* về đích xong: từ phía khán đài nhìn vào sân trong, thấy Uma chạy chậm lại và bảng kết quả trên Turf Vision */
-  if (end) return [up(P(D - 95, W + 6), 9), v3l(up(P(D + 30, 0), 1), B.tv, 0.5), 'end', 44];
-  if (lead < 150) return [up(P(lead + 46, W + 22), 12), up(P(lead - 6, 0), 1), 'gate', 42];
-  if (lead >= D - 200) return [up(P(Math.min(lead, D) + 4, -(W + 26)), 5.5), up(P(lead - 10, 3), 1.5), 'f200', 40];
-  if (lead >= R.last) return [up(P(lead + 26, -(W + 14)), 4.2), up(P(lead - 10, 2), 1.6), 'last', 46];
-  return [up(P(mid + 8, -(W + 40 + span * 0.3)), 14 + span * 0.08), up(P(mid, 0), 0), 'side', 42];
+  else if (end) sh = [up(P(D - 95, W + 6), 9), v3l(up(P(D + 30, 0), 1), B.tv, 0.5), 'end', 44];
+  else if (lead < 150) sh = [up(P(lead + 46, W + 22), 12), up(P(lead - 6, 0), 1), 'gate', 42];
+  else if (lead >= D - 200) sh = [up(P(f + 4, -(W + 15)), 4), up(P(f - 8, 2), 1.4), 'f200', 42];
+  else if (lead >= R.last) sh = [up(P(lead + 18, -(W + 11)), 3.8), up(P(lead - 3, 2), 1.4), 'last', 48];
+  else sh = [up(P(mid + 8, -(W + 40 + span * 0.3)), 14 + span * 0.08), up(P(mid, 0), 0), 'side', 42];
+  /* 9.1: khán đài che camera (mắt ở phía ngoài đoạn thẳng về đích): chuyển mắt sang phía sân trong, vẫn còn che thì nâng cao */
+  if (rp3Blk(B, sh[0], sh[1])) {
+    if (sh[2] == 'heli' || sh[2] == 'wide') sh = heli(-1).concat([sh[2], 42]);
+    else if (sh[2] == 'gate') sh[0] = up(P(lead + 46, -(W + 22)), 12);
+    for (var k = 0; k < 6 && rp3Blk(B, sh[0], sh[1]); k++) sh[0] = up(sh[0], 12);
+  }
+  return sh;
+}
+/* đoạn mắt → điểm nhìn có cắt khối khán đài không (hệ trục của khán đài: dọc fA, ngang fN, cao y) */
+function rp3Blk(B, e, c) {
+  var st = B.st;
+  if (!st) return false;
+  for (var i = 0; i <= 24; i++) {
+    var p = v3l(e, c, i / 24), q = v3s(p, st.o), a = v3d(q, B.fA), n = v3d(q, B.fN);
+    if (a > -250 && a < 250 && n > -1 && n < 64 && p[1] < st.h) return true;
+  }
+  return false;
 }
 function rp3Img(src) {
   var o = RP3.img[src];
@@ -7290,27 +7338,44 @@ function rp3Draw(box, t, H, opt) {
   S.last = now;
   var lead = H[0].d, tail = H[H.length - 1].d, end = t >= opt.T1 - 0.05 || H[H.length - 1].d >= D;
   var me = S.ace && H.filter(function (x) { return x.h.i == S.ace.i; })[0];
-  var sh = rp3Shot(S, null, lead, Math.max(tail, lead - 220), me ? me.d : null, end && lead >= D);
+  var sh = rp3Shot(S, H[0].v, lead, Math.max(tail, lead - 220), me ? me.d : null, end && lead >= D);
   /* đổi cảnh = cắt như truyền hình; vào nước rút thì kéo mượt xuống thấp (tắt khi giảm chuyển động hoặc đang tua) */
   var rm = typeof RM != 'undefined' && RM, smooth = opt.playing && !rm;
-  if (!S.cam || S.shot != sh[2] && !(smooth && (sh[2] == 'last' || sh[2] == 'f200')) || !smooth) S.cam = { e: sh[0], c: sh[1], f: sh[3] };
+  /* 9.1: đổi cảnh cũng lướt mượt (~1 giây) thay vì cắt; tua / dừng / giảm chuyển động thì đặt thẳng */
+  if (!S.cam || (!smooth && (rm || t != S.t))) S.cam = { e: sh[0].slice(), c: sh[1].slice(), f: sh[3] };
+  else if (!smooth); /* vừa bấm dừng: giữ nguyên góc máy, không giật về đích ngắm */
   else {
-    var k = 1 - Math.exp(-dt * (S.shot == sh[2] ? 6 : 1.6));
-    S.cam = { e: v3l(S.cam.e, sh[0], k), c: v3l(S.cam.c, sh[1], k), f: S.cam.f + (sh[3] - S.cam.f) * k };
+    if (S.shot != sh[2]) S.blend = 0;
+    S.blend = Math.min(1, (S.blend == null ? 1 : S.blend) + dt * 0.9);
+    /* lò xo giảm chấn tới hạn: vận tốc camera liên tục nên không giật lúc bắt đầu đổi cảnh; mới đổi thì lò xo mềm (lướt chậm), sau cứng dần */
+    /* bám theo cả vận tốc của đích ngắm (đoàn chạy rất nhanh ở 3×–6×) nên không bị tụt lại phía sau người dẫn */
+    var w = 1.6 + 4.4 * S.blend * S.blend, cv = S.cam.v || (S.cam.v = [[0, 0, 0], [0, 0, 0]]), pq = S.shot == sh[2] && S.pq, sp = function (p, q, v, j) {
+      for (var i = 0; i < 3; i++) {
+        var tv = pq && dt > 0 ? (q[i] - pq[j][i]) / dt : 0;
+        v[i] += ((q[i] - p[i]) * w * w + 2 * w * (tv - v[i])) * dt;
+        p[i] += v[i] * dt;
+      }
+    };
+    sp(S.cam.e, sh[0], cv[0], 0);
+    sp(S.cam.c, sh[1], cv[1], 1);
+    S.cam.f += (sh[3] - S.cam.f) * (1 - Math.exp(-dt * 3));
   }
   S.shot = sh[2];
-  var cam = S.cam, asp = S.w / Math.max(1, S.h), M = m4Mul(m4Per((cam.f * Math.PI) / 180, asp, 0.5, 7000), m4Look(cam.e, cam.c, [0, 1, 0]));
+  S.t = t;
+  S.pq = [sh[0].slice(), sh[1].slice()];
+  var cam = S.cam, asp = S.w / Math.max(1, S.h), M = m4Mul(m4Per((cam.f * Math.PI) / 180, asp, 1.5, 7000), m4Look(cam.e, cam.c, [0, 1, 0]));
   g.viewport(0, 0, S.cv.width, S.cv.height);
   g.clearColor(0, 0, 0, 0);
   g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
   g.enable(g.DEPTH_TEST);
   g.useProgram(S.p);
-  var U = function (n) { return g.getUniformLocation(S.p, n); }, fog = hex3(E.fog);
+  /* vị trí uniform/attribute lấy 1 lần cho mỗi khung WebGL (không tra lại mỗi lần vẽ) */
+  var UL = S.ul || (S.ul = {}), U = function (n) { return n in UL ? UL[n] : (UL[n] = g.getUniformLocation(S.p, n)); }, fog = hex3(E.fog);
   g.uniformMatrix4fv(U('M'), false, new Float32Array(M));
   g.uniform3fv(U('E'), cam.e);
   g.uniform3fv(U('F'), fog);
   g.uniform2f(U('N'), 500, 5200);
-  var ap = g.getAttribLocation(S.p, 'p'), ac = g.getAttribLocation(S.p, 'c');
+  var ap = S.ap != null ? S.ap : (S.ap = g.getAttribLocation(S.p, 'p')), ac = S.ac != null ? S.ac : (S.ac = g.getAttribLocation(S.p, 'c'));
   var draw = function (buf, n, o, k, a, mode) {
     g.bindBuffer(g.ARRAY_BUFFER, buf);
     g.enableVertexAttribArray(ap);
@@ -7337,17 +7402,27 @@ function rp3Draw(box, t, H, opt) {
   g.vertexAttribPointer(tu, 2, g.FLOAT, false, 20, 12);
   g.drawArrays(g.TRIANGLES, 0, 6);
   g.disableVertexAttribArray(tu);
-  /* Uma: bóng mềm + đĩa đế phát sáng bám cao độ; vòng xung khi Uma của bạn dùng skill */
+  /* Uma: khối 3D (to dần khi camera ở xa để vẫn dễ nhìn), nhún nhẹ theo bước chạy; bóng mềm + đĩa đế bám cao độ;
+     vòng xung khi Uma của bạn dùng skill */
   g.useProgram(S.p);
+  var n = H.length, pts = [], pink = hex3('#ff6aa9'), gold = hex3('#ffd27a'), wh = [0.95, 0.95, 0.97];
+  H.forEach(function (x, r) {
+    var p = B.pos(Math.min(x.v, D + 40), rp3Lane(x.h, n, x.d)), k = Math.max(1.3, Math.min(3.4, Math.hypot(p[0] - cam.e[0], p[1] - cam.e[1], p[2] - cam.e[2]) / 50));
+    var bob = rm ? 0 : Math.abs(Math.sin(x.d * 0.75 + x.h.i)) * 0.1 * k, col = x.h.mine ? pink : r == 0 ? gold : wh;
+    x.fs = k;
+    pts.push(p);
+    draw(S.fb, S.fbn, [p[0], p[1] + bob, p[2], k], col, 1);
+    draw(S.fh, S.fhn, [p[0], p[1] + bob, p[2], k], mix3(col, [1, 1, 1], 0.45), 1);
+  });
   g.enable(g.BLEND);
   g.blendFunc(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA);
   g.depthMask(false);
-  var n = H.length, pts = [], pink = hex3('#ff6aa9');
+  g.enable(g.POLYGON_OFFSET_FILL);
+  g.polygonOffset(-2, -8); /* bóng/vòng sát mặt sân không nhấp nháy */
   H.forEach(function (x, r) {
-    var p = B.pos(Math.min(x.v, D + 40), rp3Lane(x.h, n, x.d));
-    pts.push(p);
-    draw(S.disc, 72, [p[0] + 0.5, p[1] + 0.04, p[2] + 0.3, 1.5], [0, 0, 0], 0.28);
-    draw(S.disc, 72, [p[0], p[1] + 0.06, p[2], x.h.mine ? 1.05 : 0.85], x.h.mine ? pink : r == 0 ? hex3('#ffd27a') : [0.96, 0.96, 0.97], 0.95);
+    var p = pts[r], k = x.fs;
+    draw(S.disc, 72, [p[0] + 0.3 * k, p[1] + 0.04, p[2] + 0.2 * k, 0.8 * k], [0, 0, 0], 0.3);
+    if (x.h.mine) draw(S.ring, 144, [p[0], p[1] + 0.06, p[2], 0.75 * k], pink, 0.9);
   });
   var evs = R.ev, pulses = [];
   for (var ei = 0; ei < evs.length; ei++) {
@@ -7361,6 +7436,7 @@ function rp3Draw(box, t, H, opt) {
       draw(S.ring, 144, [pp[0], pp[1] + 0.08, pp[2], rr], pink, Math.max(0, 0.85 - age));
     }
   }
+  g.disable(g.POLYGON_OFFSET_FILL);
   g.depthMask(true);
   g.disable(g.BLEND);
   rp3Hud(S, M, H, pts, pulses, t, lead, opt, dt, end && lead >= D);
@@ -7423,41 +7499,35 @@ function rp3Hud(S, M, H, pts, pulses, t, lead, opt, dt, fin) {
   ord.forEach(function (r) {
     var x = H[r], p = rp3Proj(S, M, pts[r]);
     if (!p || p[0] < -80 || p[0] > S.w + 80) return;
-    var top = rp3Proj(S, M, v3a(pts[r], [0, 5.5, 0])), hh = top ? Math.abs(p[1] - top[1]) : 0;
-    if (close && (x.h.mine || r == 0) && hh > 26) {
-      var ch = Math.min(150, hh), cw = ch * 0.75, cx = p[0] - cw / 2, cy = p[1] - ch - 6, im = rp3Img(cardSrc(x.h.card));
+    /* đỉnh đầu khối 3D trên màn hình: nhãn đặt ngay trên đó */
+    var top = rp3Proj(S, M, v3a(pts[r], [0, 2.2 * (x.fs || 1), 0])) || p, hh = Math.abs(p[1] - top[1]);
+    x.sy = top[1] - 4;
+    /* cận cảnh: huy hiệu tròn ảnh Uma (của bạn viền hồng, người dẫn viền trắng) để biết ai là ai */
+    if (close && (x.h.mine || r == 0) && hh > 22) {
+      var rr = Math.max(11, Math.min(20, hh * 0.28)), cy = top[1] - rr - 6, im = rp3Img(cardSrc(x.h.card));
       c.save();
-      rp3Rr(c, cx, cy, cw, ch, Math.max(6, ch * 0.08));
-      c.fillStyle = 'rgba(20,18,26,0.55)';
-      c.fill();
-      c.clip();
+      c.beginPath(); c.arc(p[0], cy, rr, 0, 6.3);
+      c.fillStyle = 'rgba(20,18,26,0.7)'; c.fill(); c.clip();
       if (im) {
-        var s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
-        c.drawImage(im, cx + (cw - im.naturalWidth * s) / 2, cy, im.naturalWidth * s, im.naturalHeight * s);
+        var k = (2 * rr) / im.naturalWidth;
+        c.drawImage(im, p[0] - rr, cy - rr, 2 * rr, im.naturalHeight * k);
       } else {
         c.fillStyle = '#fff';
-        c.font = '700 ' + Math.round(ch * 0.22) + 'px Outfit, system-ui, sans-serif';
-        c.fillText(x.h.name.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2), p[0], cy + ch / 2);
+        c.font = '700 ' + Math.round(rr * 0.8) + 'px Outfit, system-ui, sans-serif';
+        c.fillText(x.h.name.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2), p[0], cy + 0.5);
       }
       c.restore();
-      rp3Rr(c, cx, cy, cw, ch, Math.max(6, ch * 0.08));
-      c.lineWidth = x.h.mine ? 2 : 1;
-      c.strokeStyle = x.h.mine ? '#ff6aa9' : 'rgba(255,255,255,0.55)';
+      c.beginPath(); c.arc(p[0], cy, rr, 0, 6.3);
+      c.lineWidth = x.h.mine ? 2 : 1.2;
+      c.strokeStyle = x.h.mine ? '#ff6aa9' : 'rgba(255,255,255,0.75)';
       c.stroke();
       c.font = '600 11px Outfit, system-ui, sans-serif';
-      x.sy = cy;
+      x.sy = cy - rr - 2;
     } else if (x.h.mine) {
+      /* tam giác hồng trên đầu Uma của bạn, như trong game */
       c.fillStyle = '#ff6aa9';
-      if (!close) { c.beginPath(); c.arc(p[0], p[1] - 3, 4, 0, 6.3); c.fill(); }
-      c.beginPath(); c.moveTo(p[0] - 6, p[1] - 22); c.lineTo(p[0] + 6, p[1] - 22); c.lineTo(p[0], p[1] - 12); c.closePath(); c.fill();
-      x.sy = p[1] - 22;
-    } else {
-      x.sy = p[1] - 6;
-      if (!close) {
-        c.beginPath(); c.arc(p[0], p[1] - 3, 3.5, 0, 6.3);
-        c.fillStyle = r == 0 ? '#ffd27a' : '#f4f4f6'; c.fill();
-        c.lineWidth = 1.2; c.strokeStyle = 'rgba(20,18,26,0.7)'; c.stroke();
-      }
+      c.beginPath(); c.moveTo(p[0] - 6, x.sy - 12); c.lineTo(p[0] + 6, x.sy - 12); c.lineTo(p[0], x.sy - 2); c.closePath(); c.fill();
+      x.sy -= 14;
     }
     if (!close && (S.shot == 'heli' || S.shot == 'wide' || S.shot == 'side') && (r < 3 || x.h.mine)) {
       c.fillStyle = x.h.mine ? '#ff9fc6' : 'rgba(255,255,255,0.85)';
@@ -7511,6 +7581,10 @@ function rp3Hud(S, M, H, pts, pulses, t, lead, opt, dt, fin) {
 function rp3Tv(S, t, lead, fin) {
   var R = S.R, sec = t * S.k, key = fin ? 'fin' + LANG : rp3Clock(sec) + '|' + Math.round(R.dist - lead);
   if (key == S.tvKey) return;
+  /* đồng hồ trên màn hình lớn cập nhật tối đa 5 lần/giây (tải texture mỗi khung làm giật trên điện thoại) */
+  var now = performance.now();
+  if (!fin && S.tvAt && now - S.tvAt < 200) return;
+  S.tvAt = now;
   S.tvKey = key;
   var c = S.tvc.getContext('2d'), W = 512, Hh = 224;
   c.fillStyle = '#07080b';
