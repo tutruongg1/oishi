@@ -795,6 +795,7 @@ body.remote #compBar { display: none; }
 body.remote { padding-bottom: env(safe-area-inset-bottom); }
 /* bản trên GitHub: không có thư mục Oishi nên Cột mốc và ghi chú riêng chỉ làm trên PC */
 body.remote #nh .nhtabs [data-t='moc'],
+body.remote #jType .jadd,
 body.remote #nh section[data-t='moc'],
 body.remote #nh .nhnote,
 body.remote #nh label.nhwide:has(input[name='g']) { display: none; }
@@ -2220,13 +2221,20 @@ body.v5 .ctip, body.v5 #balTip { border: 0; border-radius: 14px; background: rgb
 .v5dh .wd { font-size: 13px; font-weight: 600; letter-spacing: 0.16em !important; text-transform: uppercase; color: var(--pink); }
 .v5dh .md { font-size: 22px; font-weight: 500; }
 .v5dh .lu { font-size: 13px; color: var(--t3); }
-.v5chips { margin-left: auto; display: flex; gap: 8px; }
+.v5chips { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
 .v5dc {
   display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 99px; font-size: 13px; color: var(--t2); text-decoration: none;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 .v5dc:hover { color: #fff; }
+.v5dc.ev { color: var(--pink); }
+/* 9.3: tấm thu 30 ngày tới (mở từ ô Hero): mỗi nguồn 1 dòng, vạch tỉ trọng mảnh */
+.inc5 .r { display: grid; grid-template-columns: minmax(0, 1fr) 72px auto; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px; color: var(--t2); }
+.inc5 i { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.inc5 i b { display: block; height: 100%; border-radius: 2px; background: var(--pink); }
+.inc5 em { font-style: normal; color: var(--tx); font-variant-numeric: tabular-nums; min-width: 56px; text-align: right; }
+.inc5a { display: block; margin-top: 12px; font-size: 13px; color: var(--pink); text-decoration: none; }
 .spk5 { width: 8px; height: 8px; border-radius: 50%; background: #ff9cc7; box-shadow: 0 0 10px #ff6aa9; }
 body.v5 .hero.v5hero {
   height: 380px; padding: 30px 34px; overflow: hidden; display: flex; flex-direction: column; margin-bottom: 0; border-radius: 30px;
@@ -4737,6 +4745,11 @@ body.v5 #cm .cmcov img { width: 100%; display: block; }
     grid-column: 1/-1;
   }
 }
+/* 9.3: đang thử kịch bản thì đường gốc lùi thành nét đứt mờ, đường kịch bản hồng liền */
+#balChart .bmain.ghost {
+  stroke-dasharray: 4 4;
+  opacity: 0.35;
+}
 /* 8.9: điểm chạm đáy Carat trên biểu đồ số dư */
 #balChart .bdip-h {
   fill: rgba(255, 106, 169, 0.18);
@@ -5099,6 +5112,15 @@ body.v5 i[style*="#4a9fe8"] { background: rgba(255, 255, 255, 0.5) !important; }
   object-fit: cover;
   object-position: 50% 15%;
 }
+/* 9.3: Support MLB (LB 4): viền kính sáng hơn một chút, phủ lên art */
+.alb .c3.mlb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
 .alb .it.no .c3 > img:not(.tyb) {
   filter: grayscale(1) brightness(0.6);
   opacity: 0.45;
@@ -5395,6 +5417,17 @@ body.v5 i[style*="#4a9fe8"] { background: rgba(255, 255, 255, 0.5) !important; }
 .aptf .aptg.on {
   color: var(--tx);
   background: rgba(255, 255, 255, 0.12);
+}
+/* 9.3: chip lọc bật/tắt (Từng đá CM, MLB): bật thì chữ hồng; số lượng chữ mờ */
+#svType button[data-mlb].on,
+.aptf .aptg[data-cm].on {
+  border-color: transparent;
+  color: var(--pink);
+  background: rgba(255, 106, 169, 0.14);
+}
+.aptf .aptg small {
+  color: var(--t3);
+  font-size: 12px;
 }
 .aptf .aptg b {
   min-width: 18px;
@@ -5718,6 +5751,20 @@ body.v5 i[style*="#4a9fe8"] { background: rgba(255, 255, 255, 0.5) !important; }
   flex: 1;
   height: 1px;
   background: rgba(255, 255, 255, 0.08);
+}
+.jyr[data-ry] {
+  cursor: pointer;
+  width: 100%;
+}
+.jyr[data-ry]:hover,
+.jyr[data-ry]:focus-visible {
+  color: var(--pink);
+  outline: 0;
+}
+/* 9.3: nút mảnh + Kỷ niệm ở cuối hàng loại mốc */
+#jType .jadd {
+  margin-left: auto;
+  color: var(--pink);
 }
 .jyr:first-child {
   margin-top: 4px;
