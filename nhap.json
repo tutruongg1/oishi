@@ -91,9 +91,21 @@
    "rank": "",
    "me": "",
    "opp": "",
-   "w": null,
-   "n": null,
-   "at": "2026-12-15T08:09:44.751Z"
+   "w": 5,
+   "n": 5,
+   "t": [
+    [
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    []
+   ],
+   "at": "2026-12-19T00:21:17.862Z"
   }
  ],
  "team": [
@@ -132,6 +144,24 @@
     ]
    ],
    "at": "2026-12-11T02:58:18.617Z"
+  },
+  {
+   "k": "CM-23",
+   "slots": [
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ]
+   ],
+   "at": "2026-12-19T00:21:17.862Z"
   }
  ],
  "cfg": [
