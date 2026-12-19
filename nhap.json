@@ -198,19 +198,19 @@
    "k": "CM-23",
    "slots": [
     [
-     "Kitasan Black [Crane's Ambition]",
-     "Front"
-    ],
-    [
      "Tokai Teio [Peak Joy]",
      "Pace"
     ],
     [
      "Grass Wonder [Stone-Piercing Blue]",
      "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
     ]
    ],
-   "at": "2026-12-19T00:21:17.862Z"
+   "at": "2026-12-19T22:51:30.165Z"
   }
  ],
  "cfg": [
@@ -225,5 +225,1086 @@
    "del": 1
   }
  ],
- "cmr": []
+ "cmr": [
+  {
+   "k": "6038640",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ]
+   ],
+   "f": [
+    1,
+    3,
+    9
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "145182132",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ]
+   ],
+   "f": [
+    9,
+    2,
+    1
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "177652560",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ]
+   ],
+   "f": [
+    9,
+    3,
+    1
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "475143883",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ]
+   ],
+   "f": [
+    9,
+    1,
+    2
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "579208920",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ]
+   ],
+   "f": [
+    2,
+    1,
+    9
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "599963592",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    2,
+    9,
+    1
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "679938178",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    8,
+    1,
+    2
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "695762107",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ]
+   ],
+   "f": [
+    2,
+    9,
+    1
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "711618729",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ]
+   ],
+   "f": [
+    1,
+    3,
+    9
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "739414576",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    9,
+    1,
+    2
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "932571538",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    9,
+    1,
+    2
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1078159748",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ]
+   ],
+   "f": [
+    1,
+    2,
+    9
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1208479533",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 0,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ]
+   ],
+   "f": [
+    9,
+    7,
+    2
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1217817578",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 0,
+   "u": [
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ]
+   ],
+   "f": [
+    4,
+    3,
+    8
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1375106251",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ]
+   ],
+   "f": [
+    2,
+    8,
+    1
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1690198269",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    9,
+    2,
+    1
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1838181344",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ]
+   ],
+   "f": [
+    2,
+    9,
+    1
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1876430911",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    9,
+    1,
+    4
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1963586199",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ]
+   ],
+   "f": [
+    2,
+    1,
+    9
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "2014539443",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-19",
+   "w": 1,
+   "u": [
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    1,
+    9,
+    4
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "39923549",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    1,
+    9,
+    2
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "223420055",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ]
+   ],
+   "f": [
+    1,
+    4,
+    9
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "244428441",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    9,
+    2,
+    1
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "338296524",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 0,
+   "u": [
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ]
+   ],
+   "f": [
+    4,
+    5,
+    9
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "342833404",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ]
+   ],
+   "f": [
+    4,
+    1,
+    9
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "430149829",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 0,
+   "u": [
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ]
+   ],
+   "f": [
+    2,
+    9,
+    3
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "610223018",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ]
+   ],
+   "f": [
+    7,
+    1,
+    3
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "652966222",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ]
+   ],
+   "f": [
+    9,
+    1,
+    2
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "847670558",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    9,
+    1,
+    2
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "850911484",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    2,
+    9,
+    1
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1034488886",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ]
+   ],
+   "f": [
+    2,
+    9,
+    1
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1070736524",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 0,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ]
+   ],
+   "f": [
+    9,
+    3,
+    6
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1094382370",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ]
+   ],
+   "f": [
+    1,
+    9,
+    4
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1099977171",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    9,
+    3,
+    1
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1146769480",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ]
+   ],
+   "f": [
+    1,
+    2,
+    9
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1168298187",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ]
+   ],
+   "f": [
+    1,
+    2,
+    9
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1594667417",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    9,
+    2,
+    1
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1612464856",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 0,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    9,
+    6,
+    4
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "1690514471",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    1,
+    9,
+    2
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  },
+  {
+   "k": "2123010328",
+   "c": "CM-23",
+   "r": 0,
+   "d": "2026-12-20",
+   "w": 1,
+   "u": [
+    [
+     "Grass Wonder [Stone-Piercing Blue]",
+     "Late"
+    ],
+    [
+     "Kitasan Black [Crane's Ambition]",
+     "Front"
+    ],
+    [
+     "Tokai Teio [Peak Joy]",
+     "Pace"
+    ]
+   ],
+   "f": [
+    8,
+    2,
+    1
+   ],
+   "at": "2026-12-19T22:51:30.165Z"
+  }
+ ]
 }
