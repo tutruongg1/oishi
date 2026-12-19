@@ -381,6 +381,7 @@ var WN_EN = {
   'v8.0': 'Filter the CM trophy case by title, Uma busts on cards without replay, running style on the podium, banner search in Plan and Log; Veteran image export removed',
   'v8.7': 'Collection: every owned Uma flips; the back shows CM · LoH, personal best, Unique skill and growth, birthday (pink dot on the day). Uma profiles refresh daily from GameTora',
   'v8.8': 'Journey: Year in review is now a season almanac (cover with your most-used Uma, 12-month rhythm, 3 key numbers, moment of the year, medals), Night / Print styles, save as PNG; the 2025 tab marks the start of your CM journey',
+  'v9.6': 'CM: manual entries with only a win/race total (no tickets) are now added to replays instead of making them be skipped',
   'v9.5': 'CM: Hall of Fame shows Choose replay folder when no folder is linked (it was hidden because old replays still showed from cache), so auto-logging races could not run',
   'v9.4': 'CM: wins and losses from replays are logged as soon as the dashboard opens. Races entered by hand on the phone are added on top, and re-reading never counts a race twice',
   'v9.3': 'Home: pull-day / CM-stage chip under the date, tap Next 30 days for income by source. Plan: while testing a scenario the scenario line is pink and the original plan a faint dashed line. Collection: Raced in CM and MLB filters, brighter edge on MLB supports. Journey: tap a year to open its almanac, + Memory button (PC)',
@@ -3598,6 +3599,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
+  { 'Phiên bản': 'v9.6', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'CM: số nhập tay chỉ có tổng thắng/trận (không theo vé) giờ cũng được cộng với replay, trước đây làm replay bị bỏ qua.' },
   { 'Phiên bản': 'v9.5', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'CM: Hall of Fame hiện nút Chọn thư mục replay khi chưa nối thư mục (trước đây bị ẩn vì replay cũ vẫn hiện từ bộ nhớ đệm), nên tự ghi trận không chạy.' },
   { 'Phiên bản': 'v9.4', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'CM: mở dashboard là tự ghi thắng/thua từ replay ngay. Trận nhập tay trên điện thoại được cộng thêm, chạy lại không bị cộng trùng.' },
   { 'Phiên bản': 'v9.3', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Home: chip ngày pull / chặng CM dưới ngày, chạm ô 30 ngày tới xem thu theo nguồn. Plan: đang thử kịch bản thì đường kịch bản hồng, kế hoạch gốc nét đứt mờ. Collection: lọc Từng đá CM, lọc MLB, viền sáng cho Support MLB. Journey: chạm số năm mở Niên giám năm đó, nút + Kỷ niệm (PC).' },
@@ -13788,8 +13790,17 @@ function v51Plan(k, rds, own) {
   var old = nhPvpOf(k), xl = (D.tblNhatKy || []).filter(function (r) { return nhPvpKey(r) == k; })[0];
   var base = old || (xl ? nhPvpState(xl) : {});
   var rec = old ? JSON.parse(JSON.stringify(old)) : { k: k, rank: base.rank || '', me: base.me || '', opp: base.opp || '' };
-  if (!rec.t && (base.n || 0) > 0) return null; /* số cũ chỉ có tổng thắng/trận (trước 5.1): không đụng */
   var t = rec.t ? rec.t : [[], []], ch = false, o2 = [0, 0];
+  if (!rec.t && (base.n || 0) > 0) {
+    /* 9.6: số nhập tay chỉ có tổng thắng/trận (không có vé): đổi thành vé nhập tay ở vòng theo giờ nhập.
+       Nhập ngoài kỳ này (số cũ trước 5.1) thì không đụng. */
+    var cr = (D.tblCM || []).filter(function (r) { return 'CM-' + r['CM'] == k; })[0], sc = cr ? cmSched(cr) : null;
+    var ax = old && old.at ? Date.parse(old.at) / 864e5 + 25569 + 7 / 24 : NaN;
+    if (!sc || !(ax >= sc[1][1] && ax < sc[4][1] + 2)) return null;
+    var rr = ax < sc[2][1] ? 0 : 1, wn = Math.min(base.w || 0, base.n), L = [];
+    for (var i = 0; i < base.n; i++) { if (i % 5 == 0) L.push([]); L[L.length - 1].push(i < wn ? 1 : 0); }
+    t[rr] = L; ch = true;
+  }
   while (t.length < 2) t.push([]);
   [0, 1].forEach(function (r) {
     var rep = [];
