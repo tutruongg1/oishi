@@ -381,6 +381,7 @@ var WN_EN = {
   'v8.0': 'Filter the CM trophy case by title, Uma busts on cards without replay, running style on the podium, banner search in Plan and Log; Veteran image export removed',
   'v8.7': 'Collection: every owned Uma flips; the back shows CM · LoH, personal best, Unique skill and growth, birthday (pink dot on the day). Uma profiles refresh daily from GameTora',
   'v8.8': 'Journey: Year in review is now a season almanac (cover with your most-used Uma, 12-month rhythm, 3 key numbers, moment of the year, medals), Night / Print styles, save as PNG; the 2025 tab marks the start of your CM journey',
+  'v9.5': 'CM: Hall of Fame shows Choose replay folder when no folder is linked (it was hidden because old replays still showed from cache), so auto-logging races could not run',
   'v9.4': 'CM: wins and losses from replays are logged as soon as the dashboard opens. Races entered by hand on the phone are added on top, and re-reading never counts a race twice',
   'v9.3': 'Home: pull-day / CM-stage chip under the date, tap Next 30 days for income by source. Plan: while testing a scenario the scenario line is pink and the original plan a faint dashed line. Collection: Raced in CM and MLB filters, brighter edge on MLB supports. Journey: tap a year to open its almanac, + Memory button (PC)',
   'v9.2': '3D race view: Uma are now small 3D figures (round portrait in close-ups), the grandstand no longer blocks the camera, close-ups keep the runners in frame past the finish, smooth camera moves, no more flickering blocks',
@@ -3597,6 +3598,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
+  { 'Phiên bản': 'v9.5', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'CM: Hall of Fame hiện nút Chọn thư mục replay khi chưa nối thư mục (trước đây bị ẩn vì replay cũ vẫn hiện từ bộ nhớ đệm), nên tự ghi trận không chạy.' },
   { 'Phiên bản': 'v9.4', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'CM: mở dashboard là tự ghi thắng/thua từ replay ngay. Trận nhập tay trên điện thoại được cộng thêm, chạy lại không bị cộng trùng.' },
   { 'Phiên bản': 'v9.3', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Home: chip ngày pull / chặng CM dưới ngày, chạm ô 30 ngày tới xem thu theo nguồn. Plan: đang thử kịch bản thì đường kịch bản hồng, kế hoạch gốc nét đứt mờ. Collection: lọc Từng đá CM, lọc MLB, viền sáng cho Support MLB. Journey: chạm số năm mở Niên giám năm đó, nút + Kỷ niệm (PC).' },
   { 'Phiên bản': 'v9.2', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'Sân 3D: Uma thành khối 3D dễ nhìn (ảnh tròn khi cận cảnh), camera không còn bị khán đài che, cận cảnh luôn thấy đoàn chạy kể cả sau vạch đích, chuyển cảnh lướt mượt, hết nhấp nháy khối.' },
@@ -5188,9 +5190,14 @@ async function rpConnect(pick) {
     if (pick) {
       RP.dir = await showDirectoryPicker({ id: 'oishi-races', mode: 'read' });
       await idb.set('raceDir', RP.dir);
+      RP.none = 0;
     } else {
       RP.dir = RP.dir || (await idb.get('raceDir'));
-      if (!RP.dir) return;
+      if (!RP.dir) {
+        RP.none = 1; /* 9.5: chưa nối thư mục (replay đang hiện từ bộ nhớ đệm): vẫn hiện nút chọn để tự ghi trận chạy được */
+        rpBar();
+        return;
+      }
       var p = await RP.dir.queryPermission({ mode: 'read' });
       if (p != 'granted') {
         if (pick !== 're') {
@@ -5220,7 +5227,7 @@ function rpBar() {
   if (!el) return;
   var has = Object.keys(RACES).length;
   /* 6.6.1: gọn — replay đọc bình thường thì ẩn; mất quyền thì chỉ một nút nhỏ; chưa có replay thì một nút chọn thư mục */
-  if (has && !RP.need && !RP.err) {
+  if (has && !RP.need && !RP.err && !RP.none) {
     el.innerHTML = '';
     return;
   }
