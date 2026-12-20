@@ -381,6 +381,7 @@ var WN_EN = {
   'v8.0': 'Filter the CM trophy case by title, Uma busts on cards without replay, running style on the podium, banner search in Plan and Log; Veteran image export removed',
   'v8.7': 'Collection: every owned Uma flips; the back shows CM · LoH, personal best, Unique skill and growth, birthday (pink dot on the day). Uma profiles refresh daily from GameTora',
   'v8.8': 'Journey: Year in review is now a season almanac (cover with your most-used Uma, 12-month rhythm, 3 key numbers, moment of the year, medals), Night / Print styles, save as PNG; the 2025 tab marks the start of your CM journey',
+  'v10.0': 'Look things up inside Oishi: CM has a Skill map (Strip / Track / Both, any CM or LoH course, offset from the Spurt); Collection gets a Skills tab (every Global skill, source cards you own lit with their LB); tap a card for Uma details (aptitude, growth, potential, evo, secret event, Fast Learner) or Support details (stats from LB0 to MLB). Hall of Fame has a League of Heroes switch. Data comes from GameTora and loads only when opened',
   'v9.7': 'CM: team filled in from replays, the 3 Uma that ran the most races this season (still right if you swap an Uma mid-season), style from the latest race. A team you edit mid-season is kept. A per-race log from replays is saved quietly for win-rate stats later',
   'v9.6': 'CM: manual entries with only a win/race total (no tickets) are now added to replays instead of making them be skipped',
   'v9.5': 'CM: Hall of Fame shows Choose replay folder when no folder is linked (it was hidden because old replays still showed from cache), so auto-logging races could not run',
@@ -844,6 +845,7 @@ var CM_MED = {"Capricorn": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD8AAA
 /* data/cm_san.js */
 /* Tự tạo bởi tools/du_lieu/san.py (Action "Dữ liệu game"). Không sửa tay. */
 var CM_SAN = {"1":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"2":{"n":"Kyoto","g":"t","v":"outer","L":3200,"d":"r","c":[[458,250],[708,250],[1450,200],[1650,200],[2300,250],[2550,247]],"s":[[208,100,20000],[308,225,10000],[533,150,-20000],[2050,100,20000],[2150,225,10000],[2375,150,-20000]]},"3":{"n":"Tokyo","g":"t","v":"","L":1600,"d":"l","c":[[550,275],[825,250]],"s":[[325,75,20000],[450,250,-15000],[1150,150,15000]]},"4":{"n":"Hanshin","g":"t","v":"inner","L":2200,"d":"r","c":[[520,190],[710,190],[1250,300],[1550,294]],"s":[[0,290,-10000],[295,125,20000],[1400,595,-10000],[2000,125,20000]]},"5":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"6":{"n":"Kyoto","g":"t","v":"outer","L":3000,"d":"r","c":[[261,250],[511,250],[1250,200],[1450,200],[2100,250],[2350,247]],"s":[[11,100,20000],[111,225,10000],[336,150,-20000],[1850,100,20000],[1950,225,10000],[2175,150,-20000]]},"7":{"n":"Tokyo","g":"t","v":"","L":2000,"d":"l","c":[[200,200],[950,275],[1225,250]],"s":[[725,75,20000],[850,250,-15000],[1550,150,15000]]},"8":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"9":{"n":"Chukyo","g":"t","v":"","L":1200,"d":"l","c":[[300,250],[550,238]],"s":[[100,775,-10000],[875,100,20000]]},"10":{"n":"Tokyo","g":"d","v":"","L":1600,"d":"l","c":[[650,225],[875,224]],"s":[[575,200,-10000],[1100,250,15000]]},"11":{"n":"Hanshin","g":"t","v":"outer_inner","L":3200,"d":"r","c":[[370,350],[720,350],[1520,190],[1710,190],[2250,300],[2550,294]],"s":[[870,400,-10000],[1325,120,20000],[2400,595,-10000],[3000,125,20000]]},"12":{"n":"Nakayama","g":"t","v":"inner","L":2000,"d":"r","c":[[375,250],[625,250],[1200,250],[1450,240]],"s":[[125,110,20000],[325,200,15000],[625,400,-15000],[1825,110,20000]]},"13":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"14":{"n":"Tokyo","g":"t","v":"","L":1600,"d":"l","c":[[550,275],[825,250]],"s":[[325,75,20000],[450,250,-15000],[1150,150,15000]]},"15":{"n":"Hanshin","g":"t","v":"inner","L":2200,"d":"r","c":[[520,190],[710,190],[1250,300],[1550,294]],"s":[[0,290,-10000],[295,125,20000],[1400,595,-10000],[2000,125,20000]]},"16":{"n":"Nakayama","g":"t","v":"outer","L":1200,"d":"r","c":[[300,350],[650,240]],"s":[[0,200,-15000],[1025,110,20000]]},"17":{"n":"Oi","g":"d","v":"","L":2000,"d":"r","c":[[500,150],[650,150],[1300,150],[1450,164]],"s":[]},"18":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"19":{"n":"Kyoto","g":"t","v":"outer","L":2200,"d":"r","c":[[400,200],[600,200],[1300,250],[1550,247]],"s":[[1050,100,20000],[1150,225,10000],[1375,150,-20000]]},"20":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"21":{"n":"Chukyo","g":"t","v":"","L":1200,"d":"l","c":[[300,250],[550,238]],"s":[[100,775,-10000],[875,100,20000]]},"22":{"n":"Tokyo","g":"d","v":"","L":1600,"d":"l","c":[[650,225],[875,224]],"s":[[575,200,-10000],[1100,250,15000]]},"23":{"n":"Nakayama","g":"t","v":"inner","L":2000,"d":"r","c":[[375,250],[625,250],[1200,250],[1450,240]],"s":[[125,110,20000],[325,200,15000],[625,400,-15000],[1825,110,20000]]},"24":{"n":"Kyoto","g":"t","v":"outer","L":3200,"d":"r","c":[[458,250],[708,250],[1450,200],[1650,200],[2300,250],[2550,247]],"s":[[208,100,20000],[308,225,10000],[533,150,-20000],[2050,100,20000],[2150,225,10000],[2375,150,-20000]]},"25":{"n":"Tokyo","g":"t","v":"","L":1600,"d":"l","c":[[550,275],[825,250]],"s":[[325,75,20000],[450,250,-15000],[1150,150,15000]]},"26":{"n":"Funabashi","g":"d","v":"","L":1600,"d":"l","c":[[260,180],[440,160],[970,170],[1140,152]],"s":[]},"27":{"n":"Longchamp","g":"t","v":"","L":2400,"d":"r","c":[[1000,417],[1417,200]],"s":[[400,600,20000],[1017,383,-20000],[1400,217,-15000]]},"28":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"29":{"n":"Hanshin","g":"t","v":"inner","L":1400,"d":"r","c":[[450,300],[750,294]],"s":[[600,595,-10000],[1200,125,20000]]},"30":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"31":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"32":{"n":"Chukyo","g":"d","v":"","L":1800,"d":"l","c":[[270,165],[435,165],[1000,200],[1200,190]],"s":[[0,50,15000],[825,600,-15000],[1425,150,15000]]},"33":{"n":"Tokyo","g":"t","v":"","L":2000,"d":"l","c":[[200,200],[950,275],[1225,250]],"s":[[725,75,20000],[850,250,-15000],[1550,150,15000]]},"34":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"35":{"n":"Hanshin","g":"t","v":"outer","L":2400,"d":"r","c":[[370,190],[560,190],[1250,350],[1600,327]],"s":[[0,115,-10000],[170,120,20000],[1750,400,-10000],[2205,120,20000]]},"36":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"37":{"n":"Kyoto","g":"t","v":"outer","L":3200,"d":"r","c":[[458,250],[708,250],[1450,200],[1650,200],[2300,250],[2550,247]],"s":[[208,100,20000],[308,225,10000],[533,150,-20000],[2050,100,20000],[2150,225,10000],[2375,150,-20000]]},"38":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"39":{"n":"Hanshin","g":"t","v":"inner","L":2200,"d":"r","c":[[520,190],[710,190],[1250,300],[1550,294]],"s":[[0,290,-10000],[295,125,20000],[1400,595,-10000],[2000,125,20000]]},"40":{"n":"Kyoto","g":"t","v":"inner","L":2000,"d":"r","c":[[400,185],[585,185],[1120,275],[1395,277]],"s":[[970,175,15000],[1270,150,-15000]]},"41":{"n":"Niigata","g":"t","v":"inner","L":1200,"d":"l","c":[[450,200],[650,192]],"s":[]},"42":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"43":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"44":{"n":"Del Mar","g":"t","v":"","L":2200,"d":"l","c":[[141,185],[326,185],[861,185],[1046,185],[1581,185],[1766,185]],"s":[]},"45":{"n":"Del Mar","g":"d","v":"","L":2000,"d":"l","c":[[500,210],[710,210],[1300,210],[1510,210]],"s":[]},"46":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"47":{"n":"Nakayama","g":"t","v":"inner","L":3600,"d":"r","c":[[290,250],[540,250],[1115,250],[1365,250],[1975,250],[2225,250],[2800,250],[3050,240]],"s":[[40,110,20000],[240,200,15000],[540,400,-15000],[1740,110,20000],[1925,200,15000],[2225,400,-15000],[3425,110,20000]]},"48":{"n":"Tokyo","g":"t","v":"","L":1800,"d":"l","c":[[75,250],[750,275],[1025,250]],"s":[[525,75,20000],[650,250,-15000],[1350,150,15000]]},"49":{"n":"Longchamp","g":"t","v":"","L":2400,"d":"r","c":[[1000,417],[1417,200]],"s":[[400,600,20000],[1017,383,-20000],[1400,217,-15000]]},"50":{"n":"Kyoto","g":"t","v":"outer","L":2200,"d":"r","c":[[400,200],[600,200],[1300,250],[1550,247]],"s":[[1050,100,20000],[1150,225,10000],[1375,150,-20000]]},"51":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"52":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]}};
+var LOH_SAN = {"1":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]],"t":"2027-01-23","p":0},"2":{"n":"Nakayama","g":"t","v":"outer","L":1200,"d":"r","c":[[300,350],[650,240]],"s":[[0,200,-15000],[1025,110,20000]],"t":"2027-03-07","p":1},"3":{"n":"Kyoto","g":"t","v":"outer","L":3000,"d":"r","c":[[261,250],[511,250],[1250,200],[1450,200],[2100,250],[2350,247]],"s":[[11,100,20000],[111,225,10000],[336,150,-20000],[1850,100,20000],[1950,225,10000],[2175,150,-20000]],"t":"2027-04-21","p":1},"4":{"n":"Kyoto","g":"t","v":"outer","L":1600,"d":"r","c":[[700,250],[950,247]],"s":[[450,100,20000],[550,225,10000],[775,150,-20000]],"t":"2027-05-29","p":1},"5":{"n":"Kawasaki","g":"d","v":"","L":2100,"d":"l","c":[[400,100],[500,100],[1000,100],[1100,100],[1600,100],[1700,100]],"s":[],"t":"2027-07-07","p":1},"6":{"n":"Kyoto","g":"t","v":"outer","L":3200,"d":"r","c":[[458,250],[708,250],[1450,200],[1650,200],[2300,250],[2550,247]],"s":[[208,100,20000],[308,225,10000],[533,150,-20000],[2050,100,20000],[2150,225,10000],[2375,150,-20000]],"t":"2027-10-03","p":1},"7":{"n":"Niigata","g":"t","v":"","L":1000,"d":"l","c":[],"s":[[0,240,10000],[240,60,-10000]],"t":"2027-11-21","p":1},"8":{"n":"Kyoto","g":"t","v":"outer","L":1600,"d":"r","c":[[700,250],[950,247]],"s":[[450,100,20000],[550,225,10000],[775,150,-20000]],"t":"2028-01-08","p":1},"9":{"n":"Kyoto","g":"t","v":"outer","L":2200,"d":"r","c":[[400,200],[600,200],[1300,250],[1550,247]],"s":[[1050,100,20000],[1150,225,10000],[1375,150,-20000]],"t":"2028-02-19","p":1},"10":{"n":"Nakayama","g":"t","v":"outer","L":1200,"d":"r","c":[[300,350],[650,240]],"s":[[0,200,-15000],[1025,110,20000]],"t":"2028-04-14","p":1},"11":{"n":"Oi","g":"d","v":"","L":2000,"d":"r","c":[[500,150],[650,150],[1300,150],[1450,164]],"s":[],"t":"2028-06-23","p":1},"12":{"n":"Sapporo","g":"t","v":"","L":2600,"d":"r","c":[[175,275],[450,275],[975,275],[1250,275],[1800,275],[2075,259]],"s":[],"t":"2028-08-21","p":1},"13":{"n":"Morioka","g":"d","v":"","L":1600,"d":"l","c":[[900,200],[1100,200]],"s":[[500,375,10000],[875,450,-15000],[1375,175,10000]],"t":"2028-11-04","p":1},"14":{"n":"Tokyo","g":"t","v":"","L":1600,"d":"l","c":[[550,275],[825,250]],"s":[[325,75,20000],[450,250,-15000],[1150,150,15000]],"t":"2028-12-29","p":1},"15":{"n":"Kyoto","g":"t","v":"inner","L":1200,"d":"r","c":[[320,275],[595,277]],"s":[[120,175,15000],[420,150,-15000]],"t":"2029-03-11","p":1},"16":{"n":"Nakayama","g":"t","v":"inner","L":2000,"d":"r","c":[[375,250],[625,250],[1200,250],[1450,240]],"s":[[125,110,20000],[325,200,15000],[625,400,-15000],[1825,110,20000]],"t":"2029-05-08","p":1},"17":{"n":"Kyoto","g":"t","v":"outer","L":3000,"d":"r","c":[[261,250],[511,250],[1250,200],[1450,200],[2100,250],[2350,247]],"s":[[11,100,20000],[111,225,10000],[336,150,-20000],[1850,100,20000],[1950,225,10000],[2175,150,-20000]],"t":"2029-07-21","p":1}};
 
 ;
 /* data/uma_meta.js */
@@ -3600,6 +3602,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
+  { 'Phiên bản': 'v10.0', Ngày: 46376, Loại: 'Thêm', 'Nội dung': 'Tra cứu ngay trong Oishi: CM có Bản đồ kích skill (Strip / Track / Both, chọn mọi sân CM và LoH, lệch so với Spurt); Collection thêm mục Skills (mọi skill Global, thẻ nguồn bạn có sáng kèm LB); bấm thẻ mở trang chi tiết Uma (Aptitude, Growth, Potential, Evo, Secret event, Fast Learner) và Support (chỉ số LB0–MLB). Hall of Fame có công tắc League of Heroes. Dữ liệu từ GameTora, chỉ tải khi mở.' },
   { 'Phiên bản': 'v9.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'CM: đội hình tự lấy từ replay, là 3 Uma đua nhiều trận nhất mùa (đổi Uma giữa mùa vẫn đúng đội chính), chiến thuật theo trận gần nhất. Tự sửa đội giữa mùa thì giữ đội bạn nhập. Lưu ngầm nhật ký từng trận từ replay để sau tính WR.' },
   { 'Phiên bản': 'v9.6', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'CM: số nhập tay chỉ có tổng thắng/trận (không theo vé) giờ cũng được cộng với replay, trước đây làm replay bị bỏ qua.' },
   { 'Phiên bản': 'v9.5', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'CM: Hall of Fame hiện nút Chọn thư mục replay khi chưa nối thư mục (trước đây bị ẩn vì replay cũ vẫn hiện từ bộ nhớ đệm), nên tự ghi trận không chạy.' },
@@ -4208,6 +4211,7 @@ function saSup(c) {
 'use strict';
 
 function renderCM() {
+  if (typeof skMapInit == 'function') setTimeout(skMapInit); /* v10: bản đồ kích skill (21_skills.js) */
   var nc = M.nextCM,
     sc = cmSched(nc);
   if (sc) {
@@ -4473,12 +4477,87 @@ function hofTro(c, star) {
     '</span><span class="tf"><b>' + esc(c.cup || 'CM ' + c.id) + (star ? ' ★' : '') + '</b><small>' + sub + '</small></span></button>'
   );
 }
+/* v10: công tắc Champions Meeting | League of Heroes ở đầu Hall of Fame (giữ nguyên phần CM) */
+var hofMode = 'cm',
+  hofSelL = null;
+function hofModeBar() {
+  return '<div class="tabs hofm" role="group">' + [['cm', 'Champions Meeting'], ['loh', 'League of Heroes']].map(function (m) {
+    return '<button type="button" data-hofm="' + m[0] + '"' + (hofMode == m[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + m[1] + '</button>';
+  }).join('') + '</div>';
+}
+/* LoH: mỗi kỳ 1 thẻ kính 3:4 theo năm. Lịch + sân từ LOH_SAN (data/cm_san.js), kết quả + đội hình từ Log (tblNhatKy Loại LoH) */
+function hofLohList() {
+  var S = typeof LOH_SAN != 'undefined' ? LOH_SAN : {}, res = {};
+  ((typeof D != 'undefined' && D && D.tblNhatKy) || []).forEach(function (r) {
+    if (r['Loại'] != 'LoH' || typeof nhPvpState != 'function') return;
+    var st = nhPvpState(r);
+    if (st.rank && !/Không tham gia|None|Not entered/.test(st.rank)) res[String(r['Kỳ'])] = { st: st, r: r };
+  });
+  /* kỳ đã có kết quả + 2 kỳ sắp tới gần nhất (lịch xa hơn chỉ là dự đoán, không bày ra) */
+  var up = 0, today = new Date().toISOString().slice(0, 10);
+  return Object.keys(S).map(function (k) {
+    return { n: k, cc: S[k], res: res[k] || null };
+  }).sort(function (a, b) { return a.n - b.n; }).filter(function (x) {
+    if (x.res) return true;
+    if ((x.cc.t || '9') < today) return false;
+    return ++up <= 2;
+  });
+}
+function hofLohTro(x) {
+  var st = x.res && x.res.st, tm = st && typeof nhTeamOf == 'function' ? nhTeamOf(st.k).slots : [], me = st && (st.me || (tm[0] && tm[0][0])),
+    mid = me && M.dispId ? M.dispId[me] || M.charId[String(me).replace(/\s*\[.*$/, '')] : 0;
+  return '<button type="button" class="tro loh' + (x.res ? '' : ' t-up') + (hofSelL == x.n ? ' sel' : '') + '" data-loh="' + x.n + '" aria-pressed="' + (hofSelL == x.n) + '"><span class="tv">' +
+    (mid ? '<img class="tb" alt="" loading="lazy" src="' + V5_RENDER + mid + '.png" onerror="this.onerror=function(){this.remove()};this.className=\'tb fb\';this.src=\'' + cardSrc(mid) + '\'">'
+      : '<span class="lohb">LoH<b>' + x.n + '</b></span>') +
+    (st ? '<i class="lohr">' + esc(st.rank) + '</i>' : '') + (st && st.n ? '<i class="lohp">' + st.w + '/' + st.n + '</i>' : '') +
+    '</span><span class="tf"><b>' + x.cc.n + ' ' + x.cc.L + 'm</b><small>LoH ' + x.n + ' · ' + (x.res ? esc(st.rank) : X('Upcoming', 'Sắp diễn ra')) + '</small></span></button>';
+}
+function renderHofLoh() {
+  var L = hofLohList();
+  $('hofSum').textContent = L.filter(function (x) { return x.res; }).length + ' / ' + L.length + ' LoH';
+  if (!L.length) {
+    $('hof').innerHTML = hofModeBar() + '<p class="mut">' + X('No League of Heroes schedule yet.', 'Chưa có lịch League of Heroes.') + '</p>';
+    return;
+  }
+  if (hofSelL == null || !L.some(function (x) { return x.n == hofSelL; })) {
+    var done = L.filter(function (x) { return x.res; });
+    hofSelL = (done[done.length - 1] || L[0]).n;
+  }
+  var yrs = {}, order = [];
+  L.forEach(function (x) {
+    var y = (x.cc.t || '').slice(0, 4) || '—';
+    if (!yrs[y]) { yrs[y] = []; order.push(y); }
+    yrs[y].push(x);
+  });
+  order.sort(function (a, b) { return a < b ? -1 : 1; });
+  var sel = L.filter(function (x) { return x.n == hofSelL; })[0], cc = sel.cc, st = sel.res && sel.res.st;
+  var tm = st && typeof nhTeamOf == 'function' ? nhTeamOf(st.k).slots : [];
+  var F = [
+    [X('Racecourse', 'Trường đua'), cc.n + (cc.v ? ' (' + cc.v + ')' : '')],
+    [X('Surface', 'Mặt sân'), cc.g == 'd' ? 'Dirt' : 'Turf'],
+    [X('Distance', 'Cự ly'), N(cc.L) + 'm'],
+    [X('Direction', 'Hướng chạy'), cc.d == 'r' ? X('Right-handed', 'Chiều phải') : X('Left-handed', 'Chiều trái')],
+    [X('Starts', 'Bắt đầu'), cc.t ? fdy(Date.parse(cc.t) / 864e5 + 25569) + (cc.p ? ' ≈' : '') : '—'],
+  ];
+  if (st) F.push([X('Result', 'Kết quả'), esc(st.rank) + (st.n ? ' · ' + X('Wins', 'Thắng') + ' ' + st.w + '/' + st.n : '')]);
+  var note = st ? (typeof nrNote == 'function' && nrNote('pvp', st.k)) || sel.res.r['Ghi chú'] || '' : '';
+  $('hof').innerHTML = hofModeBar() + '<div class="cab">' + order.map(function (y) {
+      return '<div class="shelf"><div class="yr">' + y + '</div><div class="row">' + yrs[y].map(hofLohTro).join('') + '</div><div class="ledge" aria-hidden="true"></div></div>';
+    }).join('') + '</div><div id="hofDet" class="cabdet"><div class="lohd"><h3>League of Heroes ' + sel.n + '</h3>' +
+    '<div class="lohf">' + F.map(function (f) { return '<span><small>' + f[0] + '</small><b>' + f[1] + '</b></span>'; }).join('') + '</div>' +
+    (tm.length ? '<div class="lohtm">' + tm.map(function (t) { return '<span>' + esc(String(t[0]).replace(/\s*\[.*$/, '')) + (t[1] ? '<small>' + esc(t[1]) + '</small>' : '') + '</span>'; }).join('') + '</div>' : '') +
+    (note ? '<p class="lohn">' + esc(note) + '</p>' : '') +
+    '<div class="lohact">' + (st ? '<button type="button" class="v6pill" data-ox="loh" data-id="' + esc(st.k) + '">' + X('Save Oishi Extra report', 'Lưu báo cáo Oishi Extra') + '</button>' : '') +
+    '<button type="button" class="v6pill" data-skloh="' + sel.n + '">' + SK_MAPI + '<span>' + X('Skill map for this course', 'Bản đồ kích skill sân này') + '</span></button></div></div></div>';
+}
 function renderHof() {
+  if (hofMode == 'loh') return renderHofLoh();
   var C = M.CMS.filter(function (c) {
     return c.r || c.m || (num(c.e) != null && c.e >= TODAY);
   });
   if (!C.length) {
     $('hof').innerHTML =
+      hofModeBar() +
       '<p class="mut">' +
       X('No CM results yet.', 'Chưa có kết quả CM.') +
       '</p>';
@@ -4552,6 +4631,7 @@ function renderHof() {
     return c.id == hofSel;
   })[0];
   $('hof').innerHTML =
+    hofModeBar() +
     '<div class="cab">' +
     head +
     order
@@ -8645,7 +8725,9 @@ function renderColl() {
   [].forEach.call($('svKind').children, function (b) {
     b.classList.toggle('on', b.dataset.k == svState.k);
   });
-  $('svQ').placeholder = X('Search name or ID', 'Tìm tên hoặc ID');
+  $('svQ').placeholder = svState.k == 'K' ? X('Search skill or card', 'Tìm skill hoặc thẻ') : X('Search name or ID', 'Tìm tên hoặc ID');
+  /* v10: mục Skills (21_skills.js) */
+  if (svState.k == 'K') return skColl();
   var S = svState.k == 'S';
   /* 9.3: ký ức CM của từng Uma (lọc "Từng đá CM" + mặt sau thẻ) */
   var mem = !S && typeof vtMem == 'function' ? vtMem() : {},
@@ -8754,7 +8836,7 @@ function renderColl() {
     return (
       '<div class="it' +
       (x.own ? '' : ' no') +
-      (bk ? ' vm" role="button" tabindex="0" aria-pressed="false' : '') +
+      (bk ? ' vm" role="button" tabindex="0" aria-pressed="false' : '" role="button" tabindex="0" data-card="' + (S ? 's' : 'u') + x.id) +
       '" title="' +
       esc(x.n) +
       (x.type ? ' · ' + esc(T(x.type)) : '') +
@@ -8762,7 +8844,7 @@ function renderColl() {
       art(x) +
       (bk && vtBday(x.id) ? '<i class="bd3" aria-hidden="true"></i>' : '') +
       (S ? tyIco(x.type, 'tyb') : '') +
-      (bk ? '<span class="fl3">' + VT_FLIP + '</span><div class="b3">' + bk + '</div>' : '') +
+      (bk ? '<span class="fl3">' + VT_FLIP + '</span><div class="b3">' + bk + '<button type="button" class="b3go" data-card="u' + x.id + '">' + X('Details', 'Chi tiết') + '</button></div>' : '') +
       '</div><div class="nm">' +
       esc(x.c) +
       '</div>' +
@@ -8852,6 +8934,7 @@ document.addEventListener('click', function (e) {
   svState.t = 'all';
   svState.ap = {};
   svState.cm = svState.mlb = false;
+  if (typeof SK_ST != 'undefined') SK_ST.r = SK_ST.k = 'all';
   $('svQ').value = '';
   [].forEach.call($('svOwn').children, function (x) {
     x.classList.toggle('on', x.dataset.o == 'all');
@@ -10139,7 +10222,8 @@ async function blobSha(text) {
    + dashboard/app (manifest, service worker, icon) rồi dựng bản cho GitHub Pages:
    index.html = vỏ dashboard + <meta oishi-app remote> + manifest, mọi file kèm ?v=<build> để điện thoại không giữ bản cũ.
    ask = đang có cú bấm chuột nên được xin lại quyền thư mục. */
-var APP_ASSETS = [['app/manifest.webmanifest', 'manifest.webmanifest'], ['app/sw.js', 'sw.js'], ['app/icon-192.png', 'icon-192.png', 1], ['app/icon-512.png', 'icon-512.png', 1]];
+/* v10: data/tra_cuu.js đi kèm (tải lười trên app, sw.js giữ lại để mất mạng vẫn mở được) */
+var APP_ASSETS = [['app/manifest.webmanifest', 'manifest.webmanifest'], ['app/sw.js', 'sw.js'], ['app/icon-192.png', 'icon-192.png', 1], ['app/icon-512.png', 'icon-512.png', 1], ['data/tra_cuu.js', 'tra_cuu.js']];
 async function fsBin(dir, path) {
   var parts = path.split('/'), name = parts.pop();
   for (var i = 0; i < parts.length; i++) dir = await dir.getDirectoryHandle(parts[i]);
@@ -12624,9 +12708,18 @@ $('hof').onclick = function (e) {
     if (f) f.focus();
     return;
   }
+  var m = e.target.closest('[data-hofm]');
+  if (m) {
+    hofMode = m.dataset.hofm;
+    renderHof();
+    return;
+  }
+  var k = e.target.closest('[data-skloh]');
+  if (k) return skMapGo('loh', k.dataset.skloh);
   var b = e.target.closest('.tro');
   if (!b) return;
-  hofSel = +b.dataset.id;
+  if (b.dataset.loh) hofSelL = b.dataset.loh;
+  else hofSel = +b.dataset.id;
   renderHof();
   var d = $('hofDet'),
     sm = matchMedia('(max-width: 700px)').matches;
@@ -14107,6 +14200,14 @@ function v6Tg(b) {
 function v6Name(b, tg) {
   return tg.map(function (c) { return v5Short(b.t == 'S' ? M.supName[c.id] || c.n : M.umaName[c.id] || c.n); }).join(' · ') || v5Short(bnName(b));
 }
+/* v10: bấm tên thẻ trên banner mở trang chi tiết Uma / Support (22_cards.js); bấm ảnh vẫn mở tấm Pull như cũ */
+function v6NameLinks(b, tg) {
+  if (!tg.length) return esc(String(v6Name(b, tg)).replace(/ #\d+$/, ''));
+  return tg.map(function (c) {
+    var n = String(v5Short(b.t == 'S' ? M.supName[c.id] || c.n : M.umaName[c.id] || c.n)).replace(/ #\d+$/, '');
+    return '<span class="pn5a" role="button" tabindex="0" data-card="' + (b.t == 'S' ? 's' : 'u') + c.id + '">' + esc(n) + '</span>';
+  }).join(' · ');
+}
 /* thẻ banner: o = { on, date, foot (html dòng dưới), btn (html nút góc) } */
 function v6Card(b, o) {
   var tg = v6Tg(b), two = tg.length > 1, x = dd(o.date);
@@ -14116,7 +14217,7 @@ function v6Card(b, o) {
     '<div class="art6 ' + (b.t == 'S' ? 'ts' : 'tu') + '">' + v6Art(b, tg) + '</div>' +
     (two ? '<span class="dots5"><i class="on"></i><i></i></span>' : '') + (o.btn || '') +
     '<div class="pb5">' + (o.noCal ? '' : '<div class="cal5' + (o.on ? ' pl' : '') + '"><span>' + MONS[x.getUTCMonth()] + '</span><b>' + x.getUTCDate() + '</b></div>') +
-    '<div class="pn5">' + esc(String(v6Name(b, tg)).replace(/ #\d+$/, '')) + v7Lb(b, tg) + '</div>' + (o.foot || '') + '</div></div></div>'
+    '<div class="pn5">' + v6NameLinks(b, tg) + v7Lb(b, tg) + '</div>' + (o.foot || '') + '</div></div></div>'
   );
 }
 
@@ -14384,5 +14485,855 @@ if (REMOTE && !REMOTE.share && 'serviceWorker' in navigator && /^https?:/.test(l
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
+
+;
+/* js/21_skills.js */
+/* v10: Skill. Dữ liệu tra cứu (tải lười), bộ giải điều kiện kích trên hình sân thật, mục Skills ở Collection,
+   bản đồ vùng kích skill ở CM / LoH. Trang chi tiết Uma / Support ở 22_cards.js.
+   Dữ liệu: data/tra_cuu.js (tools/du_lieu/tra_cuu.py, Action "Dữ liệu game"), chỉ tải khi cần rồi giữ trong bộ nhớ. */
+'use strict';
+
+/* ---------- tải lười ---------- */
+var TRC_P = null;
+function trcSrc() {
+  /* PC / CI: dashboard/data/tra_cuu.js. App điện thoại (app.js?v=) và bản xem (../app.js?v=): cùng chỗ với app.js */
+  var s = document.querySelector('script[src*="app.js?v="]');
+  if (s) return s.getAttribute('src').replace(/app\.js\?v=/, 'tra_cuu.js?v=');
+  return 'dashboard/data/tra_cuu.js';
+}
+function trcLoad() {
+  if (typeof TRA_CUU != 'undefined' && TRA_CUU) return Promise.resolve(TRA_CUU);
+  if (TRC_P) return TRC_P;
+  TRC_P = new Promise(function (ok) {
+    var s = document.createElement('script');
+    s.src = trcSrc();
+    s.onload = function () { ok(typeof TRA_CUU != 'undefined' ? TRA_CUU : null); };
+    s.onerror = function () { TRC_P = null; ok(null); }; /* mất mạng / thiếu file: im lặng, lần sau thử lại */
+    document.head.appendChild(s);
+  });
+  return TRC_P;
+}
+function trc() {
+  return typeof TRA_CUU != 'undefined' && TRA_CUU && TRA_CUU.sk ? TRA_CUU : null;
+}
+
+/* ---------- hình học sân ----------
+   cc = 1 mục của CM_SAN: L, c [[đầu, dài]] khúc cua, s [[đầu, dài, độ dốc×10000]], d 'l'|'r', n tên sân, g 't'|'d'.
+   Số khúc cua đếm ngược từ cua cuối (cua cuối = 4), giống game. */
+function crsGeo(cc) {
+  if (!cc || !(cc.L > 0)) return null;
+  var L = +cc.L, cs = (cc.c || []).map(function (c, i, a) {
+      return { a: c[0], b: c[0] + c[1], n: 4 - ((a.length - 1 - i) % 4) };
+    }),
+    st = [], p = 0;
+  cs.forEach(function (c) {
+    if (c.a > p) st.push({ a: p, b: c.a });
+    p = c.b;
+  });
+  if (p < L) st.push({ a: p, b: L });
+  var fc = cs.length ? cs[cs.length - 1] : null;
+  return {
+    L: L, cs: cs, st: st,
+    sl: (cc.s || []).map(function (s) { return { a: s[0], b: s[0] + s[1], g: s[2] / 10000 }; }), /* g = độ dốc % */
+    fc: fc, ls: fc ? fc.b : 0,
+    pk: (L * 5) / 12, half: L / 2, sp: (L * 2) / 3,
+    ph: [0, L / 6, (L * 2) / 3, (L * 5) / 6, L],
+    n: cc.n, g: cc.g, d: cc.d,
+  };
+}
+var TRACK_ID = { 10001: 'Sapporo', 10002: 'Hakodate', 10003: 'Niigata', 10004: 'Fukushima', 10005: 'Nakayama', 10006: 'Tokyo', 10007: 'Chukyo', 10008: 'Kyoto', 10009: 'Hanshin', 10010: 'Kokura', 10101: 'Oi' };
+function distType(L) {
+  return L <= 1400 ? 1 : L <= 1800 ? 2 : L <= 2400 ? 3 : 4;
+}
+/* biến chỉ phụ thuộc diễn biến trận (thứ hạng, thể lực, bị kẹp…): không suy ra từ hình sân */
+function skCmp(v, op, x) {
+  return op == '==' ? v == x : op == '!=' ? v != x : op == '>=' ? v >= x : op == '<=' ? v <= x : op == '>' ? v > x : v < x;
+}
+
+/* ---------- bộ giải điều kiện ----------
+   evalSkillOnCourse(skill, cc[, sty]) → {
+     ok: kích được trên sân này không (sai cự ly / mặt sân / chiều / chiến thuật → false, why = lý do),
+     kind: 'fix' (kích tại mốc đầu vùng) | 'rnd' (ngẫu nhiên trong vùng) | 'carry' (kích trước Spurt, hiệu ứng kéo qua) | 'any' (tuỳ diễn biến) | 'pas' (bị động),
+     z: [[đầu, cuối]] vùng kích (m), at: điểm kích (m, kiểu fix/carry), off: lệch so với cửa Spurt (m, làm tròn),
+     ov: % vùng kích nằm sau cửa Spurt, st: các biến tuỳ diễn biến trận, sty: chiến thuật bắt buộc (1 Front … 4 End) }
+   Không chấm Đúng/Sai: chỉ đưa vị trí thật để người dùng tự quyết. */
+function evalSkillOnCourse(sk, cc, sty) {
+  var G = cc && cc.cs ? cc : crsGeo(cc);
+  if (!sk || !G) return null;
+  var L = G.L, alts = [];
+  (sk.c || []).forEach(function (g) {
+    String(g).split('@').forEach(function (a) { alts.push(a); });
+  });
+  if (!alts.length) alts = ['always==1'];
+  var pas = (sk.t == null || sk.t < 0) && (sk.e || []).every(function (e) { return e[0] >= 1 && e[0] <= 5; });
+  var best = null;
+  for (var i = 0; i < alts.length; i++) {
+    var r = skAlt(alts[i], G, sty, pas);
+    if (r.ok && (!best || !best.ok)) best = r;
+    else if (!best) best = r;
+    if (best.ok) break;
+  }
+  if (best.ok && best.kind != 'pas') skPlace(best, sk, G);
+  return best;
+}
+function skAlt(cond, G, sty, pas) {
+  var L = G.L, M = new Uint8Array(L + 1).fill(1), rnd = null, st = [], stys = [], why = null;
+  function mask(fn) {
+    for (var d = 0; d <= L; d++) if (M[d] && !fn(d)) M[d] = 0;
+  }
+  function rmask(fn) {
+    var R = new Uint8Array(L + 1);
+    for (var d = 0; d <= L; d++) R[d] = fn(d) ? 1 : 0;
+    if (!rnd) rnd = R;
+    else for (var e = 0; e <= L; e++) rnd[e] = rnd[e] && R[e];
+  }
+  function phaseOf(d) {
+    return d < G.ph[1] ? 0 : d < G.ph[2] ? 1 : d < G.ph[3] ? 2 : 3;
+  }
+  function cornerAt(d) {
+    for (var i = 0; i < G.cs.length; i++) if (d >= G.cs[i].a && d < G.cs[i].b) return G.cs[i];
+    return null;
+  }
+  function slopeAt(d) {
+    for (var i = 0; i < G.sl.length; i++) if (d >= G.sl[i].a && d < G.sl[i].b) return G.sl[i].g > 0 ? 1 : 2;
+    return 0;
+  }
+  function inPhase(k, d, f0, f1) {
+    var a = G.ph[k], b = G.ph[k + 1];
+    return d >= a + (b - a) * f0 && d < a + (b - a) * f1;
+  }
+  String(cond).split('&').forEach(function (t) {
+    var m = t.match(/^([a-z_0-9]+)(==|!=|>=|<=|>|<)(-?[\d.]+)$/);
+    if (!m) return;
+    var v = m[1], op = m[2], x = +m[3];
+    switch (v) {
+      case 'always': break;
+      case 'phase': mask(function (d) { return skCmp(phaseOf(d), op, x); }); break;
+      case 'is_lastspurt': case 'lastspurt': mask(function (d) { return skCmp(d >= G.sp ? 1 : 0, op, v == 'lastspurt' ? Math.min(x, 1) : x); }); break;
+      case 'distance_rate': mask(function (d) { return skCmp((d / L) * 100, op, x); }); break;
+      case 'remain_distance': mask(function (d) { return op == '==' ? Math.abs(L - d - x) < 1 : skCmp(L - d, op, x); }); break;
+      case 'corner': mask(function (d) { var c = cornerAt(d); return skCmp(c ? c.n : 0, op, x); }); break;
+      case 'is_finalcorner': mask(function (d) { return skCmp(G.fc && d >= G.fc.a ? 1 : 0, op, x); }); break;
+      case 'is_finalcorner_laterhalf': mask(function (d) { return skCmp(G.fc && d >= (G.fc.a + G.fc.b) / 2 ? 1 : 0, op, x); }); break;
+      case 'is_last_straight': case 'is_last_straight_onetime': mask(function (d) { return skCmp(d >= G.ls ? 1 : 0, op, x); }); break;
+      case 'slope': mask(function (d) { return skCmp(slopeAt(d), op, x); }); break;
+      case 'phase_random': rmask(function (d) { return phaseOf(d) == x; }); break;
+      case 'phase_firsthalf_random': rmask(function (d) { return inPhase(x, d, 0, 0.5); }); break;
+      case 'phase_laterhalf_random': rmask(function (d) { return inPhase(x, d, 0.5, 1); }); break;
+      case 'phase_firstquarter_random': rmask(function (d) { return inPhase(x, d, 0, 0.25); }); break;
+      case 'phase_corner_random': rmask(function (d) { return phaseOf(d) == x && !!cornerAt(d); }); break;
+      case 'phase_straight_random': rmask(function (d) { return phaseOf(d) == x && !cornerAt(d); }); break;
+      case 'corner_random': rmask(function (d) { var c = cornerAt(d); return !!c && c.n == x; }); break;
+      case 'all_corner_random': rmask(function (d) { return !!cornerAt(d); }); break;
+      case 'straight_random': rmask(function (d) { return !cornerAt(d); }); break;
+      case 'last_straight_random': rmask(function (d) { return d >= G.ls; }); break;
+      case 'is_finalcorner_random': rmask(function (d) { return G.fc && d >= G.fc.a && d < G.fc.b; }); break;
+      case 'distance_rate_after_random': rmask(function (d) { return (d / L) * 100 >= x; }); break;
+      case 'up_slope_random': rmask(function (d) { return slopeAt(d) == 1; }); break;
+      case 'down_slope_random': rmask(function (d) { return slopeAt(d) == 2; }); break;
+      /* lọc theo sân */
+      case 'distance_type': if (!skCmp(distType(L), op, x)) why = why || 'dist'; break;
+      case 'course_distance': if (!skCmp(L, op, x)) why = why || 'dist'; break;
+      case 'is_basis_distance': if (!skCmp(L % 400 == 0 ? 1 : 0, op, x)) why = why || 'dist'; break;
+      case 'ground_type': if (G.g && !skCmp(G.g == 'd' ? 2 : 1, op, x)) why = why || 'surf'; break;
+      case 'rotation': if (G.d && !skCmp(G.d == 'r' ? 1 : 2, op, x)) why = why || 'rot'; break;
+      case 'track_id': if (TRACK_ID[x] && G.n) { if (!skCmp(TRACK_ID[x] == G.n ? 1 : 0, op == '!=' ? '==' : '==', op == '!=' ? 0 : 1)) why = why || 'track'; } else st.push(v); break;
+      case 'running_style':
+        if (op == '==') stys.push(x);
+        if (sty && !skCmp(sty, op, x)) why = why || 'sty';
+        break;
+      default: if (st.indexOf(v) < 0) st.push(v);
+    }
+  });
+  if (why) return { ok: false, why: why, sty: stys, st: st };
+  if (pas) return { ok: true, kind: 'pas', z: [[0, L]], sty: stys, st: st };
+  if (rnd) for (var d = 0; d <= L; d++) M[d] = M[d] && rnd[d];
+  var z = [], a = -1;
+  for (var e = 0; e <= L + 1; e++) {
+    var on = e <= L && M[e];
+    if (on && a < 0) a = e;
+    if (!on && a >= 0) { if (e - 1 > a) z.push([a, e - 1]); a = -1; }
+  }
+  if (!z.length) return { ok: false, why: 'never', sty: stys, st: st };
+  return { ok: true, kind: rnd ? 'rnd' : z.length == 1 && z[0][0] == 0 && z[0][1] == L ? 'any' : 'fix', z: z, sty: stys, st: st };
+}
+/* điểm kích, lệch so với Spurt, % trùng pha tăng tốc, Carry-over (kích trước Spurt mà hiệu ứng còn khi qua 2/3 L) */
+function skPlace(r, sk, G) {
+  var sp = G.sp, tot = 0, after = 0;
+  r.z.forEach(function (z) {
+    tot += z[1] - z[0];
+    after += Math.max(0, z[1] - Math.max(z[0], sp));
+  });
+  r.ov = tot ? Math.round((after / tot) * 100) : 0;
+  r.dur = sk.t > 0 ? (sk.t / 10000) * (G.L / 1000) : 0; /* thời lượng thật (giây) = cơ bản × cự ly / 1000 */
+  r.len = Math.round(r.dur * 20); /* quãng hiệu ứng ≈ 20 m/s (ước lượng) */
+  if (r.kind == 'fix') {
+    r.at = r.z[0][0];
+    r.off = Math.round(r.at - sp);
+    r.ov = r.at >= sp ? 100 : 0;
+    if (r.at < sp && r.at + r.len > sp) {
+      r.kind = 'carry';
+      r.ov = Math.round(((r.at + r.len - sp) / Math.max(1, r.len)) * 100);
+    }
+  } else if (r.kind == 'rnd') r.off = Math.round(r.z[0][0] - sp);
+}
+
+/* ---------- hiển thị chung ---------- */
+var SK_CAT = {
+  acc: ['Accel', 'Tăng tốc'], spd: ['Speed', 'Tốc độ'], hea: ['Heal', 'Hồi thể'], pas: ['Passive', 'Bị động'], deb: ['Debuff', 'Gây nhiễu'], oth: ['Other', 'Khác'],
+};
+var SK_RAR = { g: 'Gold', u: 'Unique', n: 'Normal', e: 'Evo' };
+var STY_N = ['', 'Front', 'Pace', 'Late', 'End'];
+function skIcon(s, cls) {
+  return s && s.i ? '<img class="' + (cls || 'kli') + '" loading="lazy" alt="" src="' + GT + 'skill_icons/utx_ico_skill_' + s.i + '.png" onerror="this.remove()">' : '';
+}
+/* hiệu ứng ngắn: "+0.35 m/s", "+0.2 m/s²", "HP +5.5%", "+60 Speed" */
+function skEff(s) {
+  return (s.e || [])
+    .map(function (e) {
+      var t = e[0], v = e[1];
+      if (t >= 1 && t <= 5) return (v > 0 ? '+' : '') + v / 10000 + ' ' + ['Speed', 'Stamina', 'Power', 'Guts', 'Wit'][t - 1];
+      if (t == 9) return 'HP ' + (v > 0 ? '+' : '') + v / 100 + '%';
+      if (t == 31) return (v > 0 ? '+' : '') + v / 10000 + ' m/s²';
+      if (t == 21 || t == 22 || t == 27) return (v > 0 ? '+' : '') + v / 10000 + ' m/s';
+      return '';
+    })
+    .filter(Boolean)
+    .join(' · ');
+}
+function skDur(s) {
+  return s.t > 0 ? s.t / 10000 + 's' : '';
+}
+/* điều kiện dễ đọc (giữ chuỗi gốc trong title) */
+var SK_TXT = [
+  [/^running_style==(\d)$/, function (m) { return STY_N[m[1]]; }],
+  [/^distance_type==(\d)$/, function (m) { return ['', 'Sprint', 'Mile', 'Medium', 'Long'][m[1]]; }],
+  [/^ground_type==(\d)$/, function (m) { return m[1] == 1 ? 'Turf' : 'Dirt'; }],
+  [/^rotation==(\d)$/, function (m) { return m[1] == 1 ? X('Right-handed', 'Sân chiều phải') : X('Left-handed', 'Sân chiều trái'); }],
+  [/^track_id==(\d+)$/, function (m) { return TRACK_ID[m[1]] || m[0]; }],
+  [/^phase(>=|==)(\d)$/, function (m) { return (m[1] == '>=' ? '≥ ' : '') + ['Early', 'Mid', 'Late', 'Last spurt'][m[2]]; }],
+  [/^phase_random==(\d)$/, function (m) { return X('random in ', 'ngẫu nhiên ở ') + ['Early', 'Mid', 'Late', 'Last spurt'][m[1]]; }],
+  [/^phase_(firsthalf|laterhalf)_random==(\d)$/, function (m) { return X('random in ', 'ngẫu nhiên ở ') + (m[1] == 'firsthalf' ? X('first half of ', 'nửa đầu ') : X('second half of ', 'nửa sau ')) + ['Early', 'Mid', 'Late', 'Last spurt'][m[2]]; }],
+  [/^is_finalcorner==1$/, function () { return X('final corner or later', 'từ cua cuối'); }],
+  [/^is_finalcorner_random==1$/, function () { return X('random on final corner', 'ngẫu nhiên ở cua cuối'); }],
+  [/^is_last_straight==1$/, function () { return X('final straight', 'đoạn thẳng cuối'); }],
+  [/^is_lastspurt==1$/, function () { return X('last spurt', 'đang Spurt'); }],
+  [/^corner==0$/, function () { return X('on a straight', 'trên đoạn thẳng'); }],
+  [/^corner!=0$/, function () { return X('on a corner', 'trong cua'); }],
+  [/^straight_random==1$/, function () { return X('random on a straight', 'ngẫu nhiên ở đoạn thẳng'); }],
+  [/^all_corner_random==1$/, function () { return X('random on a corner', 'ngẫu nhiên ở cua'); }],
+  [/^slope==1$/, function () { return X('uphill', 'lên dốc'); }],
+  [/^slope==2$/, function () { return X('downhill', 'xuống dốc'); }],
+  [/^order==1$/, function () { return X('in 1st', 'đứng đầu'); }],
+  [/^order(<=|>=)(\d+)$/, function (m) { return (m[1] == '<=' ? X('top ', 'trong top ') : X('position ≥ ', 'hạng ≥ ')) + m[2]; }],
+  [/^order_rate(<=|>=|>|<)(\d+)$/, function (m) { return (/</.test(m[1]) ? X('front ', 'nhóm đầu ') : X('back ', 'nhóm sau ')) + (/</.test(m[1]) ? m[2] : 100 - m[2]) + '%'; }],
+  [/^distance_rate(>=|<=)(\d+)$/, function (m) { return (m[1] == '>=' ? X('after ', 'sau ') : X('before ', 'trước ')) + m[2] + '%'; }],
+  [/^remain_distance(<=|>=|==)(\d+)$/, function (m) { return (m[1] == '<=' ? X('last ', 'còn ≤ ') : m[1] == '>=' ? X('≥ ', 'còn ≥ ') : X('exactly ', 'còn đúng ')) + m[2] + 'm'; }],
+  [/^hp_per(<=|>=)(\d+)$/, function (m) { return 'HP ' + (m[1] == '<=' ? '≤ ' : '≥ ') + m[2] + '%'; }],
+  [/^is_overtake==1$/, function () { return X('overtaking', 'đang vượt'); }],
+];
+function skCond(s) {
+  return (s.c || [])
+    .map(function (g) {
+      return String(g)
+        .split('@')
+        .map(function (a) {
+          return a
+            .split('&')
+            .map(function (t) {
+              for (var i = 0; i < SK_TXT.length; i++) {
+                var m = t.match(SK_TXT[i][0]);
+                if (m) return SK_TXT[i][1](m);
+              }
+              return null;
+            })
+            .filter(Boolean)
+            .join(' · ');
+        })
+        .join(X(' or ', ' hoặc '));
+    })
+    .filter(Boolean)
+    .join(X(' or ', ' hoặc '));
+}
+/* thẻ của tôi: Uma id → x (M.U), Support id → x (M.SP) */
+var MY_IDX = null;
+function myIdx() {
+  if (MY_IDX && MY_IDX.m === M) return MY_IDX;
+  var u = {}, s = {};
+  ((M && M.U) || []).forEach(function (x) { u[x.id] = x; });
+  ((M && M.SP) || []).forEach(function (x) { s[x.id] = x; });
+  return (MY_IDX = { m: M, u: u, s: s });
+}
+
+/* ---------- Collection › Skills (danh mục skill Global, mặc định hiện tất cả) ----------
+   Lọc: ô tìm (tên skill / tên thẻ nguồn), sở hữu (svOwn: Đã có = có thẻ nguồn), độ hiếm, loại.
+   Mỗi dòng: icon, tên, mô tả 1 dòng, chip Hiệu ứng · Thời lượng · Điều kiện, thẻ nguồn (có = sáng kèm LB, chưa có = mờ). */
+var SK_ST = { r: 'all', k: 'all', n: 60 };
+function skSrcs(s) {
+  var D = trc();
+  return (s.su || []).map(function (id) { return { u: 1, id: id, m: D.uma[id] }; })
+    .concat((s.ss || []).map(function (id) { return { u: 0, id: id, m: D.sp[id] }; }));
+}
+function skOwnSrc(s) {
+  var I = myIdx();
+  return skSrcs(s).some(function (x) { var o = x.u ? I.u[x.id] : I.s[x.id]; return o && o.own; });
+}
+function skAva(x, own) {
+  var m = x.m || {}, src = x.u ? GT + 'characters/icons/chr_icon_' + m.ch + '.png' : GT + 'supports/support_card_s_' + x.id + '.png';
+  var lb = !x.u && own ? (own.lb == 4 ? 'MLB' : 'LB' + (own.lb || 0)) : x.u && own ? X('Owned', 'Có') : '';
+  return '<button type="button" class="kla' + (x.u ? ' u' : '') + (own ? ' on' : '') + '" data-card="' + (x.u ? 'u' : 's') + x.id + '" title="' +
+    esc((m.n || '') + (m.tt ? ' [' + m.tt + ']' : '') + (lb ? ' · ' + lb : '')) + '"><img loading="lazy" alt="" src="' + src + '" onerror="this.remove()">' +
+    (lb && !x.u ? '<b>' + lb + '</b>' : '') + '</button>';
+}
+function skRow(id, s, I) {
+  var src = skSrcs(s).map(function (x) { return [x, x.u ? I.u[x.id] : I.s[x.id]]; })
+    .sort(function (a, b) { return (b[1] && b[1].own ? 1 : 0) - (a[1] && a[1].own ? 1 : 0); });
+  var cond = skCond(s), eff = skEff(s), dur = skDur(s);
+  return '<div class="klr r' + s.r + '" data-sk="' + id + '"><div class="klh">' + skIcon(s) +
+    '<div class="klt"><b>' + esc(s.n) + '</b><small>' + esc(s.d) + '</small></div>' +
+    (s.k != 'pas' ? '<button type="button" class="klmap" data-skmap="' + id + '" title="' + X('See on a CM course', 'Xem trên sân CM') + '" aria-label="' + X('See on a CM course', 'Xem trên sân CM') + '">' + SK_MAPI + '</button>' : '') +
+    '</div><div class="klc">' + '<span class="r">' + SK_RAR[s.r] + '</span><span>' + X(SK_CAT[s.k][0], SK_CAT[s.k][1]) + '</span>' +
+    (eff ? '<span>' + esc(eff) + '</span>' : '') + (dur ? '<span>' + dur + '</span>' : '') +
+    (cond ? '<span class="cd" title="' + esc((s.c || []).join(' | ')) + '">' + esc(cond) + '</span>' : '') + '</div>' +
+    (src.length ? '<div class="kls">' + src.slice(0, 12).map(function (p) { return skAva(p[0], p[1] && p[1].own ? p[1] : null); }).join('') +
+      (src.length > 12 ? '<small>+' + (src.length - 12) + '</small>' : '') + '</div>' : '') + '</div>';
+}
+var SK_MAPI = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 6.4a9 6 0 0 1 6.6 3.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+function skColl() {
+  var D = trc();
+  $('svApt').style.display = 'none';
+  $('svType').hidden = false;
+  if (!D) {
+    $('svType').innerHTML = '';
+    $('svSum').textContent = '';
+    $('svOut').innerHTML = '<p class="mut klwait">' + X('Loading skills…', 'Đang tải danh mục skill…') + '</p>';
+    trcLoad().then(function (d) {
+      if (svState.k != 'K') return;
+      if (d) renderColl();
+      else $('svOut').innerHTML = '<p class="mut klwait">' + X('Skill data is not available offline yet. Open once with internet.', 'Chưa có dữ liệu skill trên máy này. Mở lại khi có mạng.') + '</p>';
+    });
+    return;
+  }
+  var I = myIdx(), q = svState.q.toLowerCase(), cnt = {};
+  var all = Object.keys(D.sk).filter(function (id) { return D.sk[id].r != 'e' || (D.sk[id].su || []).length; });
+  var list = all.filter(function (id) {
+    var s = D.sk[id];
+    if (SK_ST.r != 'all' && s.r != SK_ST.r) return false;
+    if (SK_ST.k != 'all' && s.k != SK_ST.k) return false;
+    if (svState.o != 'all' && String(skOwnSrc(s) ? 1 : 0) != svState.o) return false;
+    if (q && (s.n + ' ' + skSrcs(s).map(function (x) { return x.m ? x.m.n : ''; }).join(' ')).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  all.forEach(function (id) { cnt[D.sk[id].k] = (cnt[D.sk[id].k] || 0) + 1; });
+  var ord = { g: 0, u: 1, e: 2, n: 3 };
+  list.sort(function (a, b) { return ord[D.sk[a].r] - ord[D.sk[b].r] || (skOwnSrc(D.sk[b]) ? 1 : 0) - (skOwnSrc(D.sk[a]) ? 1 : 0) || (D.sk[a].n < D.sk[b].n ? -1 : 1); });
+  $('svType').innerHTML =
+    [['all', X('All', 'Tất cả')], ['g', 'Gold'], ['u', 'Unique'], ['n', 'Normal'], ['e', 'Evo']].map(function (r) {
+      return '<button data-skr="' + r[0] + '"' + (SK_ST.r == r[0] ? ' class="on"' : '') + '>' + r[1] + '</button>';
+    }).join('') + '<i class="klsep"></i>' +
+    [['all', X('All types', 'Mọi loại')], ['acc'], ['spd'], ['hea'], ['pas'], ['deb']].map(function (k) {
+      return '<button data-skk="' + k[0] + '"' + (SK_ST.k == k[0] ? ' class="on"' : '') + '>' + (k[1] || X(SK_CAT[k[0]][0], SK_CAT[k[0]][1])) + (k[0] != 'all' ? ' <small>' + (cnt[k[0]] || 0) + '</small>' : '') + '</button>';
+    }).join('');
+  $('svSum').textContent = list.length + ' skill';
+  if (!list.length) {
+    $('svOut').innerHTML = '<p class="mut" style="text-align:center">' + X('No skills match this filter.', 'Không có skill nào khớp bộ lọc.') + '</p><button type="button" class="phmore" data-svclr="1">' + X('Clear filters', 'Xóa bộ lọc') + '</button>';
+    return;
+  }
+  $('svOut').innerHTML = '<div class="kll">' + list.slice(0, SK_ST.n).map(function (id) { return skRow(id, D.sk[id], I); }).join('') + '</div>' +
+    (list.length > SK_ST.n ? '<button type="button" class="phmore" data-skmore="1">' + X('Show more', 'Xem thêm') + ' <small>' + (list.length - SK_ST.n) + '</small></button>' : '');
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-skr],[data-skk],[data-skmore]');
+  if (!t || !t.closest('[data-page="collection"]')) return;
+  if (t.dataset.klr) SK_ST.r = t.dataset.klr;
+  if (t.dataset.skk) SK_ST.k = t.dataset.skk;
+  SK_ST.n = t.dataset.skmore ? SK_ST.n + 120 : 60;
+  renderColl();
+});
+
+/* ---------- CM / LoH › Bản đồ vùng kích skill ----------
+   Chọn sân (mọi CM trong CM_SAN + LoH trong LOH_SAN, mặc định CM kế tiếp), dải Đọc nhanh sân,
+   chế độ Strip (5 dải: HEIGHT, PHASE, COURSE, SLOPE, LIT) | Track (hình sân thật, cung đồng tâm) | Both,
+   ngăn chọn skill (lọc loại, chiến thuật, tìm tên) có thanh xem trước vị trí kích. Bật nhiều skill để so chồng. */
+var SKM = { src: null, id: null, view: 'both', sel: [], k: 'all', sty: 0, q: '', n: 40, cache: {} };
+try {
+  var _skm = JSON.parse(localStorage.getItem('oishi-skmap') || 'null');
+  if (_skm) { SKM.view = _skm.view || 'both'; SKM.sel = _skm.sel || []; SKM.sty = _skm.sty || 0; }
+} catch (e) {}
+function skmSave() {
+  try { localStorage.setItem('oishi-skmap', JSON.stringify({ view: SKM.view, sel: SKM.sel, sty: SKM.sty })); } catch (e) {}
+}
+function skmCC() {
+  var S = SKM.src == 'loh' ? (typeof LOH_SAN != 'undefined' ? LOH_SAN : {}) : typeof CM_SAN != 'undefined' ? CM_SAN : {};
+  return S[SKM.id] || null;
+}
+function skmDefault() {
+  if (SKM.id && skmCC()) return;
+  var nc = M && M.nextCM ? String(M.nextCM['CM']) : null, cs = typeof CM_SAN != 'undefined' ? CM_SAN : {};
+  SKM.src = 'cm';
+  SKM.id = nc && cs[nc] ? nc : Object.keys(cs).sort(function (a, b) { return b - a; })[0] || null;
+}
+function skmName(src, id) {
+  var cc = (src == 'loh' ? LOH_SAN : CM_SAN)[id] || {};
+  var cup = '';
+  if (src == 'cm' && M && M.CMS) M.CMS.forEach(function (c) { if (String(c.id) == String(id)) cup = c.cup || ''; });
+  return (src == 'loh' ? 'LoH ' : 'CM ') + id + ' · ' + cc.n + ' ' + cc.L + 'm' + (cc.g == 'd' ? ' Dirt' : '') + (cup ? ' · ' + cup : '');
+}
+function skmEvalAll(G) {
+  var D = trc(), key = SKM.src + SKM.id;
+  if (!D) return {};
+  if (SKM.cache.key == key) return SKM.cache.r;
+  var r = {};
+  Object.keys(D.sk).forEach(function (id) { r[id] = evalSkillOnCourse(D.sk[id], G); });
+  SKM.cache = { key: key, r: r };
+  return r;
+}
+function skmX(d, G, x0, x1) {
+  return x0 + (d / G.L) * (x1 - x0);
+}
+/* Đọc nhanh sân 1 dòng */
+function skmQuick(G) {
+  var up = G.sl.filter(function (s) { return s.g > 0; }), dn = G.sl.filter(function (s) { return s.g < 0; });
+  var it = [
+    ['Spurt', Math.round(G.sp) + 'm'],
+    G.fc ? [X('Final corner', 'Cua cuối'), G.fc.a + '–' + G.fc.b + 'm'] : null,
+    [X('Final straight', 'Thẳng cuối'), Math.round(G.L - G.ls) + 'm'],
+    up.length ? [X('Uphill', 'Lên dốc'), up.map(function (s) { return s.a + 'm'; }).join(', ')] : null,
+    dn.length ? [X('Downhill', 'Xuống dốc'), dn.map(function (s) { return s.a + 'm'; }).join(', ')] : null,
+  ];
+  return '<div class="kmq">' + it.filter(Boolean).map(function (x) { return '<span><small>' + x[0] + '</small>' + x[1] + '</span>'; }).join('') + '</div>';
+}
+function skmLane(r, i, G, x0, x1, y, h) {
+  if (!r || !r.ok) return '';
+  var s = '', X0 = function (d) { return skmX(d, G, x0, x1); };
+  if (r.kind == 'rnd' || r.kind == 'any')
+    r.z.forEach(function (z) {
+      s += '<rect class="' + (r.kind == 'rnd' ? 'zr' : 'za') + '" x="' + X0(z[0]).toFixed(1) + '" y="' + (y + 4) + '" width="' + Math.max(2, X0(z[1]) - X0(z[0])).toFixed(1) + '" height="' + (h - 8) + '" rx="3"/>';
+    });
+  else {
+    var a = X0(r.at), b = X0(Math.min(G.L, r.at + r.len));
+    s += '<rect class="' + (r.kind == 'carry' ? 'zc' : 'zf') + '" x="' + a.toFixed(1) + '" y="' + (y + 4) + '" width="' + Math.max(3, b - a).toFixed(1) + '" height="' + (h - 8) + '" rx="3"/><circle class="zd" cx="' + a.toFixed(1) + '" cy="' + (y + h / 2) + '" r="3.5"/>';
+  }
+  if (r.off != null) {
+    var tx = X0(r.kind == 'rnd' || r.kind == 'any' ? r.z[r.z.length - 1][1] : Math.min(G.L, r.at + r.len)) + 6;
+    var lab = (r.off > 0 ? '+' : r.off < 0 ? '−' : '±') + Math.abs(r.off) + 'm';
+    s += tx > x1 - 40 ? '<text class="zo" x="' + (X0(r.kind == 'rnd' ? r.z[0][0] : r.at) - 6) + '" y="' + (y + h / 2 + 4) + '" text-anchor="end">' + lab + '</text>'
+      : '<text class="zo" x="' + tx.toFixed(1) + '" y="' + (y + h / 2 + 4) + '">' + lab + '</text>';
+  }
+  return s;
+}
+function skmStrip(G, R) {
+  var D = trc(), W = 1000, x0 = 120, x1 = W - 16, rows = [], y = 26, sel = SKM.sel.filter(function (id) { return R[id] && R[id].ok; });
+  var X0 = function (d) { return skmX(d, G, x0, x1); }, h = '', lab = function (t, yy, hh) { return '<text class="rl" x="12" y="' + (yy + hh / 2 + 4) + '">' + t + '</text>'; };
+  /* HEIGHT: cao độ tích phân từ dốc */
+  var Z = [], z = 0, z0 = 0, z1 = 0;
+  for (var d = 0; d <= G.L; d += 10) {
+    G.sl.forEach(function (s) { if (d >= s.a && d < s.b) z += (s.g / 100) * 10; });
+    Z.push([d, z]); z0 = Math.min(z0, z); z1 = Math.max(z1, z);
+  }
+  var hh = 46, sc = z1 > z0 ? (hh - 10) / (z1 - z0) : 0;
+  h += lab('HEIGHT', y, hh) + '<path class="el" d="' + Z.map(function (p, i) { return (i ? 'L' : 'M') + X0(p[0]).toFixed(1) + ' ' + (y + hh - 5 - (p[1] - z0) * sc).toFixed(1); }).join('') + '"/>';
+  y += hh + 4;
+  /* PHASE */
+  h += lab('PHASE', y, 22) + [0, 1, 2, 3].map(function (k) {
+    var a = X0(G.ph[k]), b = X0(G.ph[k + 1]);
+    return '<rect class="ph p' + k + '" x="' + a.toFixed(1) + '" y="' + y + '" width="' + (b - a - 2).toFixed(1) + '" height="22" rx="5"/><text class="rt" x="' + (a + 6).toFixed(1) + '" y="' + (y + 15) + '">' + ['Early', 'Mid', 'Late', 'Last'][k] + '</text>';
+  }).join('');
+  y += 26;
+  /* COURSE */
+  h += lab('COURSE', y, 22) + G.st.map(function (s) {
+    var a = X0(s.a), b = X0(s.b), fin = s.b >= G.L && s.a >= G.ls;
+    return '<rect class="cs' + (fin ? ' fin' : '') + '" x="' + a.toFixed(1) + '" y="' + y + '" width="' + Math.max(1, b - a - 2).toFixed(1) + '" height="22" rx="5"/>' + (b - a > 52 ? '<text class="rt" x="' + (a + 6).toFixed(1) + '" y="' + (y + 15) + '">' + (fin ? 'Final' : 'Straight') + '</text>' : '');
+  }).join('') + G.cs.map(function (c) {
+    var a = X0(c.a), b = X0(c.b);
+    return '<rect class="cc' + (c === G.fc ? ' fc' : '') + '" x="' + a.toFixed(1) + '" y="' + y + '" width="' + Math.max(1, b - a - 2).toFixed(1) + '" height="22" rx="5"/>' + (b - a > 22 ? '<text class="rt" x="' + (a + 6).toFixed(1) + '" y="' + (y + 15) + '">C' + c.n + '</text>' : '');
+  }).join('');
+  y += 26;
+  /* SLOPE */
+  h += lab('SLOPE', y, 22) + G.sl.map(function (s) {
+    var a = X0(s.a), b = X0(s.b);
+    return '<rect class="sp' + (s.g > 0 ? ' up' : ' dn') + '" x="' + a.toFixed(1) + '" y="' + y + '" width="' + Math.max(2, b - a - 2).toFixed(1) + '" height="22" rx="5"/>' + (b - a > 40 ? '<text class="rt" x="' + (a + 5).toFixed(1) + '" y="' + (y + 15) + '">' + (s.g > 0 ? '▲ +' : '▼ ') + Math.round(s.g * 10) / 10 + '%</text>' : '');
+  }).join('');
+  y += 30;
+  /* LIT: mỗi skill 1 làn */
+  var y0 = y;
+  if (!sel.length) { h += lab('LIT', y, 24) + '<text class="rt mut" x="' + (x0 + 6) + '" y="' + (y + 16) + '">' + X('Pick skills below to light them up', 'Chọn skill bên dưới để bật') + '</text>'; y += 28; }
+  sel.forEach(function (id, i) {
+    var s = D.sk[id], nm = s.n.length > 17 ? s.n.slice(0, 16) + '…' : s.n;
+    h += '<text class="rl sk" x="12" y="' + (y + 16) + '">' + esc(nm) + '<title>' + esc(s.n) + '</title></text>' + skmLane(R[id], i, G, x0, x1, y, 24);
+    y += 26;
+  });
+  /* vạch dọc PK ends, Halfway, Spurt */
+  var ln = [[G.pk, 'PK ends', ''], [G.half, 'Halfway', ''], [G.sp, 'Spurt', ' sp']].map(function (m) {
+    var x = X0(m[0]).toFixed(1);
+    return '<line class="vl' + m[2] + '" x1="' + x + '" x2="' + x + '" y1="18" y2="' + y + '"/><text class="vt' + m[2] + '" x="' + x + '" y="12" text-anchor="middle">' + m[1] + '</text>';
+  }).join('');
+  return '<div class="kmstrip"><svg viewBox="0 0 ' + W + ' ' + (y + 4) + '" role="img" aria-label="Skill strip"><defs><pattern id="kmh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="rgba(255,106,169,.12)"/><line x1="0" y1="0" x2="0" y2="6" stroke="#ff6aa9" stroke-width="2.2"/></pattern></defs>' +
+    '<rect class="lit" x="' + x0 + '" y="' + (y0 - 2) + '" width="' + (x1 - x0) + '" height="' + (y - y0) + '" rx="6"/>' + h + ln + '</svg></div>';
+}
+function skmTrack(G, R) {
+  if (typeof ov9Geo != 'function' || !G.cs.length) return '<div class="kmtrack"><p class="mut">' + X('No track shape for this course.', 'Sân này chưa có hình.') + '</p></div>';
+  var T = ov9Geo({ cm: 'skm' + SKM.src + SKM.id, dist: G.L, cc: skmCC() });
+  if (!T) return '';
+  var D = trc(), sel = SKM.sel.filter(function (id) { return R[id] && R[id].ok; }), s = '';
+  /* nền sân: tô theo pha (xám đậm nhạt), cua cuối và vạch Spurt hồng nhạt */
+  [0, 1, 2, 3].forEach(function (k) {
+    s += '<path class="tp p' + k + '" d="' + ov9Path(T, Math.max(T.d0, G.ph[k]), G.ph[k + 1], 0, 4) + '"/>';
+  });
+  [[G.pk, ''], [G.half, ''], [G.sp, ' sp']].forEach(function (m) {
+    if (m[0] < T.d0) return;
+    var a = ov9Pt(T, m[0], -11), b = ov9Pt(T, m[0], 11);
+    s += '<line class="tm' + m[1] + '" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"/>';
+  });
+  var g = ov9Pt(T, G.L, 0), fin = '<circle class="tf" cx="' + g[0].toFixed(1) + '" cy="' + g[1].toFixed(1) + '" r="4"/>';
+  sel.forEach(function (id, i) {
+    var r = R[id], off = 14 + i * 7, cls = r.kind == 'rnd' || r.kind == 'any' ? 'ar' : r.kind == 'carry' ? 'ac' : 'af';
+    var zs = r.kind == 'rnd' || r.kind == 'any' ? r.z : [[r.at, Math.min(G.L, r.at + Math.max(r.len, 12))]];
+    zs.forEach(function (z) {
+      if (z[1] < T.d0) return;
+      s += '<path class="' + cls + '" style="opacity:' + (1 - i * 0.08).toFixed(2) + '" d="' + ov9Path(T, Math.max(T.d0, z[0]), z[1], off, 3) + '"/>';
+    });
+    var st = ov9Pt(T, Math.max(T.d0, zs[0][0]), off);
+    s += '<circle class="ad" cx="' + st[0].toFixed(1) + '" cy="' + st[1].toFixed(1) + '" r="2.6"/>';
+  });
+  return '<div class="kmtrack"><svg viewBox="-30 -30 360 460" role="img" aria-label="Track">' + s + fin + '</svg></div>';
+}
+function skmLegend(G, R) {
+  var D = trc(), sel = SKM.sel.filter(function (id) { return R[id]; });
+  if (!sel.length) return '';
+  return '<div class="kmleg">' + sel.map(function (id) {
+    var r = R[id], s = D.sk[id];
+    var how = !r.ok ? X('Cannot trigger here', 'Không kích ở sân này') : r.kind == 'rnd' ? X('Random', 'Ngẫu nhiên') + ' ' + r.z[0][0] + '–' + r.z[r.z.length - 1][1] + 'm'
+      : r.kind == 'any' ? X('Depends on the race', 'Tuỳ diễn biến') : (r.kind == 'carry' ? 'Carry-over ' : X('Fixed ', 'Cố định ')) + r.at + 'm';
+    var off = r.ok && r.off != null ? (r.off > 0 ? '+' : r.off < 0 ? '−' : '±') + Math.abs(r.off) + 'm ' + X('vs Spurt', 'so với Spurt') : '';
+    return '<div class="kml ' + (r.ok ? r.kind : 'no') + '"><button type="button" class="kmx" data-kmsel="' + id + '" aria-label="' + X('Turn off', 'Tắt') + '">×</button>' + skIcon(s) +
+      '<span><b>' + esc(s.n) + '</b><small>' + how + (off ? ' · ' + off : '') + (r.ok && r.ov != null && r.kind != 'any' ? ' · ' + r.ov + '% ' + X('in Spurt', 'trong Spurt') : '') + '</small></span></div>';
+  }).join('') + '</div>';
+}
+function skmPick(G, R) {
+  var D = trc(), I = myIdx(), q = SKM.q.toLowerCase(), ord = { g: 0, u: 1, e: 2, n: 3 };
+  var ids = Object.keys(R).filter(function (id) {
+    var r = R[id], s = D.sk[id];
+    if (!r || !r.ok || r.kind == 'pas') return false;
+    if (SKM.k != 'all' && s.k != SKM.k) return false;
+    if (SKM.sty && r.sty.length && r.sty.indexOf(SKM.sty) < 0) return false;
+    if (q && (s.n + ' ' + skSrcs(s).map(function (x) { return x.m ? x.m.n : ''; }).join(' ')).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  var own = {};
+  ids.forEach(function (id) { own[id] = skOwnSrc(D.sk[id]) ? 1 : 0; });
+  ids.sort(function (a, b) { return ord[D.sk[a].r] - ord[D.sk[b].r] || own[b] - own[a] || (D.sk[a].n < D.sk[b].n ? -1 : 1); });
+  var mini = function (r) {
+    var zs = r.kind == 'rnd' || r.kind == 'any' ? r.z : [[r.at, Math.min(G.L, r.at + Math.max(r.len, 20))]];
+    return '<i class="kmm">' + zs.map(function (z) { return '<i class="' + (r.kind == 'rnd' || r.kind == 'any' ? 'r' : 'f') + '" style="left:' + ((z[0] / G.L) * 100).toFixed(1) + '%;width:' + Math.max(2, ((z[1] - z[0]) / G.L) * 100).toFixed(1) + '%"></i>'; }).join('') +
+      '<i class="s" style="left:' + ((G.sp / G.L) * 100).toFixed(1) + '%"></i></i>';
+  };
+  return '<div class="kmf"><div class="tabs">' + [['all', X('All', 'Tất cả')], ['acc'], ['spd'], ['hea']].map(function (k) {
+      return '<button type="button" data-kmk="' + k[0] + '"' + (SKM.k == k[0] ? ' class="on"' : '') + '>' + (k[1] || X(SK_CAT[k[0]][0], SK_CAT[k[0]][1])) + '</button>';
+    }).join('') + '</div><div class="tabs">' + ['All', 'Front', 'Pace', 'Late', 'End'].map(function (t, i) {
+      return '<button type="button" data-kmsty="' + i + '"' + (SKM.sty == i ? ' class="on"' : '') + '>' + (i ? t : X('All', 'Tất cả')) + '</button>';
+    }).join('') + '</div><input type="search" id="kmQ" value="' + esc(SKM.q) + '" placeholder="' + X('Search skill or Uma', 'Tìm skill hoặc Uma') + '"></div>' +
+    '<div class="kmlist">' + ids.slice(0, SKM.n).map(function (id) {
+      var s = D.sk[id], r = R[id], on = SKM.sel.indexOf(id) >= 0;
+      return '<button type="button" class="kmb r' + s.r + (on ? ' on' : '') + '" data-kmsel="' + id + '" aria-pressed="' + on + '">' + skIcon(s) + '<span><b>' + esc(s.n) + '</b>' + mini(r) + '</span></button>';
+    }).join('') + '</div>' + (ids.length > SKM.n ? '<button type="button" class="phmore" data-kmmore="1">' + X('Show more', 'Xem thêm') + ' <small>' + (ids.length - SKM.n) + '</small></button>' : '') +
+    (!ids.length ? '<p class="mut">' + X('No skills match.', 'Không có skill nào khớp.') + '</p>' : '');
+}
+function renderSkMap() {
+  var host = $('skMap');
+  if (!host) return;
+  skmDefault();
+  var cc = skmCC(), G = crsGeo(cc);
+  if (!G) { host.innerHTML = '<p class="mut">' + X('No course data yet.', 'Chưa có dữ liệu sân.') + '</p>'; return; }
+  var D = trc(), R = D ? skmEvalAll(G) : {};
+  var opt = function (src, S) {
+    return Object.keys(S || {}).sort(function (a, b) { return b - a; }).map(function (k) {
+      return '<option value="' + src + ':' + k + '"' + (SKM.src == src && SKM.id == k ? ' selected' : '') + '>' + esc(skmName(src, k)) + '</option>';
+    }).join('');
+  };
+  var vis = SKM.view;
+  host.innerHTML = '<div class="kmtop"><select id="kmCourse" aria-label="' + X('Course', 'Sân') + '"><optgroup label="Champions Meeting">' + opt('cm', CM_SAN) + '</optgroup>' +
+    (typeof LOH_SAN != 'undefined' && Object.keys(LOH_SAN).length ? '<optgroup label="League of Heroes">' + opt('loh', LOH_SAN) + '</optgroup>' : '') + '</select>' +
+    '<div class="tabs kmv">' + [['strip', 'Strip'], ['track', 'Track'], ['both', 'Both']].map(function (v) {
+      return '<button type="button" data-kmv="' + v[0] + '"' + (vis == v[0] ? ' class="on"' : '') + '>' + v[1] + '</button>';
+    }).join('') + '</div></div>' + skmQuick(G) +
+    '<div class="kmvis ' + vis + '">' + (vis != 'strip' ? skmTrack(G, R) : '') + (vis != 'track' ? skmStrip(G, R) : '') + (D ? skmLegend(G, R) : '') + '</div>' +
+    '<div class="kmpick"><h3>' + X('Skills on this course', 'Skill trên sân này') + '</h3>' +
+    (D ? skmPick(G, R) : '<p class="mut">' + (TRC_P ? X('Loading skills…', 'Đang tải danh mục skill…') : X('Skill data needs internet the first time.', 'Lần đầu cần có mạng để tải danh mục skill.')) + '</p>') + '</div>';
+  if (!D && !TRC_P) trcLoad().then(function (d) { if (d) renderSkMap(); });
+  /* điện thoại: dải Strip cuộn ngang, đặt sẵn vạch Spurt ở giữa */
+  var sw = host.querySelector('.kmstrip');
+  if (sw && sw.scrollWidth > sw.clientWidth + 4) sw.scrollLeft = (120 + (G.sp / G.L) * 864) / 1000 * sw.scrollWidth - sw.clientWidth / 2;
+}
+/* chỉ tải dữ liệu skill khi khung bản đồ hiện ra (không làm chậm lúc mở app) */
+var SKM_IO = null;
+function skMapInit() {
+  var host = $('skMap');
+  if (!host) return;
+  if (trc() || !('IntersectionObserver' in window)) return renderSkMap();
+  skmDefault();
+  if (!host.innerHTML) renderSkMap();
+  if (SKM_IO) return;
+  SKM_IO = new IntersectionObserver(function (es) {
+    if (!es.some(function (e) { return e.isIntersecting; })) return;
+    SKM_IO.disconnect();
+    trcLoad().then(function () { renderSkMap(); });
+  }, { rootMargin: '200px' });
+  SKM_IO.observe(host);
+}
+function skMapGo(src, id, sk) {
+  if (src && id) { SKM.src = src; SKM.id = String(id); }
+  if (sk && SKM.sel.indexOf(String(sk)) < 0) SKM.sel.unshift(String(sk));
+  skmSave();
+  if (typeof cdClose == 'function') cdClose();
+  if (location.hash != '#/cm') location.hash = '#/cm';
+  setTimeout(function () {
+    trcLoad().then(function () {
+      renderSkMap();
+      var s = $('sec-sk');
+      if (s) s.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+  }, 60);
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-skmap],[data-kmv],[data-kmk],[data-kmsty],[data-kmsel],[data-kmmore]');
+  if (!t) return;
+  var d = t.dataset;
+  if (d.skmap) return skMapGo(null, null, d.skmap);
+  if (d.kmv) SKM.view = d.kmv;
+  if (d.kmk) { SKM.k = d.kmk; SKM.n = 40; }
+  if (d.kmsty != null) { SKM.sty = +d.kmsty; SKM.n = 40; }
+  if (d.kmmore) SKM.n += 60;
+  if (d.kmsel) {
+    var i = SKM.sel.indexOf(d.kmsel);
+    if (i >= 0) SKM.sel.splice(i, 1);
+    else SKM.sel.push(d.kmsel);
+    if (SKM.sel.length > 8) SKM.sel.shift();
+  }
+  skmSave();
+  var y = window.scrollY;
+  renderSkMap();
+  window.scrollTo(0, y);
+});
+document.addEventListener('change', function (e) {
+  if (e.target.id != 'kmCourse') return;
+  var v = e.target.value.split(':');
+  SKM.src = v[0];
+  SKM.id = v[1];
+  renderSkMap();
+});
+document.addEventListener('input', function (e) {
+  if (e.target.id != 'kmQ') return;
+  SKM.q = e.target.value;
+  SKM.n = 40;
+  clearTimeout(SKM.tq);
+  SKM.tq = setTimeout(function () {
+    var p = e.target.selectionStart;
+    renderSkMap();
+    var q = $('kmQ');
+    if (q) { q.focus(); try { q.setSelectionRange(p, p); } catch (er) {} }
+  }, 200);
+});
+
+;
+/* js/22_cards.js */
+/* v10: trang chi tiết thẻ (gọn hơn GameTora). PC = khung nổi giữa màn hình, điện thoại = tấm kéo từ dưới lên.
+   Uma: Aptitude, Growth, skill (Unique / có sẵn / Potential / Evo / từ event), Secret event, Fast Learner, phần của bạn.
+   Support: chỉ số theo LB0–MLB (mặc định LB của bạn), Unique effect, Gold / Hint / event skill.
+   Mở: phần tử có data-card="u<id>" hoặc "s<id>" ở bất kỳ trang nào. Dữ liệu: data/tra_cuu.js (tải lười). */
+'use strict';
+
+var CD = { k: null, id: null, lb: null, sk: null };
+var APT_N = ['Turf', 'Dirt', 'Sprint', 'Mile', 'Medium', 'Long', 'Front', 'Pace', 'Late', 'End'];
+var STAT_N = ['Speed', 'Stamina', 'Power', 'Guts', 'Wit'];
+function cdBox() {
+  var w = $('cxs');
+  if (w) return w;
+  w = document.createElement('div');
+  w.id = 'cxs';
+  w.className = 'cxs';
+  w.hidden = true;
+  w.innerHTML = '<div class="cxbg"></div><div class="cxp" role="dialog" aria-modal="true" tabindex="-1"></div>';
+  document.body.appendChild(w);
+  w.querySelector('.cxbg').onclick = cdClose;
+  w.addEventListener('click', cdClick);
+  document.addEventListener('keydown', function (e) {
+    if (e.key == 'Escape' && !w.hidden) cdClose();
+  });
+  cdDrag(w.querySelector('.cxp'));
+  return w;
+}
+/* điện thoại: kéo thanh trên cùng xuống để đóng */
+function cdDrag(p) {
+  var y0 = null, dy = 0, t0 = 0, id = null;
+  p.addEventListener('pointerdown', function (e) {
+    if (!window.matchMedia('(max-width: 700px)').matches || !e.target.closest('.cxgrab, .cxh') || e.target.closest('button, a')) return;
+    y0 = e.clientY; dy = 0; t0 = performance.now(); id = e.pointerId;
+    try { p.setPointerCapture(id); } catch (er) {}
+    p.style.transition = 'none';
+  });
+  p.addEventListener('pointermove', function (e) {
+    if (y0 == null || e.pointerId != id) return;
+    dy = Math.max(0, e.clientY - y0);
+    p.style.transform = 'translateY(' + dy + 'px)';
+  });
+  function end(e) {
+    if (y0 == null || e.pointerId != id) return;
+    var fast = dy > 30 && dy / Math.max(1, performance.now() - t0) > 0.6;
+    y0 = null;
+    p.style.transition = '';
+    if (dy > Math.min(140, p.offsetHeight * 0.3) || fast) {
+      p.style.transform = 'translateY(' + p.offsetHeight + 'px)';
+      setTimeout(function () { cdClose(); p.style.transform = ''; }, 180);
+    } else p.style.transform = '';
+  }
+  p.addEventListener('pointerup', end);
+  p.addEventListener('pointercancel', end);
+}
+function cdOpen(k, id) {
+  var w = cdBox();
+  CD = { k: k, id: String(id), lb: null, sk: null };
+  w.hidden = false;
+  document.body.classList.add('cxopen');
+  cdDraw();
+  requestAnimationFrame(function () { w.classList.add('on'); w.querySelector('.cxp').focus({ preventScroll: true }); });
+  if (!trc()) trcLoad().then(function () { if (CD.id == String(id)) cdDraw(); });
+}
+function cdClose() {
+  var w = $('cxs');
+  if (!w || w.hidden) return;
+  w.classList.remove('on');
+  w.hidden = true;
+  document.body.classList.remove('cxopen');
+  CD = { k: null, id: null };
+}
+function cdDraw() {
+  var p = $('cxs').querySelector('.cxp'), D = trc();
+  var top = p.scrollTop;
+  p.innerHTML = '<i class="cxgrab"></i>' + (!D ? cdHead(CD.k, CD.id, null) + '<p class="mut cxw">' + (TRC_P ? X('Loading…', 'Đang tải…') : X('Card details need internet the first time.', 'Lần đầu cần có mạng để tải thông tin thẻ.')) + '</p>'
+    : CD.k == 'u' ? cdUma(D, CD.id) : cdSup(D, CD.id));
+  p.scrollTop = top;
+}
+function cdHead(k, id, m) {
+  var I = myIdx(), my = k == 'u' ? I.u[id] : I.s[id], nm = m ? m.n : my ? my.c : '', tt = m ? m.tt : '';
+  var art = k == 'u'
+    ? '<span class="cxart u"><img alt="" src="' + V5_RENDER + id + '.png" onerror="this.onerror=function(){this.remove()};this.className=\'fb\';this.src=\'' + cardSrc(+id) + '\'"></span>'
+    : '<span class="cxart s"><img alt="" src="' + (ucSup(+id) || cardSrc(+id)) + '" onerror="this.remove()"></span>';
+  var tag = [];
+  if (k == 'u') tag.push(my && my.own ? (my.sao ? my.sao + '★' : X('Owned', 'Đã có')) : X('Not owned', 'Chưa có'));
+  else {
+    tag.push(my && my.r ? my.r : m ? ['', 'R', 'SR', 'SSR'][m.r] : '');
+    tag.push(my && my.own ? (my.lb == 4 ? 'MLB' : 'LB ' + (my.lb || 0)) : X('Not owned', 'Chưa có'));
+  }
+  if (m && m.fl) tag.push('<b class="fl" title="' + X('Has an event that gives Fast Learner (skills cost 10% less)', 'Có event cho Fast Learner (skill rẻ hơn 10%)') + '">Fast Learner</b>');
+  return '<div class="cxh">' + art + '<div class="cxn"><b>' + esc(nm || '') + '</b>' + (tt ? '<small>' + esc(tt) + '</small>' : '') +
+    '<span class="cxtag">' + (k == 's' && m ? tyIco(STYPE_GT[m.ty] || '', 'tyi') : '') + tag.filter(Boolean).map(function (t) { return /^<b/.test(t) ? t : '<span>' + t + '</span>'; }).join('') + '</span></div>' +
+    '<button type="button" class="v51x" data-cd="x" aria-label="' + X('Close', 'Đóng') + '">×</button></div>';
+}
+/* 1 skill gọn: icon + tên (viền theo độ hiếm), bấm mở hiệu ứng · thời lượng · điều kiện + nút xem trên sân */
+function cdSk(D, id, lab, key) {
+  var s = D.sk[id];
+  if (!s) return '';
+  key = String(id) + (key || lab || '');
+  var open = CD.sk == key, eff = skEff(s), dur = skDur(s), cond = skCond(s);
+  return '<div class="cxsk r' + s.r + (open ? ' on' : '') + '"><button type="button" data-cdsk="' + key + '" aria-expanded="' + open + '">' + skIcon(s) +
+    '<span>' + esc(s.n) + '</span>' + (lab ? '<small>' + lab + '</small>' : '') + '</button>' +
+    (open ? '<div class="cxskd"><p>' + esc(s.d) + '</p><div class="klc">' + (eff ? '<span>' + esc(eff) + '</span>' : '') + (dur ? '<span>' + dur + '</span>' : '') +
+      (cond ? '<span class="cd">' + esc(cond) + '</span>' : '') + (s.$ ? '<span>' + s.$ + ' SP</span>' : '') + '</div>' +
+      (s.k != 'pas' ? '<button type="button" class="cxgo" data-skmap="' + id + '">' + SK_MAPI + X('See on a CM course', 'Xem trên sân CM') + '</button>' : '') + '</div>' : '') + '</div>';
+}
+function cdSec(t, body) {
+  return body ? '<section class="cxsec"><h4>' + t + '</h4>' + body + '</section>' : '';
+}
+function cdUma(D, id) {
+  var m = D.uma[id];
+  if (!m) return cdHead('u', id, null) + '<p class="mut cxw">' + X('No details for this card yet.', 'Chưa có thông tin cho thẻ này.') + '</p>';
+  var h = cdHead('u', id, m);
+  /* Aptitude 3 nhóm + Growth */
+  var grp = [[0, 2], [2, 6], [6, 10]];
+  h += cdSec('Aptitude', '<div class="cxapt">' + grp.map(function (g) {
+      return '<div>' + APT_N.slice(g[0], g[1]).map(function (n, i) {
+        var v = m.ap[g[0] + i] || '';
+        return '<span class="' + (/[SA]/.test(v) ? 'hi' : '') + '"><small>' + n + '</small><b>' + v + '</b></span>';
+      }).join('') + '</div>';
+    }).join('') + '</div>' +
+    (m.gr && m.gr.some(Boolean) ? '<p class="cxgr">Growth <span>' + m.gr.map(function (v, i) { return v ? STAT_N[i] + ' +' + v + '%' : ''; }).filter(Boolean).join(' · ') + '</span></p>' : ''));
+  /* skill */
+  var evo = {};
+  (m.evo || []).forEach(function (e) { (evo[e[0]] = evo[e[0]] || []).push(e[1]); });
+  h += cdSec('Unique', m.u.map(function (s) { return cdSk(D, s); }).join(''));
+  h += cdSec(X('Innate', 'Có sẵn'), m.i.map(function (s) { return cdSk(D, s); }).join(''));
+  h += cdSec('Potential', m.p.map(function (s, i) { return cdSk(D, s, 'Lv' + (i + 2)); }).join(''));
+  if (m.evo && m.evo.length)
+    h += cdSec('Evo', m.evo.map(function (e) {
+      return '<div class="cxevo">' + cdSk(D, e[0], null, 'o') + '<i aria-hidden="true">→</i>' + cdSk(D, e[1], null, 'n') + '</div>';
+    }).join(''));
+  /* Secret event */
+  if (m.sec && m.sec.length)
+    h += cdSec('Secret event', m.sec.map(function (e) {
+      return '<div class="cxsev">' + (e.n ? '<b>' + esc(e.n) + '</b>' : '') +
+        (e.c.length ? '<p><small>' + X('Win', 'Thắng') + '</small>' + e.c.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + (e.more ? '<span>…</span>' : '') + '</p>' : '') +
+        (e.r.length ? '<p class="cxrw"><small>' + X('Reward', 'Thưởng') + '</small>' + e.r.map(function (r) {
+          return typeof r == 'string' ? '<span>' + esc(r) + '</span>' : D.sk[r[1]] ? '<span class="sk">' + esc(D.sk[r[1]].n) + ' ' + esc(r[2] || '') + '</span>' : '';
+        }).join('') + '</p>' : '') + '</div>';
+    }).join(''));
+  h += cdSec(X('From events', 'Từ event'), '<div class="cxsks">' + m.ev.map(function (s) { return cdSk(D, s, null, 'e'); }).join('') + '</div>');
+  /* phần của bạn */
+  var my = myIdx().u[id], mem = my && my.own && typeof vtMem == 'function' ? vtMem()[id] : null;
+  if (mem && (mem.cms.length || mem.cnt))
+    h += cdSec(X('Yours', 'Của bạn'), '<div class="cxmy">' +
+      (mem.cms.length ? '<span><small>' + X('CM finals', 'Chung kết CM') + '</small><b>' + mem.cms.map(function (c) { return 'CM ' + c.cm + (c.fo == 0 ? ' ★' : ''); }).join(' · ') + '</b></span>' : '') +
+      (mem.cnt ? '<span><small>' + X('Personal best', 'Kỷ lục') + '</small><b class="num">' + N(mem.best) + '</b></span><span><small>' + X('Trained', 'Đã train') + '</small><b class="num">' + mem.cnt + '</b></span>' : '') + '</div>');
+  return h;
+}
+function cdSup(D, id) {
+  var m = D.sp[id];
+  if (!m) return cdHead('s', id, null) + '<p class="mut cxw">' + X('No details for this card yet.', 'Chưa có thông tin cho thẻ này.') + '</p>';
+  var my = myIdx().s[id], lb = CD.lb != null ? CD.lb : my && my.own ? my.lb || 0 : 4, lv = { 3: [30, 35, 40, 45, 50], 2: [25, 30, 35, 40, 45], 1: [20, 25, 30, 35, 40] }[m.r] || [30, 35, 40, 45, 50];
+  var pct = {};
+  (D.efp || []).forEach(function (k) { pct[k] = 1; });
+  var h = cdHead('s', id, m);
+  h += '<div class="cxlb" role="group" aria-label="Limit break">' + ['LB0', 'LB1', 'LB2', 'LB3', 'MLB'].map(function (t, i) {
+      return '<button type="button" data-cdlb="' + i + '"' + (i == lb ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + t + (my && my.own && (my.lb || 0) == i ? '<i aria-hidden="true"></i>' : '') + '</button>';
+    }).join('') + '<small>Lv ' + lv[lb] + '</small></div>';
+  h += cdSec(X('Effects', 'Hiệu ứng'), '<div class="cxef">' + m.ef.map(function (e) {
+      var v = e[1][lb], diff = e[1].some(function (x) { return x != e[1][0]; });
+      return '<span class="' + (v ? '' : 'off') + '"><small>' + esc(D.efn[e[0]] || e[0]) + '</small><b class="num' + (diff ? ' lb' : '') + '">' + v + (pct[e[0]] ? '%' : '') + '</b></span>';
+    }).join('') + '</div>');
+  if (m.un) {
+    var lock = lv[lb] < (m.un.lv || 0);
+    h += cdSec('Unique effect <small>Lv ' + (m.un.lv || '') + '</small>', '<div class="cxef' + (lock ? ' lock' : '') + '">' + m.un.e.map(function (e) {
+        return '<span><small>' + esc(D.efn[e[0]] || e[0]) + '</small><b class="num">' + e[1] + (pct[e[0]] ? '%' : '') + '</b></span>';
+      }).join('') + '</div>');
+  }
+  h += cdSec('Gold skill', m.g.map(function (s) { return cdSk(D, s); }).join(''));
+  h += cdSec(X('Hint skills', 'Skill gợi ý'), '<div class="cxsks">' + m.h.filter(function (s) { return m.g.indexOf(s) < 0; }).map(function (s) { return cdSk(D, s, null, 'h'); }).join('') + '</div>');
+  h += cdSec(X('From events', 'Từ event'), '<div class="cxsks">' + m.ev.filter(function (s) { return m.g.indexOf(s) < 0; }).map(function (s) { return cdSk(D, s, null, 'e'); }).join('') + '</div>');
+  return h;
+}
+function cdClick(e) {
+  var b = e.target.closest('[data-cd],[data-cdsk],[data-cdlb]');
+  if (!b) return;
+  if (b.dataset.cd == 'x') return cdClose();
+  if (b.dataset.cxlb) CD.lb = +b.dataset.cxlb;
+  if (b.dataset.cxsk) CD.sk = CD.sk == b.dataset.cxsk ? null : b.dataset.cxsk;
+  cdDraw();
+}
+/* mở từ bất kỳ đâu: data-card="u108501" / "s30001" */
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-card]');
+  if (!t) return;
+  e.preventDefault();
+  e.stopPropagation();
+  var v = t.dataset.card;
+  cdOpen(v[0], v.slice(1));
+}, true);
+document.addEventListener('keydown', function (e) {
+  if ((e.key == 'Enter' || e.key == ' ') && e.target.matches && e.target.matches('[data-card][role="button"]')) {
+    e.preventDefault();
+    cdOpen(e.target.dataset.card[0], e.target.dataset.card.slice(1));
+  }
+});
+window.addEventListener('hashchange', cdClose);
 
 ;
