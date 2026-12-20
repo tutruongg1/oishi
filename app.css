@@ -5619,6 +5619,8 @@ body.v5 i[style*="#4a9fe8"] { background: rgba(255, 255, 255, 0.5) !important; }
 }
 /* 9.3: chip lọc bật/tắt (Từng đá CM, MLB): bật thì chữ hồng; số lượng chữ mờ */
 #svType button[data-mlb].on,
+#svType button[data-bnf].on,
+.aptf .aptg[data-bn].on,
 .aptf .aptg[data-cm].on {
   border-color: transparent;
   color: var(--pink);
@@ -6026,6 +6028,12 @@ body.cxopen { overflow: hidden; }
 @media (max-width: 700px) {
   .kxc { left: 0; right: 0; top: auto; bottom: 0; transform: none; width: auto; max-height: 82vh; border-radius: 24px 24px 0 0; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 }
+
+/* v10.3: chi tiết thẻ: ngày banner (bấm sang trang Banners) */
+.cxbn { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
+.cxbn a { display: inline-flex; align-items: baseline; gap: 6px; font-size: 13px; font-weight: 600; color: var(--tx); text-decoration: none; padding: 6px 12px; border-radius: 99px; background: rgba(255, 255, 255, 0.06); }
+.cxbn a.on { color: var(--pink); background: var(--auL); }
+.cxbn small { font-size: 11.5px; font-weight: 400; color: var(--t2); }
 
 /* css/10_journey.css */
 /* Trang Journey và poster tổng kết năm. */

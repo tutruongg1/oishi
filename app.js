@@ -383,7 +383,7 @@ var WN_EN = {
   'v8.8': 'Journey: Year in review is now a season almanac (cover with your most-used Uma, 12-month rhythm, 3 key numbers, moment of the year, medals), Night / Print styles, save as PNG; the 2025 tab marks the start of your CM journey',
   'v10.0': 'Look things up inside Oishi: CM has a Skill map (Strip / Track / Both, any CM or LoH course, offset from the Spurt); Collection gets a Skills tab (every Global skill, source cards you own lit with their LB); tap a card for Uma details (aptitude, growth, potential, evo, secret event, Fast Learner) or Support details (stats from LB0 to MLB). Hall of Fame has a League of Heroes switch. Data comes from GameTora and loads only when opened',
   'v10.1': 'The Skill map shows where a skill triggers on every course in the game (skills ranked by how many courses they trigger on and trigger in the Spurt; filter by distance, surface, every course), with colours for phases, corners, slopes and each skill. Bigger Uma cards in Collection with an always-reachable Details button; Fast Learner now marks only Uma with a 2nd Fast Learner event; fixed the Gold/Unique filter and the -999m label',
-  'v10.3': 'Skills as a compact library: one line per skill on the map (condition, effect, phase bar, where it procs), Collection › Skills opens the popup; Target speed and Current speed split, new Start group (Focus, Concentration) procs at the start; map modes "All courses" / "CM · LoH"; one filter criterion per row; Uma card backs show every growth rate; tap a banner to open its card details',
+  'v10.3': 'Skills as a compact library: one line per skill on the map (condition, effect, phase bar, where it procs), Collection › Skills opens the popup; Target speed and Current speed split, new Start group (Focus, Concentration) procs at the start; map modes "All courses" / "CM · LoH"; one filter criterion per row; Uma card backs show every growth rate; tap a banner to open its card details; card details show the banner dates, Collection filters "Upcoming banner"',
   'v10.2': 'The CM tab is now PvP; the skill map filters by racecourse and by G1/G2/G3 race; tap a skill for a detail popup (effects, duration, cooldown, conditions with the raw code, inherited version, evolution, source cards); heal skills no longer show an offset from the Spurt; fixed the Support LB buttons',
   'v9.7': 'CM: team filled in from replays, the 3 Uma that ran the most races this season (still right if you swap an Uma mid-season), style from the latest race. A team you edit mid-season is kept. A per-race log from replays is saved quietly for win-rate stats later',
   'v9.6': 'CM: manual entries with only a win/race total (no tickets) are now added to replays instead of making them be skipped',
@@ -3607,7 +3607,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
   { 'Phiên bản': 'v10.0', Ngày: 46376, Loại: 'Thêm', 'Nội dung': 'Tra cứu ngay trong Oishi: CM có Bản đồ kích skill (Strip / Track / Both, chọn mọi sân CM và LoH, lệch so với Spurt); Collection thêm mục Skills (mọi skill Global, thẻ nguồn bạn có sáng kèm LB); bấm thẻ mở trang chi tiết Uma (Aptitude, Growth, Potential, Evo, Secret event, Fast Learner) và Support (chỉ số LB0–MLB). Hall of Fame có công tắc League of Heroes. Dữ liệu từ GameTora, chỉ tải khi mở.' },
   { 'Phiên bản': 'v10.1', Ngày: 46376, Loại: 'Sửa', 'Nội dung': 'Bản đồ skill xem vị trí kích ở mọi sân trong game (xếp skill theo số sân kích được và kích trong Spurt, lọc cự ly / mặt sân / kích ở mọi sân), có màu cho pha, cua, dốc và từng skill; thẻ Uma ở Collection to hơn, nút Chi tiết luôn bấm được; Fast Learner chỉ đánh dấu Uma có event thứ 2; sửa lọc Gold/Unique và nhãn -999m.' },
-  { 'Phiên bản': 'v10.3', Ngày: 46377, Loại: 'Sửa', 'Nội dung': 'Skill gọn kiểu thư viện: danh sách trên bản đồ mỗi skill 1 dòng (điều kiện, hiệu ứng, thanh pha, vị trí kích), Collection › Skills bấm mở popup; tách Tốc độ mục tiêu / Tốc độ hiện tại, thêm nhóm Xuất phát (Focus, Concentration) kích ngay lúc xuất phát; chế độ bản đồ "Tất cả sân" / "CM · LoH"; mỗi tiêu chí lọc 1 dòng; mặt sau thẻ Uma đủ mọi chỉ số tăng trưởng; bấm ảnh banner mở chi tiết thẻ.' },
+  { 'Phiên bản': 'v10.3', Ngày: 46377, Loại: 'Sửa', 'Nội dung': 'Skill gọn kiểu thư viện: danh sách trên bản đồ mỗi skill 1 dòng (điều kiện, hiệu ứng, thanh pha, vị trí kích), Collection › Skills bấm mở popup; tách Tốc độ mục tiêu / Tốc độ hiện tại, thêm nhóm Xuất phát (Focus, Concentration) kích ngay lúc xuất phát; chế độ bản đồ "Tất cả sân" / "CM · LoH"; mỗi tiêu chí lọc 1 dòng; mặt sau thẻ Uma đủ mọi chỉ số tăng trưởng; bấm ảnh banner mở chi tiết thẻ; chi tiết thẻ hiện ngày banner, Collection có lọc "Sắp có banner".' },
   { 'Phiên bản': 'v10.2', Ngày: 46376, Loại: 'Thêm', 'Nội dung': 'Tab CM đổi tên PvP; bản đồ skill lọc theo trường đua và cuộc đua G1/G2/G3; bấm skill mở popup chi tiết (hiệu ứng, thời lượng, hồi chiêu, điều kiện và mã gốc, bản inherit, tiến hoá, thẻ nguồn); skill hồi thể không còn hiện lệch so với Spurt; sửa nút chọn LB của Support.' },
   { 'Phiên bản': 'v9.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'CM: đội hình tự lấy từ replay, là 3 Uma đua nhiều trận nhất mùa (đổi Uma giữa mùa vẫn đúng đội chính), chiến thuật theo trận gần nhất. Tự sửa đội giữa mùa thì giữ đội bạn nhập. Lưu ngầm nhật ký từng trận từ replay để sau tính WR.' },
   { 'Phiên bản': 'v9.6', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'CM: số nhập tay chỉ có tổng thắng/trận (không theo vé) giờ cũng được cộng với replay, trước đây làm replay bị bỏ qua.' },
@@ -8657,7 +8657,7 @@ function renderMonthly() {
 /* Trang Collection: album Uma/Support, bộ lọc sở hữu, loại thẻ, năng lực. */
 'use strict';
 
-var svState = { k: 'U', o: 'all', q: '', t: 'all', ap: {}, th: 'A', cm: false, mlb: false };
+var svState = { k: 'U', o: 'all', q: '', t: 'all', ap: {}, th: 'A', cm: false, mlb: false, bn: false };
 var APT_G = [
     ['surf', ['Turf', 'Dirt'], ['Surface', 'Mặt sân']],
     ['dist', ['Sprint', 'Mile', 'Medium', 'Long'], ['Distance', 'Cự ly']],
@@ -8766,7 +8766,8 @@ function renderColl() {
           '</small></button>'
         );
       }).join('') +
-      '</div><div class="tabs"><button data-mlb="1" aria-pressed="' + !!svState.mlb + '"' + (svState.mlb ? ' class="on"' : '') + '>MLB <small>' + mlb + '</small></button></div>';
+      '</div><div class="tabs"><button data-mlb="1" aria-pressed="' + !!svState.mlb + '"' + (svState.mlb ? ' class="on"' : '') + '>MLB <small>' + mlb + '</small></button></div>' +
+      '<div class="tabs"><button data-bnf="1" aria-pressed="' + !!svState.bn + '"' + (svState.bn ? ' class="on"' : '') + '>' + X('Upcoming banner', 'Sắp có banner') + ' <small>' + M.SP.filter(function (x) { return cardSoon(x.id); }).length + '</small></button></div>';
     $('svType').hidden = false;
   } else $('svType').hidden = true;
   $('svApt').style.display = S ? 'none' : '';
@@ -8778,6 +8779,8 @@ function renderColl() {
       X('Filters', 'Bộ lọc') + (nAp ? '<b>' + nAp + '</b>' : '') + '</button>' +
       '<button type="button" class="aptg' + (svState.cm ? ' on' : '') + '" data-cm="1" aria-pressed="' + !!svState.cm + '">' +
       X('Raced in CM', 'Từng đá CM') + ' <small>' + M.U.filter(hasCm).length + '</small></button>' +
+      '<button type="button" class="aptg' + (svState.bn ? ' on' : '') + '" data-bn="1" aria-pressed="' + !!svState.bn + '">' +
+      X('Upcoming banner', 'Sắp có banner') + ' <small>' + M.U.filter(function (x) { return cardSoon(x.id); }).length + '</small></button>' +
       (!svState.fo ? (nAp ? '<button type="button" class="apclr" data-clr="1">' + X('Clear', 'Bỏ lọc') + '</button>' : '') : APT_G.map(function (g) {
         return (
           '<div class="apg"><span class="k">' +
@@ -8819,6 +8822,7 @@ function renderColl() {
         if (S && svState.t != 'all' && x.type != svState.t) return false;
         if (S && svState.mlb && !(x.r == 'SSR' && x.lb == 4)) return false;
         if (!S && svState.cm && !hasCm(x)) return false;
+        if (svState.bn && !cardSoon(x.id)) return false;
         if (!S && !aptOk(x)) return false;
         return !q || (x.n + ' ' + x.id).toLowerCase().indexOf(q) >= 0;
       })
@@ -8940,7 +8944,7 @@ document.addEventListener('click', function (e) {
   svState.q = '';
   svState.t = 'all';
   svState.ap = {};
-  svState.cm = svState.mlb = false;
+  svState.cm = svState.mlb = svState.bn = false;
   if (typeof SK_ST != 'undefined') SK_ST.r = SK_ST.k = 'all';
   $('svQ').value = '';
   [].forEach.call($('svOwn').children, function (x) {
@@ -12686,6 +12690,7 @@ $('svType').onclick = function (e) {
   var b = e.target.closest('button');
   if (!b || svState.k == 'K') return; /* mục Skills: lọc độ hiếm / loại ở 21_skills.js */
   if (b.dataset.mlb) svState.mlb = !svState.mlb;
+  else if (b.dataset.bnf) svState.bn = !svState.bn;
   else svState.t = b.dataset.t;
   renderColl();
 };
@@ -12697,6 +12702,7 @@ $('svApt').onclick = function (e) {
   var b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.cm) svState.cm = !svState.cm;
+  else if (b.dataset.bn) svState.bn = !svState.bn;
   else if (b.dataset.fo) svState.fo = !svState.fo;
   else if (b.dataset.clr) svState.ap = {};
   else if (b.dataset.th) svState.th = b.dataset.th;
@@ -15673,7 +15679,33 @@ function cdHead(k, id, m) {
   else if (m && m.fl) tag.push('<b class="fl" title="' + X('Has an event that gives Fast Learner (skills cost 10% less)', 'Có event cho Fast Learner (skill rẻ hơn 10%)') + '">Fast Learner</b>');
   return '<div class="cxh">' + art + '<div class="cxn"><b>' + esc(nm || '') + '</b>' + (tt ? '<small>' + esc(tt) + '</small>' : '') +
     '<span class="cxtag">' + (k == 's' && m ? tyIco(STYPE_GT[m.ty] || '', 'tyi') : '') + tag.filter(Boolean).map(function (t) { return /^<b/.test(t) ? t : '<span>' + t + '</span>'; }).join('') + '</span></div>' +
-    '<button type="button" class="v51x" data-cd="x" aria-label="' + X('Close', 'Đóng') + '">×</button></div>';
+    '<button type="button" class="v51x" data-cd="x" aria-label="' + X('Close', 'Đóng') + '">×</button></div>' + cdBn(id);
+}
+/* v10.3: liên kết Banner ↔ thẻ. Banner (đang mở / sắp tới) có thẻ id; không có thì banner gần nhất đã qua. */
+var CD_BN = null;
+function cardBanners(id) {
+  if (!M || !M.B) return [];
+  if (!CD_BN || CD_BN.m !== M) {
+    CD_BN = { m: M, x: {} };
+    M.B.forEach(function (b) {
+      var tg = b.c.filter(function (c) { return c.tgt && c.id; });
+      if (!tg.length) tg = b.c.filter(function (c) { return c.id; });
+      tg.forEach(function (c) { (CD_BN.x[c.id] = CD_BN.x[c.id] || []).push(b); });
+    });
+  }
+  return (CD_BN.x[id] || []).slice().sort(function (a, b) { return a.s - b.s; });
+}
+function cardSoon(id) {
+  return cardBanners(id).some(function (b) { return b.e >= TODAY; });
+}
+function cdBn(id) {
+  var L = cardBanners(+id), up = L.filter(function (b) { return b.e >= TODAY; }), past = L.filter(function (b) { return b.e < TODAY; });
+  var show = up.length ? up.slice(0, 2) : past.slice(-1);
+  if (!show.length) return '';
+  return '<div class="cxbn">' + show.map(function (b) {
+    var live = b.s <= TODAY && b.e >= TODAY;
+    return '<a href="#/banners/bn-' + b.s + '"' + (up.length ? ' class="on"' : '') + '><small>' + (live ? X('On banner', 'Đang có banner') : up.length ? 'Banner' : X('Last banner', 'Banner gần nhất')) + '</small>' + dm(b.s) + ' – ' + dm(b.e) + '</a>';
+  }).join('') + '</div>';
 }
 /* 1 skill gọn: icon + tên (viền theo độ hiếm), bấm mở popup chi tiết skill (skPop, 21_skills.js) */
 function cdSk(D, id, lab) {
