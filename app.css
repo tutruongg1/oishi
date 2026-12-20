@@ -3819,11 +3819,22 @@ body.v5 #cm .cmtop { display: block; }
 body.v5 #cm .cmcov { max-width: 920px; margin: 0 auto; border-radius: 22px; overflow: hidden; }
 body.v5 #cm .cmcov img { width: 100%; display: block; }
 
-/* ===== v10: Bản đồ vùng kích skill (21_skills.js) ===== */
-.kmtop { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+/* ===== v10: Bản đồ vùng kích skill (21_skills.js) =====
+   v10.1: bản đồ dùng nhiều màu (ngoại lệ luật 1 màu nhấn, AGENTS.md): pha Early/Mid/Late/Last, cua tím, dốc lên cam / xuống xanh ngọc,
+   mỗi skill 1 màu (--k, bảng SKC trong 21_skills.js). */
+#skMap {
+  --ph0: 95, 176, 232;
+  --ph1: 106, 212, 155;
+  --ph2: 255, 193, 77;
+  --ph3: 255, 106, 169;
+  --cn: 180, 140, 255;
+  --up: 255, 138, 92;
+  --dn: 79, 209, 197;
+}
+.kmtop { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
 .kmtop select { flex: 1 1 260px; min-width: 0; height: 38px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.06); color: var(--tx); font: 14px var(--f5); }
 .kmtop .tabs { margin: 0; }
-.kmq { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 12px; font-size: 13px; font-weight: 600; }
+.kmq { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 14px; font-size: 13px; font-weight: 600; }
 .kmq small { font-weight: 400; color: var(--t3); margin-right: 6px; }
 .kmvis { display: grid; gap: 14px; align-items: start; }
 .kmvis.both { grid-template-columns: 260px minmax(0, 1fr); }
@@ -3832,70 +3843,116 @@ body.v5 #cm .cmcov img { width: 100%; display: block; }
 .kmstrip { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; border-radius: 14px; background: rgba(255, 255, 255, 0.025); padding: 6px 4px 2px; }
 .kmstrip svg { display: block; width: 100%; min-width: 760px; height: auto; }
 .kmstrip .rl { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; fill: var(--t3); }
-.kmstrip .rl.sk { letter-spacing: 0; font-weight: 500; fill: var(--tx); font-size: 12px; }
-.kmstrip .rt { font-size: 11px; fill: var(--t2); }
+.kmstrip .rl.sk { letter-spacing: 0; font-weight: 600; fill: var(--k, var(--tx)); font-size: 12px; }
+.kmstrip .rt { font-size: 11px; fill: rgba(255, 255, 255, 0.86); }
 .kmstrip .rt.mut { fill: var(--t3); }
 .kmstrip .el { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.8; }
-.kmstrip .ph { fill: rgba(255, 255, 255, 0.05); }
-.kmstrip .ph.p1 { fill: rgba(255, 255, 255, 0.08); }
-.kmstrip .ph.p2 { fill: rgba(255, 255, 255, 0.11); }
-.kmstrip .ph.p3 { fill: rgba(255, 255, 255, 0.15); }
-.kmstrip .cs { fill: rgba(255, 255, 255, 0.04); }
-.kmstrip .cs.fin { fill: rgba(255, 255, 255, 0.1); }
-.kmstrip .cc { fill: rgba(255, 255, 255, 0.12); }
-.kmstrip .cc.fc { fill: rgba(255, 255, 255, 0.2); }
-.kmstrip .sp { fill: rgba(255, 255, 255, 0.1); }
-.kmstrip .sp.dn { fill: rgba(255, 255, 255, 0.05); }
+.kmstrip .ph.p0 { fill: rgba(var(--ph0), 0.3); }
+.kmstrip .ph.p1 { fill: rgba(var(--ph1), 0.28); }
+.kmstrip .ph.p2 { fill: rgba(var(--ph2), 0.3); }
+.kmstrip .ph.p3 { fill: rgba(var(--ph3), 0.32); }
+.kmstrip .cs { fill: rgba(255, 255, 255, 0.05); }
+.kmstrip .cs.fin { fill: rgba(255, 255, 255, 0.14); }
+.kmstrip .cc { fill: rgba(var(--cn), 0.3); }
+.kmstrip .cc.fc { fill: rgba(var(--cn), 0.55); }
+.kmstrip .sp.up { fill: rgba(var(--up), 0.38); }
+.kmstrip .sp.dn { fill: rgba(var(--dn), 0.34); }
 .kmstrip .lit { fill: rgba(255, 255, 255, 0.02); }
 .kmstrip .vl { stroke: rgba(255, 255, 255, 0.28); stroke-width: 1; stroke-dasharray: 3 3; }
-.kmstrip .vl.sp { stroke: var(--pink); stroke-dasharray: none; stroke-width: 1.5; }
+.kmstrip .vl.sp { stroke: #fff; stroke-dasharray: none; stroke-width: 1.5; }
 .kmstrip .vt { font-size: 10px; fill: var(--t3); }
-.kmstrip .vt.sp { fill: var(--pink); font-weight: 600; }
-.kmstrip .zf { fill: var(--pink); }
-.kmstrip .zr { fill: url(#kmh); stroke: var(--pink); stroke-width: 1; }
-.kmstrip .za { fill: rgba(255, 106, 169, 0.16); }
-.kmstrip .zc { fill: rgba(255, 106, 169, 0.14); stroke: var(--pink); stroke-width: 1.4; stroke-dasharray: 4 3; }
+.kmstrip .vt.sp { fill: #fff; font-weight: 600; }
+.kmstrip .zf { fill: var(--k); }
+.kmstrip .zr { stroke: var(--k); stroke-width: 1; }
+.kmstrip .za { fill: var(--k); fill-opacity: 0.2; }
+.kmstrip .zc { fill: var(--k); fill-opacity: 0.18; stroke: var(--k); stroke-width: 1.4; stroke-dasharray: 4 3; }
 .kmstrip .zd { fill: #fff; }
-.kmstrip .zo { font-size: 11px; font-weight: 600; fill: var(--pink); }
+.kmstrip .zo { font-size: 11px; font-weight: 600; fill: var(--k); }
 .kmtrack { border-radius: 14px; background: rgba(255, 255, 255, 0.025); padding: 8px; }
 .kmtrack svg { display: block; width: 100%; max-height: 420px; }
-.kmtrack .tp { fill: none; stroke-width: 9; stroke-linecap: round; stroke: rgba(255, 255, 255, 0.1); }
-.kmtrack .tp.p1 { stroke: rgba(255, 255, 255, 0.15); }
-.kmtrack .tp.p2 { stroke: rgba(255, 255, 255, 0.22); }
-.kmtrack .tp.p3 { stroke: rgba(255, 255, 255, 0.3); }
-.kmtrack .tm { stroke: rgba(255, 255, 255, 0.45); stroke-width: 1.2; }
-.kmtrack .tm.sp { stroke: var(--pink); stroke-width: 2; }
+.kmtrack .tp { fill: none; stroke-width: 9; stroke-linecap: butt; }
+.kmtrack .tp.p0 { stroke: rgba(var(--ph0), 0.55); }
+.kmtrack .tp.p1 { stroke: rgba(var(--ph1), 0.5); }
+.kmtrack .tp.p2 { stroke: rgba(var(--ph2), 0.6); }
+.kmtrack .tp.p3 { stroke: rgba(var(--ph3), 0.65); }
+.kmtrack .tc { fill: none; stroke: rgba(var(--cn), 0.7); stroke-width: 2.2; stroke-linecap: round; }
+.kmtrack .tc.fc { stroke: rgb(var(--cn)); stroke-width: 3; }
+.kmtrack .tm { stroke: rgba(255, 255, 255, 0.5); stroke-width: 1.2; }
+.kmtrack .tm.sp { stroke: #fff; stroke-width: 2.2; }
 .kmtrack .tf { fill: #fff; }
-.kmtrack .af, .kmtrack .ac, .kmtrack .ar { fill: none; stroke: var(--pink); stroke-width: 3.2; stroke-linecap: round; }
+.kmtrack .af, .kmtrack .ac, .kmtrack .ar { fill: none; stroke: var(--k); stroke-width: 3.2; stroke-linecap: round; }
 .kmtrack .ar { stroke-width: 2.4; stroke-dasharray: 2 3; }
 .kmtrack .ac { stroke-dasharray: 6 3; }
 .kmtrack .ad { fill: #fff; }
-.kmleg { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px; align-content: start; }
-.kml { display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); min-width: 0; }
+.kmkey { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin-top: 6px; font-size: 11px; color: var(--t2); }
+.kmkey i { display: inline-block; width: 10px; height: 4px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+.kmkey i.p0 { background: rgb(var(--ph0)); }
+.kmkey i.p1 { background: rgb(var(--ph1)); }
+.kmkey i.p2 { background: rgb(var(--ph2)); }
+.kmkey i.p3 { background: rgb(var(--ph3)); }
+.kmkey i.c { background: rgb(var(--cn)); }
+.kmleg { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; align-content: start; }
+.kml { display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 3px 0 0 var(--k, transparent); min-width: 0; }
 .kml.no { opacity: 0.5; }
 .kml .kli { width: 24px; height: 24px; }
 .kml span { min-width: 0; }
-.kml b { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kml b { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--k, var(--tx)); }
 .kml small { display: block; font-size: 11px; color: var(--t2); }
 .kmx { all: unset; cursor: pointer; flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: var(--t2); background: rgba(255, 255, 255, 0.06); }
-.kmpick { margin-top: 18px; }
-.kmpick h3 { margin: 0 0 10px; font-size: 14px; font-weight: 600; }
-.kmf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.kmhint { margin: 0 0 12px; font-size: 13px; }
+/* Mọi sân: bộ lọc sân + ma trận (mỗi sân 1 dòng, chuẩn hoá 0–100 %) */
+.kmf2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
+.kmf2 .tabs { margin: 0; }
+.kmn { font-size: 12px; color: var(--t3); }
+.kmall { margin-top: 14px; display: grid; gap: 2px; }
+.kmah, .kmr { display: grid; grid-template-columns: 136px minmax(0, 1fr); align-items: center; gap: 10px; }
+.kmah { position: sticky; top: 64px; z-index: 1; padding: 4px 6px; background: var(--c1); }
+.kmah .kmab { position: relative; height: 14px; }
+.kmah .kmab i { position: absolute; top: 0; font-style: normal; font-size: 10px; line-height: 14px; color: var(--t3); padding-left: 4px; white-space: nowrap; }
+.kmah .kmab i.sp { color: #fff; font-weight: 600; transform: translateX(-50%); padding: 0; top: -1px; display: none; }
+.kmdt { margin: 12px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--t2); }
+.kmr { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 136px minmax(0, 1fr); align-items: center; gap: 10px; padding: 2px 6px; border-radius: 8px; cursor: pointer; }
+.kmr:hover, .kmr:focus-visible { background: rgba(255, 255, 255, 0.05); }
+.kmrl { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+.kmrl b { font-size: 12.5px; font-weight: 600; }
+.kmrl small { margin-left: 6px; font-size: 10.5px; color: var(--t3); }
+.kmr .kmab { position: relative; display: block; min-height: 14px; padding: 2px 0; border-radius: 5px; background: rgba(255, 255, 255, 0.03); overflow: hidden; }
+.kmr .kmab > i { position: absolute; top: 0; bottom: 0; }
+.kmr .kmab .ph.p0 { background: rgba(var(--ph0), 0.14); }
+.kmr .kmab .ph.p1 { background: rgba(var(--ph1), 0.1); }
+.kmr .kmab .ph.p2 { background: rgba(var(--ph2), 0.14); }
+.kmr .kmab .ph.p3 { background: rgba(var(--ph3), 0.16); }
+.kmr .kmab .cn { top: auto; height: 2px; background: rgba(var(--cn), 0.75); }
+.kmr .kmab .sl { left: 66.667%; width: 1.5px; background: #fff; opacity: 0.7; }
+.kmr .kmab > i.ln { position: relative; display: block; height: 5px; margin: 1px 0; }
+.kmab .ln i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--k); }
+.kmab .ln i.r { background: repeating-linear-gradient(45deg, var(--k) 0 2px, transparent 2px 5px); box-shadow: inset 0 0 0 1px var(--k); }
+.kmab .ln i.a { opacity: 0.3; }
+.kmab .ln i.c { opacity: 0.7; }
+.kmprog { height: 3px; margin: 0 0 12px; border-radius: 2px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.kmprog i { display: block; width: 0; height: 100%; background: var(--pink); }
+.kmpick { margin-top: 22px; }
+.kmpick h3 { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
+.kmf { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
 .kmf .tabs { margin: 0; }
 .kmf input { flex: 1 1 200px; min-width: 0; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.05); color: var(--tx); font: 14px var(--f5); }
-.kmlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+.kmlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
 .kmb { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 7px 10px 7px 8px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 3px 0 0 var(--rc, rgba(255, 255, 255, 0.16)); min-width: 0; }
 .kmb.rg { --rc: var(--gold); }
 .kmb.ru { --rc: var(--pink); }
-.kmb.on { background: var(--auL); box-shadow: inset 3px 0 0 var(--rc, rgba(255, 255, 255, 0.16)), inset 0 0 0 1px rgba(255, 106, 169, 0.6); }
+.kmb.on { background: rgba(255, 255, 255, 0.08); box-shadow: inset 3px 0 0 var(--k), inset 0 0 0 1px var(--k); }
 .kmb .kli { width: 24px; height: 24px; }
 .kmb > span { flex: 1; min-width: 0; }
 .kmb b { display: block; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kmb small { display: block; margin-top: 3px; font-size: 10.5px; color: var(--t3); }
 .kmm { position: relative; display: block; height: 4px; margin-top: 5px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); }
 .kmm i { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
 .kmm i.f { background: var(--pink); }
 .kmm i.r { background: rgba(255, 106, 169, 0.45); }
 .kmm i.s { width: 1.5px; top: -2px; bottom: -2px; background: #fff; }
+.kmm.cv i { left: 0; }
+.kmm.cv i.o { background: rgba(255, 255, 255, 0.28); }
+.kmm.cv i.p { background: var(--pink); }
 @media (max-width: 900px) {
   .kmvis.both, .kmvis.track { grid-template-columns: minmax(0, 1fr); }
   .kmvis .kmtrack svg { max-height: 360px; }
@@ -3904,6 +3961,11 @@ body.v5 #cm .cmcov img { width: 100%; display: block; }
   .kmlist { grid-template-columns: minmax(0, 1fr); }
   .kmleg { grid-template-columns: minmax(0, 1fr); }
   .kmq { gap: 4px 14px; font-size: 12px; }
+  .kmah, .kmr { grid-template-columns: 96px minmax(0, 1fr); gap: 8px; }
+  .kmah { top: 56px; }
+  .kmrl small { display: block; margin: 0; }
+  .kmrl b { font-size: 11.5px; }
+  .kmrl small { font-size: 10px; }
 }
 
 /* ===== v10: Hall of Fame › League of Heroes ===== */
@@ -5183,8 +5245,8 @@ body.v5 i[style*="#4a9fe8"] { background: rgba(255, 255, 255, 0.5) !important; }
 }
 .alb {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 18px 14px;
+  grid-template-columns: repeat(auto-fill, minmax(184px, 1fr));
+  gap: 20px 16px;
 }
 .alb .it {
   position: relative;
@@ -5389,8 +5451,8 @@ body.v5 i[style*="#4a9fe8"] { background: rgba(255, 255, 255, 0.5) !important; }
 }
 @media (max-width: 560px) {
   .alb {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
   }
   .alb .c3 {
     border-radius: 16px;
@@ -5470,7 +5532,7 @@ body.v5 i[style*="#4a9fe8"] { background: rgba(255, 255, 255, 0.5) !important; }
   gap: 8px;
   flex-wrap: wrap;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 .svbar input {
   flex: 1;
@@ -5514,8 +5576,8 @@ body.v5 i[style*="#4a9fe8"] { background: rgba(255, 255, 255, 0.5) !important; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 18px;
-  margin: 10px 0 16px;
+  gap: 10px 18px;
+  margin: 14px 0 18px;
 }
 /* 8.1: nút Bộ lọc (mở/đóng nhóm năng lực) */
 .aptf .aptg {
@@ -5698,6 +5760,7 @@ body.v5 i[style*="#4a9fe8"] { background: rgba(255, 255, 255, 0.5) !important; }
 }
 
 /* ===== v10: Collection › Skills (21_skills.js) ===== */
+#svType { gap: 8px; margin-bottom: 16px; }
 #svType .klsep { width: 1px; align-self: stretch; margin: 4px 2px; background: rgba(255, 255, 255, 0.1); }
 .klwait { text-align: center; padding: 24px 0; }
 .kll { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -5751,10 +5814,21 @@ body.v5 i[style*="#4a9fe8"] { background: rgba(255, 255, 255, 0.5) !important; }
 .kla.on { opacity: 1; filter: none; box-shadow: 0 0 0 1.5px var(--pink); }
 .kla img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .kla b { position: absolute; left: 0; right: 0; bottom: 0; font-size: 8px; line-height: 10px; text-align: center; font-weight: 700; color: #fff; background: rgba(10, 9, 14, 0.72); }
+/* v10.1: nội dung mặt sau cuộn được, nút Chi tiết luôn ở đáy thẻ (thẻ nhiều kỷ lục không còn che nút) */
+.alb .b3 .b3c {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.alb .b3 .b3c::-webkit-scrollbar { display: none; }
 .alb .b3 .b3go {
   all: unset;
+  flex: none;
   cursor: pointer;
-  margin-top: auto;
   align-self: flex-start;
   font-size: 12px;
   padding: 5px 10px;
