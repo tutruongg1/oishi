@@ -383,6 +383,7 @@ var WN_EN = {
   'v8.8': 'Journey: Year in review is now a season almanac (cover with your most-used Uma, 12-month rhythm, 3 key numbers, moment of the year, medals), Night / Print styles, save as PNG; the 2025 tab marks the start of your CM journey',
   'v10.0': 'Look things up inside Oishi: CM has a Skill map (Strip / Track / Both, any CM or LoH course, offset from the Spurt); Collection gets a Skills tab (every Global skill, source cards you own lit with their LB); tap a card for Uma details (aptitude, growth, potential, evo, secret event, Fast Learner) or Support details (stats from LB0 to MLB). Hall of Fame has a League of Heroes switch. Data comes from GameTora and loads only when opened',
   'v10.1': 'The Skill map shows where a skill triggers on every course in the game (skills ranked by how many courses they trigger on and trigger in the Spurt; filter by distance, surface, every course), with colours for phases, corners, slopes and each skill. Bigger Uma cards in Collection with an always-reachable Details button; Fast Learner now marks only Uma with a 2nd Fast Learner event; fixed the Gold/Unique filter and the -999m label',
+  'v10.3': 'Skills as a compact library: one line per skill on the map (condition, effect, phase bar, where it procs), Collection › Skills opens the popup; Target speed and Current speed split, new Start group (Focus, Concentration) procs at the start; map modes "All courses" / "CM · LoH"; one filter criterion per row; Uma card backs show every growth rate; tap a banner to open its card details',
   'v10.2': 'The CM tab is now PvP; the skill map filters by racecourse and by G1/G2/G3 race; tap a skill for a detail popup (effects, duration, cooldown, conditions with the raw code, inherited version, evolution, source cards); heal skills no longer show an offset from the Spurt; fixed the Support LB buttons',
   'v9.7': 'CM: team filled in from replays, the 3 Uma that ran the most races this season (still right if you swap an Uma mid-season), style from the latest race. A team you edit mid-season is kept. A per-race log from replays is saved quietly for win-rate stats later',
   'v9.6': 'CM: manual entries with only a win/race total (no tickets) are now added to replays instead of making them be skipped',
@@ -3606,6 +3607,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
   { 'Phiên bản': 'v10.0', Ngày: 46376, Loại: 'Thêm', 'Nội dung': 'Tra cứu ngay trong Oishi: CM có Bản đồ kích skill (Strip / Track / Both, chọn mọi sân CM và LoH, lệch so với Spurt); Collection thêm mục Skills (mọi skill Global, thẻ nguồn bạn có sáng kèm LB); bấm thẻ mở trang chi tiết Uma (Aptitude, Growth, Potential, Evo, Secret event, Fast Learner) và Support (chỉ số LB0–MLB). Hall of Fame có công tắc League of Heroes. Dữ liệu từ GameTora, chỉ tải khi mở.' },
   { 'Phiên bản': 'v10.1', Ngày: 46376, Loại: 'Sửa', 'Nội dung': 'Bản đồ skill xem vị trí kích ở mọi sân trong game (xếp skill theo số sân kích được và kích trong Spurt, lọc cự ly / mặt sân / kích ở mọi sân), có màu cho pha, cua, dốc và từng skill; thẻ Uma ở Collection to hơn, nút Chi tiết luôn bấm được; Fast Learner chỉ đánh dấu Uma có event thứ 2; sửa lọc Gold/Unique và nhãn -999m.' },
+  { 'Phiên bản': 'v10.3', Ngày: 46377, Loại: 'Sửa', 'Nội dung': 'Skill gọn kiểu thư viện: danh sách trên bản đồ mỗi skill 1 dòng (điều kiện, hiệu ứng, thanh pha, vị trí kích), Collection › Skills bấm mở popup; tách Tốc độ mục tiêu / Tốc độ hiện tại, thêm nhóm Xuất phát (Focus, Concentration) kích ngay lúc xuất phát; chế độ bản đồ "Tất cả sân" / "CM · LoH"; mỗi tiêu chí lọc 1 dòng; mặt sau thẻ Uma đủ mọi chỉ số tăng trưởng; bấm ảnh banner mở chi tiết thẻ.' },
   { 'Phiên bản': 'v10.2', Ngày: 46376, Loại: 'Thêm', 'Nội dung': 'Tab CM đổi tên PvP; bản đồ skill lọc theo trường đua và cuộc đua G1/G2/G3; bấm skill mở popup chi tiết (hiệu ứng, thời lượng, hồi chiêu, điều kiện và mã gốc, bản inherit, tiến hoá, thẻ nguồn); skill hồi thể không còn hiện lệch so với Spurt; sửa nút chọn LB của Support.' },
   { 'Phiên bản': 'v9.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'CM: đội hình tự lấy từ replay, là 3 Uma đua nhiều trận nhất mùa (đổi Uma giữa mùa vẫn đúng đội chính), chiến thuật theo trận gần nhất. Tự sửa đội giữa mùa thì giữ đội bạn nhập. Lưu ngầm nhật ký từng trận từ replay để sau tính WR.' },
   { 'Phiên bản': 'v9.6', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'CM: số nhập tay chỉ có tổng thắng/trận (không theo vé) giờ cũng được cộng với replay, trước đây làm replay bị bỏ qua.' },
@@ -8743,13 +8745,13 @@ function renderColl() {
     M.SP.forEach(function (x) {
       tc[x.type] = (tc[x.type] || 0) + 1;
     });
+    /* v10.3: mỗi tiêu chí lọc 1 dòng: loại / MLB */
     $('svType').innerHTML =
-      '<button data-t="all"' +
+      '<div class="tabs"><button data-t="all"' +
       (svState.t == 'all' ? ' class="on"' : '') +
       '>' +
       X('All types', 'Tất cả loại') +
       '</button>' +
-      '<button data-mlb="1" aria-pressed="' + !!svState.mlb + '"' + (svState.mlb ? ' class="on"' : '') + '>MLB <small>' + mlb + '</small></button>' +
       STYPES.map(function (y) {
         return (
           '<button data-t="' +
@@ -8763,7 +8765,8 @@ function renderColl() {
           (tc[y[0]] || 0) +
           '</small></button>'
         );
-      }).join('');
+      }).join('') +
+      '</div><div class="tabs"><button data-mlb="1" aria-pressed="' + !!svState.mlb + '"' + (svState.mlb ? ' class="on"' : '') + '>MLB <small>' + mlb + '</small></button></div>';
     $('svType').hidden = false;
   } else $('svType').hidden = true;
   $('svApt').style.display = S ? 'none' : '';
@@ -12225,7 +12228,7 @@ function vtBack(m, x) {
   if (me.uniq || (me.gr && me.gr.length))
     h += '<div class="vb"><small>Unique · Growth</small>' +
       (me.uniq ? '<span class="vb-u" title="' + esc(me.uniq) + '">' + esc(me.uniq) + '</span>' : '') +
-      (me.gr && me.gr.length ? '<span class="vb-g">' + me.gr.slice(0, 3).map(function (g) { return '<i class="g-' + g[0] + '">' + VT_GR[g[0]] + ' ' + g[1] + '<s>%</s></i>'; }).join('') + '</span>' : '') +
+      (me.gr && me.gr.length ? '<span class="vb-g">' + me.gr.map(function (g) { return '<i class="g-' + g[0] + '">' + VT_GR[g[0]] + ' ' + g[1] + '<s>%</s></i>'; }).join('') + '</span>' : '') +
       '</div>';
   return h;
 }
@@ -12348,7 +12351,7 @@ function renderVets() {
   $('vtBar').innerHTML =
     '<div class="tabs">' + chip('vc', 'all', vtState.sc == 'all', X('All scenarios', 'Mọi kịch bản')) +
     Object.keys(scs).sort(function (a, b) { return b - a; }).map(function (k) { return chip('vc', k, vtState.sc == k, esc(vtScen(+k)) + ' <small>' + scs[k] + '</small>'); }).join('') +
-    chip('vl', 1, vtState.lock, '🔒 ' + X('Locked', 'Đã khoá')) + '</div>' +
+    '</div><div class="tabs">' + chip('vl', 1, vtState.lock, '🔒 ' + X('Locked', 'Đã khoá')) + '</div>' +
     '<input id="vtQ" type="search" value="' + esc(vtState.q) + '" placeholder="' + X('Search Uma', 'Tìm Uma') + '">';
   $('vtOut').innerHTML = F.length
     ? '<div class="vt-grid">' + shown.map(function (v) { return vtCard(v, byScore.indexOf(v.id) + 1); }).join('') + '</div>' +
@@ -13852,7 +13855,7 @@ function v51Hook() {
       v51Tap(nb, function (el) { v51Open('pull', el, M.next.k); });
     }
   }
-  [].forEach.call(document.querySelectorAll('.v5pc[data-bk] .art6'), function (a) {
+  [].forEach.call(document.querySelectorAll('.v5pc[data-bk] .art6:not([data-card])'), function (a) {
     v51Tap(a, function (el) { v51Open('pull', el.closest('.v5pc'), el.closest('.v5pc').getAttribute('data-bk')); });
   });
   [].forEach.call(document.querySelectorAll('#soon .si[data-cm]'), function (si) {
@@ -14204,7 +14207,7 @@ function v6Tg(b) {
 function v6Name(b, tg) {
   return tg.map(function (c) { return v5Short(b.t == 'S' ? M.supName[c.id] || c.n : M.umaName[c.id] || c.n); }).join(' · ') || v5Short(bnName(b));
 }
-/* v10: bấm tên thẻ trên banner mở trang chi tiết Uma / Support (22_cards.js); bấm ảnh vẫn mở tấm Pull như cũ */
+/* v10: bấm tên thẻ trên banner mở trang chi tiết Uma / Support (22_cards.js); v10.3: bấm ảnh cũng vậy */
 function v6NameLinks(b, tg) {
   if (!tg.length) return esc(String(v6Name(b, tg)).replace(/ #\d+$/, ''));
   return tg.map(function (c) {
@@ -14218,7 +14221,8 @@ function v6Card(b, o) {
   return (
     v6Stk(b, tg) +
     '<div class="v5pc le ' + (o.on ? '' : 'off') + '" data-bk="' + esc(b.k) + '">' +
-    '<div class="art6 ' + (b.t == 'S' ? 'ts' : 'tu') + '">' + v6Art(b, tg) + '</div>' +
+    /* v10.3: bấm ảnh banner mở trang chi tiết thẻ (Uma / Support) đầu tiên; thẻ thứ hai mở từ tên */
+    '<div class="art6 ' + (b.t == 'S' ? 'ts' : 'tu') + '"' + (tg[0] ? ' role="button" tabindex="0" data-card="' + (b.t == 'S' ? 's' : 'u') + tg[0].id + '" aria-label="' + esc(v6Name(b, tg.slice(0, 1))) + '"' : '') + '>' + v6Art(b, tg) + '</div>' +
     (two ? '<span class="dots5"><i class="on"></i><i></i></span>' : '') + (o.btn || '') +
     '<div class="pb5">' + (o.noCal ? '' : '<div class="cal5' + (o.on ? ' pl' : '') + '"><span>' + MONS[x.getUTCMonth()] + '</span><b>' + x.getUTCDate() + '</b></div>') +
     '<div class="pn5">' + v6NameLinks(b, tg) + v7Lb(b, tg) + '</div>' + (o.foot || '') + '</div></div></div>'
@@ -14680,7 +14684,10 @@ function skAlt(cond, G, sty, pas) {
     if (!on && a >= 0) { if (e - 1 >= a) z.push([a * q, Math.min(L, (e - 1) * q)]); a = -1; }
   }
   if (!z.length) return { ok: false, why: 'never', sty: stys, st: st };
-  return { ok: true, kind: rnd ? 'rnd' : z.length == 1 && z[0][0] == 0 && z[0][1] >= L - q ? 'any' : 'fix', z: z, sty: stys, st: st };
+  var any = !rnd && z.length == 1 && z[0][0] == 0 && z[0][1] >= L - q;
+  /* v10.3: không có điều kiện trạng thái (always, Focus / Concentration…) = kích ngay lúc xuất phát, không phải "bất kỳ lúc nào" */
+  if (any && !st.length && !pas) return { ok: true, kind: 'fix', z: [[0, Math.min(L, q)]], sty: stys, st: st, start: 1 };
+  return { ok: true, kind: rnd ? 'rnd' : any ? 'any' : 'fix', z: z, sty: stys, st: st };
 }
 /* điểm kích, lệch so với Spurt, % trùng pha tăng tốc, Carry-over (kích trước Spurt mà hiệu ứng còn khi qua 2/3 L) */
 function skPlace(r, sk, G) {
@@ -14705,8 +14712,18 @@ function skPlace(r, sk, G) {
 
 /* ---------- hiển thị chung ---------- */
 var SK_CAT = {
-  acc: ['Accel', 'Tăng tốc'], spd: ['Speed', 'Tốc độ'], hea: ['Heal', 'Hồi thể'], pas: ['Passive', 'Bị động'], deb: ['Debuff', 'Gây nhiễu'], oth: ['Other', 'Khác'],
+  acc: ['Accel', 'Tăng tốc'], spd: ['Speed', 'Tốc độ'], tsp: ['Target speed', 'Tốc độ mục tiêu'], csp: ['Current speed', 'Tốc độ hiện tại'], sta: ['Start', 'Xuất phát'], hea: ['Heal', 'Hồi thể'], pas: ['Passive', 'Bị động'], deb: ['Debuff', 'Gây nhiễu'], oth: ['Other', 'Khác'],
 };
+/* v10.3: tách skill tốc độ: có hiệu ứng 27 = Target speed, chỉ 21/22 = Current speed */
+function skKind(s) {
+  if (s && s.k == 'oth' && (s.e || []).some(function (e) { return e[0] == 10; })) return 'sta'; /* Focus / Concentration / Gatekept */
+  if (!s || s.k != 'spd') return s ? s.k : 'oth';
+  return (s.e || []).some(function (e) { return e[0] == 27; }) ? 'tsp' : 'csp';
+}
+function skCat(s) {
+  var c = SK_CAT[skKind(s)] || SK_CAT.oth;
+  return X(c[0], c[1]);
+}
 var SK_RAR = { g: 'Gold', u: 'Unique', n: 'Normal', e: 'Evo' };
 var STY_N = ['', 'Front', 'Pace', 'Late', 'End'];
 function skIcon(s, cls) {
@@ -14721,10 +14738,16 @@ function skEff(s) {
       if (t == 9) return 'HP ' + (v > 0 ? '+' : '') + v / 100 + '%';
       if (t == 31) return (v > 0 ? '+' : '') + v / 10000 + ' m/s²';
       if (t == 21 || t == 22 || t == 27) return (v > 0 ? '+' : '') + v / 10000 + ' m/s';
+      if (t == 10) return X('Start delay ', 'Trễ xuất phát ') + skDly(v);
       return '';
     })
     .filter(Boolean)
     .join(' · ');
+}
+/* hệ số trễ xuất phát (×0.4 = giảm 60 %, ×1.5 = tăng 50 %, Gatekept là skill xấu) */
+function skDly(v) {
+  var p = Math.round((v / 10000 - 1) * 100);
+  return (p > 0 ? '+' : '−') + Math.abs(p) + '%';
 }
 function skDur(s) {
   return s.t > 0 ? s.t / 10000 + 's' : '';
@@ -14756,6 +14779,31 @@ var SK_TXT = [
   [/^remain_distance(<=|>=|==)(\d+)$/, function (m) { return (m[1] == '<=' ? X('last ', 'còn ≤ ') : m[1] == '>=' ? X('≥ ', 'còn ≥ ') : X('exactly ', 'còn đúng ')) + m[2] + 'm'; }],
   [/^hp_per(<=|>=)(\d+)$/, function (m) { return 'HP ' + (m[1] == '<=' ? '≤ ' : '≥ ') + m[2] + '%'; }],
   [/^is_overtake==1$/, function () { return X('overtaking', 'đang vượt'); }],
+  /* v10.3: thêm các mã hay gặp để dòng điều kiện không trống */
+  [/^always==1$/, function () { return X('at the start', 'ngay xuất phát'); }],
+  [/^accumulatetime>=(\d+)$/, function (m) { return X('after ', 'sau ') + m[1] + 's'; }],
+  [/^distance_rate_after_random==(\d+)$/, function (m) { return X('random after ', 'ngẫu nhiên sau ') + m[1] + '%'; }],
+  [/^up_slope_random==1$/, function () { return X('random uphill', 'ngẫu nhiên lúc lên dốc'); }],
+  [/^down_slope_random==1$/, function () { return X('random downhill', 'ngẫu nhiên lúc xuống dốc'); }],
+  [/^corner_random==(\d)$/, function (m) { return X('random on corner ', 'ngẫu nhiên ở cua ') + m[1]; }],
+  [/^is_finalcorner_laterhalf==1$/, function () { return X('2nd half of final corner', 'nửa sau cua cuối'); }],
+  [/^is_last_straight_onetime==1$/, function () { return X('entering final straight', 'vào đoạn thẳng cuối'); }],
+  [/^phase<=(\d)$/, function (m) { return '≤ ' + ['Early', 'Mid', 'Late', 'Last spurt'][m[1]]; }],
+  [/^order==(\d+)$/, function (m) { return X('position ', 'hạng ') + m[1]; }],
+  [/^change_order_onetime<0$/, function () { return X('just passed someone', 'vừa vượt'); }],
+  [/^change_order_onetime>0$/, function () { return X('just got passed', 'vừa bị vượt'); }],
+  [/^is_move_lane==(\d)$/, function () { return X('changing lane', 'đang đổi làn'); }],
+  [/^(blocked_side|blocked_front)_continuetime>=(\d+)$/, function (m) { return (m[1] == 'blocked_side' ? X('blocked at side ', 'bị chặn bên ') : X('blocked in front ', 'bị chặn trước ')) + m[2] + 's'; }],
+  [/^infront_near_lane_time>=(\d+)$/, function () { return X('right behind someone', 'bám sát ngay sau'); }],
+  [/^bashin_diff_behind(<=|>=)(\d+)$/, function (m) { return X('lead over next ', 'hơn người sau ') + m[1] + ' ' + m[2] + 'L'; }],
+  [/^bashin_diff_infront(<=|>=)(\d+)$/, function (m) { return X('gap to front ', 'cách người trước ') + m[1] + ' ' + m[2] + 'L'; }],
+  [/^distance_diff_top(<=|>=)(\d+)$/, function (m) { return X('to leader ', 'cách đầu ') + m[1] + ' ' + m[2] + 'm'; }],
+  [/^near_count>=(\d+)$/, function (m) { return m[1] + '+ ' + X('nearby', 'ở gần'); }],
+  [/^is_behind_in==1$/, function () { return X('behind on the inside', 'phía sau bên trong'); }],
+  [/^ground_condition==(\d)$/, function (m) { return ['', 'Firm', 'Good', 'Soft', 'Heavy'][m[1]]; }],
+  [/^season==(\d)$/, function (m) { return ['', 'Spring', 'Summer', 'Autumn', 'Winter', 'Spring'][m[1]]; }],
+  [/^weather==(\d)$/, function (m) { return ['', 'Sunny', 'Cloudy', 'Rainy', 'Snowy'][m[1]]; }],
+  [/^is_temptation==1$/, function () { return X('rushed', 'bị kích động'); }],
 ];
 function skCond(s) {
   return (s.c || [])
@@ -14793,7 +14841,7 @@ function myIdx() {
 /* ---------- Collection › Skills (danh mục skill Global, mặc định hiện tất cả) ----------
    Lọc: ô tìm (tên skill / tên thẻ nguồn), sở hữu (svOwn: Đã có = có thẻ nguồn), độ hiếm, loại.
    Mỗi dòng: icon, tên, mô tả 1 dòng, chip Hiệu ứng · Thời lượng · Điều kiện, thẻ nguồn (có = sáng kèm LB, chưa có = mờ). */
-var SK_ST = { r: 'all', k: 'all', n: 60 };
+var SK_ST = { r: 'all', k: 'all', n: 90 };
 function skSrcs(s) {
   var D = trc();
   return (s.su || []).map(function (id) { return { u: 1, id: id, m: D.uma[id] }; })
@@ -14810,18 +14858,11 @@ function skAva(x, own) {
     esc((m.n || '') + (m.tt ? ' [' + m.tt + ']' : '') + (lb ? ' · ' + lb : '')) + '"><img loading="lazy" alt="" src="' + src + '" onerror="this.remove()">' +
     (lb && !x.u ? '<b>' + lb + '</b>' : '') + '</button>';
 }
-function skRow(id, s, I) {
-  var src = skSrcs(s).map(function (x) { return [x, x.u ? I.u[x.id] : I.s[x.id]]; })
-    .sort(function (a, b) { return (b[1] && b[1].own ? 1 : 0) - (a[1] && a[1].own ? 1 : 0); });
-  var cond = skCond(s), eff = skEff(s), dur = skDur(s);
-  return '<div class="klr r' + s.r + '" data-sk="' + id + '"><div class="klh">' + skIcon(s) +
-    '<div class="klt" role="button" tabindex="0" data-skd="' + id + '"><b>' + esc(s.n) + '</b><small>' + esc(s.d) + '</small></div>' +
-    (s.k != 'pas' ? '<button type="button" class="klmap" data-skmap="' + id + '" title="' + X('Where it triggers on every course', 'Xem vị trí kích ở mọi sân') + '" aria-label="' + X('Where it triggers on every course', 'Xem vị trí kích ở mọi sân') + '">' + SK_MAPI + '</button>' : '') +
-    '</div><div class="klc">' + '<span class="r">' + SK_RAR[s.r] + '</span><span>' + X(SK_CAT[s.k][0], SK_CAT[s.k][1]) + '</span>' +
-    (eff ? '<span>' + esc(eff) + '</span>' : '') + (dur ? '<span>' + dur + '</span>' : '') +
-    (cond ? '<span class="cd" title="' + esc((s.c || []).join(' | ')) + '">' + esc(cond) + '</span>' : '') + '</div>' +
-    (src.length ? '<div class="kls">' + src.slice(0, 12).map(function (p) { return skAva(p[0], p[1] && p[1].own ? p[1] : null); }).join('') +
-      (src.length > 12 ? '<small>+' + (src.length - 12) + '</small>' : '') + '</div>' : '') + '</div>';
+/* v10.3: dòng "thư viện" gọn: icon, tên, 1 dòng loại · hiệu ứng · thời lượng. Bấm mở popup (mô tả, điều kiện, thẻ nguồn, Proc ở đâu). */
+function skRow(id, s) {
+  var eff = skEff(s), dur = skDur(s);
+  return '<button type="button" class="klr r' + s.r + '" data-skd="' + id + '" aria-haspopup="dialog">' + skIcon(s) +
+    '<span class="klt"><b>' + esc(s.n) + '</b><small>' + [skCat(s), esc(eff), dur].filter(Boolean).join(' · ') + '</small></span></button>';
 }
 var SK_MAPI = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 6.4a9 6 0 0 1 6.6 3.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
 function skColl() {
@@ -14839,32 +14880,33 @@ function skColl() {
     });
     return;
   }
-  var I = myIdx(), q = svState.q.toLowerCase(), cnt = {};
+  var q = svState.q.toLowerCase(), cnt = {};
   var all = Object.keys(D.sk).filter(function (id) { return !D.sk[id].gp && (D.sk[id].r != 'e' || (D.sk[id].su || []).length); });
   var list = all.filter(function (id) {
     var s = D.sk[id];
     if (SK_ST.r != 'all' && s.r != SK_ST.r) return false;
-    if (SK_ST.k != 'all' && s.k != SK_ST.k) return false;
+    if (SK_ST.k != 'all' && skKind(s) != SK_ST.k) return false;
     if (svState.o != 'all' && String(skOwnSrc(s) ? 1 : 0) != svState.o) return false;
     if (q && (s.n + ' ' + skSrcs(s).map(function (x) { return x.m ? x.m.n : ''; }).join(' ')).toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
-  all.forEach(function (id) { cnt[D.sk[id].k] = (cnt[D.sk[id].k] || 0) + 1; });
+  all.forEach(function (id) { var k = skKind(D.sk[id]); cnt[k] = (cnt[k] || 0) + 1; });
   var ord = { g: 0, u: 1, e: 2, n: 3 };
   list.sort(function (a, b) { return ord[D.sk[a].r] - ord[D.sk[b].r] || (skOwnSrc(D.sk[b]) ? 1 : 0) - (skOwnSrc(D.sk[a]) ? 1 : 0) || (D.sk[a].n < D.sk[b].n ? -1 : 1); });
+  /* mỗi tiêu chí lọc 1 dòng: độ hiếm / loại */
   $('svType').innerHTML =
-    [['all', X('All', 'Tất cả')], ['g', 'Gold'], ['u', 'Unique'], ['n', 'Normal'], ['e', 'Evo']].map(function (r) {
+    '<div class="tabs">' + [['all', X('All rarities', 'Mọi độ hiếm')], ['g', 'Gold'], ['u', 'Unique'], ['n', 'Normal'], ['e', 'Evo']].map(function (r) {
       return '<button data-skr="' + r[0] + '"' + (SK_ST.r == r[0] ? ' class="on"' : '') + '>' + r[1] + '</button>';
-    }).join('') + '<i class="klsep"></i>' +
-    [['all', X('All types', 'Mọi loại')], ['acc'], ['spd'], ['hea'], ['pas'], ['deb']].map(function (k) {
+    }).join('') + '</div><div class="tabs">' +
+    [['all', X('All types', 'Mọi loại')], ['acc'], ['tsp'], ['csp'], ['hea'], ['sta'], ['pas'], ['deb']].map(function (k) {
       return '<button data-skk="' + k[0] + '"' + (SK_ST.k == k[0] ? ' class="on"' : '') + '>' + (k[1] || X(SK_CAT[k[0]][0], SK_CAT[k[0]][1])) + (k[0] != 'all' ? ' <small>' + (cnt[k[0]] || 0) + '</small>' : '') + '</button>';
-    }).join('');
+    }).join('') + '</div>';
   $('svSum').textContent = list.length + ' skill';
   if (!list.length) {
     $('svOut').innerHTML = '<p class="mut" style="text-align:center">' + X('No skills match this filter.', 'Không có skill nào khớp bộ lọc.') + '</p><button type="button" class="phmore" data-svclr="1">' + X('Clear filters', 'Xóa bộ lọc') + '</button>';
     return;
   }
-  $('svOut').innerHTML = '<div class="kll">' + list.slice(0, SK_ST.n).map(function (id) { return skRow(id, D.sk[id], I); }).join('') + '</div>' +
+  $('svOut').innerHTML = '<div class="kll">' + list.slice(0, SK_ST.n).map(function (id) { return skRow(id, D.sk[id]); }).join('') + '</div>' +
     (list.length > SK_ST.n ? '<button type="button" class="phmore" data-skmore="1">' + X('Show more', 'Xem thêm') + ' <small>' + (list.length - SK_ST.n) + '</small></button>' : '');
 }
 document.addEventListener('click', function (e) {
@@ -14872,7 +14914,7 @@ document.addEventListener('click', function (e) {
   if (!t || !t.closest('[data-page="collection"]')) return;
   if (t.dataset.skr) SK_ST.r = t.dataset.skr;
   if (t.dataset.skk) SK_ST.k = t.dataset.skk;
-  SK_ST.n = t.dataset.skmore ? SK_ST.n + 120 : 60;
+  SK_ST.n = t.dataset.skmore ? SK_ST.n + 150 : 90;
   renderColl();
 });
 
@@ -14887,7 +14929,7 @@ var SK_EFN = {
 function skEffRows(s) {
   return (s.e || []).map(function (e) {
     var t = e[0], v = e[1], n = SK_EFN[t], sg = v > 0 ? '+' : '';
-    var val = t >= 1 && t <= 5 ? sg + v / 10000 : t == 9 ? sg + v / 100 + '%' : t == 31 ? sg + v / 10000 + ' m/s²' : t == 21 || t == 22 || t == 27 || t == 28 ? sg + v / 10000 + ' m/s' : t == 8 ? sg + v / 10000 + ' m' : t == 10 ? '×' + v / 10000 : sg + v / 10000;
+    var val = t >= 1 && t <= 5 ? sg + v / 10000 : t == 9 ? sg + v / 100 + '%' : t == 31 ? sg + v / 10000 + ' m/s²' : t == 21 || t == 22 || t == 27 || t == 28 ? sg + v / 10000 + ' m/s' : t == 8 ? sg + v / 10000 + ' m' : t == 10 ? skDly(v) : sg + v / 10000;
     return [n ? (typeof n == 'string' ? n : X(n[0], n[1])) : X('Effect ', 'Hiệu ứng ') + t, val];
   });
 }
@@ -14902,7 +14944,7 @@ function skPopHtml(id) {
     var x = D.sk[sid];
     return x ? '<button type="button" class="kxk r' + x.r + '" data-skd="' + sid + '">' + skIcon(x) + '<span>' + esc(x.n) + '</span>' + (lab ? '<small>' + lab + '</small>' : '') + '</button>' : '';
   };
-  h += '<div class="kxh">' + skIcon(s, 'kxi') + '<div><b>' + esc(s.n) + '</b><span class="cxtag"><span class="r' + s.r + '">' + rar + '</span><span>' + X(SK_CAT[s.k][0], SK_CAT[s.k][1]) + '</span>' +
+  h += '<div class="kxh">' + skIcon(s, 'kxi') + '<div><b>' + esc(s.n) + '</b><span class="cxtag"><span class="r' + s.r + '">' + rar + '</span><span>' + skCat(s) + '</span>' +
     (s.$ ? '<span>' + s.$ + ' SP</span>' : '') + '</span></div><button type="button" class="v51x" data-kx="x" aria-label="' + X('Close', 'Đóng') + '">×</button></div>';
   if (s.d) h += '<p class="kxd">' + esc(s.d) + '</p>';
   /* bảng thông số */
@@ -14941,7 +14983,7 @@ function skPopHtml(id) {
       var o = x.u ? I.u[x.id] : I.s[x.id];
       return skAva(x, o && o.own ? o : null);
     }).join('') + (src.length > 24 ? '<small>+' + (src.length - 24) + '</small>' : '') + '</div></div>';
-  if (s.k != 'pas') h += '<button type="button" class="cxgo" data-skmap="' + (s.gp || id) + '">' + SK_MAPI + X('Where it triggers on every course', 'Xem vị trí kích ở mọi sân') + '</button>';
+  if (s.k != 'pas') h += '<button type="button" class="cxgo" data-skmap="' + (s.gp || id) + '">' + SK_MAPI + X('Where it procs', 'Proc ở đâu') + '</button>';
   return h;
 }
 function skPop(id) {
@@ -15186,7 +15228,7 @@ function skmLegend(G, R) {
    Chấm thô (ô 10 m) cho ~1000 skill × ~140 sân theo từng đợt nhỏ, nhớ vào localStorage 'oishi-skcov' theo phiên bản dữ liệu. */
 var SKV = null, SKV_RUN = false;
 function skvSig(D) {
-  return Object.keys(D.sk).length + ':' + Object.keys(D.crs || {}).join(',').length + ':' + (D.sk[Object.keys(D.sk)[0]] || {}).n;
+  return Object.keys(D.sk).length + ':' + Object.keys(D.crs || {}).join(',').length + ':' + (D.sk[Object.keys(D.sk)[0]] || {}).n + ':v3';
 }
 function skvCode(r) {
   return !r || !r.ok ? 0 : r.kind == 'pas' ? 1 : r.kind == 'carry' || (r.kind != 'any' && r.ov >= 50) ? 2 : 1;
@@ -15264,13 +15306,13 @@ function skmVenRace(C) {
     if (C[k]) D.rc[k].forEach(function (x) { rs.push([x[1], x[0], k]); });
   });
   rs.sort(function (a, b) { return a[0] - b[0] || (a[1] < b[1] ? -1 : 1); });
-  return '<select id="kmVen" aria-label="' + X('Racecourse', 'Trường đua') + '"' + (SKM.race ? ' disabled' : '') + '><option value="">' + X('All racecourses', 'Mọi trường đua') + '</option>' +
-    Object.keys(ven).sort().map(function (n) { return '<option' + (SKM.ven == n ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>' +
-    '<select id="kmRace" aria-label="' + X('Race', 'Cuộc đua') + '"><option value="">' + X('All races', 'Mọi cuộc đua') + '</option>' + [1, 2, 3].map(function (g) {
+  return '<div class="kmrow"><select id="kmVen" aria-label="' + X('Racecourse', 'Trường đua') + '"' + (SKM.race ? ' disabled' : '') + '><option value="">' + X('All racecourses', 'Mọi trường đua') + '</option>' +
+    Object.keys(ven).sort().map(function (n) { return '<option' + (SKM.ven == n ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></div>' +
+    '<div class="kmrow"><select id="kmRace" aria-label="' + X('Race', 'Cuộc đua') + '"><option value="">' + X('All races', 'Mọi cuộc đua') + '</option>' + [1, 2, 3].map(function (g) {
       return '<optgroup label="G' + g + '">' + rs.filter(function (x) { return x[0] == g; }).map(function (x) {
         return '<option value="' + x[2] + '"' + (SKM.race == x[2] && SKM.raceN == x[1] ? ' selected' : '') + '>' + esc(x[1]) + ' · ' + esc(C[x[2]].n + ' ' + C[x[2]].L) + '</option>';
       }).join('') + '</optgroup>';
-    }).join('') + '</select>';
+    }).join('') + '</select></div>';
 }
 function skmAll() {
   var D = trc(), list = skmCrsList(), C = D.crs, sel = SKM.sel.filter(function (id) { return D.sk[id] && D.sk[id].k != 'pas'; }), h = '';
@@ -15321,7 +15363,7 @@ function skmPick(G, R) {
     var s = D.sk[id];
     if (s.k == 'pas' || s.gp || (s.r == 'e' && !(s.su || []).length)) return false;
     if (!all) { var r = R[id]; if (!r || !r.ok || r.kind == 'pas') return false; }
-    if (SKM.k != 'all' && s.k != SKM.k) return false;
+    if (SKM.k != 'all' && skKind(s) != SKM.k) return false;
     if (SKM.sty) { var y = all ? skStys(s) : R[id].sty; if (y.length && y.indexOf(SKM.sty) < 0) return false; }
     if (q && (s.n + ' ' + skSrcs(s).map(function (x) { return x.m ? x.m.n : ''; }).join(' ')).toLowerCase().indexOf(q) < 0) return false;
     if (all) {
@@ -15340,29 +15382,58 @@ function skmPick(G, R) {
     }
     return ord[D.sk[a].r] - ord[D.sk[b].r] || own[b] - own[a] || (D.sk[a].n < D.sk[b].n ? -1 : 1);
   });
-  var mini = function (r) {
+  /* v10.3: dòng gọn kiểu carat calc: icon · tên + điều kiện 1 dòng · 1 chip hiệu ứng · thanh pha · nhãn */
+  var bar = function (r, id) {
+    var h = '<i class="kmm">' + [0, 1, 2, 3].map(function (p) {
+      return '<i class="ph p' + p + '" style="left:' + ((G.ph[p] / G.L) * 100).toFixed(1) + '%;width:' + (((G.ph[p + 1] - G.ph[p]) / G.L) * 100).toFixed(1) + '%"></i>';
+    }).join('');
     var zs = r.kind == 'rnd' || r.kind == 'any' ? r.z : [[r.at, Math.min(G.L, r.at + Math.max(r.len, 20))]];
-    return '<i class="kmm">' + zs.map(function (z) { return '<i class="' + (r.kind == 'rnd' || r.kind == 'any' ? 'r' : 'f') + '" style="left:' + ((z[0] / G.L) * 100).toFixed(1) + '%;width:' + Math.max(2, ((z[1] - z[0]) / G.L) * 100).toFixed(1) + '%"></i>'; }).join('') +
+    return h + zs.map(function (z) { return '<i class="' + (r.kind == 'rnd' || r.kind == 'any' ? 'z r' : 'z') + '" style="left:' + ((z[0] / G.L) * 100).toFixed(1) + '%;width:' + Math.max(2, ((z[1] - z[0]) / G.L) * 100).toFixed(1) + '%"></i>'; }).join('') +
       '<i class="s" style="left:' + ((G.sp / G.L) * 100).toFixed(1) + '%"></i></i>';
   };
   var cov = function (c, s) {
     if (!c) return '<i class="kmm"></i>';
-    if (s.k == 'hea' || s.k == 'deb') c = [c[0], 0, c[2], 1];
-    return '<i class="kmm cv"><i class="o" style="width:' + ((c[0] / Math.max(1, c[2])) * 100).toFixed(1) + '%"></i><i class="p" style="width:' + ((c[1] / Math.max(1, c[2])) * 100).toFixed(1) + '%"></i></i>' +
-      '<small>' + c[0] + '/' + c[2] + (c[3] ? '' : ' · Spurt ' + c[1]) + '</small>';
+    var sp = s.k == 'hea' || s.k == 'deb' ? 0 : c[1];
+    return '<i class="kmm cv"><i class="o" style="width:' + ((c[0] / Math.max(1, c[2])) * 100).toFixed(1) + '%"></i><i class="p" style="width:' + ((sp / Math.max(1, c[2])) * 100).toFixed(1) + '%"></i></i>';
   };
-  return '<div class="kmf"><div class="tabs">' + [['all', X('All', 'Tất cả')], ['acc'], ['spd'], ['hea'], ['deb']].map(function (k) {
+  var row = function (id) {
+    var s = D.sk[id], on = SKM.sel.indexOf(id) >= 0, ef = skEffRows(s)[0], cd = skCond(s), bg;
+    if (all) { var c = cnt[id]; bg = c ? [c[0] + '/' + c[2], c[0] == c[2] ? 'g' : ''] : ['…', '']; }
+    else bg = skmBadge(R[id], s, G);
+    return '<button type="button" class="kmb r' + s.r + (on ? ' on' : '') + '"' + (on ? ' style="--k:' + skCol(id) + '"' : '') + ' data-kmsel="' + id + '" aria-pressed="' + on + '">' + skIcon(s) +
+      '<span class="kmt"><b>' + esc(s.n) + '</b><small' + ((s.c || []).length ? ' title="' + esc((s.c || []).join(' | ')) + '"' : '') + '>' + esc(cd || ((s.c || []).length ? s.c.join(' | ') : X('No condition', 'Không điều kiện'))) + '</small></span>' +
+      '<span class="kme">' + (ef ? ef[0] + ' <b>' + ef[1] + '</b>' : '') + '</span>' + (all ? cov(cnt[id], s) : bar(R[id], id)) +
+      '<span class="kmbg' + (bg[1] ? ' ' + bg[1] : '') + '">' + bg[0] + '</span></button>';
+  };
+  /* mỗi tiêu chí lọc 1 dòng: loại / chiến thuật / chỉ skill kích ở mọi sân / tìm */
+  return '<div class="kmf"><div class="tabs">' + [['all', X('All types', 'Mọi loại')], ['acc'], ['tsp'], ['csp'], ['hea'], ['deb']].map(function (k) {
       return '<button type="button" data-kmk="' + k[0] + '"' + (SKM.k == k[0] ? ' class="on"' : '') + '>' + (k[1] || X(SK_CAT[k[0]][0], SK_CAT[k[0]][1])) + '</button>';
     }).join('') + '</div><div class="tabs">' + ['All', 'Front', 'Pace', 'Late', 'End'].map(function (t, i) {
       return '<button type="button" data-kmsty="' + i + '"' + (SKM.sty == i ? ' class="on"' : '') + '>' + (i ? t : X('Any style', 'Mọi chiến thuật')) + '</button>';
-    }).join('') + '</div>' + (all ? '<div class="tabs"><button type="button" data-kmev="1"' + (SKM.every ? ' class="on"' : '') + ' title="' + X('Only skills that can trigger on every course in this filter', 'Chỉ skill kích được ở mọi sân đang lọc') + '">' + X('Every course', 'Kích ở mọi sân') + '</button></div>' : '') +
+    }).join('') + '</div>' + (all ? '<div class="tabs"><button type="button" data-kmev="1"' + (SKM.every ? ' class="on"' : '') + ' aria-pressed="' + !!SKM.every + '" title="' + X('Only skills that can trigger on every course in this filter', 'Chỉ skill kích được ở mọi sân đang lọc') + '">' + X('Procs on every course', 'Kích ở mọi sân') + '</button></div>' : '') +
     '<input type="search" id="kmQ" value="' + esc(SKM.q) + '" placeholder="' + X('Search skill or Uma', 'Tìm skill hoặc Uma') + '"></div>' +
     (all && !SKV ? '<div class="kmprog" role="progressbar" aria-label="' + X('Checking every course', 'Đang tính mọi sân') + '"><i></i></div>' : '') +
-    '<div class="kmlist">' + ids.slice(0, SKM.n).map(function (id) {
-      var s = D.sk[id], on = SKM.sel.indexOf(id) >= 0;
-      return '<button type="button" class="kmb r' + s.r + (on ? ' on' : '') + '"' + (on ? ' style="--k:' + skCol(id) + '"' : '') + ' data-kmsel="' + id + '" aria-pressed="' + on + '">' + skIcon(s) + '<span><b>' + esc(s.n) + '</b>' + (all ? cov(cnt[id], s) : mini(R[id])) + '</span></button>';
-    }).join('') + '</div>' + (ids.length > SKM.n ? '<button type="button" class="phmore" data-kmmore="1">' + X('Show more', 'Xem thêm') + ' <small>' + (ids.length - SKM.n) + '</small></button>' : '') +
+    '<div class="kmlist">' + ids.slice(0, SKM.n).map(row).join('') + '</div>' + (ids.length > SKM.n ? '<button type="button" class="phmore" data-kmmore="1">' + X('Show more', 'Xem thêm') + ' <small>' + (ids.length - SKM.n) + '</small></button>' : '') +
     (!ids.length ? '<p class="mut">' + X('No skills match.', 'Không có skill nào khớp.') + '</p>' : '');
+}
+/* nhãn vị trí kích trên 1 sân: [chữ, lớp] (g = đúng lúc Spurt) */
+function skmBadge(r, s, G) {
+  if (!r || !r.ok) return ['', ''];
+  if ((s.k == 'hea' || s.k == 'deb') && !r.start) {
+    var a = r.z[0][0], p = 0;
+    while (p < 3 && a >= G.ph[p + 1]) p++;
+    return [(r.kind == 'rnd' ? X('Random · ', 'Ngẫu nhiên · ') : '') + PHN[p], ''];
+  }
+  if (r.start) return [X('At the start', 'Ngay xuất phát'), ''];
+  if (r.kind == 'any') return [X('Anytime', 'Bất kỳ lúc nào'), ''];
+  if (r.kind == 'rnd') return [X('Random', 'Ngẫu nhiên'), r.ov >= 50 ? 'g' : ''];
+  if (r.kind == 'carry') return [X('Carries into Spurt', 'Kéo vào Spurt'), 'g'];
+  if (r.off >= 0 && r.off <= 50) return [X('At the Spurt', 'Ngay Spurt'), 'g'];
+  if (r.off > 50) return ['Spurt +' + r.off + 'm', 'g'];
+  if (r.off >= -200) return [X('Before Spurt ', 'Trước Spurt ') + Math.abs(r.off) + 'm', ''];
+  var p2 = 0;
+  while (p2 < 3 && r.at >= G.ph[p2 + 1]) p2++;
+  return [PHN[p2], ''];
 }
 function renderSkMap() {
   var host = $('skMap');
@@ -15373,7 +15444,7 @@ function renderSkMap() {
     if (!TRC_P || !D) trcLoad().then(function (d) { if (d) renderSkMap(); });
     return;
   }
-  var modes = '<div class="tabs kmmode">' + [['all', X('Every course', 'Mọi sân')], ['one', X('One course', 'Một sân')]].map(function (m) {
+  var modes = '<div class="tabs kmmode">' + [['all', X('All courses', 'Tất cả sân')], ['one', 'CM · LoH']].map(function (m) {
     return '<button type="button" data-kmmode="' + m[0] + '"' + (SKM.mode == m[0] ? ' class="on"' : '') + '>' + m[1] + '</button>';
   }).join('') + '</div>';
   if (SKM.mode == 'all') {
@@ -15395,9 +15466,9 @@ function renderSkMap() {
     }).join('');
   };
   var vis = SKM.view;
-  host.innerHTML = '<div class="kmtop">' + modes + '<select id="kmCourse" aria-label="' + X('Course', 'Sân') + '"><optgroup label="Champions Meeting">' + opt('cm', CM_SAN) + '</optgroup>' +
+  host.innerHTML = '<div class="kmtop">' + modes + '<div class="kmrow"><select id="kmCourse" aria-label="' + X('Course', 'Sân') + '"><optgroup label="Champions Meeting">' + opt('cm', CM_SAN) + '</optgroup>' +
     (typeof LOH_SAN != 'undefined' && Object.keys(LOH_SAN).length ? '<optgroup label="League of Heroes">' + opt('loh', LOH_SAN) + '</optgroup>' : '') +
-    (D && D.crs ? '<optgroup label="' + X('All courses', 'Mọi sân') + '">' + opt('crs', D.crs) + '</optgroup>' : '') + '</select>' +
+    (D && D.crs ? '<optgroup label="' + X('All courses', 'Mọi sân') + '">' + opt('crs', D.crs) + '</optgroup>' : '') + '</select></div>' +
     '<div class="tabs kmv">' + [['strip', 'Strip'], ['track', 'Track'], ['both', 'Both']].map(function (v) {
       return '<button type="button" data-kmv="' + v[0] + '"' + (vis == v[0] ? ' class="on"' : '') + '>' + v[1] + '</button>';
     }).join('') + '</div></div>' + skmQuick(G) +
