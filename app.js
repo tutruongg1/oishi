@@ -14192,11 +14192,12 @@ function v6Art(b, tg) {
   return tg[0] ? '<span class="amb5" style="--a:url(' + V5_RENDER + tg[0].id + '.png)"></span>' +
     tg.map(function (c, i) { return '<img class="rend' + (i ? ' s2' : '') + '" src="' + V5_RENDER + c.id + '.png" alt="" loading="lazy" onerror="this.remove()">'; }).join('') : '';
 }
-/* banner đôi (2 Support hoặc 2 Uma): chồng thẻ, ảnh thứ hai ló phía sau */
-function v6Stk(b, tg) {
+/* banner đôi (2 Support hoặc 2 Uma): chồng thẻ, ảnh thứ hai ló phía sau.
+   sel = thẻ trên trang Banners: chọn ảnh bằng 2 chấm, bấm ảnh mở đúng thẻ đang hiện */
+function v6Stk(b, tg, sel) {
   if (tg.length < 2) return '<div class="v5pw">';
   var u = b.t != 'S', src = u ? V5_RENDER + tg[1].id + '.png' : ucSup(tg[1].id);
-  return '<div class="v5pw stk' + (u ? ' u' : '') + '" style="--b:url(' + src + ')">';
+  return '<div class="v5pw stk' + (u ? ' u' : '') + (sel ? ' sel' : '') + '" style="--b:url(' + src + ')">';
 }
 /* 7.0: Support đã có thì hiện LB (4 hình thoi) cạnh tên trên thẻ banner / thẻ Plan, để biết banner nào còn cần */
 function v7Lb(b, tg) {
@@ -14223,17 +14224,84 @@ function v6NameLinks(b, tg) {
 }
 /* thẻ banner: o = { on, date, foot (html dòng dưới), btn (html nút góc) } */
 function v6Card(b, o) {
-  var tg = v6Tg(b), two = tg.length > 1, x = dd(o.date);
+  var tg = v6Tg(b), two = tg.length > 1, x = dd(o.date), k = b.t == 'S' ? 's' : 'u';
   return (
-    v6Stk(b, tg) +
+    v6Stk(b, tg, 1) +
     '<div class="v5pc le ' + (o.on ? '' : 'off') + '" data-bk="' + esc(b.k) + '">' +
-    /* v10.3: bấm ảnh banner mở trang chi tiết thẻ (Uma / Support) đầu tiên; thẻ thứ hai mở từ tên */
-    '<div class="art6 ' + (b.t == 'S' ? 'ts' : 'tu') + '"' + (tg[0] ? ' role="button" tabindex="0" data-card="' + (b.t == 'S' ? 's' : 'u') + tg[0].id + '" aria-label="' + esc(v6Name(b, tg.slice(0, 1))) + '"' : '') + '>' + v6Art(b, tg) + '</div>' +
-    (two ? '<span class="dots5"><i class="on"></i><i></i></span>' : '') + (o.btn || '') +
+    /* v10.3: bấm ảnh banner mở trang chi tiết thẻ; banner đôi: mở thẻ đang hiện (data-cards, xem v6Pick) */
+    '<div class="art6 ' + (b.t == 'S' ? 'ts' : 'tu') + '"' + (tg[0] ? ' role="button" tabindex="0" data-card="' + k + tg[0].id + '" aria-label="' + esc(v6Name(b, tg.slice(0, 1))) + '"' : '') +
+    (two ? ' data-cards="' + tg.map(function (c) { return k + c.id; }).join(' ') + '"' : '') + '>' + v6Art(b, tg) + '</div>' +
+    (two ? '<span class="dots5">' + tg.map(function (c, i) {
+      var n = esc(v6Name(b, [c]));
+      return '<i' + (i ? '' : ' class="on"') + ' role="button" tabindex="0" data-sw="' + i + '" title="' + n + '" aria-label="' + n + '"></i>';
+    }).join('') + '</span>' : '') + (o.btn || '') +
     '<div class="pb5">' + (o.noCal ? '' : '<div class="cal5' + (o.on ? ' pl' : '') + '"><span>' + MONS[x.getUTCMonth()] + '</span><b>' + x.getUTCDate() + '</b></div>') +
     '<div class="pn5">' + v6NameLinks(b, tg) + v7Lb(b, tg) + '</div>' + (o.foot || '') + '</div></div></div>'
   );
 }
+
+/* banner đôi: rê / bấm chấm, rê tên thẻ, hoặc bấm mép thẻ ló phía sau để đổi ảnh (giữ nguyên lựa chọn);
+   bấm ảnh mở chi tiết đúng thẻ đang hiện. Chạy ở pha capture trước 22_cards.js. */
+function v6Cur(pw) {
+  if (pw.classList.contains('sw1')) return 1;
+  if (pw.classList.contains('sw0')) return 0;
+  var s2 = pw.querySelector('.art6 .s2');
+  return s2 && parseFloat(getComputedStyle(s2).opacity) > 0.5 ? 1 : 0;
+}
+function v6Sw(pw, i) {
+  pw.classList.remove('sw0', 'sw1');
+  pw.classList.add('sw' + i);
+  var imgs = pw.querySelectorAll('.art6 img');
+  if (imgs.length > 1) {
+    pw.style.setProperty('--b', 'url(' + imgs[1 - i].getAttribute('src') + ')');
+    var amb = pw.querySelector('.amb5');
+    if (amb) amb.style.setProperty('--a', 'url(' + imgs[i].getAttribute('src') + ')');
+  }
+  var art = pw.querySelector('.art6[data-cards]'), d = pw.querySelector('[data-sw="' + i + '"]');
+  if (art) {
+    var id = art.getAttribute('data-cards').split(' ')[i];
+    if (id) art.setAttribute('data-card', id);
+    if (d) art.setAttribute('aria-label', d.getAttribute('aria-label'));
+  }
+}
+function v6Pick(e) {
+  /* bấm vào mép thẻ thứ hai ló phía trên (.v5pw.stk.sel:before → e.target chính là .v5pw) */
+  if (e.type == 'click' && e.target && e.target.classList && e.target.classList.contains('v5pw') && e.target.classList.contains('sel')) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    v6Sw(e.target, 1 - v6Cur(e.target));
+    return;
+  }
+  var t = e.target && e.target.closest && e.target.closest('.v5pw.sel [data-sw], .v5pw.sel .art6[data-cards]');
+  if (!t) return;
+  var pw = t.closest('.v5pw');
+  if (t.hasAttribute('data-sw')) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    v6Sw(pw, +t.getAttribute('data-sw'));
+    return;
+  }
+  var i = v6Cur(pw), id = t.getAttribute('data-cards').split(' ')[i], d = pw.querySelector('[data-sw="' + i + '"]');
+  if (!id) return;
+  t.setAttribute('data-card', id);
+  if (d) t.setAttribute('aria-label', d.getAttribute('aria-label'));
+}
+document.addEventListener('click', v6Pick, true);
+document.addEventListener('keydown', function (e) {
+  if (e.key == 'Enter' || e.key == ' ') v6Pick(e);
+}, true);
+document.addEventListener('mouseover', function (e) {
+  var d = e.target && e.target.closest && e.target.closest('.v5pw.sel [data-sw]');
+  if (d) return v6Sw(d.closest('.v5pw'), +d.getAttribute('data-sw'));
+  var nm = e.target && e.target.closest && e.target.closest('.v5pw.sel .pn5a[data-card]');
+  if (nm) {
+    var pw = nm.closest('.v5pw'), art = pw.querySelector('.art6[data-cards]');
+    if (art) {
+      var idx = art.getAttribute('data-cards').split(' ').indexOf(nm.getAttribute('data-card'));
+      if (idx >= 0) v6Sw(pw, idx);
+    }
+  }
+});
 
 /* ---------- Banners ---------- */
 function v6Banners() {

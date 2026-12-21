@@ -2947,7 +2947,7 @@ body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink
 .art6 .amb5 { position: absolute; inset: -20%; background: var(--a) 50% 10% / 60% no-repeat; filter: blur(40px) saturate(2); opacity: 0.6; mix-blend-mode: screen; }
 .art6 .sart { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: opacity 0.5s; }
 .art6 .sart.s2 { opacity: 0; }
-.v5pw.stk:hover .art6 .sart.s2 { opacity: 1; }
+.v5pw.stk:not(.sel):hover .art6 .sart.s2, .v5pw.stk.sw1 .art6 .sart.s2 { opacity: 1; }
 .art6:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 10, 16, 0) 45%, rgba(12, 10, 16, 0.55) 68%, rgba(12, 10, 16, 0.92)); }
 .v5pc.off .art6 img { filter: grayscale(1) brightness(0.55); }
 .v5pc.off .art6 .amb5 { filter: blur(40px) grayscale(1) brightness(0.55); opacity: 0.35; }
@@ -2961,6 +2961,13 @@ body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink
 .dots5 { position: absolute; left: 50%; transform: translateX(-50%); top: 18px; z-index: 3; display: flex; gap: 5px; padding: 5px 7px; border-radius: 99px; background: rgba(0, 0, 0, 0.35); }
 .dots5 i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.45); }
 .dots5 i.on { background: #fff; }
+/* trang Banners: 2 chấm là nút chọn ảnh (vùng chạm rộng hơn chấm), mép thẻ sau bấm được */
+.v5pw.stk.sel { cursor: pointer; }
+.v5pw.stk.sel .v5pc { cursor: default; }
+.v5pw.sel .dots5 { gap: 6px; padding: 6px 8px; }
+.dots5 i[data-sw] { position: relative; width: 7px; height: 7px; cursor: pointer; }
+.dots5 i[data-sw]:before { content: ""; position: absolute; inset: -12px -6px; }
+.dots5 i[data-sw]:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
 .pb5 { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 16px 16px; pointer-events: none; }
 .cal5 {
   position: absolute; top: 14px; left: 14px; width: 44px; border-radius: 13px; overflow: hidden; text-align: center;
@@ -3076,16 +3083,17 @@ body.v5 [data-page="banners"] > .card > h2 { display: none; }
 /* 6.3.1: banner đôi Uma cũng xếp chồng như Support; ảnh thứ hai hiện khi rê chuột (PC) hoặc tự đổi chậm (điện thoại) */
 .art6 .rend { transition: opacity 0.5s; }
 .art6 .rend.s2 { opacity: 0; }
-.v5pw.stk:hover .art6 .rend.s2 { opacity: 1; }
-.v5pw.stk:hover .art6 .rend:not(.s2) { opacity: 0; }
+.v5pw.stk:not(.sel):hover .art6 .rend.s2, .v5pw.stk.sw1 .art6 .rend.s2 { opacity: 1; }
+.v5pw.stk:not(.sel):hover .art6 .rend:not(.s2), .v5pw.stk.sw1 .art6 .rend:not(.s2) { opacity: 0; }
 .v5pw.stk.u:before { background: var(--b) 50% 9% / 150% auto no-repeat, linear-gradient(180deg, #4a2340, #2a1830); filter: brightness(0.6) saturate(1.1); }
-.v5pw.stk:hover .dots5 i.on { background: rgba(255, 255, 255, 0.45); }
-.v5pw.stk:hover .dots5 i:not(.on) { background: #fff; }
+.v5pw.stk:not(.sel):hover .dots5 i.on, .v5pw.stk.sw1 .dots5 i.on { background: rgba(255, 255, 255, 0.45); }
+.v5pw.stk:not(.sel):hover .dots5 i:not(.on), .v5pw.stk.sw1 .dots5 i:not(.on) { background: #fff; }
+/* điện thoại: tự đổi chậm cho tới khi chọn chấm */
 @media (hover: none) {
-  .v5pw.stk .art6 .s2 { animation: oiSwap 8s ease-in-out infinite; }
-  .v5pw.stk .art6 .rend:not(.s2) { animation: oiSwap 8s ease-in-out -4s infinite; }
-  .v5pw.stk .dots5 i { animation: oiDot 8s steps(1) -4s infinite; }
-  .v5pw.stk .dots5 i:not(.on) { animation-delay: 0s; }
+  .v5pw.stk:not(.sw0):not(.sw1) .art6 .s2 { animation: oiSwap 8s ease-in-out infinite; }
+  .v5pw.stk:not(.sw0):not(.sw1) .art6 .rend:not(.s2) { animation: oiSwap 8s ease-in-out -4s infinite; }
+  .v5pw.stk:not(.sw0):not(.sw1) .dots5 i { animation: oiDot 8s steps(1) -4s infinite; }
+  .v5pw.stk:not(.sw0):not(.sw1) .dots5 i:not(.on) { animation-delay: 0s; }
 }
 /* 7.0: LB của Support đã có, cạnh tên trên thẻ 3:4 */
 .pn5 .lbd.l7 { gap: 3px; margin-left: 8px; padding: 0; vertical-align: 1px; }
