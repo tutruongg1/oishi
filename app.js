@@ -14826,34 +14826,73 @@ function skDly(v) {
 function skDur(s) {
   return s.t > 0 ? s.t / 10000 + 's' : '';
 }
-/* điều kiện dễ đọc (giữ chuỗi gốc trong title) */
+/* điều kiện dễ đọc (giữ chuỗi gốc trong title).
+   v10.4: gộp cặp khoảng (order, order_rate, remain_distance, distance_rate, phase) trong cùng vế '&';
+   order_rate đổi thẳng sang thứ hạng thật ở CM (9 Uma) và LoH (12 Uma) theo công thức round(N × % / 100) của game. */
+var PH_TXT = ['Early', 'Mid', 'Late', 'Last spurt'];
+function skRngStr(a, b) {
+  return a > b ? '—' : a == b ? '#' + a : '#' + a + '–' + b;
+}
+function skSolveOrd(n, ords, rates) {
+  var lo = 1, hi = n;
+  ords.forEach(function (k) {
+    var op = k[0], x = k[1];
+    if (op == '==') { lo = Math.max(lo, x); hi = Math.min(hi, x); }
+    else if (op == '>=') lo = Math.max(lo, x);
+    else if (op == '>') lo = Math.max(lo, x + 1);
+    else if (op == '<=') hi = Math.min(hi, x);
+    else if (op == '<') hi = Math.min(hi, x - 1);
+    else if (op == '!=' && x == 1) lo = Math.max(lo, 2);
+  });
+  rates.forEach(function (k) {
+    var op = k[0], r = Math.round((n * k[1]) / 100);
+    if (op == '==') { lo = Math.max(lo, r); hi = Math.min(hi, r); }
+    else if (op == '>=') lo = Math.max(lo, r);
+    else if (op == '>') lo = Math.max(lo, r + 1);
+    else if (op == '<=') hi = Math.min(hi, r);
+    else if (op == '<') hi = Math.min(hi, r - 1);
+  });
+  return [lo, hi];
+}
+function skOrdTxt(ords, rates) {
+  if (!rates.length) {
+    var p = skSolveOrd(99, ords, []);
+    if (p[0] == 1 && p[1] == 1) return X('in 1st', 'đứng đầu');
+    if (p[0] == p[1]) return X('pos #', 'hạng #') + p[0];
+    if (p[0] == 1 && p[1] < 99) return X('top ', 'top ') + p[1];
+    if (p[1] >= 99) return X('pos #', 'hạng #') + p[0] + '+';
+    return '#' + p[0] + '–' + p[1];
+  }
+  var cm = skSolveOrd(9, ords, rates), lh = skSolveOrd(12, ords, rates);
+  var cs = skRngStr(cm[0], cm[1]), ls = skRngStr(lh[0], lh[1]);
+  return cs == ls ? cs : 'CM ' + cs + ' · LoH ' + ls;
+}
 var SK_TXT = [
   [/^running_style==(\d)$/, function (m) { return STY_N[m[1]]; }],
   [/^distance_type==(\d)$/, function (m) { return ['', 'Sprint', 'Mile', 'Medium', 'Long'][m[1]]; }],
+  [/^course_distance==(\d+)$/, function (m) { return m[1] + 'm'; }],
+  [/^is_basis_distance==(\d)$/, function (m) { return +m[1] ? X('standard dist (×400m)', 'cự ly chuẩn (×400m)') : X('non-standard dist', 'cự ly lẻ'); }],
   [/^ground_type==(\d)$/, function (m) { return m[1] == 1 ? 'Turf' : 'Dirt'; }],
   [/^rotation==(\d)$/, function (m) { return m[1] == 1 ? X('Right-handed', 'Sân chiều phải') : X('Left-handed', 'Sân chiều trái'); }],
   [/^track_id==(\d+)$/, function (m) { return TRACK_ID[m[1]] || m[0]; }],
-  [/^phase(>=|==)(\d)$/, function (m) { return (m[1] == '>=' ? '≥ ' : '') + ['Early', 'Mid', 'Late', 'Last spurt'][m[2]]; }],
-  [/^phase_random==(\d)$/, function (m) { return X('random in ', 'ngẫu nhiên ở ') + ['Early', 'Mid', 'Late', 'Last spurt'][m[1]]; }],
-  [/^phase_(firsthalf|laterhalf)_random==(\d)$/, function (m) { return X('random in ', 'ngẫu nhiên ở ') + (m[1] == 'firsthalf' ? X('first half of ', 'nửa đầu ') : X('second half of ', 'nửa sau ')) + ['Early', 'Mid', 'Late', 'Last spurt'][m[2]]; }],
-  [/^is_finalcorner==1$/, function () { return X('final corner or later', 'từ cua cuối'); }],
+  [/^phase(>=|<=|==)(\d)$/, function (m) { return (m[1] == '>=' ? '≥ ' : m[1] == '<=' ? '≤ ' : '') + PH_TXT[m[2]]; }],
+  [/^phase_random==(\d)$/, function (m) { return X('random in ', 'ngẫu nhiên ở ') + PH_TXT[m[1]]; }],
+  [/^phase_(firsthalf|laterhalf)_random==(\d)$/, function (m) { return X('random in ', 'ngẫu nhiên ở ') + (m[1] == 'firsthalf' ? X('1st half of ', 'nửa đầu ') : X('2nd half of ', 'nửa sau ')) + PH_TXT[m[2]]; }],
+  [/^is_finalcorner==1$/, function () { return X('final corner+', 'từ cua cuối'); }],
   [/^is_finalcorner_random==1$/, function () { return X('random on final corner', 'ngẫu nhiên ở cua cuối'); }],
   [/^is_last_straight==1$/, function () { return X('final straight', 'đoạn thẳng cuối'); }],
-  [/^is_lastspurt==1$/, function () { return X('last spurt', 'đang Spurt'); }],
+  [/^(?:is_)?lastspurt==(\d)$/, function (m) { return m[1] == 2 ? X('max spurt', 'Spurt tối đa') : X('last spurt', 'đang Spurt'); }],
   [/^corner==0$/, function () { return X('on a straight', 'trên đoạn thẳng'); }],
   [/^corner!=0$/, function () { return X('on a corner', 'trong cua'); }],
   [/^straight_random==1$/, function () { return X('random on a straight', 'ngẫu nhiên ở đoạn thẳng'); }],
+  [/^last_straight_random==1$/, function () { return X('random on final straight', 'ngẫu nhiên thẳng cuối'); }],
   [/^all_corner_random==1$/, function () { return X('random on a corner', 'ngẫu nhiên ở cua'); }],
   [/^slope==1$/, function () { return X('uphill', 'lên dốc'); }],
   [/^slope==2$/, function () { return X('downhill', 'xuống dốc'); }],
-  [/^order==1$/, function () { return X('in 1st', 'đứng đầu'); }],
-  [/^order(<=|>=)(\d+)$/, function (m) { return (m[1] == '<=' ? X('top ', 'trong top ') : X('position ≥ ', 'hạng ≥ ')) + m[2]; }],
-  [/^order_rate(<=|>=|>|<)(\d+)$/, function (m) { return (/</.test(m[1]) ? X('front ', 'nhóm đầu ') : X('back ', 'nhóm sau ')) + (/</.test(m[1]) ? m[2] : 100 - m[2]) + '%'; }],
-  [/^distance_rate(>=|<=)(\d+)$/, function (m) { return (m[1] == '>=' ? X('after ', 'sau ') : X('before ', 'trước ')) + m[2] + '%'; }],
-  [/^remain_distance(<=|>=|==)(\d+)$/, function (m) { return (m[1] == '<=' ? X('last ', 'còn ≤ ') : m[1] == '>=' ? X('≥ ', 'còn ≥ ') : X('exactly ', 'còn đúng ')) + m[2] + 'm'; }],
+  [/^distance_rate(>=|<=|>|<)(\d+)$/, function (m) { return (/>/.test(m[1]) ? X('after ', 'sau ') : X('before ', 'trước ')) + m[2] + '%'; }],
+  [/^remain_distance(<=|>=|==)(\d+)$/, function (m) { return (m[1] == '<=' ? X('last ', 'còn ≤ ') : m[1] == '>=' ? X('≥ ', 'còn ≥ ') : X('at ', 'còn ')) + m[2] + (m[1] == '==' ? X('m left', 'm') : 'm'); }],
   [/^hp_per(<=|>=)(\d+)$/, function (m) { return 'HP ' + (m[1] == '<=' ? '≤ ' : '≥ ') + m[2] + '%'; }],
   [/^is_overtake==1$/, function () { return X('overtaking', 'đang vượt'); }],
-  /* v10.3: thêm các mã hay gặp để dòng điều kiện không trống */
   [/^always==1$/, function () { return X('at the start', 'ngay xuất phát'); }],
   [/^accumulatetime>=(\d+)$/, function (m) { return X('after ', 'sau ') + m[1] + 's'; }],
   [/^distance_rate_after_random==(\d+)$/, function (m) { return X('random after ', 'ngẫu nhiên sau ') + m[1] + '%'; }],
@@ -14862,8 +14901,10 @@ var SK_TXT = [
   [/^corner_random==(\d)$/, function (m) { return X('random on corner ', 'ngẫu nhiên ở cua ') + m[1]; }],
   [/^is_finalcorner_laterhalf==1$/, function () { return X('2nd half of final corner', 'nửa sau cua cuối'); }],
   [/^is_last_straight_onetime==1$/, function () { return X('entering final straight', 'vào đoạn thẳng cuối'); }],
-  [/^phase<=(\d)$/, function (m) { return '≤ ' + ['Early', 'Mid', 'Late', 'Last spurt'][m[1]]; }],
-  [/^order==(\d+)$/, function (m) { return X('position ', 'hạng ') + m[1]; }],
+  [/^order_rate_(in|out)(\d+)_continue==1$/, function (m) {
+    var op = m[1] == 'in' ? '<=' : '>', p = +m[2];
+    return X('kept ', 'giữ ') + skOrdTxt([], [[op, p]]) + X(' from start', ' từ đầu');
+  }],
   [/^change_order_onetime<0$/, function () { return X('just passed someone', 'vừa vượt'); }],
   [/^change_order_onetime>0$/, function () { return X('just got passed', 'vừa bị vượt'); }],
   [/^is_move_lane==(\d)$/, function () { return X('changing lane', 'đang đổi làn'); }],
@@ -14872,32 +14913,53 @@ var SK_TXT = [
   [/^bashin_diff_behind(<=|>=)(\d+)$/, function (m) { return X('lead over next ', 'hơn người sau ') + m[1] + ' ' + m[2] + 'L'; }],
   [/^bashin_diff_infront(<=|>=)(\d+)$/, function (m) { return X('gap to front ', 'cách người trước ') + m[1] + ' ' + m[2] + 'L'; }],
   [/^distance_diff_top(<=|>=)(\d+)$/, function (m) { return X('to leader ', 'cách đầu ') + m[1] + ' ' + m[2] + 'm'; }],
+  [/^distance_diff_rate(<=|>=)(\d+)$/, function (m) { return (m[1] == '<=' ? X('pack front ', ' tốp đầu ') : X('pack back ', 'tốp cuối ')) + (m[1] == '<=' ? m[2] : 100 - m[2]) + '%'; }],
   [/^near_count>=(\d+)$/, function (m) { return m[1] + '+ ' + X('nearby', 'ở gần'); }],
   [/^is_behind_in==1$/, function () { return X('behind on the inside', 'phía sau bên trong'); }],
   [/^ground_condition==(\d)$/, function (m) { return ['', 'Firm', 'Good', 'Soft', 'Heavy'][m[1]]; }],
   [/^season==(\d)$/, function (m) { return ['', 'Spring', 'Summer', 'Autumn', 'Winter', 'Spring'][m[1]]; }],
   [/^weather==(\d)$/, function (m) { return ['', 'Sunny', 'Cloudy', 'Rainy', 'Snowy'][m[1]]; }],
   [/^is_temptation==1$/, function () { return X('rushed', 'bị kích động'); }],
+  [/^temptation_count==0$/, function () { return X('not rushed', 'không bị kích động'); }],
+  [/^popularity==1$/, function () { return X('#1 fav', 'yêu thích #1'); }],
+  [/^popularity(<=|>=)(\d+)$/, function (m) { return X('fav ', 'yêu thích ') + m[1] + ' ' + m[2]; }],
 ];
+function skClause(a) {
+  var raw = a.split('&'), ords = [], rates = [], drLo = null, drHi = null, rmLo = null, rmHi = null, phLo = null, phHi = null;
+  var rest = [], ordAt = -1, drAt = -1, rmAt = -1, phAt = -1;
+  raw.forEach(function (t) {
+    var m;
+    if ((m = t.match(/^order(==|!=|<=|>=|<|>)(\d+)$/))) { if (ordAt < 0) ordAt = rest.length, rest.push('@ORD'); ords.push([m[1], +m[2]]); return; }
+    if ((m = t.match(/^order_rate(==|<=|>=|<|>)(\d+)$/))) { if (ordAt < 0) ordAt = rest.length, rest.push('@ORD'); rates.push([m[1], +m[2]]); return; }
+    if ((m = t.match(/^distance_rate(>=|>)(\d+)$/))) { if (drAt < 0) drAt = rest.length, rest.push(['@DR', t]); drLo = +m[2]; return; }
+    if ((m = t.match(/^distance_rate(<=|<)(\d+)$/))) { if (drAt < 0) drAt = rest.length, rest.push(['@DR', t]); drHi = +m[2]; return; }
+    if ((m = t.match(/^remain_distance(>=|>)(\d+)$/))) { if (rmAt < 0) rmAt = rest.length, rest.push(['@RM', t]); rmLo = +m[2]; return; }
+    if ((m = t.match(/^remain_distance(<=|<)(\d+)$/))) { if (rmAt < 0) rmAt = rest.length, rest.push(['@RM', t]); rmHi = +m[2]; return; }
+    if ((m = t.match(/^phase>=(\d)$/))) { if (phAt < 0) phAt = rest.length, rest.push(['@PH', t]); phLo = +m[1]; return; }
+    if ((m = t.match(/^phase<=(\d)$/))) { if (phAt < 0) phAt = rest.length, rest.push(['@PH', t]); phHi = +m[1]; return; }
+    rest.push(t);
+  });
+  function one(t) {
+    for (var i = 0; i < SK_TXT.length; i++) {
+      var m = t.match(SK_TXT[i][0]);
+      if (m) return SK_TXT[i][1](m);
+    }
+    return null;
+  }
+  return rest.map(function (t) {
+    if (t === '@ORD') return skOrdTxt(ords, rates);
+    if (Array.isArray(t)) {
+      if (t[0] == '@DR') return drLo != null && drHi != null ? drLo + '–' + drHi + '%' : one(t[1]);
+      if (t[0] == '@RM') return rmLo != null && rmHi != null ? (rmHi - rmLo <= 6 ? X('at ', 'còn ') + Math.round((rmLo + rmHi) / 2) + X('m left', 'm') : rmLo + '–' + rmHi + X('m left', 'm cuối')) : one(t[1]);
+      if (t[0] == '@PH') return phLo != null && phHi != null ? (phLo == phHi ? PH_TXT[phLo] : PH_TXT[phLo] + '–' + PH_TXT[phHi]) : one(t[1]);
+    }
+    return one(t);
+  }).filter(Boolean).join(' · ');
+}
 function skCond(s) {
   return (s.c || [])
     .map(function (g) {
-      return String(g)
-        .split('@')
-        .map(function (a) {
-          return a
-            .split('&')
-            .map(function (t) {
-              for (var i = 0; i < SK_TXT.length; i++) {
-                var m = t.match(SK_TXT[i][0]);
-                if (m) return SK_TXT[i][1](m);
-              }
-              return null;
-            })
-            .filter(Boolean)
-            .join(' · ');
-        })
-        .join(X(' or ', ' hoặc '));
+      return String(g).split('@').map(skClause).filter(Boolean).join(X(' or ', ' hoặc '));
     })
     .filter(Boolean)
     .join(X(' or ', ' hoặc '));
@@ -14915,7 +14977,7 @@ function myIdx() {
 /* ---------- Collection › Skills (danh mục skill Global, mặc định hiện tất cả) ----------
    Lọc: ô tìm (tên skill / tên thẻ nguồn), sở hữu (svOwn: Đã có = có thẻ nguồn), độ hiếm, loại.
    Mỗi dòng: icon, tên, mô tả 1 dòng, chip Hiệu ứng · Thời lượng · Điều kiện, thẻ nguồn (có = sáng kèm LB, chưa có = mờ). */
-var SK_ST = { r: 'all', k: 'all', n: 90 };
+var SK_ST = { r: 'all', k: 'all', n: 60 };
 function skSrcs(s) {
   var D = trc();
   return (s.su || []).map(function (id) { return { u: 1, id: id, m: D.uma[id] }; })
@@ -14988,7 +15050,7 @@ document.addEventListener('click', function (e) {
   if (!t || !t.closest('[data-page="collection"]')) return;
   if (t.dataset.skr) SK_ST.r = t.dataset.skr;
   if (t.dataset.skk) SK_ST.k = t.dataset.skk;
-  SK_ST.n = t.dataset.skmore ? SK_ST.n + 150 : 90;
+  SK_ST.n = t.dataset.skmore ? SK_ST.n + 120 : 60;
   renderColl();
 });
 
@@ -15404,12 +15466,13 @@ function skmAll() {
         '<span><b>' + esc(s.n) + '</b><small>' + (c ? X('Triggers on ', 'Kích ở ') + c[0] + '/' + c[2] + X(' courses', ' sân') + (s.k == 'hea' || s.k == 'deb' ? '' : X(' · in Spurt on ', ' · trong Spurt ở ') + c[1]) : '…') + '</small></span></div>';
     }).join('') + '</div>';
   else h += '<p class="mut kmhint">' + X('Pick skills below to see where they trigger on every course.', 'Chọn skill bên dưới để xem vị trí kích ở mọi sân.') + '</p>';
-  /* ma trận: mỗi sân 1 dòng */
+  /* ma trận: mỗi sân 1 dòng (PC chia 2 cột trong khung cuộn gọn để không đẩy mục chọn skill xuống sâu) */
   var R = {}, last = 0;
   sel.forEach(function (id) { R[id] = {}; });
-  h += '<div class="kmall" style="--n:' + Math.max(1, sel.length) + '">' + '<div class="kmah"><span></span><span class="kmab">' + PHN.map(function (n, k) {
+  var ah = '<span></span><span class="kmab">' + PHN.map(function (n, k) {
       return '<i style="left:' + [0, 16.667, 66.667, 83.333][k] + '%">' + n + '</i>';
-    }).join('') + '<i class="sp" style="left:66.667%">Spurt</i></span></div>' +
+    }).join('') + '<i class="sp" style="left:66.667%">Spurt</i></span>';
+  h += '<div class="kmall" style="--n:' + Math.max(1, sel.length) + '"><div class="kmah">' + ah + '</div><div class="kmah h2" aria-hidden="true">' + ah + '</div>' +
     list.map(function (k) {
       var cc = C[k], G = crsGeo(cc), dt = distType(cc.L), row = '';
       if (dt != last) { row += '<h4 class="kmdt">' + DIST_N[dt] + '</h4>'; last = dt; }
@@ -15470,14 +15533,21 @@ function skmPick(G, R) {
     var sp = s.k == 'hea' || s.k == 'deb' ? 0 : c[1];
     return '<i class="kmm cv"><i class="o" style="width:' + ((c[0] / Math.max(1, c[2])) * 100).toFixed(1) + '%"></i><i class="p" style="width:' + ((sp / Math.max(1, c[2])) * 100).toFixed(1) + '%"></i></i>';
   };
+  var efShort = function (ef) {
+    if (!ef) return '';
+    var k = ef[0].replace(/^Target speed$/, 'Target').replace(/^Current speed$/, 'Current').replace(/^Acceleration$/, 'Accel').replace(/^HP recovery$/, 'HP').replace(/^Tốc độ mục tiêu$/, 'Mục tiêu').replace(/^Tốc độ hiện tại$/, 'Hiện tại');
+    return k + ' <b>' + ef[1] + '</b>';
+  };
   var row = function (id) {
     var s = D.sk[id], on = SKM.sel.indexOf(id) >= 0, ef = skEffRows(s)[0], cd = skCond(s), bg;
     if (all) { var c = cnt[id]; bg = c ? [c[0] + '/' + c[2], c[0] == c[2] ? 'g' : ''] : ['…', '']; }
     else bg = skmBadge(R[id], s, G);
+    var cdTxt = cd || ((s.c || []).length ? s.c.join(' | ') : X('No condition', 'Không điều kiện'));
     return '<button type="button" class="kmb r' + s.r + (on ? ' on' : '') + '"' + (on ? ' style="--k:' + skCol(id) + '"' : '') + ' data-kmsel="' + id + '" aria-pressed="' + on + '">' + skIcon(s) +
-      '<span class="kmt"><b>' + esc(s.n) + '</b><small' + ((s.c || []).length ? ' title="' + esc((s.c || []).join(' | ')) + '"' : '') + '>' + esc(cd || ((s.c || []).length ? s.c.join(' | ') : X('No condition', 'Không điều kiện'))) + '</small></span>' +
-      '<span class="kme">' + (ef ? ef[0] + ' <b>' + ef[1] + '</b>' : '') + '</span>' + (all ? cov(cnt[id], s) : bar(R[id], id)) +
-      '<span class="kmbg' + (bg[1] ? ' ' + bg[1] : '') + '">' + bg[0] + '</span></button>';
+      '<b class="kmnm">' + esc(s.n) + '</b>' +
+      '<span class="kme">' + efShort(ef) + '</span>' + (all ? cov(cnt[id], s) : bar(R[id], id)) +
+      '<span class="kmbg' + (bg[1] ? ' ' + bg[1] : '') + '">' + bg[0] + '</span>' +
+      '<small class="kmcd"' + ((s.c || []).length ? ' title="' + esc((s.c || []).join(' | ')) + '"' : '') + '>' + esc(cdTxt) + '</small></button>';
   };
   /* mỗi tiêu chí lọc 1 dòng: loại / chiến thuật / chỉ skill kích ở mọi sân / tìm */
   return '<div class="kmf"><div class="tabs">' + [['all', X('All types', 'Mọi loại')], ['acc'], ['tsp'], ['csp'], ['hea'], ['deb']].map(function (k) {
