@@ -405,6 +405,7 @@ var WN_EN = {
   'v13.0': 'Search everything in one place, Back closes what is open, and the phone app opens faster and works offline with images',
   'v13.2': 'Banners: large art is back, tap the strip next to a double banner to open its second card; events are a slim column',
   'v12.8': '3D replay: full anime Uma models in their own colours with running motion, effects for skills, last spurt, speed and the finish, closer cameras and a full-screen mode at the highest quality',
+  'v13.3': '3D replay: Umas are the in-game chibi art in their own outfits, bouncing along at real speed, and the winner waves after the line. The old 3D models are gone, so it opens faster',
   'v12.7': 'Jump bar on every long page, and sections and banner months that fold away with one tap',
   'v12.6': 'Ace score: team prep, training plan and pull advice now rate Uma the way top players pick an ace, measured in lengths, and pull advice is ranked',
   'v12.5': 'A richer 3D replay: clouds, textured turf and dirt, real sun shadows, leafy trees and a crowd in the stands',
@@ -882,11 +883,6 @@ var CM_MED = {"Capricorn": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD8AAA
 /* Tự tạo bởi tools/du_lieu/san.py (Action "Dữ liệu game"). Không sửa tay. */
 var CM_SAN = {"1":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"2":{"n":"Kyoto","g":"t","v":"outer","L":3200,"d":"r","c":[[458,250],[708,250],[1450,200],[1650,200],[2300,250],[2550,247]],"s":[[208,100,20000],[308,225,10000],[533,150,-20000],[2050,100,20000],[2150,225,10000],[2375,150,-20000]]},"3":{"n":"Tokyo","g":"t","v":"","L":1600,"d":"l","c":[[550,275],[825,250]],"s":[[325,75,20000],[450,250,-15000],[1150,150,15000]]},"4":{"n":"Hanshin","g":"t","v":"inner","L":2200,"d":"r","c":[[520,190],[710,190],[1250,300],[1550,294]],"s":[[0,290,-10000],[295,125,20000],[1400,595,-10000],[2000,125,20000]]},"5":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"6":{"n":"Kyoto","g":"t","v":"outer","L":3000,"d":"r","c":[[261,250],[511,250],[1250,200],[1450,200],[2100,250],[2350,247]],"s":[[11,100,20000],[111,225,10000],[336,150,-20000],[1850,100,20000],[1950,225,10000],[2175,150,-20000]]},"7":{"n":"Tokyo","g":"t","v":"","L":2000,"d":"l","c":[[200,200],[950,275],[1225,250]],"s":[[725,75,20000],[850,250,-15000],[1550,150,15000]]},"8":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"9":{"n":"Chukyo","g":"t","v":"","L":1200,"d":"l","c":[[300,250],[550,238]],"s":[[100,775,-10000],[875,100,20000]]},"10":{"n":"Tokyo","g":"d","v":"","L":1600,"d":"l","c":[[650,225],[875,224]],"s":[[575,200,-10000],[1100,250,15000]]},"11":{"n":"Hanshin","g":"t","v":"outer_inner","L":3200,"d":"r","c":[[370,350],[720,350],[1520,190],[1710,190],[2250,300],[2550,294]],"s":[[870,400,-10000],[1325,120,20000],[2400,595,-10000],[3000,125,20000]]},"12":{"n":"Nakayama","g":"t","v":"inner","L":2000,"d":"r","c":[[375,250],[625,250],[1200,250],[1450,240]],"s":[[125,110,20000],[325,200,15000],[625,400,-15000],[1825,110,20000]]},"13":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"14":{"n":"Tokyo","g":"t","v":"","L":1600,"d":"l","c":[[550,275],[825,250]],"s":[[325,75,20000],[450,250,-15000],[1150,150,15000]]},"15":{"n":"Hanshin","g":"t","v":"inner","L":2200,"d":"r","c":[[520,190],[710,190],[1250,300],[1550,294]],"s":[[0,290,-10000],[295,125,20000],[1400,595,-10000],[2000,125,20000]]},"16":{"n":"Nakayama","g":"t","v":"outer","L":1200,"d":"r","c":[[300,350],[650,240]],"s":[[0,200,-15000],[1025,110,20000]]},"17":{"n":"Oi","g":"d","v":"","L":2000,"d":"r","c":[[500,150],[650,150],[1300,150],[1450,164]],"s":[]},"18":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"19":{"n":"Kyoto","g":"t","v":"outer","L":2200,"d":"r","c":[[400,200],[600,200],[1300,250],[1550,247]],"s":[[1050,100,20000],[1150,225,10000],[1375,150,-20000]]},"20":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"21":{"n":"Chukyo","g":"t","v":"","L":1200,"d":"l","c":[[300,250],[550,238]],"s":[[100,775,-10000],[875,100,20000]]},"22":{"n":"Tokyo","g":"d","v":"","L":1600,"d":"l","c":[[650,225],[875,224]],"s":[[575,200,-10000],[1100,250,15000]]},"23":{"n":"Nakayama","g":"t","v":"inner","L":2000,"d":"r","c":[[375,250],[625,250],[1200,250],[1450,240]],"s":[[125,110,20000],[325,200,15000],[625,400,-15000],[1825,110,20000]]},"24":{"n":"Kyoto","g":"t","v":"outer","L":3200,"d":"r","c":[[458,250],[708,250],[1450,200],[1650,200],[2300,250],[2550,247]],"s":[[208,100,20000],[308,225,10000],[533,150,-20000],[2050,100,20000],[2150,225,10000],[2375,150,-20000]]},"25":{"n":"Tokyo","g":"t","v":"","L":1600,"d":"l","c":[[550,275],[825,250]],"s":[[325,75,20000],[450,250,-15000],[1150,150,15000]]},"26":{"n":"Funabashi","g":"d","v":"","L":1600,"d":"l","c":[[260,180],[440,160],[970,170],[1140,152]],"s":[]},"27":{"n":"Longchamp","g":"t","v":"","L":2400,"d":"r","c":[[1000,417],[1417,200]],"s":[[400,600,20000],[1017,383,-20000],[1400,217,-15000]]},"28":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"29":{"n":"Hanshin","g":"t","v":"inner","L":1400,"d":"r","c":[[450,300],[750,294]],"s":[[600,595,-10000],[1200,125,20000]]},"30":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"31":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"32":{"n":"Chukyo","g":"d","v":"","L":1800,"d":"l","c":[[270,165],[435,165],[1000,200],[1200,190]],"s":[[0,50,15000],[825,600,-15000],[1425,150,15000]]},"33":{"n":"Tokyo","g":"t","v":"","L":2000,"d":"l","c":[[200,200],[950,275],[1225,250]],"s":[[725,75,20000],[850,250,-15000],[1550,150,15000]]},"34":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"35":{"n":"Hanshin","g":"t","v":"outer","L":2400,"d":"r","c":[[370,190],[560,190],[1250,350],[1600,327]],"s":[[0,115,-10000],[170,120,20000],[1750,400,-10000],[2205,120,20000]]},"36":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"37":{"n":"Kyoto","g":"t","v":"outer","L":3200,"d":"r","c":[[458,250],[708,250],[1450,200],[1650,200],[2300,250],[2550,247]],"s":[[208,100,20000],[308,225,10000],[533,150,-20000],[2050,100,20000],[2150,225,10000],[2375,150,-20000]]},"38":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"39":{"n":"Hanshin","g":"t","v":"inner","L":2200,"d":"r","c":[[520,190],[710,190],[1250,300],[1550,294]],"s":[[0,290,-10000],[295,125,20000],[1400,595,-10000],[2000,125,20000]]},"40":{"n":"Kyoto","g":"t","v":"inner","L":2000,"d":"r","c":[[400,185],[585,185],[1120,275],[1395,277]],"s":[[970,175,15000],[1270,150,-15000]]},"41":{"n":"Niigata","g":"t","v":"inner","L":1200,"d":"l","c":[[450,200],[650,192]],"s":[]},"42":{"n":"Hanshin","g":"t","v":"outer","L":1600,"d":"r","c":[[450,350],[800,327]],"s":[[950,400,-10000],[1405,120,20000]]},"43":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"44":{"n":"Del Mar","g":"t","v":"","L":2200,"d":"l","c":[[141,185],[326,185],[861,185],[1046,185],[1581,185],[1766,185]],"s":[]},"45":{"n":"Del Mar","g":"d","v":"","L":2000,"d":"l","c":[[500,210],[710,210],[1300,210],[1510,210]],"s":[]},"46":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]},"47":{"n":"Nakayama","g":"t","v":"inner","L":3600,"d":"r","c":[[290,250],[540,250],[1115,250],[1365,250],[1975,250],[2225,250],[2800,250],[3050,240]],"s":[[40,110,20000],[240,200,15000],[540,400,-15000],[1740,110,20000],[1925,200,15000],[2225,400,-15000],[3425,110,20000]]},"48":{"n":"Tokyo","g":"t","v":"","L":1800,"d":"l","c":[[75,250],[750,275],[1025,250]],"s":[[525,75,20000],[650,250,-15000],[1350,150,15000]]},"49":{"n":"Longchamp","g":"t","v":"","L":2400,"d":"r","c":[[1000,417],[1417,200]],"s":[[400,600,20000],[1017,383,-20000],[1400,217,-15000]]},"50":{"n":"Kyoto","g":"t","v":"outer","L":2200,"d":"r","c":[[400,200],[600,200],[1300,250],[1550,247]],"s":[[1050,100,20000],[1150,225,10000],[1375,150,-20000]]},"51":{"n":"Nakayama","g":"t","v":"inner","L":2500,"d":"r","c":[[100,146],[246,250],[875,250],[1125,250],[1700,250],[1950,240]],"s":[[621,110,20000],[825,200,15000],[1125,400,-15000],[2325,110,20000]]},"52":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]]}};
 var LOH_SAN = {"1":{"n":"Tokyo","g":"t","v":"","L":2400,"d":"l","c":[[325,250],[575,325],[1350,275],[1625,250]],"s":[[0,40,15000],[1125,75,20000],[1250,250,-15000],[1950,150,15000]],"t":"2027-01-23","p":0},"2":{"n":"Nakayama","g":"t","v":"outer","L":1200,"d":"r","c":[[300,350],[650,240]],"s":[[0,200,-15000],[1025,110,20000]],"t":"2027-03-07","p":1},"3":{"n":"Kyoto","g":"t","v":"outer","L":3000,"d":"r","c":[[261,250],[511,250],[1250,200],[1450,200],[2100,250],[2350,247]],"s":[[11,100,20000],[111,225,10000],[336,150,-20000],[1850,100,20000],[1950,225,10000],[2175,150,-20000]],"t":"2027-04-21","p":1},"4":{"n":"Kyoto","g":"t","v":"outer","L":1600,"d":"r","c":[[700,250],[950,247]],"s":[[450,100,20000],[550,225,10000],[775,150,-20000]],"t":"2027-05-29","p":1},"5":{"n":"Kawasaki","g":"d","v":"","L":2100,"d":"l","c":[[400,100],[500,100],[1000,100],[1100,100],[1600,100],[1700,100]],"s":[],"t":"2027-07-07","p":1},"6":{"n":"Kyoto","g":"t","v":"outer","L":3200,"d":"r","c":[[458,250],[708,250],[1450,200],[1650,200],[2300,250],[2550,247]],"s":[[208,100,20000],[308,225,10000],[533,150,-20000],[2050,100,20000],[2150,225,10000],[2375,150,-20000]],"t":"2027-10-03","p":1},"7":{"n":"Niigata","g":"t","v":"","L":1000,"d":"l","c":[],"s":[[0,240,10000],[240,60,-10000]],"t":"2027-11-21","p":1},"8":{"n":"Kyoto","g":"t","v":"outer","L":1600,"d":"r","c":[[700,250],[950,247]],"s":[[450,100,20000],[550,225,10000],[775,150,-20000]],"t":"2028-01-08","p":1},"9":{"n":"Kyoto","g":"t","v":"outer","L":2200,"d":"r","c":[[400,200],[600,200],[1300,250],[1550,247]],"s":[[1050,100,20000],[1150,225,10000],[1375,150,-20000]],"t":"2028-02-19","p":1},"10":{"n":"Nakayama","g":"t","v":"outer","L":1200,"d":"r","c":[[300,350],[650,240]],"s":[[0,200,-15000],[1025,110,20000]],"t":"2028-04-14","p":1},"11":{"n":"Oi","g":"d","v":"","L":2000,"d":"r","c":[[500,150],[650,150],[1300,150],[1450,164]],"s":[],"t":"2028-06-23","p":1},"12":{"n":"Sapporo","g":"t","v":"","L":2600,"d":"r","c":[[175,275],[450,275],[975,275],[1250,275],[1800,275],[2075,259]],"s":[],"t":"2028-08-21","p":1},"13":{"n":"Morioka","g":"d","v":"","L":1600,"d":"l","c":[[900,200],[1100,200]],"s":[[500,375,10000],[875,450,-15000],[1375,175,10000]],"t":"2028-11-04","p":1},"14":{"n":"Tokyo","g":"t","v":"","L":1600,"d":"l","c":[[550,275],[825,250]],"s":[[325,75,20000],[450,250,-15000],[1150,150,15000]],"t":"2028-12-29","p":1},"15":{"n":"Kyoto","g":"t","v":"inner","L":1200,"d":"r","c":[[320,275],[595,277]],"s":[[120,175,15000],[420,150,-15000]],"t":"2029-03-11","p":1},"16":{"n":"Nakayama","g":"t","v":"inner","L":2000,"d":"r","c":[[375,250],[625,250],[1200,250],[1450,240]],"s":[[125,110,20000],[325,200,15000],[625,400,-15000],[1825,110,20000]],"t":"2029-05-08","p":1},"17":{"n":"Kyoto","g":"t","v":"outer","L":3000,"d":"r","c":[[261,250],[511,250],[1250,200],[1450,200],[2100,250],[2350,247]],"s":[[11,100,20000],[111,225,10000],[336,150,-20000],[1850,100,20000],[1950,225,10000],[2175,150,-20000]],"t":"2029-07-21","p":1}};
-
-;
-/* data/uma_mau.js */
-/* Tự tạo bởi tools/du_lieu/mau_uma.py (Action "Dữ liệu game"). Không sửa tay. */
-var UMA_MAU = {"100101":"6e454bfee3c88f5fd87d4c74e388baeef5f7fafcf6794e79 m","100102":"81575afee2c78f5fd8f5b582b78861f6b889fee5caf6718c s","100103":"70454bfee2c78f5fd82e272cd2b3a1471d28fee7ce3a3c43 m","100201":"e58567fddfc72fb0a0428d6db15f4de9f2f95c49716c4b5e s","100202":"e17e62fde0c72fb0a0aa5a4bc4efe7107196eee2cbe6c28e m","100301":"6d3938fde2c93f86e0456ad1ecab98aec3e1aecaea614f5f p","100302":"73413ffbe0c83f86e0441412794f41361e1a20100e8b5947 p","100303":"653535fde3ca3f86e0d3beb1392350e1c1a1f3d6c3845298 p","100401":"9d5644fcdfc62fb0a0821912d15a30d647283a2632463c46 l","100402":"ce784cfddfc62fb0a0432c2c3221213a2626fefefb463c46 m","100403":"be7156fddfc62fb0a0e2b6b16e3e3afcfcfaf7e9ebd9bbde m","100501":"57565afde0c72aa8d84a434b9fa6bb48424f393a4b231f28 l","100502":"58565afde0c72aa8d8300a5e240746270c49a268607f5645 m","100503":"58585cfddfc62aa8d8bfcbde96795ad8e7f7ebf2f8efeefb m","100601":"9b979bfde6d77f97d07e314ab4bed23340669e95a498889a m","100602":"b0a196fde5d67f97d0d2c2e439333f8e1619362626332b33 m","100603":"a29997fce5d67f97d0c0c8d98a6e61b1b7d0392f339daad0 m","100701":"c5acbdfee7d7cf4fb09b1c3dd3bab6e12c42eeebf9583c33 m","100702":"aa91b2fee7d7cf4fb0343131db51472b292afee9d8363433 l","100703":"b49daafee6d6cf4fb02a171aa29290322224691b2b876a4f l","100801":"502a2cf9ddbde0912e53454febc9413a30472f233c2f2b4a p","100802":"522628f6dabce0912ec32725d0a57f617c4e511f243d2825 p","100901":"c46454faddc8d83040dae8f63741a5f9fcfed4e3f6463c46 t","100902":"c16957fadfcad830409f1d19764f54905240eeb99b463c46 t","100903":"bc5f51fadcc8d83040331e2896503a9a232272090f463c46 t","101001":"e7a670fcdabb2aa8d86793454d6e34804e3ba36742ba7d47 p","101002":"e9a871f7dfc12aa8d8ce3e639b2e4adf9563fdddb8d4a55a p","101003":"fefdf1fcddbd2aa8d8624a33a87f6e5d4630fbe5cffefef2 p","101101":"bc8864fde0c73f86e04e65a89e6552b4bddc3a2622372524 m","101102":"bf8f6afcdfc53f86e031464a99685748625efdf8f667b1a0 m","101103":"be8b66fce0c73f86e03f39757a91db3f3c693629673a3359 m","101201":"5f6084edb37ae0912edde7f2423c50dbe3ed4c487f463c46 m","101202":"5f6083edb37ae0912efae9d7453c52fefdfcbadac4463c46 s","101301":"e5d5f0fde1d58f5fd8bcb9d72a222435292bfbe4d8383135 l","101302":"b296cdfde1d58f5fd8a3a5cf2136427898a3f4e5dac6d1c9 l","101303":"bc9bd7fcdfd58f5fd8a8a1c57e7994b7cdbbfee7d7ae8f80 l","101401":"6b4a3dfcdfc92aa8d8e3ab54ca28164336844a2b47751f1c p","101402":"6a4a3dfde0c72aa8d83f2b2ed05619463d3d492e4adf6e13 p","101501":"cd7248fee3c88f5fd8d099b5fbc06af76eb3b75955fbc262 m","101502":"bb6242fee3c88f5fd8101561876240fefefe60c7efb57c3f m","101601":"746273fee3cbd8b838c58e954d3b41634a4dfee6ca635159 p","101602":"746273fee3cbd8b8382f2229bc7993322727421d6e2e211f p","101701":"6e4b48fdddc4cf4fb019453cbd78513870553b39371c1d1f l","101702":"5a3c3dfdddc5cf4fb0b272472b2a4f727943f9e7d05a2e23 m","101703":"463738fbd9c4cf4fb08b8b953a363c2c2c2c262627f6f7f6 l","101801":"806869fde6d73f86e03e3c5fd7a96c566fe1fee9d743426e m","101802":"7f6869fee6d73f86e09989a973667eb09b9bfaf5f6b3abba m","101803":"7f6869fde6d73f86e0532427c9ad802b171c221a1e7f1b26 s","101901":"e1938bfde5cb7f97d0e7af9faf43411adde2f7cdbae9373c t","101902":"e5a299fee5c97f97d0f796abad545af98386dff0f9fb9f3f t","102001":"ccd8cefeead93f86e09fb6a55f5e50b1b8bca4a5b54c413c l","102002":"3a3435f5e6d73f86e0285172d3c0aa0b4e819fa0b108598e m","102003":"518a8cebded43f86e0b0a29084796cfcb140a2a4b5fbad3d s","102101":"4c91efdcd0ce3f86e04074e4be2349427ee3e4e2f22c46c7 m","102102":"c4c3caf9eae13f86e03c3837b08a64a27b9a181c3da298a5 m","102201":"a26f60fddfc7d8b838c9c6d9413a3a3a383ffee5cac8c3d0 m","102202":"a27163fcdec6d8b838bba6776d554cd0b874faf3d3574c39 m","102203":"a16f60fcdfc6d8b838d464439826224f1d1efde2c5383030 m","102301":"caaea2fee4d4d8b83853374abd98aadb9cd0424354686c89 l","102302":"b9a9a9fee4d5d8b838c0998d89232fbc102f562c23d60e31 l","102303":"53495cfeeadcd8b83832343da794a62e323a4c4e5fba5cfd l","102401":"f68946fde3c9e0912e53432eeca53451442c4c2f2b7f5f5e t","102402":"f68946fde3c7e0912ebc694ff0aba2f0aba2fef0e3684839 t","102403":"342d32fde4c9e0912e302730ad5db1402f3f352d32353137 t","102501":"46434dfae7d2d8b838424857e8d59330313f2a2d3f302e40 l","102502":"46434df7e2d2d8b8389a935a524323a29460412d283b211a m","102503":"45424cfbe6d5d8b8385a4854a7a0b631172d4b4561474745 l","102601":"b16f74f5e6d93f86e0a8b1bf796b7a6f7b8be8eaf3938e99 l","102602":"b1696df5e7db3f86e0451f15dba57f49241cfee8d7de3935 l","102701":"7d5b61fcdaba7f97d0b0949b45343a52474efee0b9fefefe m","102702":"816065fcdab97f97d03d261fcfa86d7342316a3e32392819 m","102801":"7f4b44fce0cad83040fdfdfd1552c0fefefef8c7b5463c46 t","102802":"7f4b45fae1c8d830407e69b921184a4b4184a778c8463c46 t","102901":"b37b5efee4d39a5a403e2852c6c8ed4b2550fbdfd127287a s","102902":"b57e5ffee4d39a5a40f2cf8ec4974fd9a257fde0d4ac4a3a m","102903":"b47d5efee4d39a5a40d5b5ad4d745eefb2affeded1547e64 m","103001":"47394efbc4bf8f5fd86c355251283d373054734957342c33 l","103002":"573e41fed5ca8f5fd832222fe4b6b0382839f9dbc654316e l","103003":"513b3dfdd1c88f5fd89ca9953b282ea7885ee3e9d3d9af8b l","103101":"5d4532fcdbc34fa85a4d7849fe6accf556b3fee5c9fbf6fb m","103102":"6c4b39fadbc24fa85a8d2119e9b3a4ca312cfee5cacb322e m","103103":"684936fbdec34fa85ad2b360373534fcfdfdfee5ca3e403f m","103201":"80462bfedeb9d83040b69a75462c37c69f594a353ed4c3c6 m","103202":"783f24fdd5b5d8304056583a9597662d2537fedfb9302d2e m","103203":"784025fbd3b4d83040332d26dabb8f513e36281d1b947b64 l","103301":"765e54fbd8b48f5fd82b2f428265512a61b0514256252528 p","103302":"6c564dfbd7b48f5fd8efe9f6b4aacdd1c2ed8f8cb4f2f0f5 p","103401":"6a433afbdfc52fb0a08742acd9a0be6d35c3fddfc5946942 t","103402":"684136fbdfc52fb0a04b3836fefefebd402dcd4835ba3d29 t","103501":"444541fddcbad83040eb1c24147be41d202dfddcb74d1e3c p","103502":"563e2bfddbb9d8304065321e4b2616c3c8be4c3223452c1d p","103503":"2d324bfdddbad8304024244c825134bea0a934343b3e3e46 p","103601":"565351fde5d5d8b838332a2cf9db50382e2bfde4d52b2426 m","103602":"454240fce8d8d8b8381b1a1bac9b971f201e151515383737 l","103701":"403b4cfce0c83f86e04d4756d2b1bcd4b6c242364f312b42 m","103702":"393544f9e1c93f86e0ad554a4924289b6454fef4efe6bda4 m","103703":"3f3a4afde1c93f86e024347ab0a0a42c3978f6dfcb3e4d89 s","103801":"7e2415fee2cccf4fb0402f239d5d4f48362834251f463428 s","103802":"ba9c8cf9dac6cf4fb026242380695c4d4641fee6ca454442 s","103901":"6b384bfee6ca2aa8d8e63f866f3d4ce8488be8c9deec3f89 l","103902":"6a394afde5ca2aa8d8bcb59b6f4049cdacabfcdfece4c695 l","104001":"b87f75fddfc87f97d0242330cb9b962c2c35fee6d62a2a32 l","104002":"ba8079fadbc57f97d0a17cc5261f28d8b0b2feead840315f m","104003":"c38f82fcdfc67f97d0363433d49d9443403cf0c4bdb26b49 m","104101":"904d4afddfc7cf4fb0f0739f473038ed7698683b4a463c46 p","104102":"a0504afedfc5cf4fb0edbbaa6a4142d108116b3948463c46 p","104103":"8b4c48fee0c5cf4fb0d9b4ca7d598dfcfcfe673848463c46 p","104201":"55302cfde2cd8f5fd8bd1a12dab1a1ddc0b8fee6ca46302f l","104202":"35334de2c5848f5fd8281d22fae2ce4b1d1731304c3d384c l","104301":"a36958fcddb78f5fd8312b327754602b2730272128463c46 m","104302":"474675fdead18f5fd8c6c0c2221e3523233efddeba1e1b34 l","104401":"70536afde5cb8f5fd8735a62dec8a94133386c4393423e41 l","104402":"c28a79fde2ca8f5fd89366796e4c5baa91b5b7a2be785f8f l","104501":"b25d54fdd8b83f86e07295c53c3c6c1a1c39282a49b4b5c9 m","104502":"904f50fcd8b83f86e074566cc7b3c2725f60e9d9d6b58eae l","104503":"a55854fdd8b83f86e031282aae0349413436302f2f313030 m","104601":"c49e89fcdcc2e0912eebeaf7e581bbef8ac9e72b3fd82d49 s","104602":"a78870fbdcc1e0912efed33daa8e86fefefdf6e7d8fed43b m","104603":"84655dcda488e0912ee4e6e5f0bc6966b5e8ced0e1fcfaf7 m","104701":"847d8cfce2d03f86e047443fc3ac612f4d4df7dbd275573e m","104702":"857c8bfce2d03f86e0584f70d6bfb342477dfee4d5654f51 m","104801":"7c5a5afbe3ca7f97d03a44636e7aa93237442b2b345c6bd1 l","104802":"795857fce3c97f97d0f3aaa6bf8068898c89fddfc6fcbb4c l","104803":"7c5b5afae4cd7f97d01d1619af8c8e281f232b2729252323 l","104901":"82584bfee3c8cf4fb09645453a7f9926222a4a363f87898e p","104902":"8a5946fee1c7cf4fb0433a36baa98c402f2d2c272b34302f p","105001":"b6827dfee6ca7f97d0f6acbc86605764546cfcd8c17a71ad m","105002":"b8867ffee6ca7f97d07f55485f40366a4e763228258f5b3c m","105003":"b48080fee6ca7f97d03a3440cac8a72825352d2b34353645 s","105101":"6d374efddfca8f5fd8db8de28a3859fefdfefbddcaf6b8fd s","105102":"623248fddeca8f5fd8c08f73906b56edab9dfee2c8574439 s","105201":"fba5adfee0c8cf4fb0c96990974f6cb24375f8c9b8523836 p","105202":"f9a2abfdddc6cf4fb0ec4049dfb595deada3f9bfaff47c83 p","105301":"994725f2dcc32aa8d8ad9a824b3c3b32463e2b3034fcfcfb s","105302":"95482bf4dfc62aa8d8d7c7ab544b4c223576fedfb9fcfcfd s","105401":"bf7652fde5ca3f86e0401f64924fc76e3692f9c8b6463c46 s","105501":"655954fee6cad8b838d7c2dae5677fe9588035221d463c46 l","105502":"5d4e48fee6cad8b838af9fc0402e29e3a39f321f1a463c46 m","105601":"e99e64f9dfc5e0912ec950563944ac4e61d09e565d664549 s","105602":"f0a45af8dec5e0912eeb8e3b8d4d25f3a03ff69542c4dd90 m","105701":"614c3afdddba2fb0a03e7d2ddc9647fdfbfb403839412f21 l","105702":"7a5846fddebb2fb0a0323731d6a331a7170f8815196f1714 m","105801":"ae6853fbd7cbcf4fb0debbb35432325a5edce5d9f3ca6297 s","105802":"af6a52f3cfd8cf4fb0362b2b746378343132573c303e3347 s","105901":"5c404ffbe2cb857a90adafca4b3c4c60adb3f3ebe68ab2ba l","105902":"6c4a5afde5cd857a9030224c4a55a34754a6fefdfccba274 l","106001":"a74239fde2c9857a90412c2fd1b3aa433636704638845b48 t","106002":"aa4439fde4ca857a90237edd4ccdfcf5a64bfee6caeb2436 t","106003":"a54339fde4ca857a9060817dd0b9afa03033f8e9e37f3c36 t","106101":"955c4cfeddc59a5a40427f80325f60566f66523d60534367 m","106102":"8e5748fcd8c19a5a4067403a4d302b212132e3c7b98a5845 m","106103":"925b4afee0c79a5a408ab89e69413c5c8381529f88676961 m","106201":"ab93aafce4cce0912e925b66cfc1cd4e446c7b4057624750 t","106202":"c2958efce4cde0912e3469d48b60690b43acfddfc54279cb t","106301":"c36c4ffbe3d6857a904491859fb0bbbcb9cf4e3f404b3d3d s","106302":"c36c4ffae1d4857a90b9b9b726324d919ab21d2f55313135 s","106401":"895549fddbbb2aa8d8f7c552f6f9fc51757efee1baf4f7fb m","106402":"855248fcdcbe2aa8d8dabdaa2d2125211316f6eeed422629 m","106501":"7a5c5ef5e0cdd8b838485ceb2f25335775f0fcd8c15878fc l","106502":"836060f6dcc3d8b8384d2028d3a15f3421214530303e2b2b l","106601":"1a6de4f8d9bfcf4fb0e2e4ee197cc66895b080cfef463c46 m","106701":"b09580f9e6d4d8304098936fd1baa6a3a673766c67daba94 l","106702":"b39282f9e5d4d83040393f65c18f60384b81fefefe32858d s","106703":"24498dd2c0a5d830407f686afaf5e6e0e1defbede125519c m","106801":"4e494afee7d7d830402f2b33b58260d6ae8c2a333e2c2f39 t","106802":"4e4a49fee6d7d83040a3704dd5bb9cc5af98f7e7dd7e6d64 t","106803":"4f4a49fee7d8d83040990c0fc9955f871813cc0c05e5c078 t","106901":"a25c71fce0c93f86e0524060f493ac4d3e57feefea463445 m","106902":"9e586efde0c83f86e0ea858d6b4045e3f1fdfcdcc4fb939c m","107001":"6c423afcd5b6d830401c3243858b87044f4e045050372226 m","107002":"714339fcd5b6d83040191c448195bc20295117234e442e2c l","107101":"d2e6eefce4d78f5fd84a404e7c94af49485dfbebe16b6f80 l","107102":"d3e7effde7d98f5fd8d6ccc9676773b0aab6f1e8dfd7c9c1 l","107201":"b97853fbdecb9a5a40be2421544557493a49fae3ca5f3c4a s","107202":"b07053fbdfcb9a5a4030282a241e1f4d4647f8e7be2e2e2f s","107301":"9d6859fee7d7857a90574363d7a75d82618666393b463c46 l","107401":"a4645cfbe4d49a5a409cb4c35b343380bcc361424c3d3c3c l","107402":"9b5d55fde8d79a5a406e3a39e7c5af9b1f37feeddca56155 l","107403":"9b5c54f5ddce9a5a40f0c87a834b43efc578fdefd9caad92 l","107501":"614d4efae2d32fb0a0333753b1b9d6b0adbb4f3e41a5b5d5 m","107601":"a15048fedfc6cf4fb0d1556d9d4052b9455afab7bcd4607d m","107602":"a15145fedfc6cf4fb0c19a966e2831c2a59adabeb48a565d s","107701":"e2c9a5fee5cacf4fb06340749b7d9b5f4486ba867f463c46 m","107702":"e2c9a5fde5cacf4fb0c2dcecb68963d8bca4bb8880463c46 m","107703":"e3caa1fee5cacf4fb0dd5835f1d46eec5f3eba857feed16d m","107801":"a27a80fce8d79a5a4065475eb6a4b2e1b7b3617fbab9c4d9 m","107802":"a27b81fce8d79a5a40754c5358393e8f5642765c60a36963 l","107901":"d98c57f7ddc8d8b8388f60506575d6536ad0774b42fdfdfe s","108001":"c56c51fee4d6d83040382a3ade3e4d362b3c3b2f42312737 m","108002":"c46f52fee5d6d830403330333654c33b4776feead8363535 s","108101":"e38c6dfbe0ca3f86e0312d2ed734392b2b3b35343231302f s","108201":"a04e3bfee6d5cf4fb0353033b73a55c32758896d68494342 m","108202":"aa5642fde6d4cf4fb0abc6e6835753bbc4d7feead8b3a2b2 m","108301":"3f3336eaad6d2aa8d829322f936948214939211d2924232a l","108302":"403437e9ac6c2aa8d8312726a69a873531314c49443b302b l","108401":"5c1f3ff9e1d3d8b8382c2b445378932b2b4430202c15121c l","108402":"692545f9e2d3d8b838381931918087351f328463646b4953 m","108501":"645958fde8d7cf4fb0704e77543b596a4976dad4df4b3837 l","108502":"5a5055fde8d7cf4fb038303f7c6b5f3d48a299b6f52e2c48 l","108601":"464856fee5d67f97d096b0bd4a40424741432e2b2c483d40 m","108602":"4a4b57fee7d77f97d0d2bea69f8162c3ab8cf2e6d9e2ccb4 s","108701":"ad6446fadbc1d8b838aa3126bd8c5cd6c0ad382a2932393d s","108702":"ac6346fce0c4d8b838deb3a7936f66bc928df9e9e0cfada4 m","108801":"676567fae1d34fa85a253b28c0a6602d2b2c2f2c3132302f s","108802":"2a374bfae2d44fa85a252f3defbd901d4c6bfde4d4354c4d l","108901":"e4f2f8fae2cc3f86e0c5d4ec2522502d2e35f0d7c4424242 l","108902":"6d5740f9e1cc3f86e05946639ca3b2363e84fde3c8947d69 m","109001":"3b3254fde0d18f5fd8252450baa075323234594c4164533f l","109101":"584250f2dbd78f5fd843415aa2896bfbfdfef9f8f8b59c6e l","109102":"5d4552efd9d58f5fd84e3c4dab848ad5bdeffde5d5e9c66b l","109201":"a9635cfee0c5e0912eeb9b9f555153d97c87525355fcfbfc m","109301":"c5ddfafce2d03f86e02f3d88a3a6b32f374830394c506abf m","109302":"cce0f7f0dfda3f86e049444f37333b6d6d6ecba961493f38 m","109401":"97603ffcdfc5d8b838f6f46e5f4c3c3a3d4c8e5d54463c46 m","109402":"a46445fce0c5d8b838da3844342c2ada38436c161f463c46 m","109501":"816d80fee4d3d8304077cff1b6395c353c6afefefe303660 s","109601":"4b2423fee3c9d8b838a3193197d9ed9d122b9112298b1328 l","109701":"c76b52fee4d4d83040d716169cb6e4bdeff972433cd01917 m","109801":"d28771fef3e8cf4fb0de9851922b2fb00d0f9e4e5a9a1b19 l","109802":"d48c75fef3e8cf4fb0f7bc9da25a54be999ba152607d6461 m","109901":"6f5755fde4d78f5fd8aebee5502e30e34748feead9bd3f3a m","109902":"6c5452fde3d78f5fd8c7a48a957b68e09b62feead8cca3e3 m","110001":"ccb5b8feead93f86e09d657549383b59494e413238766462 m","110002":"cbb6b7feead93f86e0643b66b59382ad8ac4fde4d573418e m","110201":"a06454f7e2cb3f86e04c3e48be200c4e5062ede1df52586c l","110202":"a76b59f7dcc73f86e0d6eaee887c79d9f2f7f6e0cdcef4fc m","110301":"815753fce4d6857a90de644f402a39facd7e41384123232b m","110401":"363233fee0c63f86e0332f35756a6134323a49474ef6f9fb l","110402":"332f31fee1c73f86e08a6f5a312e2b761611b49e89302b25 m","110501":"f5dc70faead13f86e0575e64f8e26c6b7481fde4d4f8d053 l","110502":"2e2d3dfbeaca3f86e0b09276e7c99fb29374443839b99359 m","110601":"b3afbcfee8d72fb0a0a6b1d046497286aad58381954b4a4a l","110602":"c4b19ffee8d72fb0a0c1a17e854d3ec9a577fddfd2785c46 l","110701":"7e6a58fddcc4cf4fb0920b0c120d42cab0af820d192e2226 s","110702":"806955fcdac4cf4fb02b1e1cb394784630264b3a402d2526 m","110801":"3e2b25fedbba3f86e02d2830c310254f4f5dfad6b02b282b l","110802":"3e2b25fcd8b93f86e045171ebf9e5067182131354d3f3f3e l","110901":"9d5953f9e3c94fa85adb3746cd8c9afefefeb2b6e6d73543 s","110902":"a35d52f8e3c94fa85ad27f68973f37d7a473feebd6ddc799 m","111001":"626ebcfde5d78f5fd84d4243a790753c4065fcfaf6c0c0de s","111002":"c7c4dbfce2d68f5fd8c0bbc1908c916f6faff2f0f3877f7c m","111101":"b4b98dfce2cd8f5fd8a3bb80433c5c23268e2d23232f2121 m","111102":"b7b88afce2cd8f5fd8a1060dc5b081c80808fef7eeb2080b m","111201":"945c59fde5d43f86e0d6c02d383433feed28423e3b363534 l","111301":"e0a686fde2d5d83040ef7689b35867de505dfeddd1f56485 m","111302":"cd967ffee6d8d83040e4969ec1d1efe495aefedcd0f15477 l","111401":"5b3837fbdbc7d83040331d18afa07b53352ffde1c6fcfcf7 l","111501":"debdb2fee1d33f86e0d3b7a44831336644445242464f373a l","111601":"784543fee3ca9a5a40764841ceaf8bb63e3ce9dad241312e l","111602":"794944fcdfc79a5a40de948a653738ef94a4fee4ea937a76 m","111701":"a13238fce2d34fa85ab41b19afb1b7b9c3d9a4786a312e35 m","111801":"72a0c0fce2d08f5fd8312f384161a52b2b574c4a63514b5c s","111901":"6d595de7d6ce3f86e0332929725e5e6c61645a4e522b2526 l","111902":"6e595de6d5cd3f86e0b0a8a1786360b5a29fdfdcddbeaa91 l","112001":"453d3cfee4d3e0912e1e1c37d8c17f252b53524f4d3f3950 l","112101":"b28d72fde6d83f86e0d2a05e784c3a784c3a29282bdaac7d l","112102":"cfaa8af9e2d53f86e0bb9d6e8e5e41dcc185991913a88b5f l","112401":"db644dfbe4d23f86e05f5760e1a93e4a414a4c3e474a4457 m","112402":"dc634dfce2cf3f86e0203746448b9d32485a2e1d2e323235 s","112701":"2b2834fcddbbcf4fb02c2031211825201c2f4948661e1f2b l","112702":"2e2533fddfbccf4fb03c2f3c93585e3838383e3b41383635 l","112901":"bd967af9e3ce7f97d0b6caef9176779e2d18f3f1f55772d6 l","113001":"703e4bfce4d78f5fd863424bb2adbe44302efbf6f5423c3a l","113101":"926063fbe9dae0912e58514bc9645e8255414b333f463c46 m","113201":"cd2c49fde4d4d8b838411b1fb7b0b22f2d2f292221bcb2ab m","113202":"d12b49fde4d3d8b8385f1556ac627c8c2588a7887bb59782 m","113301":"abaaaefeead92aa8d85550643f3c4b5b3d5e483447fad067 s","113401":"684e4bfce2d37f97d0292625806663453c37f8e1d62e2c2b l","113501":"443e3efadfc79a5a40cfc4aa918263d0c9b0262421201f20 l","113601":"6a2224fde7d6d8b8388d2e356a22288a2a2d652228ac3131 l","113701":"39565bfce0c64fa85a0c895fa29280432d2c1f3b613c2626 m","114101":"442416f1dcce3f86e0b1afac2b2e5878b6ae724152fefefe m","114301":"a17e6afee7d79f683d3b3c7ad3a76f41448baa3637a95031 m","114401":"7c7172fee2d4913d4361404dd306114d506247475b42465b l","114501":"817268f2e4da674c45393642b7c7d23b3a4626263541404c m","114901":"504148fee3d3c37197353b4ab4c6e0364773546693323331 l"};
 
 ;
 /* data/cc_ace.js */
@@ -3657,6 +3653,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v13.0', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Tìm mọi thứ ở một chỗ (nút kính lúp, phím /). Nút Back đóng tấm đang mở. App điện thoại mở nhanh hơn và xem được khi mất mạng, có ảnh.' },
   { 'Phiên bản': 'v13.2', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Banners: ảnh lớn trở lại, banner đôi bấm dải ảnh bên cạnh để mở thẻ thứ hai; sự kiện gọn thành cột hẹp.' },
   { 'Phiên bản': 'v12.7', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Thanh mục dính ở đầu mỗi trang dài để nhảy nhanh; chạm tiêu đề để thu gọn từng mục, từng tháng banner. PvP mở sẵn CM kế tiếp và Chuẩn bị đội.' },
+  { 'Phiên bản': 'v13.3', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Replay 3D: Uma là hình chibi trong game, đúng từng trang phục, nhún chạy theo tốc độ thật; người thắng vẫy tay khi về đích. Bỏ model 3D cũ nên mở nhanh hơn.' },
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
@@ -7812,7 +7809,7 @@ function rp3Init(box, R) {
   S.cp = rp3Prog(g, RP3_WVS, RP3_CFS);
   S.sp = rp3Prog(g, RP3_SVS, RP3_SFS);
   S.dp = rp3Prog(g, RP3_DVS, RP3_DFS);
-  if (!S.p || !S.tp || !S.wp || !S.cp || !S.sp || !S.dp || !um3Init(S) || !fx3Init(S)) return false;
+  if (!S.p || !S.tp || !S.wp || !S.cp || !S.sp || !S.dp || !um2Init(S) || !fx3Init(S)) return false;
   S.bso = rp3Buf(g, B.so.v); S.blf = rp3Buf(g, B.lf.v); S.bgr = rp3Buf(g, B.gr.v); S.bcr = rp3Buf(g, B.cr.v);
   S.bsk = rp3Buf(g, new Float32Array([-1, -1, 3, -1, -1, 3]));
   B.so.v = B.lf.v = B.gr.v = B.cr.v = null; /* đã nằm trên GPU */
@@ -7994,7 +7991,7 @@ function rp3Draw(box, t, H, opt) {
   g.bindTexture(g.TEXTURE_2D, S.tex);
   rp3Attr(g, S.tp, S.tvb, 20, [['p', 3, 0], ['u', 2, 12]]);
   g.drawArrays(g.TRIANGLES, 0, 6);
-  /* Uma: model có khung xương (20_uma3d.js); sáng hồng lúc Uma của bạn dùng skill */
+  /* Uma: hình chibi có chuyển động (20_uma2d.js); sáng hồng lúc Uma của bạn dùng skill */
   var pink = hex3('#ff6aa9'), pulses = [], glow = {}, pts;
   R.ev.forEach(function (e) {
     var age = t - e[0];
@@ -8004,9 +8001,9 @@ function rp3Draw(box, t, H, opt) {
     pulses.push([hi, e, age]);
     glow[e[1]] = Math.max(glow[e[1]] || 0, 1 - age / 1.6);
   });
-  um3Place(S, H, cam, rm);
+  um2Place(S, H, cam, rm);
   pts = H.map(function (x) { return x.pt; });
-  um3Draw(S, M, H, cam.e, glow);
+  um2Draw(S, M, H, cam.e, glow);
   g.enable(g.BLEND);
   g.blendFunc(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA);
   g.depthMask(false);
@@ -8034,7 +8031,7 @@ function rp3Draw(box, t, H, opt) {
   g.disable(g.POLYGON_OFFSET_FILL);
   g.depthMask(true);
   /* hạt văng sau gót: cỏ, cát, tuyết hoặc nước */
-  var bt = um3Bits(S, H, cam.e), wet = E.wet >= 2, snow = E.w == 'Snow', turf = R.ground != 2;
+  var bt = um2Bits(S, H, cam.e), wet = E.wet >= 2, snow = E.w == 'Snow', turf = R.ground != 2;
   if (bt.length) {
     g.bindBuffer(g.ARRAY_BUFFER, S.pbuf);
     g.bufferData(g.ARRAY_BUFFER, bt, g.DYNAMIC_DRAW);
@@ -8042,7 +8039,7 @@ function rp3Draw(box, t, H, opt) {
   }
   g.disable(g.BLEND);
   if (!rm) fx3Draw(S, M, H, cam.e, t); /* 20_fx3d.js */
-  rp3Hud(S, M, H, pts, pulses, t, lead, opt, dt, end && lead >= D);
+  rp3Hud(S, M, H, pts, pulses, t, lead, opt, dt, end && lead >= D, glow);
 }
 function rp3Proj(S, M, p) {
   var x = M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12], y = M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13], w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15];
@@ -8060,7 +8057,7 @@ function rp3Rr(c, x, y, w, h, r) {
 }
 /* lớp 2D đồng bộ ma trận 3D: số thứ tự (giữa trận), tam giác hồng trên Uma của bạn, thẻ standee 3:4 lúc cận cảnh,
    bóng tên skill (màu theo độ hiếm thật), vạch tốc độ khi nước rút, mưa/tuyết, đèn sân đêm, cọc khoảng cách */
-function rp3Hud(S, M, H, pts, pulses, t, lead, opt, dt, fin) {
+function rp3Hud(S, M, H, pts, pulses, t, lead, opt, dt, fin, glow) {
   var c = S.hud.getContext('2d'), B = S.B, E = B.E, R = S.R, rm = typeof RM != 'undefined' && RM, fly = opt.playing && !rm;
   c.setTransform(S.r * S.ui, 0, 0, S.r * S.ui, 0, 0);
   c.clearRect(0, 0, S.hw, S.hh);
@@ -8091,10 +8088,11 @@ function rp3Hud(S, M, H, pts, pulses, t, lead, opt, dt, fin) {
     var x = H[r], p = rp3Proj(S, M, pts[r]);
     if (!p || p[0] < -80 || p[0] > S.hw + 80) return;
     /* đỉnh đầu khối 3D trên màn hình: nhãn đặt ngay trên đó */
-    var top = rp3Proj(S, M, v3a(pts[r], [0, 2 * (x.fs || 1), 0])) || p, hh = Math.abs(p[1] - top[1]);
+    var top = rp3Proj(S, M, v3a(pts[r], [0, 1.05 * UM2_H * (x.fs || 1), 0])) || p, hh = Math.abs(p[1] - top[1]);
     x.sy = top[1] - 4;
-    /* cận cảnh: huy hiệu tròn ảnh Uma (của bạn viền hồng, người dẫn viền trắng) để biết ai là ai */
-    if (close && (x.h.mine || r == 0) && hh > 22) {
+    var hinh = um2Hud(S, c, x, p, hh / 1.05, glow[x.h.i] || 0);
+    /* cận cảnh mà chưa có hình chibi: huy hiệu tròn ảnh Uma (của bạn viền hồng, người dẫn viền trắng) để biết ai là ai */
+    if (!hinh && close && (x.h.mine || r == 0) && hh > 22) {
       var rr = Math.max(11, Math.min(20, hh * 0.28)), cy = top[1] - rr - 6, im = rp3Img(cardSrc(x.h.card));
       c.save();
       c.beginPath(); c.arc(p[0], cy, rr, 0, 6.3);
@@ -8209,273 +8207,114 @@ function rp3Tv(S, t, lead, fin) {
 }
 
 ;
-/* js/20_uma3d.js */
-/* 12.8: model Uma cho sân đấu 3D (20_race3d.js): thân và tóc từ model mẫu VRoid (CC0, data/uma_vr.js), tai và đuôi dựng bằng code.
-   1 khung xương 17 khớp dùng chung, 5 kiểu tóc; màu tóc / da / mắt / trang phục lấy từ UMA_MAU (data/uma_mau.js, theo thẻ).
-   Dáng chạy tính theo quãng đường của Uma nên tua, dừng và quay phim đều đúng khung. Trục: +z là hướng chạy, +y lên. */
+/* js/20_uma2d.js */
+/* 13.3: Uma trong sân đấu 3D (20_race3d.js) là hình chibi chính thức của đúng trang phục, dựng đứng trong cảnh và có chuyển động.
+   PC: bản sao trong data/chibi/<thẻ>.js (tools/du_lieu/chibi.py), vẽ bằng WebGL nên bị rào che đúng và ăn nắng.
+   App điện thoại, hoặc thẻ chưa có bản sao: hình lấy thẳng từ GameTora, vẽ ở lớp 2D phía trên (um2Hud).
+   Mọi chuyển động tính từ quãng đường và giờ mô phỏng nên tua, dừng và quay phim đều đúng khung. */
 'use strict';
 
-/* khớp: [khớp cha, vị trí lúc đứng]; um3Load thay vị trí bằng của model */
-var UM3_J = [
-  [-1, [0, 0.8, 0]], [0, [0, 0.95, 0]], [1, [0, 1.29, -0.005]],
-  [1, [0.125, 1.19, 0]], [3, [0.165, 0.97, 0]], [1, [-0.125, 1.19, 0]], [5, [-0.165, 0.97, 0]],
-  [0, [0.07, 0.78, 0]], [7, [0.075, 0.43, 0]], [8, [0.075, 0.08, 0]], [0, [-0.07, 0.78, 0]], [10, [-0.075, 0.43, 0]], [11, [-0.075, 0.08, 0]],
-  [0, [0, 0.86, -0.08]], [13, [0, 0.72, -0.24]], [2, [0, 1.5, -0.14]], [15, [0, 1.2, -0.2]],
-];
-/* màu theo phần: 0 tóc, 1 da, 2 mặt, 3 áo, 4 áo phụ, 5 váy, 6 tất, 7 giày, 8 trong tai, 9 trắng, 10 mắt; chỉ trong lưới: 11 mi, 12 đốm sáng mắt, 13 miệng, 14 quần thể thao, 15 kẹp tóc */
-var UM3_DEF = '8a5a48fde2d07a4a6ae8eaf03c4a78c44a6af0f0f43a3240 l', UM3_PAL = {};
-function um3Pal(card) {
-  if (UM3_PAL[card]) return UM3_PAL[card];
-  var s = (typeof UMA_MAU != 'undefined' && UMA_MAU[card]) || UM3_DEF, c = [], i;
-  for (i = 0; i < 8; i++) c.push(hex3('#' + s.substr(i * 6, 6)));
-  /* màu đo từ ảnh đã trộn cả viền tối: trả lại độ sáng và độ đậm */
-  var up = function (q, k, sat) { var m = (q[0] + q[1] + q[2]) / 3; return q.map(function (v) { return Math.max(0.03, Math.min(1, (m + (v - m) * sat) * k)); }); };
-  var P = [up(c[0], 1.14, 1.2), c[1], c[1], up(c[3], 1.08, 1.12), up(c[4], 1.08, 1.12), up(c[5], 1.08, 1.12), c[6], c[7], mix3(c[0].map(function (v) { return v * 0.8; }), [0.9, 0.55, 0.55], 0.3), [0.96, 0.96, 0.97], up(c[2], 1.05, 1.15)];
-  return (UM3_PAL[card] = { p: new Float32Array([].concat.apply([], P)), st: 'lmspt'.indexOf(s.charAt(49)) < 0 ? 'l' : s.charAt(49) });
+/* thẻ -> { l: [{ w: rộng/cao, x: mốc giữa 2 chân, im }] } bản sao trên máy, hoặc { r: [ảnh GameTora] }; hình 0 đứng, 1 vẫy tay */
+var UM2 = {}, UM2_LD = {}, UM2_H = 2.05; /* cao bao nhiêu mét (chưa nhân x.fs) */
+/* data/chibi/<thẻ>.js gọi hàm này */
+function um2Nap(card, d) {
+  UM2[card] = { l: d.map(function (q) { var im = new Image(); im.src = q[2]; return { w: q[0], x: q[1], im: im }; }) };
 }
-
-/* ---------- lưới ---------- */
-/* loft: ống qua các vòng [tâm, bán kính ngang, bán kính sâu, xương 1, xương 2, trọng số xương 2]; side = trục ngang */
-function um3Loft(T, R, seg, mat, side, opt) {
-  opt = opt || {};
-  var n0 = T.v.length, i, j, R2 = R.length, nv = [];
-  for (i = 0; i < R2; i++) {
-    var q = R[i], a = R[Math.max(0, i - 1)][0], b = R[Math.min(R2 - 1, i + 1)][0], t = v3n(v3s(b, a)), s = v3n(v3a(side, t, -v3d(side, t))), u = v3c(t, s);
-    for (j = 0; j < seg; j++) {
-      var g = (j / seg) * Math.PI * 2, w = opt.wave ? 1 + opt.wave * (j % 2 ? 1 : -1) * (i / (R2 - 1)) : 1, p = v3a(v3a(q[0], s, Math.cos(g) * q[1] * w), u, Math.sin(g) * q[2] * w), bn = opt.bone ? opt.bone(p, i) : [q[3], q[4] == null ? q[3] : q[4], q[5] || 0];
-      T.v.push({ p: p, n: [0, 0, 0], m: typeof mat == 'function' ? mat(i, p) : mat, b: bn });
-      nv.push(q[0]);
-    }
-  }
-  var face = function (a, b, c) {
-    var A = T.v[a], B = T.v[b], C = T.v[c], n = v3c(v3s(B.p, A.p), v3s(C.p, A.p)), o = v3s(v3l(v3l(A.p, B.p, 0.5), C.p, 1 / 3), v3l(v3l(nv[a - n0], nv[b - n0], 0.5), nv[c - n0], 1 / 3));
-    if (v3d(n, o) < 0 !== !!opt.inv) { var x = b; b = c; c = x; n = [-n[0], -n[1], -n[2]]; }
-    T.i.push(a, b, c);
-    [a, b, c].forEach(function (k) { T.v[k].n = v3a(T.v[k].n, n); });
-  };
-  for (i = 0; i < R2 - 1; i++)
-    for (j = 0; j < seg; j++) {
-      var j1 = (j + 1) % seg, A = n0 + i * seg + j, B = n0 + i * seg + j1, C = A + seg, D = B + seg;
-      face(A, B, D); face(A, D, C);
-    }
-  if (opt.fix) for (i = n0; i < T.v.length; i++) opt.fix(T.v[i]);
-}
-/* khối cầu dẹt */
-function um3Ball(T, c, rx, ry, rz, mat, bone, seg, rows) {
-  var R = [], i;
-  rows = rows || 7;
-  for (i = 0; i <= rows; i++) { var a = -Math.PI / 2 + (i / rows) * Math.PI, k = Math.max(0.02, Math.cos(a)); R.push([[c[0], c[1] + Math.sin(a) * ry, c[2]], rx * k, rz * k, bone]); }
-  um3Loft(T, R, seg || 10, mat, [1, 0, 0]);
-}
-/* lọn tóc: đường cong qua các điểm, to ở giữa rồi vuốt nhọn */
-function um3Lock(T, P, w, th, side, b0, b1, y0, y1) {
-  var N = 9, R = [], i, n = P.length - 1;
-  for (i = 0; i <= N; i++) {
-    var u = (i / N) * n, k = Math.min(n - 1, Math.floor(u)), f = u - k, g = function (q) { return P[Math.max(0, Math.min(n, q))]; };
-    var p = [0, 1, 2].map(function (a) { var A = g(k - 1)[a], B = g(k)[a], C = g(k + 1)[a], D = g(k + 2)[a]; return 0.5 * (2 * B + (C - A) * f + (2 * A - 5 * B + 4 * C - D) * f * f + (3 * B - A - 3 * C + D) * f * f * f); });
-    var v = i / N, r = w * (0.55 + 0.45 * Math.sin(Math.min(1, v * 1.9) * Math.PI / 2)) * Math.pow(Math.max(0.0004, 1 - v * v * v), 0.75), W = b1 == null ? 0 : Math.max(0, Math.min(1, (y0 - p[1]) / (y0 - y1)));
-    R.push([p, r, r * th, b0, b1 == null ? b0 : b1, W]);
-  }
-  um3Loft(T, R, 8, 0, side);
-}
-/* ---------- model ----------
-   data/uma_vr.js (tools/du_lieu/uma_vr.py): 1 thân + 5 mái tóc từ model mẫu VRoid (CC0). Tải lười, xong thì sân tự vẽ Uma.
-   Tai và đuôi dựng ở đây rồi gộp vào lưới tóc. */
-var UM3_LD = null;
-function um3Load() {
-  if (UM3_LD) return UM3_LD;
-  return (UM3_LD = new Promise(function (ok) {
-    if (typeof UMA_VR != 'undefined') return ok();
-    var s = document.createElement('script');
-    s.src = trcSrc('uma_vr.js');
-    s.onload = ok;
-    s.onerror = ok;
-    document.head.appendChild(s);
-  }).then(function () {
-    if (typeof UMA_VR == 'undefined') { UM3_LD = null; return null; } /* thiếu file / mất mạng: sân vẫn chạy với ảnh tròn, lần sau thử lại */
-    var V = UMA_VR, L = [['b', V.b]];
-    V.j.forEach(function (p, i) { UM3_J[i][1] = p; });
-    Object.keys(V.h).forEach(function (k) { L.push([k, V.h[k]]); });
-    return Promise.all(L.map(function (q) {
+function um2Xa(card) {
+  return Promise.all(['0010', '0011'].map(function (k) {
+    return new Promise(function (ok) {
       var im = new Image();
-      im.src = q[1].t;
-      return im.decode().then(function () { var m = um3Mesh(q[1], q[0] == 'b' ? null : um3Horse(q[1].y)); m.t = im; return [q[0], m]; });
-    })).then(function (A) {
-      var o = {};
-      A.forEach(function (q) { o[q[0]] = q[1]; });
-      return (RP3.um3 = o);
+      im.onload = function () { ok(im); };
+      im.onerror = function () { ok(null); };
+      im.src = CHIBI + card + '_' + k + '.png';
     });
-  }).catch(function () { UM3_LD = null; return null; }));
-}
-function um3B64(b) {
-  var s = atob(b), a = new Uint8Array(s.length);
-  for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
-  return a;
-}
-/* tai ngựa như trong game: lá thon, gốc hẹp chìm trong tóc, phình ở 1/3 dưới, ngả ra ngoài; lòng tai là màu tóc sẫm. top = đỉnh mái tóc */
-function um3Horse(top) {
-  var T = { v: [], i: [] }, X1 = [1, 0, 0], hd = UM3_J[2][1], i, t = UM3_J[13][1];
-  [1, -1].forEach(function (s) {
-    var ear = function (L, k, z, dz, mt) {
-      um3Loft(T, L.map(function (q) { var u = q[0]; return [[s * (0.09 + 0.075 * u - 0.025 * u * u), top - 0.05 + 0.178 * u, hd[2] + 0.012 + z - 0.012 * u], q[1] * k * 0.92, q[1] * dz * 0.92, 2]; }), 16, mt, X1, { fix: function (v) {
-        var a = s * 0.38, cx = s * 0.11, cz = hd[2] + 0.007, x = v.p[0] - cx, y = v.p[2] - cz;
-        v.p = [cx + x * Math.cos(a) + y * Math.sin(a), v.p[1], cz - x * Math.sin(a) + y * Math.cos(a)];
-      } });
-    };
-    ear([[0, 0.02], [0.12, 0.031], [0.26, 0.038], [0.4, 0.0385], [0.54, 0.034], [0.68, 0.0255], [0.82, 0.0155], [0.93, 0.007], [1, 0.0008]], 1, 0, 0.62, 0);
-    ear([[0.2, 0.006], [0.27, 0.027], [0.4, 0.0375], [0.54, 0.032], [0.68, 0.0225], [0.8, 0.012], [0.88, 0.002]], 0.66, 0.0165, 0.26, 8);
+  })).then(function (L) {
+    if (L[0]) UM2[card] = { r: [L[0], L[1] || L[0]] };
+    else UM2_LD[card] = null; /* mất mạng: sân vẫn chạy với huy hiệu tròn, lần sau thử lại */
   });
-  /* đuôi: gốc nhỏ, 8 lọn xoè ra rồi chụm lại */
-  var q = function (y, z) { return [0, t[1] + y, t[2] + z]; };
-  um3Loft(T, [[q(0.03, 0.05), 0.012, 0.012, 13], [q(0.02, 0), 0.02, 0.02, 13], [q(-0.03, -0.07), 0.03, 0.03, 13], [q(-0.08, -0.11), 0.01, 0.01, 13]], 10, 0, X1);
-  for (i = 0; i < 8; i++) {
-    var a = (i / 8) * 6.283, x = Math.cos(a), z = Math.sin(a) * 0.8, l = 1 + 0.12 * Math.sin(i * 2.4);
-    um3Lock(T, [q(0.01, -0.01), [x * 0.026, t[1] - 0.05, t[2] - 0.09 + z * 0.026], [x * 0.05, t[1] - 0.2 * l, t[2] - 0.165 + z * 0.05], [x * 0.045, t[1] - 0.38 * l, t[2] - 0.19 + z * 0.045], [x * 0.02, t[1] - 0.55 * l, t[2] - 0.17 + z * 0.03]], 0.034, 0.75, X1, 13, 14, t[1] - 0.05, t[1] - 0.2);
-  }
-  return T;
 }
-/* giải nén 1 lưới, ghép thêm T (tai, đuôi) và dựng bản nhẹ cho Uma ở xa.
-   Đỉnh 28 byte: vị trí 3 số thực, hướng 4 byte, [phần, khớp 1, khớp 2, trọng số khớp 2] 4 byte, uv 2 số thực (uv < 0 = không ảnh) */
-function um3Mesh(m, T) {
-  var a = um3B64(m.v), n0 = a.length / 20, n = n0 + (T ? T.v.length : 0), s = new Int16Array(a.buffer), w = new Uint16Array(a.buffer), b = new ArrayBuffer(n * 28), U = new Uint8Array(b), F = new Float32Array(b), k, j;
-  for (k = 0; k < n0; k++) {
-    for (j = 0; j < 3; j++) F[k * 7 + j] = s[k * 10 + j] / 16000;
-    for (j = 0; j < 8; j++) U[k * 28 + 12 + j] = a[k * 20 + 8 + j];
-    F[k * 7 + 5] = w[k * 10 + 8] / 65535;
-    F[k * 7 + 6] = w[k * 10 + 9] / 65535;
-  }
-  var I = new Uint16Array(um3B64(m.i).buffer);
-  if (T) {
-    T.v.forEach(function (v, q) {
-      var e = v3n(v.n), z = n0 + q;
-      F.set(v.p, z * 7);
-      U.set([e[0] * 127 + 128, e[1] * 127 + 128, e[2] * 127 + 128, 0, v.m, v.b[0], v.b[1], Math.round((v.b[2] || 0) * 255)], z * 28 + 12);
-      F[z * 7 + 5] = -1;
-    });
-    var J = new Uint16Array(I.length + T.i.length);
-    J.set(I);
-    J.set(T.i.map(function (q) { return q + n0; }), I.length);
-    I = J;
-  }
-  return { v: U, i: I, far: um3Far(F, U, I, n, 0.018), n: n };
+/* tải hình của mọi Uma trong trận R */
+function um2Load(R) {
+  var app = document.querySelector('script[src*="app.js?v="]');
+  return Promise.all(R.horses.map(function (h) {
+    var c = +h.card;
+    if (!c) return;
+    return UM2_LD[c] || (UM2_LD[c] = app ? um2Xa(c) : new Promise(function (ok) {
+      var s = document.createElement('script');
+      s.src = 'dashboard/data/chibi/' + c + '.js';
+      s.onload = s.onerror = ok;
+      document.head.appendChild(s);
+    }).then(function () {
+      return UM2[c] ? Promise.all(UM2[c].l.map(function (q) { return q.im.decode(); })) : um2Xa(c);
+    }).catch(function () { delete UM2[c]; return um2Xa(c); }));
+  }));
 }
-/* bản nhẹ: gộp các đỉnh cùng phần nằm chung 1 ô c mét, dùng lại chính lưới gốc nên chỉ thêm 1 dãy chỉ số */
-function um3Far(F, U, I, n, c) {
-  var h = {}, r = new Uint16Array(n), o = [], k;
-  for (k = 0; k < n; k++) {
-    var e = c * (U[k * 28 + 16] >= 9 ? 0.4 : 1), q = U[k * 28 + 16] + ',' + Math.round(F[k * 7] / e) + ',' + Math.round(F[k * 7 + 1] / e) + ',' + Math.round(F[k * 7 + 2] / e);
-    if (h[q] == null) h[q] = k;
-    r[k] = h[q];
-  }
-  for (k = 0; k < I.length; k += 3) {
-    var A = r[I[k]], B = r[I[k + 1]], C = r[I[k + 2]];
-    if (A != B && B != C && A != C) o.push(A, B, C);
-  }
-  return new Uint16Array(o);
+/* người thắng qua vạch thì vẫy tay */
+function um2Hinh(S, x) {
+  return x.h.fo == 0 && x.v > S.R.dist + 4 ? 1 : 0;
 }
 
-/* ---------- dáng chạy ---------- */
-/* ma trận 3×4 theo hàng */
-function um3Mul(a, b) {
-  var o = new Array(12);
-  for (var i = 0; i < 3; i++) for (var j = 0; j < 4; j++) o[i * 4 + j] = a[i * 4] * b[j] + a[i * 4 + 1] * b[4 + j] + a[i * 4 + 2] * b[8 + j] + (j == 3 ? a[i * 4 + 3] : 0);
-  return o;
-}
-function um3Rot(j, x, y, z) {
-  var cx = Math.cos(x), sx = Math.sin(x), cy = Math.cos(y), sy = Math.sin(y), cz = Math.cos(z), sz = Math.sin(z);
-  var r = [cy * cz + sy * sx * sz, -cy * sz + sy * sx * cz, sy * cx, cx * sz, cx * cz, -sx, -sy * cz + cy * sx * sz, sy * sz + cy * sx * cz, cy * cx];
-  return [r[0], r[1], r[2], j[0] - (r[0] * j[0] + r[1] * j[1] + r[2] * j[2]), r[3], r[4], r[5], j[1] - (r[3] * j[0] + r[4] * j[1] + r[5] * j[2]), r[6], r[7], r[8], j[2] - (r[6] * j[0] + r[7] * j[1] + r[8] * j[2])];
-}
-/* p = pha bước chạy (rad), a = 0 đứng … 1 chạy, s = 0 … 1 nước rút, q = lệch riêng của từng Uma. Trả mảng 17 × 12 số */
-function um3Pose(p, a, s, q) {
-  var sn = Math.sin(p), cs = Math.cos(p), A = [], M = [], out = new Float32Array(204), i, hop = Math.abs(Math.sin(p + 0.5));
-  var leg = function (k, c) { return [0.32 * a + (0.86 + 0.14 * s) * a * k, a * (0.28 + 1.55 * Math.pow(Math.max(0, c * 0.86 + 0.22 - k * 0.18), 1.25))]; };
-  var L = leg(sn, cs), Rr = leg(-sn, -cs), el = a * (1.65 + 0.1 * s);
-  A[0] = [a * (0.13 + 0.06 * s), a * 0.16 * sn, a * 0.05 * cs];
-  A[1] = [a * (0.17 + 0.08 * s), -a * 0.34 * sn, -a * 0.04 * cs];
-  A[2] = [-a * (0.2 + 0.08 * s) + 0.02 * Math.sin(2 * p) * a, a * 0.14 * sn, 0];
-  A[3] = [a * (0.35 + (0.95 + 0.12 * s) * sn), 0, 0.1 + 0.12 * a];
-  A[4] = [-0.12 - el * (1 - 0.22 * sn), 0, 0];
-  A[5] = [a * (0.35 - (0.95 + 0.12 * s) * sn), 0, -0.1 - 0.12 * a];
-  A[6] = [-0.12 - el * (1 + 0.22 * sn), 0, 0];
-  A[7] = [-L[0] - A[0][0] * 0.6, -A[0][1] * 0.8, 0.02];
-  A[8] = [L[1], 0, 0];
-  A[9] = [a * (0.1 + 0.55 * Math.max(0, -sn) - 0.25 * Math.max(0, sn)), 0, 0];
-  A[10] = [-Rr[0] - A[0][0] * 0.6, -A[0][1] * 0.8, -0.02];
-  A[11] = [Rr[1], 0, 0];
-  A[12] = [a * (0.1 + 0.55 * Math.max(0, sn) - 0.25 * Math.max(0, -sn)), 0, 0];
-  A[13] = [a * (0.62 + 0.14 * Math.sin(2 * p + 0.6)), 0.22 * a * Math.sin(p + q), 0];
-  A[14] = [a * (0.3 + 0.24 * Math.sin(2 * p - 0.6)), 0.3 * a * Math.sin(p - 0.8 + q), 0];
-  A[15] = [a * (0.62 + 0.13 * Math.sin(2 * p + 0.2)), 0.1 * a * Math.sin(p + 0.5), 0];
-  A[16] = [a * (0.22 + 0.2 * Math.sin(2 * p - 0.9)), 0.16 * a * Math.sin(p - 0.4), 0];
-  for (i = 0; i < 17; i++) { var J = UM3_J[i], m = um3Rot(J[1], A[i][0], A[i][1], A[i][2]); M[i] = J[0] < 0 ? m : um3Mul(M[J[0]], m); }
-  /* chân thấp hơn chạm đất; giữa 2 bước nhấc cả người lên một chút */
-  var low = 1e9;
-  [[9, 0.075], [12, -0.075]].forEach(function (f) { [-0.05, 0.12].forEach(function (z) { var m = M[f[0]]; low = Math.min(low, m[4] * f[1] + m[6] * z + m[7] + 0.004 * m[5]); }); });
-  var up = -low + a * 0.075 * Math.pow(hop, 1.5);
-  for (i = 0; i < 17; i++) { M[i][7] += up; out.set(M[i], i * 12); }
-  return out;
-}
-
-/* ---------- shader ---------- */
-/* H = hướng chạy (x, z); Q = 1 bóng đổ; W = độ dày viền; PL = bảng màu; Z = sáng hồng khi dùng skill.
-   Ảnh của model giữ nếp vải, sợi tóc; màu lấy từ PL. Tô 2 mức sáng tối mềm, dải bóng trên tóc, viền sáng */
-var UM3_VS = 'attribute vec3 p;attribute vec4 n;attribute vec4 k;attribute vec2 u;uniform mat4 M;uniform vec4 O,B[51];uniform vec2 H;uniform float Q,Y,W;uniform vec3 L,E;varying vec3 vw,vn;varying vec2 vu;varying float vm;' +
-  'vec3 bp(int i,vec4 v){return vec3(dot(B[i],v),dot(B[i+1],v),dot(B[i+2],v));}vec3 wd(vec3 v){return vec3(H.y*v.x+H.x*v.z,v.y,-H.x*v.x+H.y*v.z);}' +
-  'void main(){vec4 b=floor(k*255.+.5);int i=int(b.y)*3,j=int(b.z)*3;vec3 nn=n.xyz*2.-1.;vec3 q=mix(bp(i,vec4(p,1.)),bp(j,vec4(p,1.)),k.w),m=mix(bp(i,vec4(nn,0.)),bp(j,vec4(nn,0.)),k.w);' +
-  'vec3 w=wd(q)*O.w+O.xyz;vn=normalize(wd(m));if(W>0.&&b.x<8.5)w+=vn*(W*O.w+distance(w,E)*.0005);if(Q>.5){w.xz-=L.xz/L.y*max(w.y-Y,0.);w.y=Y+.05;}' +
-  'gl_Position=M*vec4(w,1.);if(b.x>9.5&&b.x<12.5)gl_Position.z-=.0004*gl_Position.w*(b.x-9.);vw=w;vu=u;vm=b.x;}';
-var UM3_FS = RP3_LIB + 'varying vec3 vw,vn;varying vec2 vu;varying float vm;uniform vec3 PL[11];uniform float Q,A,W,Z;uniform vec2 H;uniform sampler2D TF;' +
-  'void main(){if(Q>.5){gl_FragColor=vec4(0.,.01,.03,A*shd(vw,vec3(0.,1.,0.)));return;}float m=floor(vm+.5);if(W>0.&&m>8.5)discard;vec4 t=m==8.||vu.x<0.?vec4(1.):texture2D(TF,vu);if(t.a<.45)discard;' +
-  'vec3 c=t.rgb;float l=dot(c,vec3(.33));' +
-  'if(m==0.)c=PL[0]*mix(.62,1.12,l);else if(m==15.)c=PL[4]*(.6+l);else if(m==3.){float w=smoothstep(.5,.7,l),b=smoothstep(.22,.42,c.b-c.r);c=mix(mix(PL[3]*(.62+l*2.),PL[4]*(.7+l),b),c,w);}' +
-  'else if(m==4.)c=PL[4]*(.6+l*.9);else if(m==5.)c=PL[5]*(.55+l*2.4);else if(m==6.)c=PL[6];else if(m==7.)c=PL[7]*(.7+l*2.);else if(m==8.)c=PL[8];' +
-  'else if(m==10.)c=mix(PL[10]*(.35+l*1.9),c,.15);else if(m==11.)c=mix(PL[0]*.35,vec3(.12,.06,.07),.6);else if(m==12.)c=vec3(1.);else if(m==14.)c=vec3(.13,.12,.15);' +
-  'float d=distance(vw,E);vec3 v=(E-vw)/d,a=pow(max(c,0.),vec3(2.2));if(W>0.){gl_FragColor=vec4(fin((a*.7+a*a)*(AS+SC*.4)*.22,d,v),1.);return;}' +
-  'vec3 n=normalize(vn);float nl=dot(n,L),s=P.w>.5?shd(vw,n):1.;float c1=smoothstep(-.08,.22,nl)*mix(1.,s,.6);if(m==2.||m>8.5)c1=mix(.8,1.,smoothstep(-.2,.3,dot(normalize(vec3(H.x,.4,H.y)),L)));' +
-  'vec3 am=mix(AG,AS,n.y*.35+.65),g=vec3(0.);am=mix(vec3(dot(am,vec3(.33)))*vec3(1.06,1.,.97),am,.4)*1.25;if(G>0.)g=vec3(1.,.95,.86)*texture2D(TL,(vw.xz-LB.xy)*LB.zw).r*G;' +
-  'vec3 o=a*(SC*mix(.2,.78,c1)+am*.62+g*.8)*.86;if(m==1.||m==2.)o*=mix(vec3(1.1,.97,.93),vec3(1.05,1.,.98),c1);' +
-  'if(m==0.){vec3 h=normalize(v+normalize(L+vec3(0.,.8,0.)));o+=(a*.6+.05)*smoothstep(.93,.97,dot(n,h))*(SC*.35+AS*.3);}float r=1.-max(dot(n,v),0.);if(m<9.)o+=(AS*.5+SC*.35*c1)*.12*smoothstep(.62,.85,r);o+=vec3(1.,.16,.42)*Z*(.25+1.5*r*r);gl_FragColor=vec4(fin(o,d,v),1.);}';
+/* ---------- shader ----------
+   p = ngang 0…1 trong nửa của mình, cao 0…1, nửa (-1 / 1). T = pha, chạy, nước rút, hướng chạy trên màn hình (-1…1); K = rộng/cao, mốc giữa 2 chân, cao (m).
+   2 chân đánh ngược nhau quanh hông, cả người nhún và nghiêng về phía trước, tóc và đuôi lay trễ theo nhịp. Q = 1: bóng nắng */
+var UM2_VS = 'attribute vec3 p;uniform mat4 M;uniform vec3 R,U,D,L,K;uniform vec4 O,T;uniform float Q;varying vec2 vu;varying vec3 vw;' +
+  'void main(){float ph=T.x,r=T.y,d=T.w,f=d<0.?-1.:1.,u=p.z<0.?p.x*K.y:K.y+p.x*(1.-K.y),x=(u-K.y)*K.x*f,y=p.y,q=ph+(p.z*f>0.?0.:3.1416),sq=1.+r*.045*cos(2.*ph+.6);' +
+  'float g=smoothstep(.2,0.,y),w=smoothstep(.09,.4,abs(x))*(1.-g);x+=g*sin(q)*r*.085*(.35+.65*abs(d))*f;y+=g*g*max(0.,cos(q))*r*.075;' +
+  'y+=w*r*.05*sin(2.*ph-abs(x)*9.);x-=w*r*f*.03*(1.+sin(2.*ph-y*7.));x+=(1.-r)*w*.006*sin(ph*.7+y*6.);' +
+  'y=y*sq+r*.07*abs(sin(ph));x/=mix(1.,sq,.8);float a=-d*r*(.13+.09*T.z)-r*.035*sin(ph),c=cos(a),z=sin(a);vec2 b=vec2(x*c-y*z,x*z+y*c)*K.z*O.w;' +
+  'vec3 v=O.xyz+R*b.x+U*b.y;if(Q>.5){v=O.xyz+D*b.x;v.xz-=L.xz/L.y*max(b.y,0.);v.y=O.y+.05;}gl_Position=M*vec4(v,1.);vw=v;vu=vec2(u,1.-p.y);}';
+/* màu hình được giải ngược qua fin() để ra đúng màu gốc giữa trời nắng; mép phía nắng sáng, mép kia sẫm. Z = viền hồng lúc dùng skill */
+var UM2_FS = RP3_LIB + 'varying vec2 vu;varying vec3 vw;uniform sampler2D TF;uniform float Q,A,Z;uniform vec2 X,I;' +
+  'void main(){vec4 t=texture2D(TF,vu);if(Q>.5){if(t.a<.5)discard;gl_FragColor=vec4(0.,.01,.03,A*shd(vw,vec3(0.,1.,0.)));return;}' +
+  'float o=0.;if(Z>.01)for(int i=0;i<8;i++){float a=float(i)*.7854;o=max(o,texture2D(TF,vu+vec2(cos(a),sin(a))*X*3.5).a);}o*=(1.-t.a)*Z;if(t.a+o<.04)discard;' +
+  'vec3 a=pow(t.rgb/max(t.a,.01),vec3(2.2));a=-log(1.-min(a,.965))/1.12;float s=P.w>.5?shd(vw,vec3(0.,1.,0.)):1.;a*=mix(vec3(1.),(SC*.55*s+AS*.7)*.8,.55);' +
+  'a*=1.-.22*max(t.a-texture2D(TF,vu-I*X*7.).a,0.)*s;a+=SC*s*max(t.a-texture2D(TF,vu+I*X*5.).a,0.)*.16;' +
+  'float d=distance(vw,E);vec3 g=vec3(1.,.42,.66);gl_FragColor=vec4(mix(fin(a,d,(E-vw)/d),g,Z*.18)*t.a+g*o,t.a+o);}';
 
 /* ---------- vẽ ---------- */
-function um3Init(S) {
-  S.up = rp3Prog(S.g, UM3_VS, UM3_FS);
+function um2Init(S) {
+  var g = S.g, V = [], nx = 8, ny = 18;
+  S.up = rp3Prog(g, UM2_VS, UM2_FS);
   if (!S.up) return false;
-  S.pbuf = S.g.createBuffer();
+  S.pbuf = g.createBuffer();
+  [-1, 1].forEach(function (h) {
+    for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]].forEach(function (q) { V.push((i + q[0]) / nx, (j + q[1]) / ny, h); });
+  });
+  S.u2n = V.length / 3;
+  S.u2b = g.createBuffer();
+  g.bindBuffer(g.ARRAY_BUFFER, S.u2b);
+  g.bufferData(g.ARRAY_BUFFER, new Float32Array(V), g.STATIC_DRAW);
+  /* chỉ tải hình khi khung replay sắp hiện ra, mục đang thu gọn thì chưa tải */
   if (typeof IntersectionObserver == 'function') {
     var io = new IntersectionObserver(function (L) {
       if (RP3.S != S) return io.disconnect();
-      if (L.some(function (e) { return e.isIntersecting && e.intersectionRect.height > 0; })) { io.disconnect(); um3Want(S); }
+      if (L.some(function (e) { return e.isIntersecting && e.intersectionRect.height > 0; })) { io.disconnect(); um2Want(S); }
     }, { threshold: [0, 0.05] });
     io.observe(S.ov);
-  } else um3Want(S);
+  } else um2Want(S);
   return true;
 }
-/* tải model (~3 MB) khi khung replay sắp hiện ra trên màn hình, mục đang thu gọn thì chưa tải; xong thì vẽ lại nếu đang dừng */
-function um3Want(S) {
-  if (S.uw) return;
-  S.uw = 1;
-  um3Load().then(function (m) {
-    if (!m) return;
+function um2Want(S) {
+  um2Load(S.R).then(function () {
     var b = RP3.S == S && !S.film && S.ov.closest('.rp');
     if (b && !RPLAY.playing && S.t != null) rpDraw(b, S.t); /* đang dừng: vẽ lại để hiện Uma */
   });
 }
-/* lưới đã tải lên GPU của sân này (dựng lúc cần) */
-function um3Gpu(S, k) {
-  var g = S.g, m = RP3.um3[k], o = (S.ug || (S.ug = {}))[k];
-  if (o) return o;
-  o = S.ug[k] = { v: g.createBuffer(), i: g.createBuffer(), far: g.createBuffer(), n: m.i.length, fn: m.far.length, t: rp3Mk(g, m.t, 0, 0, { mip: 1, im: 1 }) };
-  g.bindBuffer(g.ARRAY_BUFFER, o.v);
-  g.bufferData(g.ARRAY_BUFFER, m.v, g.STATIC_DRAW);
-  g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, o.i);
-  g.bufferData(g.ELEMENT_ARRAY_BUFFER, m.i, g.STATIC_DRAW);
-  g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, o.far);
-  g.bufferData(g.ELEMENT_ARRAY_BUFFER, m.far, g.STATIC_DRAW);
-  return o;
+/* texture 512×512 có mipmap, alpha nhân sẵn để mép không viền đen */
+function um2Tex(S, card, k) {
+  var g = S.g, m = S.u2t || (S.u2t = {}), id = card + '_' + k;
+  if (m[id]) return m[id];
+  var c = document.createElement('canvas'), x = c.getContext('2d');
+  c.width = c.height = 512;
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(UM2[card].l[k].im, 0, 0, 512, 512);
+  g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  m[id] = rp3Mk(g, c, 0, 0, { mip: 1, im: 1 });
+  g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  return m[id];
 }
-/* vị trí, cỡ, hướng, dáng của từng Uma trong khung này (ghi vào x.pt, x.fs, x.hd, x.ps). Cỡ to dần khi camera ở xa để vẫn dễ nhìn */
-function um3Place(S, H, cam, rm) {
+/* vị trí, cỡ, hướng, dáng của từng Uma trong khung này (ghi vào x.pt, x.fs, x.hd, x.run, x.sp, x.ph). Cỡ to dần khi camera ở xa để vẫn dễ nhìn */
+function um2Place(S, H, cam, rm) {
   var B = S.B, R = S.R, D = R.dist, n = H.length, up = function (a, b, v) { v = Math.max(0, Math.min(1, (v - a) / (b - a))); return v * v * (3 - 2 * v); };
   H.forEach(function (x) {
     var v = Math.min(x.v, D + 40), lane = rp3Lane(x.h, n, x.d), p = B.pos(v, lane), q = B.pos(v + 1.5, rp3Lane(x.h, n, x.d + 1.5)), h = v3n([q[0] - p[0], 0, q[2] - p[2]]);
@@ -8484,52 +8323,48 @@ function um3Place(S, H, cam, rm) {
     x.hd = h;
     x.run = run;
     x.fs = Math.max(1.3, Math.min(3.4, Math.hypot(p[0] - cam.e[0], p[1] - cam.e[1], p[2] - cam.e[2]) / 50));
-    x.ps = um3Pose(rm ? x.h.i * 0.9 : (v / 7.2) * Math.PI * 2 + x.h.i * 1.7, run, sp, x.h.i);
+    x.sp = sp;
+    /* pha bước chạy theo quãng đường, đứng yên thì theo giờ; giảm chuyển động: giữ 1 dáng */
+    x.ph = rm ? x.h.i * 0.9 : (v / 5.2) * Math.PI * 2 + x.h.i * 1.7 + S.t * 2 * (1 - run);
   });
 }
 /* glow[i] = độ sáng hồng của Uma i (đang dùng skill) */
-function um3Draw(S, M, H, eye, glow) {
-  if (!RP3.um3) return;
-  var g = S.g, pr = S.up, E = S.B.E, f = S.cv.height / (2 * Math.tan((S.cam.f * Math.PI) / 360));
+function um2Draw(S, M, H, eye, glow) {
+  var g = S.g, pr = S.up, E = S.B.E, L = E.L, f = v3n(v3s(S.cam.c, eye)), R = v3n(v3c(f, [0, 1, 0]));
+  H.forEach(function (x) { x.dir = v3d(x.hd, R); });
+  var ord = H.filter(function (x) { return UM2[x.h.card] && UM2[x.h.card].l; });
+  if (!ord.length) return;
+  /* xa trước gần sau: mép hình trong suốt chồng đúng */
+  ord.sort(function (a, b) { return v3d(v3s(b.pt, a.pt), f); });
+  /* hình đứng thẳng, hơi ngả về camera khi nhìn từ trên cao; bóng trải theo trục vuông góc với nắng */
+  var U = v3n(v3a([0, 1, 0], v3c(R, f), 0.55)), sd = v3n([L[2], 0, -L[0]]);
+  if (v3d(sd, R) < 0) sd = v3a([0, 0, 0], sd, -1);
   g.useProgram(pr.p);
   rp3Lights(S, pr, eye);
   g.activeTexture(g.TEXTURE0);
   g.uniform1i(pr.u.TF, 0);
   g.uniformMatrix4fv(pr.u.M, false, new Float32Array(M));
-  /* cao bao nhiêu điểm ảnh trên màn hình: nhỏ thì dùng bản nhẹ, rất nhỏ thì bỏ viền */
-  H.forEach(function (x) { x.px = (1.75 * x.fs * f) / Math.max(1, Math.hypot(x.pt[0] - eye[0], x.pt[1] - eye[1], x.pt[2] - eye[2])); });
-  var all = function (Q, W) {
+  g.uniform3fv(pr.u.R, R);
+  g.uniform3fv(pr.u.U, U);
+  g.uniform3fv(pr.u.D, sd);
+  rp3Attr(g, pr, S.u2b, 12, [['p', 3, 0]]);
+  var all = function (Q) {
     g.uniform1f(pr.u.Q, Q);
-    g.uniform1f(pr.u.W, W);
-    var one = function (k, L) {
-      if (!L.length) return;
-      var m = um3Gpu(S, k);
-      g.bindTexture(g.TEXTURE_2D, m.t);
-      rp3Attr(g, pr, m.v, 28, [['p', 3, 0], ['n', 4, 12, 1], ['k', 4, 16, 1], ['u', 2, 20]]);
-      L.forEach(function (x) {
-        var far = x.px < 110 || (Q && x.px < 500);
-        if (W && x.px < 60) return;
-        g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, far ? m.far : m.i);
-        g.uniform4f(pr.u.O, x.pt[0], x.pt[1], x.pt[2], x.fs);
-        g.uniform1f(pr.u.Y, x.pt[1]);
-        g.uniform2f(pr.u.H, x.hd[0], x.hd[2]);
-        g.uniform4fv(pr.u.B, x.ps);
-        g.uniform3fv(pr.u.PL, um3Pal(x.h.card).p);
-        g.uniform1f(pr.u.Z, glow[x.h.i] || 0);
-        g.drawElements(g.TRIANGLES, far ? m.fn : m.n, g.UNSIGNED_SHORT, 0);
-      });
-    };
-    one('b', H);
-    'lmspt'.split('').forEach(function (k) { one(k, H.filter(function (x) { return um3Pal(x.h.card).st == k; })); });
+    ord.forEach(function (x) {
+      var k = um2Hinh(S, x), o = UM2[x.h.card].l[k], s = x.dir < 0 ? -1 : 1;
+      g.bindTexture(g.TEXTURE_2D, um2Tex(S, x.h.card, k));
+      g.uniform4f(pr.u.O, x.pt[0], x.pt[1], x.pt[2], x.fs);
+      g.uniform4f(pr.u.T, x.ph, x.run, x.sp, s * Math.max(0.15, Math.abs(x.dir)));
+      g.uniform3f(pr.u.K, o.w, o.x, UM2_H);
+      g.uniform2f(pr.u.X, 1 / 512 / o.w, 1 / 512);
+      g.uniform2f(pr.u.I, v3d(L, R) * s, -Math.max(0.3, L[1]));
+      g.uniform1f(pr.u.Z, Math.min(1, (glow[x.h.i] || 0) * 1.4));
+      g.drawArrays(g.TRIANGLES, 0, S.u2n);
+    });
   };
-  all(0, 0);
-  g.enable(g.CULL_FACE);
-  g.cullFace(g.FRONT);
-  all(0, 0.0016);
-  g.disable(g.CULL_FACE);
+  g.enable(g.BLEND);
   /* trời nắng: bóng đổ đúng dáng theo hướng nắng (stencil để chỗ chồng nhau không đậm gấp đôi) */
   if (E.sh) {
-    g.enable(g.BLEND);
     g.blendFunc(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA);
     g.depthMask(false);
     g.enable(g.POLYGON_OFFSET_FILL);
@@ -8538,15 +8373,38 @@ function um3Draw(S, M, H, eye, glow) {
     g.stencilFunc(g.EQUAL, 0, 255);
     g.stencilOp(g.KEEP, g.KEEP, g.INCR);
     g.uniform1f(pr.u.A, 0.5 * E.sh);
-    all(1, 0);
+    all(1);
     g.disable(g.STENCIL_TEST);
     g.disable(g.POLYGON_OFFSET_FILL);
     g.depthMask(true);
-    g.disable(g.BLEND);
   }
+  g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+  all(0);
+  g.disable(g.BLEND);
+}
+/* hình lấy thẳng từ GameTora: vẽ ở lớp 2D c, cùng nhịp chạy. p = chân trên màn hình, h = cao bao nhiêu điểm. Trả true nếu đã có người (ở lớp nào cũng được) */
+function um2Hud(S, c, x, p, h, glow) {
+  var o = UM2[x.h.card];
+  if (!o) return false;
+  if (o.l) return true;
+  if (S.film) return false; /* ảnh khác trang làm khoá canvas, không quay phim được */
+  var im = o.r[um2Hinh(S, x)], n = im.naturalWidth, k = h / n, r = x.run, s = x.dir < 0 ? -1 : 1, sq = 1 + r * 0.045 * Math.cos(2 * x.ph + 0.6), cut = Math.round(n * 0.86);
+  c.save();
+  c.translate(p[0], p[1] - r * 0.07 * h * Math.abs(Math.sin(x.ph)));
+  c.rotate((x.dir || 0) * r * (0.13 + 0.09 * x.sp) + r * 0.035 * Math.sin(x.ph) * s);
+  c.scale(s / sq, sq);
+  if (glow) { c.shadowColor = '#ff6aa9'; c.shadowBlur = 14 * glow * S.r; }
+  /* 2 nửa chân đánh ngược nhau, rồi tới thân */
+  [0, 1].forEach(function (j) {
+    var a = x.ph + (j ? 0 : Math.PI);
+    c.drawImage(im, (j * n) / 2, cut - 6, n / 2, n - cut + 6, ((j - 1) * h) / 2 + Math.sin(a) * r * h * 0.035, -(n - cut + 6) * k - Math.max(0, Math.cos(a)) * r * h * 0.03, h / 2, (n - cut + 6) * k);
+  });
+  c.drawImage(im, 0, 0, n, cut, -h / 2, -h, h, cut * k);
+  c.restore();
+  return true;
 }
 /* cỏ / cát / tuyết / nước văng sau gót: vị trí tính từ quãng đường nên tua tới đâu cũng ra đúng hạt đó. Trả mảng đỉnh thế giới */
-function um3Bits(S, H, eye) {
+function um2Bits(S, H, eye) {
   var B = S.B, n = H.length, o = [], ST = 3.6, LEN = 9;
   H.forEach(function (x) {
     if (x.run < 0.5 || x.v > S.R.dist + 25) return;
@@ -8636,7 +8494,7 @@ function fx3Geo(S, H, eye, t, q) {
     by[x.h.i] = x;
     var i = x.h.i, f = x.fs, age = t - sp[i], done = x.v > D + 6, vel = (fr[2] && fr[2][i]) || 0, side = [x.hd[2], 0, -x.hd[0]];
     if (x.run < 0.4) return;
-    var P = um3Pal(x.h.card).p, col = x.h.mine ? pink : [P[0] * 0.5 + 0.5, P[1] * 0.5 + 0.5, P[2] * 0.5 + 0.5];
+    var col = x.h.mine ? pink : [0.9, 0.92, 0.98];
     /* bụi mềm sau gót, dày hơn khi rút */
     var nb = (age > 0 && !done ? 7 : 4) * q;
     for (var k = 0; k < nb; k++) {
@@ -11217,8 +11075,8 @@ async function blobSha(text) {
    + dashboard/app (manifest, service worker, icon) rồi dựng bản cho GitHub Pages:
    index.html = vỏ dashboard + <meta oishi-app remote> + manifest, mọi file kèm ?v=<build> để điện thoại không giữ bản cũ.
    ask = đang có cú bấm chuột nên được xin lại quyền thư mục. */
-/* v10: data/tra_cuu.js, v12.8: data/uma_vr.js đi kèm (tải lười trên app, sw.js giữ lại để mất mạng vẫn mở được) */
-var APP_ASSETS = [['app/manifest.webmanifest', 'manifest.webmanifest'], ['app/sw.js', 'sw.js'], ['app/icon-192.png', 'icon-192.png', 1], ['app/icon-512.png', 'icon-512.png', 1], ['data/tra_cuu.js', 'tra_cuu.js'], ['data/uma_vr.js', 'uma_vr.js']];
+/* v10: data/tra_cuu.js đi kèm (tải lười trên app, sw.js giữ lại để mất mạng vẫn mở được). data/chibi/ KHÔNG đưa lên: repo app là công khai, app lấy hình thẳng từ GameTora */
+var APP_ASSETS = [['app/manifest.webmanifest', 'manifest.webmanifest'], ['app/sw.js', 'sw.js'], ['app/icon-192.png', 'icon-192.png', 1], ['app/icon-512.png', 'icon-512.png', 1], ['data/tra_cuu.js', 'tra_cuu.js']];
 async function fsBin(dir, path) {
   var parts = path.split('/'), name = parts.pop();
   for (var i = 0; i < parts.length; i++) dir = await dir.getDirectoryHandle(parts[i]);
@@ -18239,7 +18097,7 @@ async function fmOpen(id) {
   try {
     F.im = await oxAssets(d).catch(function () { return null; });
     await Promise.race([rpSkills().catch(function () {}), new Promise(function (ok) { setTimeout(ok, 3000); })]);
-    await um3Load();
+    await um2Load(R);
     var cfg = await fmCodec(), P = [], desc = null, err = null;
     if (FM != F) return;
     if (!cfg || !rp3Init(F.box, R)) throw new Error('codec / webgl');
