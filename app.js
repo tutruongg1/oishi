@@ -388,6 +388,7 @@ var WN_EN = {
   'v12.3': 'Training plan: who to raise for the next CM or LoH, stamina needed, skills to learn and which of your Support cards teach them',
   'v12.2': 'Why each Uma lost, from your replays, and stamina checks in Team prep',
   'v12.1': 'Banners is now a compact list: one row per banner, double banners show both cards, tap a card for its details',
+  'v12.5': 'A richer 3D replay: clouds, textured turf and dirt, real sun shadows, leafy trees and a crowd in the stands',
   'v11.2': 'Pull advice in Plan with reasons, and lookup for cards coming to Global',
   'v11.1': 'Team prep covers League of Heroes; weather and ground skills are listed apart',
   'v11.0': 'Team prep for the next CM: which Uma fit and what they lack',
@@ -3616,6 +3617,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
+  { 'Phiên bản': 'v12.5', Ngày: 46378, Loại: 'Sửa', 'Nội dung': 'Sân đấu 3D của replay đẹp hơn: trời có mây, cỏ và đất có vân, bóng nắng, cây có tán lá, khán đài có khán giả.' },
   { 'Phiên bản': 'v12.4', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Phim CM: nút Tạo video ở Hall of Fame xuất trận chung kết 3D thành video MP4 khoảng 45 giây, làm ngay trên máy, lưu hoặc chia sẻ được.' },
   { 'Phiên bản': 'v12.3', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Đơn nuôi (PvP): chọn kỳ CM hoặc LoH để xem nên nuôi Uma nào trong thẻ đang có, Stamina cần theo số skill hồi thể, skill nên học và Support của bạn dạy được.' },
   { 'Phiên bản': 'v12.2', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Khám trận: bấm một đội ở Thắng thua theo đội để xem từng Uma vì sao thua và cạn HP mấy trận, theo chính replay của bạn. Chuẩn bị đội có thêm Stamina (Đủ / Sát / Thiếu) và tự động chọn đội tránh Uma thiếu sức bền.' },
@@ -7046,7 +7048,7 @@ function rp3Slow(R, t, lead) {
 
 /* 9.1: âm thanh sân đấu (Web Audio, 0 file). Mặc định tắt, lưu 'oishi-rpsfx'; chỉ phát khi đang chạy (kéo tua không kêu).
    Chime: Uma của bạn dùng Unique (độ hiếm ≥ 3; chưa có danh sách skill thì theo mã 1xxxxx). Chụp ảnh: người thắng qua vạch khi top 2 cách ≤ 0.15 s. */
-var RPSFX = { on: false, ac: null };
+var RPSFX = { on: false, ac: null, out: null }; /* out: ngõ ra khác khi quay phim */
 try { RPSFX.on = localStorage.getItem('oishi-rpsfx') == '1'; } catch (e) {}
 function rpSfxOk() { return typeof window != 'undefined' && !!(window.AudioContext || window.webkitAudioContext); }
 function rpSfxCtx() {
@@ -7081,7 +7083,7 @@ function rpTone(a, f0, f1, type, vol, dur, at) {
   g.gain.exponentialRampToValueAtTime(vol, at + 0.008);
   g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
   o.connect(g);
-  g.connect(a.destination);
+  g.connect(RPSFX.out || a.destination);
   o.start(at);
   o.stop(at + dur + 0.02);
 }
@@ -7101,7 +7103,7 @@ function rpShutter(a) {
   g.gain.value = 0.12;
   s.connect(f);
   f.connect(g);
-  g.connect(a.destination);
+  g.connect(RPSFX.out || a.destination);
   s.start(t);
   rpTone(a, 2400, 1800, 'square', 0.03, 0.012, t);
 }
@@ -7143,17 +7145,20 @@ function hex3(h) { var n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, ((
 function mix3(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; }
 
 /* ---------- môi trường theo dữ liệu trận ---------- */
+/* sky: trời đỉnh / chân trời (cũng là màu sương xa); sun, up, dn: nắng, ánh sáng từ trời, ánh sáng hắt từ đất (tuyến tính);
+   fd: độ dày sương; cl: độ phủ mây; sh: có bóng nắng rõ hay không */
 function rp3Env(R) {
   var cc = ovCC(R.cm) || {}, night = cc.n == 'Oi', w = R.weather || 'Sunny';
-  var E = {
-    Sunny: { sky: ['#4f86d0', '#cfe2f4'], fog: '#c4d8ec', amb: 0.55, dif: 0.6 },
-    Cloudy: { sky: ['#77828f', '#c2c7cd'], fog: '#b6bcc4', amb: 0.72, dif: 0.25 },
-    Rainy: { sky: ['#3e4550', '#7f8790'], fog: '#757d86', amb: 0.58, dif: 0.15 },
-    Snow: { sky: ['#8f99a5', '#e1e5ea'], fog: '#d3d8de', amb: 0.78, dif: 0.18 },
-  }[w] || { sky: ['#4f86d0', '#cfe2f4'], fog: '#c4d8ec', amb: 0.55, dif: 0.6 };
-  E = Object.assign({}, E);
-  if (night) Object.assign(E, { sky: ['#05070f', '#1b2240'], fog: '#121831', amb: 0.42, dif: 0.45 });
-  else if (R.season == 'Fall' && w == 'Sunny') E.sky = ['#5a86c4', '#f0d9b8'];
+  var T = {
+    Sunny: { sky: ['#2f74cf', '#c9e0f3'], sun: [1.72, 1.56, 1.26], up: [0.4, 0.52, 0.72], dn: [0.2, 0.22, 0.15], fd: 1 / 4200, cl: 0.34, sh: 1 },
+    Cloudy: { sky: ['#8a97a6', '#cdd3d9'], sun: [0.42, 0.42, 0.42], up: [0.92, 0.97, 1.04], dn: [0.3, 0.32, 0.26], fd: 1 / 3600, cl: 0.9, sh: 0.6 },
+    Rainy: { sky: ['#4a525e', '#8d969f'], sun: [0.12, 0.12, 0.13], up: [0.66, 0.73, 0.82], dn: [0.2, 0.22, 0.2], fd: 1 / 1000, cl: 1, sh: 0 },
+    Snow: { sky: ['#9aa5b1', '#dde3e9'], sun: [0.2, 0.2, 0.21], up: [0.98, 1.04, 1.14], dn: [0.5, 0.52, 0.56], fd: 1 / 1300, cl: 1, sh: 0 },
+  };
+  var E = Object.assign({}, T[w] || T.Sunny);
+  if (night) Object.assign(E, { sky: ['#04060f', '#1c2444'], sun: [0, 0, 0], up: [0.075, 0.09, 0.16], dn: [0.03, 0.035, 0.05], fd: 1 / 3000, cl: 0.3, sh: 0 });
+  else if (R.season == 'Fall' && w == 'Sunny') Object.assign(E, { sky: ['#4279bd', '#e6e0d0'], sun: [1.85, 1.55, 1.15] });
+  E.fog = E.sky[1];
   E.night = night;
   E.w = w;
   E.wet = rp3Wet(R.cond);
@@ -7163,190 +7168,474 @@ function rp3Env(R) {
 }
 function rp3Trees(s, snow) {
   return (
-    { Spring: ['#f2b9cb', '#eaa6bd', '#6ea75a'], Summer: ['#3e7d38', '#4b8c40', '#356f31'], Fall: ['#d98a2e', '#c4552f', '#e0b445', '#8a9a3a'], Winter: ['#5f6f5c', '#6e7a66', '#7d8577'] }[s] ||
-    ['#3e7d38', '#4b8c40']
-  ).concat(snow ? ['#e9edf2'] : []);
+    { Spring: ['#f4bfd0', '#efb0c6', '#79a95c'], Summer: ['#4c8a3c', '#5a9645', '#417a35'], Fall: ['#dc8f35', '#c65b33', '#e0b445', '#8f9c40'], Winter: ['#5f6f52', '#6e7a5c', '#7d8468'] }[s] ||
+    ['#4c8a3c', '#5a9645']
+  ).concat(snow ? ['#c9d2cf'] : []);
+}
+
+/* ---------- lưới: mỗi đỉnh 28 byte = vị trí 3f, uv 2f, pháp tuyến + vật liệu 4b, màu + độ khuất sáng 4b ----------
+   vật liệu: 0 trơn, 1 đường cỏ, 2 đường đất, 3 bãi cỏ, 4 bụi cây, 5 nước, 6 tự sáng, 7 bê tông, 8 kính, 9 núi xa */
+function rp3Vx(T, p, n, c, m, ao, u, v) {
+  T.f.push(p[0], p[1], p[2], u, v);
+  T.b.push(n[0] * 127 + 128, n[1] * 127 + 128, n[2] * 127 + 128, m, c[0] * 255, c[1] * 255, c[2] * 255, ao * 255);
+}
+function rp3Pack(T) {
+  var n = T.f.length / 5, buf = new ArrayBuffer(n * 28), F = new Float32Array(buf), U = new Uint8Array(buf), i, j;
+  for (i = 0; i < n; i++) {
+    for (j = 0; j < 5; j++) F[i * 7 + j] = T.f[i * 5 + j];
+    for (j = 0; j < 8; j++) U[i * 28 + 20 + j] = Math.max(0, Math.min(255, T.b[i * 8 + j]));
+  }
+  return { v: U, n: n };
 }
 
 /* ---------- dựng cảnh tĩnh (1 lần mỗi trận) ---------- */
 function rp3Build(R) {
   var G = ov9Geo(R);
   if (!G) return null;
-  var E = rp3Env(R), D = R.dist, W = RP3_W, V = [], kz = G.kz || 0, d, a, b;
+  var E = rp3Env(R), D = R.dist, W = RP3_W, kz = G.kz || 0, d, a, b, i, j, k;
+  var SO = { f: [], b: [] }, LF = { f: [], b: [] }, GR = { f: [], b: [] }, CR = { f: [], b: [] }; /* khối đặc, tán lá, bụi cỏ, khán giả */
   var pos = function (d, off, gy) {
     var p = ov9Pt(G, d, off * G.sc);
     return [(p[0] - OV8.W / 2) / G.sc, gy != null ? gy : kz ? (ovZ(G, d) / kz) * RP3_EXY : 0, (p[1] - OV8.H / 2) / G.sc];
   };
-  var shade = function (n, col, em) {
-    if (em) return col;
-    var k = E.amb + E.dif * Math.abs(v3d(n, E.L));
-    return [col[0] * k, col[1] * k, col[2] * k];
+  /* tứ giác p q r s; uv = [u0,v0,…]; ao 1 số hoặc 4 số; nn = pháp tuyến (bỏ trống: tự tính, hướng lên) */
+  var quadT = function (T, p, q, r, s, col, m, uv, ao, nn) {
+    var n = nn;
+    if (!n) { n = v3n(v3c(v3s(q, p), v3s(s, p))); if (n[1] < 0) n = [-n[0], -n[1], -n[2]]; }
+    var P = [p, q, r, s], N = n[0].length ? n : [n, n, n, n], A = ao == null ? [1, 1, 1, 1] : ao.length ? ao : [ao, ao, ao, ao];
+    uv = uv || [p[0], p[2], q[0], q[2], r[0], r[2], s[0], s[2]];
+    [0, 1, 2, 0, 2, 3].forEach(function (i) { rp3Vx(T, P[i], N[i], col, m || 0, A[i], uv[i * 2], uv[i * 2 + 1]); });
   };
-  var tri = function (p, q, r, col, em) {
-    var c = shade(v3n(v3c(v3s(q, p), v3s(r, p))), col, em);
-    [p, q, r].forEach(function (v) { V.push(v[0], v[1], v[2], c[0], c[1], c[2]); });
-  };
-  var quad = function (p, q, r, s, col, em) { tri(p, q, r, col, em); tri(p, r, s, col, em); };
+  var quad = function (p, q, r, s, col, m, uv, ao, nn) { quadT(SO, p, q, r, s, col, m, uv, ao, nn); };
   /* hộp trong hệ trục cục bộ: gốc o, trục dọc A, trục ngang N (ngang mặt đất) */
-  var box = function (o, A, N, s0, s1, n0, n1, y0, y1, col, em) {
-    var P = function (s, n, y) { return [o[0] + A[0] * s + N[0] * n, o[1] + y, o[2] + A[2] * s + N[2] * n]; };
-    var a0 = P(s0, n0, y0), a1 = P(s1, n0, y0), a2 = P(s1, n1, y0), a3 = P(s0, n1, y0), b0 = P(s0, n0, y1), b1 = P(s1, n0, y1), b2 = P(s1, n1, y1), b3 = P(s0, n1, y1);
-    quad(b0, b1, b2, b3, col, em);
-    quad(a0, a1, b1, b0, col, em);
-    quad(a2, a3, b3, b2, col, em);
-    quad(a1, a2, b2, b1, col, em);
-    quad(a3, a0, b0, b3, col, em);
+  var box = function (o, A, N, s0, s1, n0, n1, y0, y1, col, m, ao) {
+    var P = function (s, n, y) { return [o[0] + A[0] * s + N[0] * n, o[1] + y, o[2] + A[2] * s + N[2] * n]; }, neg = function (v) { return [-v[0], -v[1], -v[2]]; }, U = [0, 1, 0];
+    quad(P(s0, n0, y1), P(s1, n0, y1), P(s1, n1, y1), P(s0, n1, y1), col, m, [s0, n0, s1, n0, s1, n1, s0, n1], ao, U);
+    quad(P(s0, n0, y0), P(s1, n0, y0), P(s1, n1, y0), P(s0, n1, y0), col, m, [s0, n0, s1, n0, s1, n1, s0, n1], 0.6, [0, -1, 0]);
+    quad(P(s0, n0, y0), P(s1, n0, y0), P(s1, n0, y1), P(s0, n0, y1), col, m, [s0, y0, s1, y0, s1, y1, s0, y1], ao, neg(N));
+    quad(P(s0, n1, y0), P(s1, n1, y0), P(s1, n1, y1), P(s0, n1, y1), col, m, [s0, y0, s1, y0, s1, y1, s0, y1], ao, N);
+    quad(P(s0, n0, y0), P(s0, n1, y0), P(s0, n1, y1), P(s0, n0, y1), col, m, [n0, y0, n1, y0, n1, y1, n0, y1], ao, neg(A));
+    quad(P(s1, n0, y0), P(s1, n1, y0), P(s1, n1, y1), P(s1, n0, y1), col, m, [n0, y0, n1, y0, n1, y1, n0, y1], ao, A);
+  };
+  /* ống tròn đứng (cột) */
+  var pole = function (o, r0, r1, y0, y1, col, m) {
+    for (var j = 0; j < 8; j++) {
+      var u = (j / 8) * Math.PI * 2, v = ((j + 1) / 8) * Math.PI * 2, n0 = [Math.cos(u), 0, Math.sin(u)], n1 = [Math.cos(v), 0, Math.sin(v)];
+      quad([o[0] + n0[0] * r0, o[1] + y0, o[2] + n0[2] * r0], [o[0] + n1[0] * r0, o[1] + y0, o[2] + n1[2] * r0], [o[0] + n1[0] * r1, o[1] + y1, o[2] + n1[2] * r1], [o[0] + n0[0] * r1, o[1] + y1, o[2] + n0[2] * r1], col, m, [j, y0, j + 1, y0, j + 1, y1, j, y1], 1, [n0, n1, n1, n0]);
+    }
   };
   var hash = function (i) { var x = Math.sin(i * 127.1 + R.cm * 7.7) * 43758.5; return x - Math.floor(x); };
-  var gnd = R.ground == 2, wet = E.wet * 0.07, snow = E.w == 'Snow';
+  var gnd = R.ground == 2, snow = E.w == 'Snow', gy = -0.3;
   var C = {
-    t1: hex3(gnd ? '#8b6a48' : '#3d8b39'), t2: hex3(gnd ? '#82623f' : '#4a9a43'),
-    bank: hex3('#4f8442'), grass: hex3('#4b8040'), rail: hex3('#f3f4f6'), hedge: hex3('#2d6a33'),
-    con: hex3('#b8bcc3'), roof: hex3('#eef0f3'), glass: hex3(E.night || E.w == 'Rainy' ? '#ffe0a8' : '#d9bf93'),
+    trk: hex3(gnd ? '#94734f' : '#54803b'), grass: hex3(R.season == 'Winter' && !snow ? '#7d8250' : '#5b7d3f'), rail: hex3('#f5f6f8'), hedge: hex3('#3f6a37'),
+    con: hex3('#b9bcc2'), step: hex3('#8d929b'), roof: hex3('#eceff3'), steel: hex3('#c9ced6'), glass: hex3('#8fb0cc'),
     pink: hex3('#ff6aa9'), dark: hex3('#1c1d22'), red: hex3('#d9363e'),
   };
-  C.t1 = mix3(C.t1, [0, 0, 0], wet);
-  C.t2 = mix3(C.t2, [0, 0, 0], wet);
-  if (snow) C.grass = C.bank = mix3(C.grass, [0.92, 0.94, 0.96], 0.65);
-  /* mặt đất + đồi xa (cho có đường chân trời) */
-  var c0 = pos(D - 300, -(W + 60), 0);
-  var cx = 0, cz = 0, cn = 0;
-  for (d = Math.max(G.d0, 0); d <= D; d += 40) { var q = pos(d, 0, 0); cx += q[0]; cz += q[2]; cn++; }
-  cx /= cn; cz /= cn;
-  var gy = -0.3, R0 = 5000;
-  quad([cx - R0, gy, cz - R0], [cx + R0, gy, cz - R0], [cx + R0, gy, cz + R0], [cx - R0, gy, cz + R0], C.grass);
-  var hill = mix3(hex3(E.fog), hex3(E.night ? '#0a0e1c' : '#5d6f5a'), 0.35);
-  for (var i = 0; i < 64; i++) {
-    var a0 = (i / 64) * Math.PI * 2, a1 = ((i + 1) / 64) * Math.PI * 2, rr = 2600, h0 = 40 + 90 * hash(i), h1 = 40 + 90 * hash((i + 1) % 64);
-    var p0 = [cx + Math.cos(a0) * rr, gy, cz + Math.sin(a0) * rr], p1 = [cx + Math.cos(a1) * rr, gy, cz + Math.sin(a1) * rr];
-    quad(p0, p1, [p1[0], h1, p1[2]], [p0[0], h0, p0[2]], hill, 1);
+  /* hướng đoạn thẳng về đích; nắng luôn từ sân trong chiếu chéo về khán đài nên khán đài không phủ bóng lên đường đua */
+  var f0 = pos(D, 0), fA = v3s(f0, pos(D - 40, 0)), fN = v3s(pos(D, 1), f0);
+  fA[1] = fN[1] = 0;
+  fA = v3n(fA); fN = v3n(fN);
+  E.L = v3n([fA[0] * 0.5 - fN[0] * 0.42, 0.74, fA[2] * 0.5 - fN[2] * 0.42]);
+  /* điểm trên đường đua (16 m / điểm) để cây và núi tránh sân; khung bao để đặt bản đồ bóng */
+  var TP = [], bb = [1e9, 1e9, -1e9, -1e9], cx = 0, cz = 0;
+  for (d = Math.max(G.d0, 0); d <= D + 60; d += 16) {
+    var q = pos(d, 0, 0);
+    TP.push(q);
+    cx += q[0]; cz += q[2];
+    bb = [Math.min(bb[0], q[0]), Math.min(bb[1], q[2]), Math.max(bb[2], q[0]), Math.max(bb[3], q[2])];
   }
-  /* mặt sân kẻ sọc, vách taluy, rào trắng 2 bên, bụi cây sát rào trong */
-  var st = 4;
-  var Dx = D + 110; /* chạy quá vạch đích: Uma về sau vẫn chạy tiếp trên sân */
-  for (a = G.d0; a < Dx - 0.01; a = b) {
+  cx /= TP.length; cz /= TP.length;
+  var tdist = function (p) {
+    var m = 1e9;
+    for (var i = 0; i < TP.length; i++) { var x = TP[i][0] - p[0], z = TP[i][2] - p[2], q = x * x + z * z; if (q < m) m = q; }
+    return Math.sqrt(m);
+  };
+  /* mặt đất + 2 lớp đồi xa mờ dần theo sương */
+  var R0 = 5200;
+  quad([cx - R0, gy, cz - R0], [cx + R0, gy, cz - R0], [cx + R0, gy, cz + R0], [cx - R0, gy, cz + R0], C.grass, 3);
+  [[3000, 34, 90, '#4f6b4a'], [4300, 90, 190, '#566a63']].forEach(function (h, l) {
+    var ht = function (i) { var a = (i / 120) * Math.PI * 2; return h[1] + h[2] * (0.5 + 0.22 * Math.sin(a * 5 + l * 2 + R.cm) + 0.16 * Math.sin(a * 11 + l) + 0.12 * Math.sin(a * 23 + R.cm * 2) + 0.05 * Math.sin(a * 47)); };
+    for (var i = 0; i < 120; i++) {
+      var a0 = (i / 120) * Math.PI * 2, a1 = ((i + 1) / 120) * Math.PI * 2, c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1), hc = hex3(snow ? '#aab4ba' : h[3]);
+      quad([cx + c0 * h[0], gy, cz + s0 * h[0]], [cx + c1 * h[0], gy, cz + s1 * h[0]], [cx + c1 * (h[0] + 500), ht((i + 1) % 120), cz + s1 * (h[0] + 500)], [cx + c0 * (h[0] + 500), ht(i), cz + s0 * (h[0] + 500)], hc, 9);
+    }
+  });
+  /* mặt sân, bờ cỏ 2 bên, rào trắng tròn, hàng bụi cây sát rào trong */
+  var st = 4, Dx = D + 110; /* chạy quá vạch đích: Uma về sau vẫn chạy tiếp trên sân */
+  var hp = [[1.25, 0], [1.1, 0.62], [1.4, 0.96], [2.4, 0.96], [2.75, 0.6], [2.6, 0]], hn = [[1, 0], [0.95, 0.3], [0.5, 0.86], [-0.5, 0.86], [-0.95, 0.3], [-1, 0]];
+  var rp = [[0.09, 0], [0, 0.08], [-0.09, 0], [0, -0.08]], rn = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  for (a = G.lap || G.dup ? G.d0 : -60; a < Dx - 0.01; a = b) {
     b = Math.min(Dx, a + st);
     if (G.dup && (a + b) / 2 >= G.dup[0] && (a + b) / 2 <= G.dup[1]) continue;
-    var L0 = pos(a, -W), L1 = pos(b, -W), R1 = pos(b, W), R0p = pos(a, W);
-    quad(L0, L1, R1, R0p, Math.floor(a / 16) % 2 ? C.t1 : C.t2);
-    /* bờ cỏ 2 bên: từ mép sân thoải dần xuống mặt đất trong 36 m (thay cho vách đứng), nên dốc lên xuống đọc như địa hình */
-    if (L0[1] + L1[1] + R0p[1] + R1[1] > 0.1)
-      [-1, 1].forEach(function (sd) {
-        var q0 = pos(a, sd * (W + 3)), q1 = pos(b, sd * (W + 3)), q2 = pos(b, sd * (W + 39), gy + 0.02), q3 = pos(a, sd * (W + 39), gy + 0.02);
-        quad(q0, q1, q2, q3, C.bank);
-        quad(sd < 0 ? L0 : R0p, sd < 0 ? L1 : R1, q1, q0, C.bank);
-      });
+    var L0 = pos(a, -W - 0.8), L1 = pos(b, -W - 0.8), R1 = pos(b, W + 0.8), R0p = pos(a, W + 0.8);
+    quad(L0, L1, R1, R0p, C.trk, gnd ? 2 : 1, [a, -W - 0.8, b, -W - 0.8, b, W + 0.8, a, W + 0.8]);
+    var ax = v3n(v3s(pos(b, 0, 0), pos(a, 0, 0))), an = v3n(v3s(pos(a, 1, 0), pos(a, 0, 0)));
     [-1, 1].forEach(function (sd) {
-      var o0 = pos(a, sd * (W + 0.3)), o1 = pos(b, sd * (W + 0.3));
-      quad(v3a(o0, [0, 0.95, 0]), v3a(o1, [0, 0.95, 0]), v3a(o1, [0, 1.12, 0]), v3a(o0, [0, 1.12, 0]), C.rail, 1);
-      if (Math.round(a / st) % 3 == 0) {
-        var n0 = pos(a + 0.12, sd * (W + 0.3));
-        quad(o0, n0, v3a(n0, [0, 1, 0]), v3a(o0, [0, 1, 0]), C.rail, 1);
+      /* từ mép sân thoải dần xuống mặt đất trong 36 m, nên dốc lên xuống đọc như địa hình */
+      var q0 = pos(a, sd * (W + 3)), q1 = pos(b, sd * (W + 3)), q2 = pos(b, sd * (W + 39), gy + 0.02), q3 = pos(a, sd * (W + 39), gy + 0.02);
+      quad(q0, q1, q2, q3, C.grass, 3);
+      quad(sd < 0 ? L0 : R0p, sd < 0 ? L1 : R1, q1, q0, C.grass, 3);
+      var o0 = pos(a, sd * (W + 0.3)), o1 = pos(b, sd * (W + 0.3)), y = 1.06;
+      for (var j = 0; j < 4; j++) {
+        var u = rp[j], v = rp[(j + 1) % 4], n0 = [an[0] * rn[j][0], rn[j][1], an[2] * rn[j][0]], n1 = [an[0] * rn[(j + 1) % 4][0], rn[(j + 1) % 4][1], an[2] * rn[(j + 1) % 4][0]];
+        quad(v3a(o0, [an[0] * u[0], y + u[1], an[2] * u[0]]), v3a(o1, [an[0] * u[0], y + u[1], an[2] * u[0]]), v3a(o1, [an[0] * v[0], y + v[1], an[2] * v[0]]), v3a(o0, [an[0] * v[0], y + v[1], an[2] * v[0]]), C.rail, 0, null, 1, [n0, n0, n1, n1]);
       }
+      box(o0, ax, an, -0.05, 0.05, -0.05, 0.05, -0.1, 1, C.rail);
     });
-    var h0 = pos(a, -(W + 1.2)), h1 = pos(b, -(W + 1.2)), h2 = pos(b, -(W + 2.6)), h3 = pos(a, -(W + 2.6));
-    quad(v3a(h0, [0, 0.9, 0]), v3a(h1, [0, 0.9, 0]), v3a(h2, [0, 0.9, 0]), v3a(h3, [0, 0.9, 0]), C.hedge);
-    quad(h0, h1, v3a(h1, [0, 0.9, 0]), v3a(h0, [0, 0.9, 0]), C.hedge);
+    for (j = 0; j < 5; j++) {
+      var hv = function (d, k) { return v3a(pos(d, -(W + hp[k][0])), [0, hp[k][1], 0]); }, hm = function (k) { return [an[0] * hn[k][0], hn[k][1], an[2] * hn[k][0]]; };
+      quad(hv(a, j), hv(b, j), hv(b, j + 1), hv(a, j + 1), C.hedge, 4, [a, j * 0.7, b, j * 0.7, b, j * 0.7 + 0.7, a, j * 0.7 + 0.7], [hp[j][1] ? 1 : 0.35, hp[j][1] ? 1 : 0.35, hp[j + 1][1] ? 1 : 0.35, hp[j + 1][1] ? 1 : 0.35], [hm(j), hm(j), hm(j + 1), hm(j + 1)]);
+    }
+    /* cỏ cao mọc sát rào ở đoạn thẳng về đích, nơi camera hạ thấp */
+    if (a > D - 560 && a < D + 70)
+      for (k = 0; !snow && k < 30; k++) {
+        var gs = hash(a * 3 + k), go = k < 24 ? -(W + 2.9 + 9 * Math.pow(gs, 1.6)) : W + 0.75 + 1.6 * gs, gd = a + 4 * hash(a + k * 5), gh = 0.1 + 0.17 * hash(a * 2 + k), gw = gh * 2.4, ga = hash(a + k) * 3.14, g0 = pos(gd, go), gx = [Math.cos(ga) * gw, 0, Math.sin(ga) * gw], bk = Math.max(0, Math.min(1, (Math.abs(go) - W - 3) / 36));
+        g0[1] += (gy + 0.02 - g0[1]) * bk - 0.03;
+        quadT(GR, v3a(g0, gx, -1), v3a(g0, gx), v3a(v3a(g0, gx), [0, gh * 1.7, 0]), v3a(v3a(g0, gx, -1), [0, gh * 1.7, 0]), mix3(C.grass, hex3('#94ad62'), hash(k + a) * 0.35), 3, [0, 1, 1, 1, 1, 0, 0, 0], [0.5, 0.5, 1, 1], [0, 1, 0]);
+      }
   }
-  /* hướng đoạn thẳng về đích */
-  var f0 = pos(D, 0), fA = v3n(v3s(f0, pos(D - 40, 0))), fN = v3n(v3s(pos(D, 1), f0));
-  fA[1] = 0; fN[1] = 0; fA = v3n(fA); fN = v3n(fN);
   /* vạch đích + cột đích, cọc 600/400/200 m (đỏ trắng), cổng xuất phát */
-  var e0 = pos(D - 0.25, -W), e1 = pos(D + 0.25, -W), e2 = pos(D + 0.25, W), e3 = pos(D - 0.25, W);
-  quad(v3a(e0, [0, 0.08, 0]), v3a(e1, [0, 0.08, 0]), v3a(e2, [0, 0.08, 0]), v3a(e3, [0, 0.08, 0]), C.rail, 1);
+  var up = function (p, y) { return [p[0], p[1] + y, p[2]]; };
+  quad(up(pos(D - 0.3, -W), 0.05), up(pos(D + 0.3, -W), 0.05), up(pos(D + 0.3, W), 0.05), up(pos(D - 0.3, W), 0.05), C.rail, 0);
   var fp = pos(D, W + 1.4);
-  box(fp, fA, fN, -0.12, 0.12, -0.12, 0.12, 0, 4.2, C.rail);
-  box(fp, fA, fN, -0.06, 0.06, -0.9, 0.9, 3.6, 5.4, C.rail, 1);
-  box(fp, fA, fN, -0.08, 0.08, -0.45, 0.45, 4.05, 4.95, C.red, 1);
+  pole(fp, 0.14, 0.12, 0, 6, C.rail);
+  [[1.15, C.rail, 0], [0.86, C.red, 0.02], [0.42, C.rail, 0.04]].forEach(function (q) {
+    for (var j = 0; j < 20; j++)
+      [-1, 1].forEach(function (sd) {
+        var u = (j / 20) * Math.PI * 2, v = ((j + 1) / 20) * Math.PI * 2, o = v3a(up(fp, 5.2), fA, sd * (0.16 + q[2]));
+        var e0 = v3a(up(o, Math.sin(u) * q[0]), fN, Math.cos(u) * q[0]), e1 = v3a(up(o, Math.sin(v) * q[0]), fN, Math.cos(v) * q[0]);
+        quad(o, e0, e1, o, q[1], 0, null, 1, [fA[0] * sd, 0.25, fA[2] * sd]);
+      });
+  });
   var poles = [];
   [600, 400, 200].forEach(function (m) {
     if (D - m < G.d0) return;
-    var pp = pos(D - m, -(W + 0.5)), pa = v3n(v3s(pos(D - m + 1, 0), pos(D - m, 0)));
-    pa[1] = 0;
-    for (var k = 0; k < 4; k++) box(pp, v3n(pa), [-pa[2], 0, pa[0]], -0.13, 0.13, -0.13, 0.13, k * 0.8, k * 0.8 + 0.8, k % 2 ? C.rail : C.red, 1);
+    var pp = pos(D - m, -(W + 0.6));
+    for (var k = 0; k < 4; k++) pole(pp, 0.13, 0.13, k * 0.8, k * 0.8 + 0.8, k % 2 ? C.rail : C.red);
     poles.push([m, v3a(pp, [0, 3.4, 0])]);
   });
-  var g0 = pos(0, 0), gA = v3n(v3s(pos(2, 0), g0)), gN;
+  var g0 = pos(0, 0), gA = v3s(pos(2, 0), g0), gN;
   gA[1] = 0; gA = v3n(gA); gN = [-gA[2], 0, gA[0]];
-  box(g0, gA, gN, -1.5, 0.3, -W - 0.6, -W + 0.4, 0, 3.8, C.roof);
-  box(g0, gA, gN, -1.5, 0.3, W - 0.4, W + 0.6, 0, 3.8, C.roof);
-  box(g0, gA, gN, -1.5, 0.3, -W, W, 3.2, 3.8, hex3('#2f7d4a'));
-  for (var sl = -W + 1.6; sl < W; sl += 1.6) box(g0, gA, gN, -1.4, 0.2, sl - 0.06, sl + 0.06, 0.4, 3.2, C.con);
-  /* khán đài 5 tầng ngoài đoạn thẳng về đích: bệ bê tông, bậc ghế, tầng kính VIP, dải LED hồng, mái thép + cột */
+  var gc = hex3('#2f7d4a');
+  box(g0, gA, gN, -2.4, 0.3, -W - 0.6, -W + 0.4, 0, 3.6, C.roof);
+  box(g0, gA, gN, -2.4, 0.3, W - 0.4, W + 0.6, 0, 3.6, C.roof);
+  box(g0, gA, gN, -2.6, 0.5, -W - 0.6, W + 0.6, 3.1, 3.7, gc);
+  box(g0, gA, gN, -2.62, 0.52, -W - 0.62, W + 0.62, 3.32, 3.44, C.rail);
+  for (var sl = -W + 1.6; sl < W; sl += 1.6) {
+    box(g0, gA, gN, -2.3, 0.2, sl - 0.05, sl + 0.05, 0.5, 1.6, gc);
+    box(g0, gA, gN, 0.1, 0.24, sl - 0.07, sl + 0.07, 0, 3.1, C.roof);
+    box(g0, gA, gN, -2.4, -2.26, sl - 0.07, sl + 0.07, 0, 3.1, C.roof);
+  }
+  /* khán đài ngoài đoạn thẳng về đích: khu đứng sát rào, khán đài dưới 14 hàng, dải LED hồng + tầng kính, khán đài trên 14 hàng, mái thép */
   var so = pos(D - 170, W + 9), sy = so[1];
   so = [so[0], gy, so[2]];
-  var seat = ['#5c6c84', '#687a95', '#536277', '#74859f', '#60708a'].map(hex3);
-  box(so, fA, fN, -230, 230, 0, 60, 0, sy + 0.8, C.con);
-  for (var ti = 0; ti < 5; ti++) {
-    var y0 = sy + 0.8 + ti * 4.2, n0 = 3 + ti * 7;
-    for (var bs = -230; bs < 230; bs += 46) box(so, fA, fN, bs, bs + 46, n0, 60, y0, y0 + 4.2, mix3(seat[ti], [1, 1, 1], hash(ti * 9 + bs) * 0.08));
-    box(so, fA, fN, -230, 230, n0 - 0.35, n0 + 0.25, y0 + 3.7, y0 + 4.2, ti == 1 ? C.pink : C.con, ti == 1);
+  sy -= gy;
+  var S = function (s, n, y) { return [so[0] + fA[0] * s + fN[0] * n, so[1] + y, so[2] + fA[2] * s + fN[2] * n]; }, bk0 = [-fN[0], 0, -fN[2]], SL = 230, sec = 38.33;
+  var crowd = function (p, q, u, ao) {
+    quadT(CR, p, q, up(q, 1.6), up(p, 1.6), [1, 1, 1], 0, [u, 1, u + Math.hypot(q[0] - p[0], q[2] - p[2]) / 12.8, 1, u + Math.hypot(q[0] - p[0], q[2] - p[2]) / 12.8, 0, u, 0], [ao * 0.6, ao * 0.6, ao, ao], [bk0[0] * 0.8, 0.6, bk0[2] * 0.8]);
+  };
+  var bowl = function (n0, y0, dn, dy, rows, ao) {
+    for (var r = 0; r < rows; r++) {
+      var n = n0 + r * dn, y = y0 + r * dy;
+      quad(S(-SL, n, y), S(SL, n, y), S(SL, n + dn, y), S(-SL, n + dn, y), C.step, 7, [-SL, n, SL, n, SL, n + dn, -SL, n + dn], ao * 0.8);
+      quad(S(-SL, n, y - dy), S(SL, n, y - dy), S(SL, n, y), S(-SL, n, y), C.con, 7, [-SL, y - dy, SL, y - dy, SL, y, -SL, y], ao * 0.7, bk0);
+      for (var s = -SL; s < SL - 1; s += sec) crowd(S(s + 0.8, n + dn * 0.55, y), S(s + sec - 0.8, n + dn * 0.55, y), hash(r * 31 + s + n0), ao * (1 - 0.35 * (r / rows)));
+      [-SL, SL].forEach(function (s) { quad(S(s, n, 0), S(s, n + dn, 0), S(s, n + dn, y), S(s, n, y), C.con, 7, [n, 0, n + dn, 0, n + dn, y, n, y], 0.9, [fA[0] * Math.sign(s), 0, fA[2] * Math.sign(s)]); });
+    }
+  };
+  bowl(1, sy + 1.5, 1.2, 0.62, 14, 0.95);
+  box(so, fA, fN, -SL, SL, 0.7, 1, 0, sy + 2.3, C.step, 7); /* tường chắn trước */
+  box(so, fA, fN, -SL, SL, 17.8, 44, 0, sy + 10.2, C.con, 7);
+  box(so, fA, fN, -SL + 4, SL - 4, 19.5, 43, sy + 10.2, sy + 13.4, C.glass, 8, 0.85);
+  box(so, fA, fN, -SL, SL, 16.4, 44, sy + 13.4, sy + 14.3, C.roof);
+  box(so, fA, fN, -SL, SL, 16.3, 16.42, sy + 13.65, sy + 14.05, C.pink, 6);
+  bowl(17.4, sy + 14.6, 1.5, 0.86, 14, 0.8);
+  box(so, fA, fN, -SL, SL, 16.4, 16.6, sy + 14.3, sy + 15.4, C.roof);
+  box(so, fA, fN, -SL, SL, 38.6, 60, 0, sy + 26.6, C.con, 7);
+  box(so, fA, fN, -SL + 6, SL - 6, 40, 58, sy + 26.6, sy + 33.4, C.glass, 8, 0.8);
+  /* mái đón: mặt trên dốc nhẹ ra trước, dầm thép bên dưới, cột sau */
+  quad(S(-SL - 8, 4, sy + 38.4), S(SL + 8, 4, sy + 38.4), S(SL + 8, 62, sy + 34.6), S(-SL - 8, 62, sy + 34.6), C.roof, 0);
+  quad(S(-SL - 8, 4, sy + 37.7), S(SL + 8, 4, sy + 37.7), S(SL + 8, 62, sy + 33.9), S(-SL - 8, 62, sy + 33.9), C.steel, 0, null, 0.75, [0, -1, 0]);
+  quad(S(-SL - 8, 4, sy + 37.7), S(SL + 8, 4, sy + 37.7), S(SL + 8, 4, sy + 38.4), S(-SL - 8, 4, sy + 38.4), C.roof, 0, null, 1, bk0);
+  [-SL - 8, SL + 8].forEach(function (s) { quad(S(s, 4, sy + 37.7), S(s, 62, sy + 33.9), S(s, 62, sy + 34.6), S(s, 4, sy + 38.4), C.roof, 0, null, 1, [fA[0] * Math.sign(s), 0, fA[2] * Math.sign(s)]); });
+  /* cầu thang kính và gờ ngang ở 2 đầu khán đài */
+  [[-SL - 0.7, -SL], [SL, SL + 0.7]].forEach(function (s) {
+    box(so, fA, fN, s[0], s[1], 46, 54, 1, sy + 26, C.glass, 8);
+    [9.4, 17.6, 26].forEach(function (y) { box(so, fA, fN, s[0] * 1.0005, s[1] * 1.0005, y > 9.4 ? 38.6 : 17.8, 60, sy + y, sy + y + 0.7, C.roof); });
+  });
+  for (var cs = -SL; cs <= SL + 1; cs += sec / 2) {
+    var bA = [fN[0], 0, fN[2]];
+    [-0.25, 0.25].forEach(function (o) {
+      quad(S(cs + o, 5, sy + 37.6), S(cs + o, 60, sy + 34), S(cs + o, 60, sy + 31.6), S(cs + o, 5, sy + 36.9), C.steel, 0, null, 0.8, [fA[0] * Math.sign(o), 0, fA[2] * Math.sign(o)]);
+    });
+    quad(S(cs - 0.25, 5, sy + 36.9), S(cs + 0.25, 5, sy + 36.9), S(cs + 0.25, 60, sy + 31.6), S(cs - 0.25, 60, sy + 31.6), C.steel, 0, null, 0.6, [0, -1, 0]);
+    box(so, fA, fN, cs - 0.4, cs + 0.4, 39, 39.8, sy + 26, sy + 35, C.steel);
   }
-  var top = sy + 0.8 + 5 * 4.2;
-  box(so, fA, fN, -200, 200, 40, 58, top, top + 8, C.glass, 1);
-  box(so, fA, fN, -230, 230, 58, 62, 0, top + 14, C.con);
-  box(so, fA, fN, -240, 240, 4, 62, top + 14, top + 15, C.roof);
-  for (var cs = -230; cs <= 230; cs += 46) box(so, fA, fN, cs - 0.6, cs + 0.6, 57, 58.2, top, top + 14, C.roof);
+  /* khu đứng sát rào ngoài: nền lát, 4 hàng khán giả bám theo cao độ đường chạy */
+  for (d = D - 396; d < D + 56; d += sec / 2) {
+    var e = Math.min(D + 56, d + sec / 2), ck = v3s(pos(d, W + 9), so);
+    if (Math.abs(v3d(ck, fN)) > 0.6) continue; /* chỗ sân còn cong */
+    quad(up(pos(d, W + 1.6), 0.04), up(pos(e, W + 1.6), 0.04), up(pos(e, W + 9.9), 0.04), up(pos(d, W + 9.9), 0.04), C.con, 7, [d, 0, e, 0, e, 8, d, 8]);
+    for (k = 0; k < 4; k++) crowd(pos(d + 0.4, W + 2.6 + k * 1.5), pos(e - 0.4, W + 2.6 + k * 1.5), hash(d + k * 9), 1);
+    for (k = 1; k < sec / 2; k += 2.4) crowd(pos(d + k, W + 2.2), pos(d + k, W + 8.6), hash(d * 3 + k), 1); /* tấm ngang để nhìn dọc sân vẫn thấy người */
+  }
   /* Turf Vision ở sân trong, quay về khán đài */
   var tv = pos(D - 30, -(W + 36));
   tv = [tv[0], Math.max(0, tv[1]), tv[2]];
-  box(tv, fA, fN, -17, 17, -1.2, 0, 4, 19, C.dark);
-  box(tv, fA, fN, -8, -6.8, -1, -0.2, gy - tv[1], 4, C.con);
-  box(tv, fA, fN, 6.8, 8, -1, -0.2, gy - tv[1], 4, C.con);
+  box(tv, fA, fN, -17.2, 17.2, -1.6, 0, 3.8, 19.2, C.dark);
+  box(tv, fA, fN, -17.6, 17.6, -1.8, -0.2, 19.2, 19.7, C.steel);
+  box(tv, fA, fN, -17.6, 17.6, -1.8, -0.2, 3.3, 3.8, C.steel);
+  [-12, 0, 12].forEach(function (s) { pole(v3a(v3a(tv, fA, s), fN, -0.9), 0.5, 0.42, gy - tv[1], 3.4, C.con, 7); });
   var scr = [v3a(v3a(tv, fA, 16), [0, 5, 0]), v3a(v3a(tv, fA, -16), [0, 5, 0]), v3a(v3a(tv, fA, -16), [0, 18, 0]), v3a(v3a(tv, fA, 16), [0, 18, 0])].map(function (p) { return v3a(p, fN, 0.05); });
-  /* cây quanh sân, màu theo mùa của kỳ CM */
-  var tc = rp3Trees(R.season, snow).map(hex3), trunk = hex3('#5a4330');
-  var tree = function (p, s, k) {
-    var o = [p[0], gy, p[2]], h = 3.2 * s, r = 3.3 * s, col = tc[k % tc.length];
-    box(o, [1, 0, 0], [0, 0, 1], -0.35 * s, 0.35 * s, -0.35 * s, 0.35 * s, 0, h, trunk);
-    for (var j = 0; j < 6; j++) {
-      var u = (j / 6) * Math.PI * 2, v = ((j + 1) / 6) * Math.PI * 2, m0 = [o[0] + Math.cos(u) * r, h + 1.2 * s, o[2] + Math.sin(u) * r], m1 = [o[0] + Math.cos(v) * r, h + 1.2 * s, o[2] + Math.sin(v) * r];
-      tri([o[0], h + 0.4 * s, o[2]], m1, m0, col);
-      tri([o[0], h + 6 * s, o[2]], m0, m1, snow && j % 2 ? hex3('#e9edf2') : col);
-    }
+  /* cây: thân + chùm lá xếp quanh tán (tấm lá hướng ngẫu nhiên, sáng tối theo mặt cầu); màu theo mùa của kỳ CM */
+  var tc = rp3Trees(R.season, snow).map(hex3), trunk = hex3('#6a5140'), seed = 1;
+  var rnd = function () { return hash(seed++ * 1.37); };
+  var tree = function (p, s, k, cards) {
+    var o = [p[0], gy, p[2]], h = 1.7 * s, col = tc[k % tc.length], tw = rnd() * 6.3, cc = [o[0], h + 3.1 * s, o[2]];
+    if (cards > 10) pole(o, 0.34 * s, 0.2 * s, 0, h + 1.8 * s, trunk, 7);
+    /* tán gồm 1 đến 4 khối tròn lệch nhau, khối trên nhỏ hơn */
+    var lb = cards > 20 ? [[0, 3.6, 2.5, 0.34], [1.5, 2.3, 1.9, 0.22], [1.6, 2.1, 1.8, 0.22], [1.4, 2.7, 1.8, 0.22]] : cards > 10 ? [[0.5, 3.4, 2.4, 0.5], [1.5, 2.2, 2.1, 0.5]] : [[0, 2.8, 2.9, 1]];
+    lb.forEach(function (L, li) {
+      var u0 = tw + li * 2.1, c = [o[0] + Math.cos(u0) * L[0] * s, h + (L[1] + 0.5 * (rnd() - 0.5)) * s, o[2] + Math.sin(u0) * L[0] * s], rx = L[2] * s, n = Math.max(4, Math.round(cards * L[3]));
+      for (var j = 0; j < n; j++) {
+        var y = -0.7 + (1.65 * (j + 0.5)) / n, u = j * 2.4 + rnd(), rr = Math.sqrt(Math.max(0, 1 - y * y)), dr = [Math.cos(u) * rr, y, Math.sin(u) * rr], in0 = 0.5 + 0.28 * rnd();
+        var q = v3a(c, dr, rx * in0), sz = rx * (cards > 20 ? 0.68 : cards > 10 ? 0.8 : 0.95) * (0.8 + 0.4 * rnd());
+        var e1 = v3n(v3c(v3n([rnd() - 0.5, rnd() * 0.6, rnd() - 0.5]), v3a(dr, [0.01, 0.3, 0.02]))), e2 = v3n(v3a(v3c(v3n(v3a(dr, [rnd() - 0.5, 0, rnd() - 0.5], 0.9)), e1), [0, 0.01, 0]));
+        var V = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (w) { return v3a(v3a(q, e1, w[0] * sz), e2, w[1] * sz); });
+        /* sáng theo cả khối tròn nhỏ lẫn cả tán; gầm tán tối hơn */
+        var N = V.map(function (v) { return v3n(v3a(v3n(v3s(v, c)), v3n(v3s(v, cc)), 0.6)); }), A = V.map(function (v) { return Math.max(0.28, Math.min(1, 0.5 + (0.13 * (v[1] - h - 1.6 * s)) / s)); });
+        quadT(LF, V[0], V[1], V[2], V[3], mix3(col, [1, 1, 1], (rnd() - 0.5) * 0.14), 4, [0, 0, 1, 0, 1, 1, 0, 1], A, N);
+      }
+    });
   };
+  var inStand = function (p) { var q = v3s(p, so), s = v3d(q, fA), n = v3d(q, fN); return s > -270 && s < 270 && n > -24 && n < 100; };
   var ti2 = 0;
-  for (d = G.d0; d < D; d += 38) {
-    var far = pos(d, W + 26 + 8 * hash(d)), fs = v3d(v3s(far, so), fA), fn = v3d(v3s(far, so), fN);
-    if (!(fs > -250 && fs < 250 && fn > -20) && Math.hypot(far[0] - tv[0], far[2] - tv[2]) > 170) tree(far, 1 + hash(d + 1) * 0.6, ti2++);
+  /* hàng cây sát ngoài sân (chỗ cũ), rồi rừng thưa dần ra xa; tránh đường đua, khán đài và Turf Vision */
+  for (d = G.d0; d < D; d += 26) {
+    var far = pos(d, W + 26 + 8 * hash(d));
+    if (!inStand(far) && tdist(far) > W + 20 && Math.hypot(far[0] - tv[0], far[2] - tv[2]) > 170) tree(far, 1 + hash(d + 1) * 0.6, ti2++, 48);
+    for (k = 0; k < 3; k++) {
+      var f2 = pos(d + 26 * hash(d + k * 3), W + 62 + k * 26 + 20 * hash(d * 2 + k));
+      if (!inStand(f2) && tdist(f2) > W + 52) tree(f2, 1.2 + hash(d + k + 7) * 0.7, ti2++, 14);
+    }
+  }
+  for (i = 0; i < 420; i++) {
+    var ra = hash(i + 900) * Math.PI * 2, rd = 260 + 1300 * Math.pow(hash(i + 1700), 1.4), fc = [cx + Math.cos(ra) * (rd + (bb[2] - bb[0]) / 2), gy, cz + Math.sin(ra) * (rd + (bb[3] - bb[1]) / 2)];
+    if (!inStand(fc) && tdist(fc) > 170) tree(fc, 1.7 + 1.3 * hash(i + 40), i, 6);
+  }
+  /* cụm cây giữa sân trong, cách đường đua hơn 115 m nên không vào đường ngắm của camera */
+  for (i = 0; i < 260; i++) {
+    var ic = [bb[0] + (bb[2] - bb[0]) * hash(i + 300), gy, bb[1] + (bb[3] - bb[1]) * hash(i + 610)];
+    if (tdist(ic) > 128 && Math.hypot(ic[0] - tv[0], ic[2] - tv[2]) > 170 && E.venue != 'Kyoto') tree(ic, 0.7 + 0.4 * hash(i), i, 14);
   }
   /* nét riêng theo sân (chỉ khi đúng sân): Tokyo = Phú Sĩ xa + cây keyaki lớn ở cua 3; Kyoto = hồ sân trong; Oi = đua đêm */
   var cc = G.cc, csr = cc.c.slice().sort(function (u, v) { return u[0] - v[0]; }), lights = [];
   if (E.venue == 'Tokyo') {
-    var fu = v3a([cx, gy, cz], fN, -2600), fr0 = 720, fh = 360, white = mix3(hex3('#f2f4f7'), hex3(E.fog), 0.25), rock = mix3(hex3('#5b6478'), hex3(E.fog), 0.35);
-    for (var fj = 0; fj < 24; fj++) {
-      var fu0 = (fj / 24) * Math.PI * 2, fu1 = ((fj + 1) / 24) * Math.PI * 2;
-      var q0 = [fu[0] + Math.cos(fu0) * fr0, gy, fu[2] + Math.sin(fu0) * fr0], q1 = [fu[0] + Math.cos(fu1) * fr0, gy, fu[2] + Math.sin(fu1) * fr0];
-      var m0 = v3l(q0, [fu[0], fh, fu[2]], 0.72), m1 = v3l(q1, [fu[0], fh, fu[2]], 0.72);
-      quad(q0, q1, m1, m0, rock, 1);
-      quad(m0, m1, v3l(q1, [fu[0], fh, fu[2]], 0.98), v3l(q0, [fu[0], fh, fu[2]], 0.98), white, 1);
-    }
+    var fu = v3a([cx, gy, cz], fN, -4100), white = hex3('#f4f6fa'), rock = hex3('#4d5a78');
+    var fr = function (l) { return 820 * Math.pow(1 - l, 1.7) + 40; }, fv = function (j, l) { var u = (j / 48) * Math.PI * 2; return [fu[0] + Math.cos(u) * fr(l), gy + 430 * l * (l > 0.99 ? 0.97 + 0.03 * Math.sin(j) : 1), fu[2] + Math.sin(u) * fr(l)]; };
+    for (j = 0; j < 48; j++)
+      for (k = 0; k < 12; k++) {
+        var f1 = fv(j, k / 12), f3 = fv(j + 1, k / 12), f4 = fv(j + 1, (k + 1) / 12), f5 = fv(j, (k + 1) / 12);
+        quad(f1, f3, f4, f5, k / 12 > 0.62 + 0.14 * Math.sin(j * 2.1) * Math.sin(j * 0.7) ? white : rock, 9);
+      }
     var c3 = csr.length >= 2 ? csr[csr.length - 2] : csr[0];
-    if (c3) tree(pos(c3[0] + c3[1] / 2, -(W + 24)), 2.6, 0);
+    if (c3) tree(pos(c3[0] + c3[1] / 2, -(W + 24)), 2.6, 0, 60);
   }
   if (E.venue == 'Kyoto') {
-    var pc = [cx, gy + 0.05, cz], half = Math.abs(v3d(v3s(f0, pc), fN)) - W - 20, rn = Math.max(10, Math.min(70, half * 0.45)), ra = rn * 3, wat = hex3(E.w == 'Sunny' ? '#4f86b0' : '#56707f');
-    for (var pj = 0; pj < 32; pj++) {
-      var w0 = (pj / 32) * Math.PI * 2, w1 = ((pj + 1) / 32) * Math.PI * 2;
-      tri(pc, v3a(v3a(pc, fA, Math.cos(w1) * ra), fN, Math.sin(w1) * rn), v3a(v3a(pc, fA, Math.cos(w0) * ra), fN, Math.sin(w0) * rn), wat, 1);
+    var pc = [cx, gy + 0.05, cz], half = Math.abs(v3d(v3s(f0, pc), fN)) - W - 20, pn = Math.max(10, Math.min(70, half * 0.45)), pr = pn * 3;
+    var pe = function (j, k) { var u = (j / 40) * Math.PI * 2, r = k * (1 + 0.07 * Math.sin(u * 3) + 0.05 * Math.sin(u * 5 + 1)); return v3a(v3a(pc, fA, Math.cos(u) * pr * r), fN, Math.sin(u) * pn * r); };
+    for (j = 0; j < 40; j++) {
+      quad(pc, pe(j, 1), pe(j + 1, 1), pc, hex3('#3f6f86'), 5);
+      quad(pe(j, 1), pe(j, 1.03), pe(j + 1, 1.03), pe(j + 1, 1), hex3('#a79f8c'), 7);
+      if (j % 4 == 0) tree(pe(j, 1.18), 0.8 + 0.4 * hash(j), j, 24);
     }
   }
   if (E.night)
     for (d = Math.max(0, G.d0); d <= D; d += 140) {
       var lp = pos(d, W + 12);
       lp = [lp[0], gy, lp[2]];
-      box(lp, [1, 0, 0], [0, 0, 1], -0.4, 0.4, -0.4, 0.4, 0, 30, C.con);
-      box(lp, [1, 0, 0], [0, 0, 1], -2, 2, -0.6, 0.6, 30, 32, [1, 0.97, 0.9], 1);
+      pole(lp, 0.34, 0.2, 0, 30, C.steel);
+      box(lp, [1, 0, 0], [0, 0, 1], -2.2, 2.2, -0.3, 0.3, 29.4, 32.4, [1, 0.97, 0.9], 6);
       lights.push([lp[0], 31, lp[2]]);
     }
-  return { V: new Float32Array(V), n: V.length / 6, E: E, pos: pos, fA: fA, fN: fN, scr: scr, st: { o: so, h: top + 16 }, tv: v3a(tv, [0, 11.5, 0]), poles: poles, lights: lights, G: G };
+  /* bản đồ sáng đèn sân đêm nhìn từ trên xuống (1 kênh), và ma trận bản đồ bóng nắng */
+  var pad = 170, lb = [bb[0] - pad, bb[1] - pad, bb[2] - bb[0] + 2 * pad, bb[3] - bb[1] + 2 * pad], lm = null, n = 96;
+  if (E.night) {
+    var LP = lights.slice();
+    for (cs = -200; cs <= 200; cs += 50) LP.push(S(cs, 14, 0));
+    lm = new Uint8Array(n * n);
+    for (j = 0; j < n; j++)
+      for (i = 0; i < n; i++) {
+        var lx = lb[0] + ((i + 0.5) / n) * lb[2], lz = lb[1] + ((j + 0.5) / n) * lb[3], v = 0;
+        LP.forEach(function (l) { var r = (l[0] - lx) * (l[0] - lx) + (l[2] - lz) * (l[2] - lz); v += 1 / (1 + (r / 2600) * (1 + r / 9000)); });
+        lm[j * n + i] = Math.min(255, 255 * (1 - Math.exp(-v * 0.8)));
+      }
+  }
+  var ctr = [(bb[0] + bb[2]) / 2, 0, (bb[1] + bb[3]) / 2], VM = m4Look(v3a(ctr, E.L, 1200), ctr, [0, 1, 0]), lx0 = 1e9, lx1 = -1e9, ly0 = 1e9, ly1 = -1e9;
+  [[bb[0], bb[1]], [bb[2], bb[1]], [bb[2], bb[3]], [bb[0], bb[3]]].forEach(function (c) {
+    [0, 38].forEach(function (y) {
+      var x = VM[0] * c[0] + VM[4] * y + VM[8] * c[1] + VM[12], z = VM[1] * c[0] + VM[5] * y + VM[9] * c[1] + VM[13];
+      lx0 = Math.min(lx0, x - 60); lx1 = Math.max(lx1, x + 60); ly0 = Math.min(ly0, z - 60); ly1 = Math.max(ly1, z + 60);
+    });
+  });
+  var OM = [2 / (lx1 - lx0), 0, 0, 0, 0, 2 / (ly1 - ly0), 0, 0, 0, 0, -2 / 2400, 0, -(lx1 + lx0) / (lx1 - lx0), -(ly1 + ly0) / (ly1 - ly0), -1, 1];
+  return {
+    so: rp3Pack(SO), lf: rp3Pack(LF), gr: rp3Pack(GR), cr: rp3Pack(CR), lm: lm, lmn: n, lb: [lb[0], lb[1], 1 / lb[2], 1 / lb[3]], SM: m4Mul(OM, VM),
+    E: E, pos: pos, fA: fA, fN: fN, scr: scr, st: { o: so, h: sy + 39.2 }, tv: v3a(tv, [0, 11.5, 0]), poles: poles, lights: lights, G: G,
+  };
+}
+
+/* ---------- texture tự sinh (không tải ảnh ngoài), nhớ lại cho các lần mở sau ---------- */
+/* vân 256×256 lặp liền mạch: R hạt mịn, G mảng loang lớn, B sợi dọc, A cục đất */
+function rp3Noise() {
+  if (RP3.noise) return RP3.noise;
+  var N = 256, o = new Uint8Array(N * N * 4), sd = 7, rnd = function () { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+  var layer = function (px, py) {
+    var g = new Float32Array(px * py), i;
+    for (i = 0; i < g.length; i++) g[i] = rnd();
+    return function (x, y) {
+      var u = (x / N) * px, v = (y / N) * py, i = Math.floor(u), j = Math.floor(v), s = u - i, t = v - j, i1 = (i + 1) % px, j1 = (j + 1) % py;
+      s = s * s * (3 - 2 * s); t = t * t * (3 - 2 * t);
+      return (g[j * px + i] * (1 - s) + g[j * px + i1] * s) * (1 - t) + (g[j1 * px + i] * (1 - s) + g[j1 * px + i1] * s) * t;
+    };
+  };
+  var f1 = layer(256, 256), f2 = layer(128, 128), f3 = layer(64, 64), b1 = layer(4, 4), b2 = layer(8, 8), b3 = layer(16, 16), b4 = layer(32, 32), b5 = layer(64, 64), s1 = layer(256, 32), s2 = layer(128, 16), d1 = layer(48, 48), d2 = layer(100, 100);
+  for (var y = 0; y < N; y++)
+    for (var x = 0; x < N; x++) {
+      var k = (y * N + x) * 4, g = b1(x, y) * 0.36 + b2(x, y) * 0.28 + b3(x, y) * 0.18 + b4(x, y) * 0.11 + b5(x, y) * 0.07;
+      o[k] = 255 * (f1(x, y) * 0.5 + f2(x, y) * 0.3 + f3(x, y) * 0.2);
+      o[k + 1] = 255 * Math.max(0, Math.min(1, (g - 0.5) * 1.7 + 0.5));
+      o[k + 2] = 255 * (s1(x, y) * 0.65 + s2(x, y) * 0.35);
+      o[k + 3] = 255 * (Math.abs(d1(x, y) * 2 - 1) * 0.5 + d2(x, y) * 0.3 + f1(x, y) * 0.2);
+    }
+  return (RP3.noise = o);
+}
+function rp3Cv(w, h, fn, bg) {
+  var c = document.createElement('canvas'), x, d, i;
+  c.width = w; c.height = h;
+  x = c.getContext('2d');
+  fn(x);
+  d = x.getImageData(0, 0, w, h);
+  /* chỗ trong suốt mang màu nền gần giống để mép không viền đen khi thu nhỏ */
+  for (i = 0; i < d.data.length; i += 4) if (d.data[i + 3] < 8) { d.data[i] = bg[0]; d.data[i + 1] = bg[1]; d.data[i + 2] = bg[2]; }
+  return d;
+}
+function rp3Tex() {
+  if (RP3.tex) return RP3.tex;
+  var sd = 11, rnd = function () { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }, gray = function (v) { v = Math.round(v); return 'rgb(' + v + ',' + v + ',' + v + ')'; };
+  var leaf = rp3Cv(128, 128, function (c) {
+    for (var i = 0; i < 210; i++) {
+      var a = rnd() * 6.3, r = Math.sqrt(rnd()) * 54, k = i / 210;
+      c.save();
+      c.translate(64 + Math.cos(a) * r, 64 + Math.sin(a) * r);
+      c.rotate(rnd() * 6.3);
+      c.fillStyle = gray(120 + 95 * k + 35 * rnd());
+      c.beginPath(); c.ellipse(0, 0, 6.2 + 3 * rnd(), 2.8 + 1.5 * rnd(), 0, 0, 6.3); c.fill();
+      c.restore();
+    }
+  }, [185, 185, 185]);
+  var tuft = rp3Cv(128, 64, function (c) {
+    for (var i = 0; i < 70; i++) {
+      var x = 14 + 100 * rnd(), h = 22 + 38 * rnd() * (1 - Math.abs(x - 64) / 90), l = (x - 64) * 0.22 + (rnd() - 0.5) * 22;
+      c.fillStyle = gray(130 + 115 * rnd());
+      c.beginPath(); c.moveTo(x - 1.6, 64); c.quadraticCurveTo(x + l * 0.2, 64 - h * 0.6, x + l, 64 - h); c.quadraticCurveTo(x + l * 0.3 + 1, 64 - h * 0.5, x + 1.8, 64); c.fill();
+    }
+  }, [185, 185, 185]);
+  /* 1 hàng khán giả dài 12,8 m, lặp ngang */
+  var crowd = rp3Cv(1024, 128, function (c) {
+    var skin = ['#f0c9a8', '#e6b893', '#f3d4ba', '#d9a581'], hair = ['#2a211d', '#3a2b22', '#151417', '#5b4030', '#1f1d24'], cl = ['#c9ccd2', '#aab1bc', '#2e3340', '#4a5a78', '#6f7988', '#8f4a48', '#a8905f', '#4a6659', '#75607a', '#23262f', '#d3d6db', '#7f95ad', '#3a4152', '#59616f'];
+    var pk = function (a) { return a[Math.floor(rnd() * a.length)]; };
+    for (var i = 0; i < 25; i++) {
+      if (rnd() < 0.1) continue;
+      var x = 20 + i * 41 + (rnd() - 0.5) * 9, h = 78 + 26 * rnd(), y = 128 - h, s = pk(skin), t = pk(cl);
+      c.fillStyle = t;
+      c.beginPath(); c.moveTo(x - 17, 128); c.lineTo(x - 17, y + 38); c.quadraticCurveTo(x - 16, y + 27, x - 6, y + 25); c.lineTo(x + 6, y + 25); c.quadraticCurveTo(x + 16, y + 27, x + 17, y + 38); c.lineTo(x + 17, 128); c.fill();
+      if (rnd() < 0.28) { /* giơ tay */
+        c.strokeStyle = t; c.lineWidth = 7; c.lineCap = 'round';
+        var sg = rnd() < 0.5 ? -1 : 1;
+        c.beginPath(); c.moveTo(x + sg * 14, y + 34); c.lineTo(x + sg * 18, y + 8); c.stroke();
+        c.fillStyle = s; c.beginPath(); c.arc(x + sg * 18, y + 3, 4.4, 0, 6.3); c.fill();
+      }
+      c.fillStyle = s; c.beginPath(); c.arc(x, y + 14, 9.5, 0, 6.3); c.fill();
+      c.fillStyle = pk(hair); c.beginPath(); c.arc(x, y + 11.5, 10, 3.0, 6.42); c.fill();
+      c.fillStyle = 'rgba(0,0,0,0.22)'; c.fillRect(x - 17, 104, 34, 24);
+    }
+  }, [96, 98, 108]);
+  return (RP3.tex = { leaf: leaf, tuft: tuft, crowd: crowd });
 }
 
 /* ---------- WebGL ---------- */
-var RP3_VS = 'attribute vec3 p;attribute vec3 c;uniform mat4 M;uniform vec4 O;varying vec3 vc;varying vec3 vw;void main(){vec3 w=p*O.w+O.xyz;gl_Position=M*vec4(w,1.);vc=c;vw=w;}';
-var RP3_FS = 'precision mediump float;varying vec3 vc;varying vec3 vw;uniform vec3 E;uniform vec3 F;uniform vec2 N;uniform vec3 K;uniform float A;void main(){float f=clamp((distance(vw,E)-N.x)/(N.y-N.x),0.,1.);gl_FragColor=vec4(mix(vc*K,F,f*.8),A);}';
+/* shader phẳng cho đĩa đế, vòng xung kỹ năng và bóng mềm */
+var RP3_VS = 'attribute vec3 p;uniform mat4 M;uniform vec4 O;void main(){gl_Position=M*vec4(p*O.w+O.xyz,1.);}';
+var RP3_FS = 'precision mediump float;uniform vec3 K;uniform float A;void main(){gl_FragColor=vec4(K,A);}';
 var RP3_TVS = 'attribute vec3 p;attribute vec2 u;uniform mat4 M;varying vec2 vu;void main(){gl_Position=M*vec4(p,1.);vu=u;}';
 var RP3_TFS = 'precision mediump float;varying vec2 vu;uniform sampler2D T;void main(){gl_FragColor=texture2D(T,vu);}';
+/* bản đồ bóng: vẽ 1 lần từ phía mặt trời, độ sâu gói vào RGB; T: mặt nạ lá */
+var RP3_DVS = 'attribute vec3 p;attribute vec2 u;uniform mat4 M;varying vec2 vu;varying float z;void main(){gl_Position=M*vec4(p,1.);z=gl_Position.z*.5+.5;vu=u;}';
+var RP3_DFS = 'precision highp float;varying vec2 vu;varying float z;uniform sampler2D T;uniform float C;void main(){if(C>.5&&texture2D(T,vu).a<.4)discard;vec3 e=fract(z*vec3(1.,255.,65025.));e.xy-=e.yz/255.;gl_FragColor=vec4(e,1.);}';
+/* phần chung: P = (độ dày sương, độ ướt, tuyết, có bóng); G = đèn đêm */
+var RP3_LIB =
+  'precision highp float;uniform vec3 E,F,L,SC,AS,AG;uniform vec4 P,LB;uniform float G;uniform sampler2D TS,TL;uniform mat4 SM;' +
+  'float dp(vec2 u){return dot(texture2D(TS,u).rgb,vec3(1.,1./255.,1./65025.));}' +
+  'float shd(vec3 w,vec3 n){if(P.w<.5)return 1.;vec3 s=(SM*vec4(w+n*.45,1.)).xyz*.5+.5;if(s.x<.002||s.y<.002||s.x>.998||s.y>.998)return 1.;' +
+  'float z=s.z-.00022;vec2 q=s.xy*2048.-.5,f=fract(q);q=(floor(q)+.5)/2048.;float t=1./2048.;' +
+  'return mix(mix(step(z,dp(q)),step(z,dp(q+vec2(t,0.))),f.x),mix(step(z,dp(q+vec2(0.,t))),step(z,dp(q+vec2(t,t))),f.x),f.y);}' +
+  'vec3 lit(vec3 w,vec3 n,float ao,float nl){float s=mix(1.,shd(w,n),step(.01,nl));float g=G>0.?texture2D(TL,(w.xz-LB.xy)*LB.zw).r*G:0.;' +
+  'return SC*nl*s+mix(AG,AS,n.y*.5+.5)*ao+vec3(1.,.95,.86)*g*(.45+.55*max(n.y,0.))*ao;}' +
+  'vec3 fin(vec3 c,float d,vec3 v){float f=1.-exp(-d*P.x);vec3 h=F+SC*.16*pow(max(dot(-v,L),0.),6.);c=mix(c,h,f*.96);' +
+  'c=1.-exp(-c*1.12);float y=dot(c,vec3(.3,.59,.11));return pow(max(mix(vec3(y),c,1.12),0.),vec3(.4545));}';
+var RP3_WVS =
+  'attribute vec3 p;attribute vec2 u;attribute vec4 n;attribute vec4 c;uniform mat4 M;varying vec3 vw,vn,vc;varying vec2 vu;varying float vm,va;' +
+  'void main(){gl_Position=M*vec4(p,1.);vw=p;vn=n.xyz*2.-1.;vm=n.w*255.;vc=c.rgb;va=c.a;vu=u;}';
+/* khối đặc: vân cỏ / đất / bê tông theo vật liệu */
+var RP3_WFS =
+  RP3_LIB +
+  'varying vec3 vw,vn,vc;varying vec2 vu;varying float vm,va;uniform sampler2D TN;uniform float TM;' +
+  'void main(){vec3 n=normalize(vn),n0=n,a=vc*vc;float d=distance(vw,E),m=floor(vm+.5);vec3 v=(E-vw)/d;' +
+  'bool gr=m==1.||m==2.||m==3.;vec2 q=gr||m==5.||m==9.?vw.xz:vu;' +
+  'vec4 s0=texture2D(TN,q*.61),s1=texture2D(TN,q*.17),s2=texture2D(TN,q*.027),s3=texture2D(TN,q*.0037+.3);float nf=exp(-d*.012),sn=P.z*smoothstep(.45,.85,n.y);' +
+  'if(m==1.||m==3.){float b=s0.r*.6+s1.b*.4;a*=.5+1.*mix(.5,b,.35+.65*nf);a*=.72+.56*s2.g;a=mix(a,a*vec3(1.45,1.16,.62),smoothstep(.42,.8,s3.g)*(m==3.?.55:.22));' +
+  'if(m==3.)a*=mix(1.,.93+.14*smoothstep(-.15,.15,sin(dot(vw.xz,L.zx*vec2(1.,-1.))*.32)),exp(-d*.004));n=normalize(n+vec3(s0.b-.5,0.,s1.r-.5)*(.25+.75*nf));if(m==1.)a*=mix(.8,1.16,mix(.5,smoothstep(-.12,.12,sin(vu.x*.19635)),exp(-d*.0016)));' +
+  'sn*=(m==1.?.3:.96)*smoothstep(.12,.5,s2.g+.22*s1.r);}' +
+  'else if(m==2.){a*=.62+.76*mix(.5,s0.a*.6+s1.a*.4,.3+.7*nf);a*=.8+.4*s2.g;a*=1.+.13*sin(vu.y*7.+s1.g*2.5)*exp(-d*.02);n=normalize(n+vec3(s0.a-.4,0.,s1.a-.4)*.7*nf);sn*=.32*smoothstep(.35,.75,s2.g+.3*s1.r);}' +
+  'else if(m==4.){float b=s0.r*.5+s0.a*.5;a*=.35+1.3*b;n=normalize(n+(vec3(s0.r,s1.r,s0.b)-.5)*1.1);sn*=.85;}' +
+  'else if(m==7.){a*=.78+.3*s2.g+.14*s0.r;}else if(m==9.){a*=.8+.4*s3.g;sn=0.;}else sn*=.9;' +
+  'a=mix(a,vec3(.8,.84,.9),clamp(sn,0.,1.));if(gr||m==7.)a*=1.-.4*P.y;' +
+  'if(m==6.){gl_FragColor=vec4(fin(a*1.6,d,v),1.);return;}' +
+  'float nl=max(dot(n,L),0.);vec3 c=a*lit(vw,n0*.6+n*.4,va,nl);' +
+  'if(m==5.||m==8.){vec3 w=m==5.?normalize(vec3((s1.r-.5)*.09,1.,(s0.r-.5)*.09)):n;float fr=.06+.94*pow(1.-max(dot(w,v),0.),m==5.?4.:3.);vec3 r=reflect(-v,w);vec3 sk=mix(F,AS,clamp(r.y*1.3,0.,1.))*(G>0.?.8:.9);' +
+  'if(m==8.){vec2 g=vec2(fract(vu.x/3.2),fract(vu.y/3.4));float fm=step(.05,g.x)*step(.07,g.y);float on=step(G>0.?.25:.55,fract(sin(dot(floor(vu/vec2(3.2,3.4)),vec2(12.9,78.2)))*437.5));' +
+  'vec3 rm=vec3(1.,.74,.42)*on*(G>0.||P.y>.6?.8:.05);c=mix(vec3(.55)*lit(vw,n,va,nl),a*.12+rm*(1.-fr)+sk*max(fr,.22),fm);}' +
+  'else c=mix(c*.7,sk,fr)+SC*pow(max(dot(r,L),0.),220.)*2.;}' +
+  'if(gr){float pd=smoothstep(.5,.72,s2.g*.7+s1.g*.3)*P.y*exp(-d*.006);float fr=pow(1.-max(dot(n0,v),0.),5.);c=mix(c,F*.85,clamp(fr*(.18*P.y+.7*pd),0.,.7));if(G>0.)c+=vec3(1.,.95,.86)*.05*P.y*pd;}' +
+  'gl_FragColor=vec4(fin(c,d,v),1.);}';
+/* tán lá, bụi cỏ, khán giả: tấm ảnh có mặt nạ; X = 1: lá (ánh sáng xuyên qua), 0: khán giả */
+var RP3_CFS =
+  RP3_LIB +
+  'varying vec3 vw,vn,vc;varying vec2 vu;varying float vm,va;uniform sampler2D T;uniform float X;' +
+  'void main(){vec4 t=texture2D(T,vu);float al=smoothstep(.22,.55,t.a);if(al<.05)discard;float d=distance(vw,E);vec3 v=(E-vw)/d,n=normalize(vn),a=vc*vc*mix(t.rgb*t.rgb,vec3(t.r*t.r*1.7),X);if(X<.5)a=mix(vec3(dot(a,vec3(.33))),a,1.25)*.8;a=max(a,0.);' +
+  'a=mix(a,vec3(.8,.84,.9),X*P.z*smoothstep(.2,.8,n.y)*.8);float nl=X>.5?max(dot(n,L)*.7+.3,0.):max(dot(n,L),0.);' +
+  'vec3 c=a*lit(vw,n,va,nl);c+=a*SC*X*.35*pow(max(dot(-v,L),0.),3.)*va;gl_FragColor=vec4(fin(c,d,v),al);}';
+/* trời: chuyển màu, mây trôi chậm theo giờ trận, quầng nắng, sao ban đêm. B = trục camera */
+var RP3_SVS = 'attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,1.,1.);}';
+var RP3_SFS =
+  'precision highp float;varying vec2 q;uniform mat3 B;uniform vec2 Z;uniform vec3 F,S1,L,SC;uniform vec4 C;uniform sampler2D TN;' +
+  'void main(){vec3 r=normalize(B*vec3(q*Z,1.));float y=max(r.y,0.);vec3 c=mix(F,S1,1.-exp(-y*3.6));float sd=max(dot(r,L),0.);' +
+  'c+=SC*(pow(sd,6.)*.1+pow(sd,60.)*.18);if(C.z>0.)c+=SC*smoothstep(.9994,.9997,sd)*6.;' +
+  'if(C.w>0.){vec2 g=r.xz/(r.y+.4)*90.;vec2 k=floor(g);float h=fract(sin(dot(k,vec2(127.1,311.7)))*43758.5);c+=vec3(.8,.86,1.)*step(.99,h)*smoothstep(.22,.0,length(fract(g)-.5))*smoothstep(.02,.3,r.y)*fract(h*913.);}' +
+  'if(r.y>.0){vec2 u=r.xz/(r.y+.12);float a=texture2D(TN,u*.05+C.y*vec2(1.,.4)).g*.62+texture2D(TN,u*.16-C.y*vec2(.6,1.)).g*.27+texture2D(TN,u*.55).g*.11;' +
+  'float lo=mix(.74,.1,C.x),k=smoothstep(lo,lo+mix(.2,.34,C.x),a);float b=texture2D(TN,(u+L.xz*.35)*.05+C.y*vec2(1.,.4)).g;' +
+  'vec3 w=C.w>0.?S1*1.8+F*.25:F*mix(1.12,.66,smoothstep(.3,.78,b)*(.35+.65*C.x))+SC*.42*(1.-b);c=mix(c,w,k*smoothstep(.0,.16,r.y)*(C.w>0.?.5:.92));}' +
+  'c=1.-exp(-c*1.12);float yy=dot(c,vec3(.3,.59,.11));gl_FragColor=vec4(pow(max(mix(vec3(yy),c,1.12),0.),vec3(.4545)),1.);}';
+/* Uma: cùng ánh sáng với cảnh; Q = 1: bóng đổ ép xuống mặt sân theo hướng nắng */
+var RP3_UVS =
+  'attribute vec3 p;attribute vec3 n;uniform mat4 M;uniform vec4 O;uniform float Q,Y;uniform vec3 L;varying vec3 vw,vn;' +
+  'void main(){vec3 w=p*O.w+O.xyz;if(Q>.5){w.xz-=L.xz/L.y*max(w.y-Y,0.);w.y=Y+.05;}gl_Position=M*vec4(w,1.);vw=w;vn=n;}';
+var RP3_UFS =
+  RP3_LIB +
+  'varying vec3 vw,vn;uniform vec3 K;uniform float Q,A;' +
+  'void main(){if(Q>.5){gl_FragColor=vec4(0.,.01,.03,A*shd(vw,vec3(0.,1.,0.)));return;}vec3 n=normalize(vn);float d=distance(vw,E);vec3 v=(E-vw)/d;float nl=max(dot(n,L)*.8+.2,0.);' +
+  'vec3 c=pow(K,vec3(2.4))*(lit(vw,n,1.,nl)*.62+.08)+(AS+SC*.3)*.14*pow(1.-max(dot(n,v),0.),3.);gl_FragColor=vec4(fin(c,d,v),1.);}';
 function rp3Prog(g, vs, fs) {
   var p = g.createProgram();
   [[g.VERTEX_SHADER, vs], [g.FRAGMENT_SHADER, fs]].forEach(function (s) {
@@ -7356,7 +7645,130 @@ function rp3Prog(g, vs, fs) {
     g.attachShader(p, sh);
   });
   g.linkProgram(p);
-  return p;
+  if (!g.getProgramParameter(p, g.LINK_STATUS)) return null;
+  /* vị trí uniform / attribute lấy 1 lần */
+  var o = { p: p, u: {}, a: {} }, i, n, x;
+  for (i = 0, n = g.getProgramParameter(p, g.ACTIVE_UNIFORMS); i < n; i++) { x = g.getActiveUniform(p, i).name; o.u[x] = g.getUniformLocation(p, x); }
+  for (i = 0, n = g.getProgramParameter(p, g.ACTIVE_ATTRIBUTES); i < n; i++) { x = g.getActiveAttrib(p, i).name; o.a[x] = g.getAttribLocation(p, x); }
+  return o;
+}
+function rp3Buf(g, d) {
+  var b = g.createBuffer();
+  g.bindBuffer(g.ARRAY_BUFFER, b);
+  g.bufferData(g.ARRAY_BUFFER, d, g.STATIC_DRAW);
+  return b;
+}
+/* L = [[tên, số phần, byte lệch, kiểu byte?]]; tắt hết attribute cũ rồi bật đúng cái cần */
+function rp3Attr(g, pr, buf, stride, L) {
+  for (var i = 0; i < 4; i++) g.disableVertexAttribArray(i);
+  g.bindBuffer(g.ARRAY_BUFFER, buf);
+  L.forEach(function (q) {
+    var a = pr.a[q[0]];
+    if (a == null) return;
+    g.enableVertexAttribArray(a);
+    g.vertexAttribPointer(a, q[1], q[3] ? g.UNSIGNED_BYTE : g.FLOAT, !!q[3], stride, q[2]);
+  });
+}
+var RP3_AT = [['p', 3, 0], ['u', 2, 12], ['n', 4, 20, 1], ['c', 4, 24, 1]];
+function rp3Mk(g, src, w, h, o) {
+  var t = g.createTexture(), an = g.getExtension('EXT_texture_filter_anisotropic');
+  g.bindTexture(g.TEXTURE_2D, t);
+  if (o.one) { g.pixelStorei(g.UNPACK_ALIGNMENT, 1); g.texImage2D(g.TEXTURE_2D, 0, g.LUMINANCE, w, h, 0, g.LUMINANCE, g.UNSIGNED_BYTE, src); g.pixelStorei(g.UNPACK_ALIGNMENT, 4); }
+  else if (src && src.data) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, src);
+  else g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, src);
+  if (o.mip) { g.generateMipmap(g.TEXTURE_2D); if (an) g.texParameterf(g.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, g.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); }
+  g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, o.mip ? g.LINEAR_MIPMAP_LINEAR : o.near ? g.NEAREST : g.LINEAR);
+  g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, o.near ? g.NEAREST : g.LINEAR);
+  g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, o.rs ? g.REPEAT : g.CLAMP_TO_EDGE);
+  g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, o.rt ? g.REPEAT : g.CLAMP_TO_EDGE);
+  return t;
+}
+/* vẽ bóng nắng của cảnh tĩnh vào texture 2048 (1 lần khi mở trận) */
+function rp3Shadow(S) {
+  var g = S.g, B = S.B, n = 2048;
+  S.ts = rp3Mk(g, B.E.sh ? null : new Uint8Array([255, 255, 255, 255]), B.E.sh ? n : 1, B.E.sh ? n : 1, { near: 1 });
+  if (!B.E.sh) return;
+  var fb = g.createFramebuffer(), rb = g.createRenderbuffer(), ok, pr = S.dp;
+  g.bindFramebuffer(g.FRAMEBUFFER, fb);
+  g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, S.ts, 0);
+  g.bindRenderbuffer(g.RENDERBUFFER, rb);
+  g.renderbufferStorage(g.RENDERBUFFER, g.DEPTH_COMPONENT16, n, n);
+  g.framebufferRenderbuffer(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.RENDERBUFFER, rb);
+  ok = g.checkFramebufferStatus(g.FRAMEBUFFER) == g.FRAMEBUFFER_COMPLETE;
+  if (ok) {
+    g.viewport(0, 0, n, n);
+    g.clearColor(1, 1, 1, 1);
+    g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
+    g.enable(g.DEPTH_TEST);
+    g.useProgram(pr.p);
+    g.uniformMatrix4fv(pr.u.M, false, new Float32Array(B.SM));
+    g.activeTexture(g.TEXTURE0);
+    g.bindTexture(g.TEXTURE_2D, S.tl);
+    g.uniform1i(pr.u.T, 0);
+    [[S.bso, B.so.n, 0], [S.blf, B.lf.n, 1]].forEach(function (q) {
+      g.uniform1f(pr.u.C, q[2]);
+      rp3Attr(g, pr, q[0], 28, RP3_AT);
+      g.drawArrays(g.TRIANGLES, 0, q[1]);
+    });
+  } else B.E.sh = 0;
+  g.bindFramebuffer(g.FRAMEBUFFER, null);
+  g.deleteFramebuffer(fb);
+  g.deleteRenderbuffer(rb);
+}
+/* ánh sáng chung cho mọi shader cảnh */
+function rp3Lights(S, pr, eye) {
+  var g = S.g, E = S.B.E, u = pr.u, sq = function (h) { return hex3(h).map(function (v) { return Math.pow(v, 2.2) * 1.05; }); };
+  var F = S.fogc || (S.fogc = sq(E.fog).map(function (v) { return -Math.log(Math.max(0.02, 1 - v * 0.94)) / 1.12; }));
+  g.uniform3fv(u.E, eye); g.uniform3fv(u.F, F); g.uniform3fv(u.L, E.L); g.uniform3fv(u.SC, E.sun); g.uniform3fv(u.AS, E.up); g.uniform3fv(u.AG, E.dn);
+  g.uniform4f(u.P, E.fd, E.wet / 3, E.w == 'Snow' ? 1 : 0, E.sh ? 1 : 0);
+  g.uniform4fv(u.LB, S.B.lb);
+  g.uniform1f(u.G, E.night ? 1.25 : 0);
+  g.uniformMatrix4fv(u.SM, false, S.sm || (S.sm = new Float32Array(S.B.SM)));
+  g.uniform1i(u.TS, 1); g.uniform1i(u.TL, 2);
+}
+/* vẽ cảnh tĩnh: khối đặc, tán lá, khán giả rồi trời (sau cùng để khỏi tô chỗ đã bị che) */
+function rp3Scene(S, M, cam, asp, t) {
+  var g = S.g, B = S.B, E = B.E, MF = new Float32Array(M), pr;
+  g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, S.ts);
+  g.activeTexture(g.TEXTURE2); g.bindTexture(g.TEXTURE_2D, S.tlm);
+  g.activeTexture(g.TEXTURE0);
+  pr = S.wp;
+  g.useProgram(pr.p);
+  rp3Lights(S, pr, cam.e);
+  g.uniformMatrix4fv(pr.u.M, false, MF);
+  g.uniform1i(pr.u.TN, 0);
+  g.bindTexture(g.TEXTURE_2D, S.tn);
+  rp3Attr(g, pr, S.bso, 28, RP3_AT);
+  g.drawArrays(g.TRIANGLES, 0, B.so.n);
+  pr = S.cp;
+  g.useProgram(pr.p);
+  rp3Lights(S, pr, cam.e);
+  g.uniformMatrix4fv(pr.u.M, false, MF);
+  g.uniform1i(pr.u.T, 0);
+  g.enable(g.SAMPLE_ALPHA_TO_COVERAGE);
+  [[S.tl, S.blf, B.lf.n, 1], [S.tg, S.bgr, B.gr.n, 1], [S.tc, S.bcr, B.cr.n, 0]].forEach(function (q) {
+    if (!q[2]) return;
+    g.bindTexture(g.TEXTURE_2D, q[0]);
+    g.uniform1f(pr.u.X, q[3]);
+    rp3Attr(g, pr, q[1], 28, RP3_AT);
+    g.drawArrays(g.TRIANGLES, 0, q[2]);
+  });
+  g.disable(g.SAMPLE_ALPHA_TO_COVERAGE);
+  pr = S.sp;
+  g.useProgram(pr.p);
+  var z = v3n(v3s(cam.c, cam.e)), x = v3n(v3c(z, [0, 1, 0])), y = v3c(x, z), h = Math.tan((cam.f * Math.PI) / 360), s1 = hex3(E.sky[0]).map(function (v) { return -Math.log(Math.max(0.02, 1 - Math.pow(v, 2.2))) / 1.12; });
+  g.uniformMatrix3fv(pr.u.B, false, new Float32Array(x.concat(y, z)));
+  g.uniform2f(pr.u.Z, h * asp, h);
+  g.uniform3fv(pr.u.F, S.fogc); g.uniform3fv(pr.u.S1, s1); g.uniform3fv(pr.u.L, E.L); g.uniform3fv(pr.u.SC, E.sun);
+  g.uniform4f(pr.u.C, E.cl, (t || 0) * 0.00012, E.w == 'Sunny' && !E.night ? 1 : 0, E.night ? 1 : 0);
+  g.uniform1i(pr.u.TN, 0);
+  g.bindTexture(g.TEXTURE_2D, S.tn);
+  rp3Attr(g, pr, S.bsk, 8, [['p', 2, 0]]);
+  g.depthFunc(g.LEQUAL);
+  g.depthMask(false);
+  g.drawArrays(g.TRIANGLES, 0, 3);
+  g.depthMask(true);
+  g.depthFunc(g.LESS);
 }
 function rp3Free() {
   var S = RP3.S;
@@ -7371,48 +7783,52 @@ function rp3Init(box, R) {
   var ov = box.querySelector('.ov8'), cv = ov && ov.querySelector('.rp3gl'), hud = ov && ov.querySelector('.rp3hud');
   if (!cv || !hud) return false;
   var g = null;
-  try { g = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false }); } catch (e) {}
+  try { g = cv.getContext('webgl', { antialias: true, alpha: false, stencil: true }); } catch (e) {}
   var B = g && rp3Build(R);
   if (!g || !B) return false;
   var S = { g: g, cv: cv, hud: hud, ov: ov, R: R, B: B, cam: null, shot: '', last: 0, tvKey: '', fx: [] };
   S.p = rp3Prog(g, RP3_VS, RP3_FS);
   S.tp = rp3Prog(g, RP3_TVS, RP3_TFS);
-  S.buf = g.createBuffer();
-  g.bindBuffer(g.ARRAY_BUFFER, S.buf);
-  g.bufferData(g.ARRAY_BUFFER, B.V, g.STATIC_DRAW);
-  /* đĩa đế (tâm sáng, viền mờ) và vòng xung kỹ năng: lưới đơn vị, tô màu bằng K */
-  var dv = [], rv = [], i, a0, a1;
+  S.wp = rp3Prog(g, RP3_WVS, RP3_WFS);
+  S.cp = rp3Prog(g, RP3_WVS, RP3_CFS);
+  S.sp = rp3Prog(g, RP3_SVS, RP3_SFS);
+  S.up = rp3Prog(g, RP3_UVS, RP3_UFS);
+  S.dp = rp3Prog(g, RP3_DVS, RP3_DFS);
+  if (!S.p || !S.tp || !S.wp || !S.cp || !S.sp || !S.up || !S.dp) return false;
+  S.bso = rp3Buf(g, B.so.v); S.blf = rp3Buf(g, B.lf.v); S.bgr = rp3Buf(g, B.gr.v); S.bcr = rp3Buf(g, B.cr.v);
+  S.bsk = rp3Buf(g, new Float32Array([-1, -1, 3, -1, -1, 3]));
+  B.so.v = B.lf.v = B.gr.v = B.cr.v = null; /* đã nằm trên GPU */
+  var TX = rp3Tex();
+  S.tn = rp3Mk(g, rp3Noise(), 256, 256, { mip: 1, rs: 1, rt: 1 });
+  S.tl = rp3Mk(g, TX.leaf, 0, 0, { mip: 1 });
+  S.tg = rp3Mk(g, TX.tuft, 0, 0, { mip: 1 });
+  S.tc = rp3Mk(g, TX.crowd, 0, 0, { mip: 1, rs: 1 });
+  S.tlm = rp3Mk(g, B.lm || new Uint8Array([0]), B.lm ? B.lmn : 1, B.lm ? B.lmn : 1, { one: 1 });
+  rp3Shadow(S);
+  /* đĩa đế và vòng xung kỹ năng: lưới đơn vị, tô màu bằng K */
+  var dv = [], rv = [], i, j, a0, a1;
   for (i = 0; i < 24; i++) {
     a0 = (i / 24) * Math.PI * 2; a1 = ((i + 1) / 24) * Math.PI * 2;
-    dv.push(0, 0, 0, 1, 1, 1, Math.cos(a0), 0, Math.sin(a0), 1, 1, 1, Math.cos(a1), 0, Math.sin(a1), 1, 1, 1);
-    [[0.86, a0], [1, a0], [1, a1], [0.86, a0], [1, a1], [0.86, a1]].forEach(function (q) { rv.push(Math.cos(q[1]) * q[0], 0, Math.sin(q[1]) * q[0], 1, 1, 1); });
+    dv.push(0, 0, 0, Math.cos(a0), 0, Math.sin(a0), Math.cos(a1), 0, Math.sin(a1));
+    [[0.86, a0], [1, a0], [1, a1], [0.86, a0], [1, a1], [0.86, a1]].forEach(function (q) { rv.push(Math.cos(q[1]) * q[0], 0, Math.sin(q[1]) * q[0]); });
   }
-  S.disc = g.createBuffer();
-  g.bindBuffer(g.ARRAY_BUFFER, S.disc);
-  g.bufferData(g.ARRAY_BUFFER, new Float32Array(dv), g.STATIC_DRAW);
-  S.ring = g.createBuffer();
-  g.bindBuffer(g.ARRAY_BUFFER, S.ring);
-  g.bufferData(g.ARRAY_BUFFER, new Float32Array(rv), g.STATIC_DRAW);
-  /* 9.1: Uma là 1 khối 3D nhỏ (thân trụ thon + đầu), ánh sáng theo thời tiết của trận; tô màu bằng K */
-  var fb = [], fh = [], E0 = B.E, lit = function (n) { var k = E0.amb + E0.dif * Math.max(0.15, v3d(v3n(n), E0.L)); return Math.min(1, k + 0.12); };
-  var ftri = function (o, a, b, c) { var k = lit(v3c(v3s(b, a), v3s(c, a))); [a, b, c].forEach(function (v) { o.push(v[0], v[1], v[2], k, k, k); }); };
-  var ring = function (r, y, j) { var u = (j / 10) * Math.PI * 2; return [Math.cos(u) * r, y, Math.sin(u) * r]; };
-  for (i = 0; i < 10; i++) {
-    ftri(fb, ring(0.5, 0.1, i), ring(0.36, 1.3, i + 1), ring(0.36, 1.3, i));
-    ftri(fb, ring(0.5, 0.1, i), ring(0.5, 0.1, i + 1), ring(0.36, 1.3, i + 1));
-    ftri(fb, [0, 1.3, 0], ring(0.36, 1.3, i), ring(0.36, 1.3, i + 1));
-    ftri(fh, [0, 1.38, 0], ring(0.36, 1.66, i), ring(0.36, 1.66, i + 1));
-    ftri(fh, ring(0.36, 1.66, i), ring(0.28, 1.94, i + 1), ring(0.28, 1.94, i));
-    ftri(fh, ring(0.36, 1.66, i), ring(0.36, 1.66, i + 1), ring(0.28, 1.94, i + 1));
-    ftri(fh, [0, 2.05, 0], ring(0.28, 1.94, i), ring(0.28, 1.94, i + 1));
-  }
-  S.fb = g.createBuffer();
-  g.bindBuffer(g.ARRAY_BUFFER, S.fb);
-  g.bufferData(g.ARRAY_BUFFER, new Float32Array(fb), g.STATIC_DRAW);
+  S.disc = rp3Buf(g, new Float32Array(dv));
+  S.ring = rp3Buf(g, new Float32Array(rv));
+  /* 9.1: Uma là 1 khối 3D nhỏ (thân trụ thon + đầu tròn), tô màu bằng K; ánh sáng tính trong shader */
+  var lathe = function (pf) {
+    var o = [], V = function (k, j) {
+      var u = (j / 20) * Math.PI * 2, q = pf[k], e = pf[Math.min(pf.length - 1, k + 1)], f = pf[Math.max(0, k - 1)], n = v3n([Math.cos(u) * (e[1] - f[1]), f[0] - e[0], Math.sin(u) * (e[1] - f[1])]);
+      return [Math.cos(u) * q[0], q[1], Math.sin(u) * q[0], n[0], n[1], n[2]];
+    };
+    for (var k = 0; k < pf.length - 1; k++) for (var j = 0; j < 20; j++) [[k, j], [k, j + 1], [k + 1, j + 1], [k, j], [k + 1, j + 1], [k + 1, j]].forEach(function (q) { o.push.apply(o, V(q[0], q[1])); });
+    return new Float32Array(o);
+  };
+  var hd = [];
+  for (i = 0; i <= 10; i++) { a0 = -Math.PI / 2 + (i / 10) * Math.PI; hd.push([Math.cos(a0) * 0.36, 1.7 + Math.sin(a0) * 0.35]); }
+  var fb = lathe([[0.44, 0.02], [0.5, 0.1], [0.47, 0.4], [0.41, 0.8], [0.36, 1.15], [0.3, 1.32], [0.16, 1.42], [0, 1.44]]), fh = lathe(hd);
+  S.fb = rp3Buf(g, fb);
   S.fbn = fb.length / 6;
-  S.fh = g.createBuffer();
-  g.bindBuffer(g.ARRAY_BUFFER, S.fh);
-  g.bufferData(g.ARRAY_BUFFER, new Float32Array(fh), g.STATIC_DRAW);
+  S.fh = rp3Buf(g, fh);
   S.fhn = fh.length / 6;
   /* màn hình Turf Vision: texture vẽ từ canvas 2D (cùng nguồn, không tải ảnh ngoài) */
   S.tvc = document.createElement('canvas');
@@ -7441,12 +7857,23 @@ function rp3Init(box, R) {
   RP3.S = S;
   return true;
 }
+/* máy yếu: đang chạy mà trung bình dưới ~42 khung/giây thì hạ dần độ nét của lớp 3D (chữ và nhãn vẫn nét); không hạ khi quay phim */
+function rp3Pace(S, dt, on) {
+  if (!on || S.film || !(dt > 0)) { S.pn = S.pt = 0; return; }
+  S.pt = (S.pt || 0) + dt;
+  S.pn = (S.pn || 0) + 1;
+  if (S.pn < 40) return;
+  if (S.pt / S.pn > 0.024 && (S.q || 1) > 0.55) S.q = (S.q || 1) * 0.82;
+  S.pn = S.pt = 0;
+}
 function rp3Size(S) {
-  var w = S.ov.clientWidth, h = S.ov.clientHeight, r = Math.min(window.devicePixelRatio || 1, w <= 600 ? 1.5 : 2);
-  if (S.w != w || S.h != h || S.r != r) {
-    S.w = w; S.h = h; S.r = r;
-    S.cv.width = S.hud.width = Math.round(w * r);
-    S.cv.height = S.hud.height = Math.round(h * r);
+  var w = S.ov.clientWidth, h = S.ov.clientHeight, r = S.film || Math.min(window.devicePixelRatio || 1, w <= 600 ? 1.5 : 2), q = S.film ? 1 : S.q || 1;
+  if (S.w != w || S.h != h || S.r != r || S.rq != q) {
+    S.w = w; S.h = h; S.r = r; S.rq = q;
+    S.hud.width = Math.round(w * r);
+    S.hud.height = Math.round(h * r);
+    S.cv.width = Math.round(w * r * q);
+    S.cv.height = Math.round(h * r * q);
   }
 }
 /* vị trí ngang của Uma trên làn: rải theo số cổng lúc xuất phát, rồi gom về 5 làn sát rào trong sau 300 m */
@@ -7506,6 +7933,7 @@ function rp3Draw(box, t, H, opt) {
   rp3Size(S);
   var g = S.g, B = S.B, E = B.E, R = S.R, D = R.dist, now = performance.now(), dt = Math.min(0.1, (now - (S.last || now)) / 1000);
   S.last = now;
+  rp3Pace(S, dt, opt.playing);
   var lead = H[0].d, tail = H[H.length - 1].d, end = t >= opt.T1 - 0.05 || H[H.length - 1].d >= D;
   var me = S.ace && H.filter(function (x) { return x.h.i == S.ace.i; })[0];
   var sh = rp3Shot(S, H[0].v, lead, Math.max(tail, lead - 220), me ? me.d : null, end && lead >= D);
@@ -7535,65 +7963,76 @@ function rp3Draw(box, t, H, opt) {
   S.pq = [sh[0].slice(), sh[1].slice()];
   var cam = S.cam, asp = S.w / Math.max(1, S.h), M = m4Mul(m4Per((cam.f * Math.PI) / 180, asp, 1.5, 7000), m4Look(cam.e, cam.c, [0, 1, 0]));
   g.viewport(0, 0, S.cv.width, S.cv.height);
-  g.clearColor(0, 0, 0, 0);
-  g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
+  g.clearColor(0, 0, 0, 1);
+  g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT | g.STENCIL_BUFFER_BIT);
   g.enable(g.DEPTH_TEST);
-  g.useProgram(S.p);
-  /* vị trí uniform/attribute lấy 1 lần cho mỗi khung WebGL (không tra lại mỗi lần vẽ) */
-  var UL = S.ul || (S.ul = {}), U = function (n) { return n in UL ? UL[n] : (UL[n] = g.getUniformLocation(S.p, n)); }, fog = hex3(E.fog);
-  g.uniformMatrix4fv(U('M'), false, new Float32Array(M));
-  g.uniform3fv(U('E'), cam.e);
-  g.uniform3fv(U('F'), fog);
-  g.uniform2f(U('N'), 500, 5200);
-  var ap = S.ap != null ? S.ap : (S.ap = g.getAttribLocation(S.p, 'p')), ac = S.ac != null ? S.ac : (S.ac = g.getAttribLocation(S.p, 'c'));
-  var draw = function (buf, n, o, k, a, mode) {
-    g.bindBuffer(g.ARRAY_BUFFER, buf);
-    g.enableVertexAttribArray(ap);
-    g.vertexAttribPointer(ap, 3, g.FLOAT, false, 24, 0);
-    g.enableVertexAttribArray(ac);
-    g.vertexAttribPointer(ac, 3, g.FLOAT, false, 24, 12);
-    g.uniform4fv(U('O'), o);
-    g.uniform3fv(U('K'), k);
-    g.uniform1f(U('A'), a);
-    g.drawArrays(mode || g.TRIANGLES, 0, n);
-  };
-  draw(S.buf, B.n, [0, 0, 0, 1], [1, 1, 1], 1);
+  rp3Scene(S, M, cam, asp, t);
   /* màn hình Turf Vision */
   rp3Tv(S, t, lead, end && lead >= D);
-  g.useProgram(S.tp);
-  g.uniformMatrix4fv(g.getUniformLocation(S.tp, 'M'), false, new Float32Array(M));
+  g.useProgram(S.tp.p);
+  g.uniformMatrix4fv(S.tp.u.M, false, new Float32Array(M));
   g.bindTexture(g.TEXTURE_2D, S.tex);
-  var tp = g.getAttribLocation(S.tp, 'p'), tu = g.getAttribLocation(S.tp, 'u');
-  g.disableVertexAttribArray(ac);
-  g.bindBuffer(g.ARRAY_BUFFER, S.tvb);
-  g.enableVertexAttribArray(tp);
-  g.vertexAttribPointer(tp, 3, g.FLOAT, false, 20, 0);
-  g.enableVertexAttribArray(tu);
-  g.vertexAttribPointer(tu, 2, g.FLOAT, false, 20, 12);
+  rp3Attr(g, S.tp, S.tvb, 20, [['p', 3, 0], ['u', 2, 12]]);
   g.drawArrays(g.TRIANGLES, 0, 6);
-  g.disableVertexAttribArray(tu);
   /* Uma: khối 3D (to dần khi camera ở xa để vẫn dễ nhìn), nhún nhẹ theo bước chạy; bóng mềm + đĩa đế bám cao độ;
      vòng xung khi Uma của bạn dùng skill */
-  g.useProgram(S.p);
-  var n = H.length, pts = [], pink = hex3('#ff6aa9'), gold = hex3('#ffd27a'), wh = [0.95, 0.95, 0.97];
+  var pr = S.up, n = H.length, pts = [], pink = hex3('#ff6aa9'), gold = hex3('#ffd27a'), wh = [0.95, 0.95, 0.97], bobs = [];
+  g.useProgram(pr.p);
+  rp3Lights(S, pr, cam.e);
+  g.uniformMatrix4fv(pr.u.M, false, new Float32Array(M));
+  var uma = function (buf, m, r, col, q) {
+    var p = pts[r], x = H[r];
+    if (S.ub != buf) { rp3Attr(g, pr, buf, 24, [['p', 3, 0], ['n', 3, 12]]); S.ub = buf; }
+    g.uniform4f(pr.u.O, p[0], p[1] + bobs[r], p[2], x.fs);
+    g.uniform1f(pr.u.Y, p[1]);
+    if (!q) g.uniform3fv(pr.u.K, col);
+    g.drawArrays(g.TRIANGLES, 0, m);
+  };
+  S.ub = null;
+  g.uniform1f(pr.u.Q, 0);
   H.forEach(function (x, r) {
     var p = B.pos(Math.min(x.v, D + 40), rp3Lane(x.h, n, x.d)), k = Math.max(1.3, Math.min(3.4, Math.hypot(p[0] - cam.e[0], p[1] - cam.e[1], p[2] - cam.e[2]) / 50));
-    var bob = rm ? 0 : Math.abs(Math.sin(x.d * 0.75 + x.h.i)) * 0.1 * k, col = x.h.mine ? pink : r == 0 ? gold : wh;
     x.fs = k;
     pts.push(p);
-    draw(S.fb, S.fbn, [p[0], p[1] + bob, p[2], k], col, 1);
-    draw(S.fh, S.fhn, [p[0], p[1] + bob, p[2], k], mix3(col, [1, 1, 1], 0.45), 1);
+    bobs.push(rm ? 0 : Math.abs(Math.sin(x.d * 0.75 + x.h.i)) * 0.1 * k);
   });
+  var tint = function (x, r) { return x.h.mine ? pink : r == 0 ? gold : wh; };
+  H.forEach(function (x, r) { uma(S.fb, S.fbn, r, tint(x, r)); });
+  H.forEach(function (x, r) { uma(S.fh, S.fhn, r, mix3(tint(x, r), [1, 1, 1], 0.45)); });
   g.enable(g.BLEND);
   g.blendFunc(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA);
   g.depthMask(false);
   g.enable(g.POLYGON_OFFSET_FILL);
   g.polygonOffset(-2, -8); /* bóng/vòng sát mặt sân không nhấp nháy */
+  /* trời nắng: bóng đổ đúng dáng theo hướng nắng (stencil để chỗ chồng nhau không đậm gấp đôi) */
+  if (E.sh) {
+    g.enable(g.STENCIL_TEST);
+    g.stencilFunc(g.EQUAL, 0, 255);
+    g.stencilOp(g.KEEP, g.KEEP, g.INCR);
+    g.uniform1f(pr.u.Q, 1);
+    g.uniform1f(pr.u.A, 0.5 * E.sh);
+    H.forEach(function (x, r) { uma(S.fb, S.fbn, r, null, 1); });
+    H.forEach(function (x, r) { uma(S.fh, S.fhn, r, null, 1); });
+    g.disable(g.STENCIL_TEST);
+  }
+  /* bóng mềm dưới chân + đĩa đế bám cao độ */
+  pr = S.p;
+  g.useProgram(pr.p);
+  g.uniformMatrix4fv(pr.u.M, false, new Float32Array(M));
+  var draw = function (buf, n, o, k, a) {
+    if (S.ub != buf) { rp3Attr(g, pr, buf, 12, [['p', 3, 0]]); S.ub = buf; }
+    g.uniform4fv(pr.u.O, o);
+    g.uniform3fv(pr.u.K, k);
+    g.uniform1f(pr.u.A, a);
+    g.drawArrays(g.TRIANGLES, 0, n);
+  };
+  S.ub = null;
   H.forEach(function (x, r) {
     var p = pts[r], k = x.fs;
-    draw(S.disc, 72, [p[0] + 0.3 * k, p[1] + 0.04, p[2] + 0.2 * k, 0.8 * k], [0, 0, 0], 0.3);
-    if (x.h.mine) draw(S.ring, 144, [p[0], p[1] + 0.06, p[2], 0.75 * k], pink, 0.9);
+    draw(S.disc, 72, [p[0], p[1] + 0.03, p[2], 0.9 * k], [0, 0, 0], 0.13);
+    draw(S.disc, 72, [p[0], p[1] + 0.04, p[2], 0.62 * k], [0, 0, 0], 0.2);
   });
+  H.forEach(function (x, r) { if (x.h.mine) draw(S.ring, 144, [pts[r][0], pts[r][1] + 0.06, pts[r][2], 0.75 * x.fs], pink, 0.9); });
   var evs = R.ev, pulses = [];
   for (var ei = 0; ei < evs.length; ei++) {
     var e = evs[ei], age = t - e[0];
