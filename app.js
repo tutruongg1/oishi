@@ -383,6 +383,7 @@ var WN_EN = {
   'v8.8': 'Journey: Year in review is now a season almanac (cover with your most-used Uma, 12-month rhythm, 3 key numbers, moment of the year, medals), Night / Print styles, save as PNG; the 2025 tab marks the start of your CM journey',
   'v10.0': 'Look things up inside Oishi: CM has a Skill map (Strip / Track / Both, any CM or LoH course, offset from the Spurt); Collection gets a Skills tab (every Global skill, source cards you own lit with their LB); tap a card for Uma details (aptitude, growth, potential, evo, secret event, Fast Learner) or Support details (stats from LB0 to MLB). Hall of Fame has a League of Heroes switch. Data comes from GameTora and loads only when opened',
   'v10.1': 'The Skill map shows where a skill triggers on every course in the game (skills ranked by how many courses they trigger on and trigger in the Spurt; filter by distance, surface, every course), with colours for phases, corners, slopes and each skill. Bigger Uma cards in Collection with an always-reachable Details button; Fast Learner now marks only Uma with a 2nd Fast Learner event; fixed the Gold/Unique filter and the -999m label',
+  'v11.1': 'Team prep covers League of Heroes; weather and ground skills are listed apart',
   'v11.0': 'Team prep for the next CM: which Uma fit and what they lack',
   'v10.5.1': 'Pick the Saved races folder again after choosing a subfolder',
   'v10.5': 'Real skill triggers and team results from your replays',
@@ -3609,6 +3610,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
+  { 'Phiên bản': 'v11.1', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Chuẩn bị đội có thêm League of Heroes: skill chỉ kích khi trúng thời tiết, mặt đất được tách riêng vì LoH để ngẫu nhiên.' },
   { 'Phiên bản': 'v11.0', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'PvP có Chuẩn bị đội: chọn kỳ CM để xem Uma nào của bạn hợp sân, skill đã học nào kích được ở đó, và đội 3 Uma còn thiếu skill gì (kèm Support, Uma bạn đang có dạy skill đó).' },
   { 'Phiên bản': 'v10.5.1', Ngày: 46378, Loại: 'Sửa', 'Nội dung': 'Lỡ chọn thư mục con (như Champions meeting) thì nút Chọn thư mục Saved races vẫn còn để chọn lại, trận đã đọc không bị đếm hai lần.' },
   { 'Phiên bản': 'v10.5', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Kích thật: đọc replay trong thư mục Saved races (Career, Room match, CM) để hiện skill đã kích bao nhiêu lần và kích ở đâu, trên bản đồ skill và trong popup skill. PvP có thêm Thắng thua theo đội ở Room match và CM.' },
@@ -16270,7 +16272,7 @@ document.addEventListener('visibilitychange', function () {
 
 ;
 /* js/24_chuan_bi.js */
-/* Chuẩn bị CM (v11.0, Oishi 2.0 bước 1): chọn kỳ CM → Uma nào của mình hợp sân, skill đã học nào kích được ở sân đó, đội còn thiếu skill gì.
+/* Chuẩn bị đội (v11.0 CM, v11.1 LoH; Oishi 2.0 bước 1–2): chọn kỳ CM / LoH → Uma nào của mình hợp sân, skill đã học nào kích được ở sân đó, đội còn thiếu skill gì.
    Skill đã học: Saved races\veterans.json (PC đọc, giữ ở idb 'vetSkill', chỉ mã skill + chiến thuật); điện thoại nhận bản vetskill.json (vskOut). Aptitude: VETS (Companion).
    Vị trí kích: evalSkillOnCourse (21_skills.js). Tỉ lệ kích thật: rsSkill (23_replay_skill.js).
    Chỉ đưa dữ kiện để người dùng tự chọn đội: không xếp hạng meta, không mô phỏng đua. */
@@ -16326,23 +16328,35 @@ function cbEnvOk(s, env) {
     return skTok(a).every(function (t) { return !(t[0] in env) || !env[t[0]] || skCmp(env[t[0]], t[1], t[2]) || (t[0] == 'season' && env.season == 1 && t[1] == '==' && t[2] == 5); });
   });
 }
-/* 1 skill ở kỳ này, chạy chiến thuật sty → { ok, r, g: kích trong Spurt } */
+/* skill chỉ kích khi trúng thời tiết / mặt đất mà kỳ này để ngẫu nhiên (LoH): không tính là kích được */
+function cbEnvRnd(s, env) {
+  var alts = [];
+  (s.c || []).forEach(function (g) { alts = alts.concat(String(g).split('@')); });
+  return alts.length > 0 && alts.every(function (a) {
+    return skTok(a).some(function (t) { return /^(weather|ground_condition)$/.test(t[0]) && !env[t[0]]; }) || !cbEnvOk({ c: [a] }, env);
+  });
+}
+/* 1 skill ở kỳ này, chạy chiến thuật sty → { ok, rnd: tuỳ thời tiết / mặt đất, r, g: kích trong Spurt } */
 function cbEval(id, C, sty) {
   var k = C.id + ':' + id + ':' + sty;
   if (CB.cache[k]) return CB.cache[k];
-  var s = trc().sk[id], r = s && evalSkillOnCourse(s, C.G, sty), ok = !!(r && r.ok && cbEnvOk(s, C.env));
+  var s = trc().sk[id], r = s && evalSkillOnCourse(s, C.G, sty), ok = !!(r && r.ok && cbEnvOk(s, C.env)), rnd = ok && cbEnvRnd(s, C.env);
+  ok = ok && !rnd;
   var b = ok && r.kind != 'pas' ? skmBadge(r, s, C.G) : ['', ''];
-  return (CB.cache[k] = { ok: ok, r: r, t: b[0], g: b[1] == 'g' && /^(acc|spd)$/.test(s.k) });
+  return (CB.cache[k] = { ok: ok, rnd: rnd, r: r, t: b[0], g: b[1] == 'g' && /^(acc|spd)$/.test(s.k) });
 }
-/* các kỳ CM đang và sắp diễn ra có hình sân */
+/* các kỳ CM và LoH đang, sắp diễn ra có hình sân: { id: '24' / 'L1', n: tên, cc: hình sân, row } */
 function cbCups() {
-  return (D.tblCM || []).filter(function (r) { return num(r['Kết thúc (Global)']) >= TODAY && typeof CM_SAN != 'undefined' && CM_SAN[r['CM']]; })
-    .sort(function (a, b) { return a['Bắt đầu (Global)'] - b['Bắt đầu (Global)']; }).slice(0, 3);
+  var L = function (T, k, S, p, n) {
+    return (T || []).filter(function (r) { return num(r['Kết thúc (Global)']) >= TODAY && S[r[k]]; }).map(function (r) { return { id: p + r[k], n: n + r[k], cc: S[r[k]], row: r }; });
+  };
+  return L(D.tblCM, 'CM', typeof CM_SAN != 'undefined' ? CM_SAN : {}, '', 'CM ').concat(L(D.tblLoH, 'LoH', typeof LOH_SAN != 'undefined' ? LOH_SAN : {}, 'L', 'LoH '))
+    .sort(function (a, b) { return a.row['Bắt đầu (Global)'] - b.row['Bắt đầu (Global)']; }).slice(0, 4);
 }
 var CB_D = ['', 'short', 'mile', 'medium', 'long'], CB_DN = ['', 'Sprint', 'Mile', 'Medium', 'Long'], CB_Y = ['', 'front', 'pace', 'late', 'end'], CB_G = ' GFEDCBAS';
-function cbCup(r) {
-  var G = crsGeo(CM_SAN[r['CM']]);
-  return { id: r['CM'], row: r, G: G, env: cbEnv(r), sf: G.g == 'd' ? 'dirt' : 'turf', di: distType(G.L) };
+function cbCup(c) {
+  var G = crsGeo(c.cc);
+  return { id: c.id, row: c.row, G: G, env: cbEnv(c.row), sf: G.g == 'd' ? 'dirt' : 'turf', di: distType(G.L) };
 }
 /* chiến thuật: cái game lưu cho Uma đó, không có thì cái có Aptitude cao nhất */
 function cbSty(v) {
@@ -16406,12 +16420,20 @@ function cbSk(id, t) {
     [skCat(s), t].filter(Boolean).join(' · ') + '</small></span>' + (s.k == 'pas' ? '' : cbRate(id)) + '</button>';
 }
 function cbDetail(o, C) {
-  var on = [], off = [];
-  o.sk.forEach(function (id) { if (trc().sk[id]) (cbEval(id, C, o.y).ok ? on : off).push(id); });
+  var on = [], rnd = [], off = [];
+  o.sk.forEach(function (id) {
+    var e = trc().sk[id] && cbEval(id, C, o.y);
+    if (e) (e.ok ? on : e.rnd ? rnd : off).push(id);
+  });
   on.sort(function (a, b) { return cbEval(b, C, o.y).g - cbEval(a, C, o.y).g; });
   var sec = function (t, L, f) { return L.length ? '<h4>' + t + ' <small>' + L.length + '</small></h4><div class="cbsk">' + L.map(f).join('') + '</div>' : ''; };
   return '<div class="cbd">' + sec(X('Triggers here', 'Kích được ở sân này'), on, function (id) { return cbSk(id, cbEval(id, C, o.y).t); }) +
+    sec(X('Depends on weather or ground', 'Tuỳ thời tiết, mặt đất'), rnd, function (id) { return cbSk(id); }) +
     sec(X('Does not trigger here', 'Không kích ở sân này'), off, function (id) { return cbSk(id); }) + '</div>';
+}
+function cbEnvTxt(r) {
+  var w = r['Thời tiết'], g = r['Mặt đất'], v = function (x) { return x && esc(V(x)); };
+  return (w == 'Random' && g == 'Random' ? [v(r['Mùa']), X('Random weather and ground', 'Thời tiết, mặt đất ngẫu nhiên')] : [v(r['Mùa']), v(w), v(g)]).filter(Boolean).join(' · ');
 }
 function cbRow(o, C, T) {
   var v = o.v, nm = vtName(v.card_id), inT = T.indexOf(v.id) >= 0, op = CB.open == v.id;
@@ -16433,12 +16455,12 @@ function renderCb() {
     return;
   }
   /* mặc định: kỳ chưa bắt đầu gần nhất (kỳ đang đá thì đội đã chốt) */
-  var r = cups.filter(function (c) { return c['CM'] == CB.cm; })[0] || cups.filter(function (c) { return num(c['Bắt đầu (Global)']) > TODAY; })[0] || cups[0];
-  var C = cbCup(r), L = cbList(C), ids = L.map(function (o) { return o.v.id; });
+  var cup = cups.filter(function (c) { return c.id == CB.cm; })[0] || cups.filter(function (c) { return num(c.row['Bắt đầu (Global)']) > TODAY; })[0] || cups[0];
+  var C = cbCup(cup), r = C.row, L = cbList(C), ids = L.map(function (o) { return o.v.id; });
   var T = (CB.team[C.id] || []).filter(function (id) { return ids.indexOf(id) >= 0; }), TO = T.map(function (id) { return L[ids.indexOf(id)]; });
   var fit = L.filter(function (o) { return o.fit; }), sh = CB.all ? L : (fit.length ? fit : L).slice(0, 8);
-  var h = '<div class="tabs">' + cups.map(function (c) { return '<button type="button" data-cbc="' + c['CM'] + '"' + (c['CM'] == C.id ? ' class="on"' : '') + '>CM ' + c['CM'] + '</button>'; }).join('') + '</div>' +
-    '<p class="cbh"><b>' + esc(crsName(CM_SAN[C.id])) + '</b><span>' + [r['Mùa'], r['Thời tiết'], r['Mặt đất']].filter(Boolean).map(function (x) { return esc(V(x)); }).join(' · ') + '</span></p>';
+  var h = '<div class="tabs">' + cups.map(function (c) { return '<button type="button" data-cbc="' + c.id + '"' + (c.id == C.id ? ' class="on"' : '') + '>' + c.n + '</button>'; }).join('') + '</div>' +
+    '<p class="cbh"><b>' + esc(crsName(cup.cc)) + '</b><span>' + cbEnvTxt(r) + '</span></p>';
   h += '<div class="cbt">' + [0, 1, 2].map(function (i) {
     var o = TO[i];
     return o ? '<button type="button" class="cbs" data-cbt="' + o.v.id + '" aria-label="' + X('Remove from team', 'Bỏ khỏi đội') + '">' + cbImg(o.v.card_id, 'cbi') + '<b>' + esc(vtName(o.v.card_id).c) + '</b><small>' + STY_N[o.y] + '</small></button>' : '<span class="cbs no">' + (i + 1) + '</span>';
