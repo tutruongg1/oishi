@@ -384,6 +384,7 @@ var WN_EN = {
   'v10.0': 'Look things up inside Oishi: CM has a Skill map (Strip / Track / Both, any CM or LoH course, offset from the Spurt); Collection gets a Skills tab (every Global skill, source cards you own lit with their LB); tap a card for Uma details (aptitude, growth, potential, evo, secret event, Fast Learner) or Support details (stats from LB0 to MLB). Hall of Fame has a League of Heroes switch. Data comes from GameTora and loads only when opened',
   'v10.1': 'The Skill map shows where a skill triggers on every course in the game (skills ranked by how many courses they trigger on and trigger in the Spurt; filter by distance, surface, every course), with colours for phases, corners, slopes and each skill. Bigger Uma cards in Collection with an always-reachable Details button; Fast Learner now marks only Uma with a 2nd Fast Learner event; fixed the Gold/Unique filter and the -999m label',
   'v12.0': 'Oishi 2.0: automatic teams for CM and LoH, and a new Home with the next one on stage',
+  'v12.1': 'Banners is now a compact list: one row per banner, double banners show both cards, tap a card for its details',
   'v11.2': 'Pull advice in Plan with reasons, and lookup for cards coming to Global',
   'v11.1': 'Team prep covers League of Heroes; weather and ground skills are listed apart',
   'v11.0': 'Team prep for the next CM: which Uma fit and what they lack',
@@ -3612,6 +3613,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
+  { 'Phiên bản': 'v12.1', Ngày: 46378, Loại: 'Sửa', 'Nội dung': 'Banners thành danh sách gọn: mỗi banner một dòng, banner đôi hiện đủ hai thẻ, bấm thẻ nào mở chi tiết thẻ đó.' },
   { 'Phiên bản': 'v12.0', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Oishi 2.0: trang chủ mới. Oishi tự chọn đội cho từng kỳ CM / LoH, đội của kỳ kế tiếp đứng trên sân khấu, bên dưới là carat, pull kế tiếp và gợi ý pull.' },
   { 'Phiên bản': 'v11.2', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Plan có Gợi ý pull: mỗi banner sắp tới ghi Nên pull, Chờ hoặc Bỏ qua. Bấm ảnh để xem lý do: skill mới kích được ở CM, LoH sắp tới, Uma hợp sân bạn đang ít, số dư sau khi pull. Thẻ sắp ra Global cũng tra cứu được.' },
   { 'Phiên bản': 'v11.1', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Chuẩn bị đội có thêm League of Heroes: skill chỉ kích khi trúng thời tiết, mặt đất được tách riêng vì LoH để ngẫu nhiên.' },
@@ -14215,12 +14217,11 @@ function v6Art(b, tg) {
   return tg[0] ? '<span class="amb5" style="--a:url(' + V5_RENDER + tg[0].id + '.png)"></span>' +
     tg.map(function (c, i) { return '<img class="rend' + (i ? ' s2' : '') + '" src="' + V5_RENDER + c.id + '.png" alt="" loading="lazy" onerror="this.remove()">'; }).join('') : '';
 }
-/* banner đôi (2 Support hoặc 2 Uma): chồng thẻ, ảnh thứ hai ló phía sau.
-   sel = thẻ trên trang Banners: chọn ảnh bằng 2 chấm, bấm ảnh mở đúng thẻ đang hiện */
-function v6Stk(b, tg, sel) {
+/* thẻ Plan của banner đôi (2 Support hoặc 2 Uma): chồng thẻ, ảnh thứ hai ló phía sau */
+function v6Stk(b, tg) {
   if (tg.length < 2) return '<div class="v5pw">';
   var u = b.t != 'S', src = u ? V5_RENDER + tg[1].id + '.png' : ucSup(tg[1].id);
-  return '<div class="v5pw stk' + (u ? ' u' : '') + (sel ? ' sel' : '') + '" style="--b:url(' + src + ')">';
+  return '<div class="v5pw stk' + (u ? ' u' : '') + '" style="--b:url(' + src + ')">';
 }
 /* 7.0: Support đã có thì hiện LB (4 hình thoi) cạnh tên trên thẻ banner / thẻ Plan, để biết banner nào còn cần */
 function v7Lb(b, tg) {
@@ -14245,86 +14246,16 @@ function v6NameLinks(b, tg) {
     return '<span class="pn5a" role="button" tabindex="0" data-card="' + (b.t == 'S' ? 's' : 'u') + c.id + '">' + esc(n) + '</span>';
   }).join(' · ');
 }
-/* thẻ banner: o = { on, date, foot (html dòng dưới), btn (html nút góc) } */
-function v6Card(b, o) {
-  var tg = v6Tg(b), two = tg.length > 1, x = dd(o.date), k = b.t == 'S' ? 's' : 'u';
-  return (
-    v6Stk(b, tg, 1) +
-    '<div class="v5pc le ' + (o.on ? '' : 'off') + '" data-bk="' + esc(b.k) + '">' +
-    /* v10.3: bấm ảnh banner mở trang chi tiết thẻ; banner đôi: mở thẻ đang hiện (data-cards, xem v6Pick) */
-    '<div class="art6 ' + (b.t == 'S' ? 'ts' : 'tu') + '"' + (tg[0] ? ' role="button" tabindex="0" data-card="' + k + tg[0].id + '" aria-label="' + esc(v6Name(b, tg.slice(0, 1))) + '"' : '') +
-    (two ? ' data-cards="' + tg.map(function (c) { return k + c.id; }).join(' ') + '"' : '') + '>' + v6Art(b, tg) + '</div>' +
-    (two ? '<span class="dots5">' + tg.map(function (c, i) {
-      var n = esc(v6Name(b, [c]));
-      return '<i' + (i ? '' : ' class="on"') + ' role="button" tabindex="0" data-sw="' + i + '" title="' + n + '" aria-label="' + n + '"></i>';
-    }).join('') + '</span>' : '') + (o.btn || '') +
-    '<div class="pb5">' + (o.noCal ? '' : '<div class="cal5' + (o.on ? ' pl' : '') + '"><span>' + MONS[x.getUTCMonth()] + '</span><b>' + x.getUTCDate() + '</b></div>') +
-    '<div class="pn5">' + v6NameLinks(b, tg) + v7Lb(b, tg) + '</div>' + (o.foot || '') + '</div></div></div>'
-  );
+/* v12.1: một banner = một dòng: tên bên trái, ảnh 3:4 cùng cỡ (1 hoặc 2 thẻ) và nút bên phải.
+   Bấm ảnh hay tên mở chi tiết thẻ đó. foot = html dòng dưới tên, btn = html nút thêm vào kế hoạch */
+function v6Row(b, foot, btn) {
+  var tg = v6Tg(b), k = b.t == 'S' ? 's' : 'u';
+  return '<div class="bnr"><div class="bnt">' +
+    (tg.length ? tg.map(function (c) { return '<div class="pn5">' + v6NameLinks(b, [c]) + v7Lb(b, [c]) + '</div>'; }).join('') : '<div class="pn5">' + v6NameLinks(b, tg) + '</div>') + foot + '</div>' +
+    '<div class="bni">' + tg.map(function (c) {
+      return '<div class="art6 ' + (b.t == 'S' ? 'ts' : 'tu') + '" role="button" tabindex="0" data-card="' + k + c.id + '" aria-label="' + esc(v6Name(b, [c])) + '">' + v6Art(b, [c]) + '</div>';
+    }).join('') + '</div>' + btn + '</div>';
 }
-
-/* banner đôi: rê / bấm chấm, rê tên thẻ, hoặc bấm mép thẻ ló phía sau để đổi ảnh (giữ nguyên lựa chọn);
-   bấm ảnh mở chi tiết đúng thẻ đang hiện. Chạy ở pha capture trước 22_cards.js. */
-function v6Cur(pw) {
-  if (pw.classList.contains('sw1')) return 1;
-  if (pw.classList.contains('sw0')) return 0;
-  var s2 = pw.querySelector('.art6 .s2');
-  return s2 && parseFloat(getComputedStyle(s2).opacity) > 0.5 ? 1 : 0;
-}
-function v6Sw(pw, i) {
-  pw.classList.remove('sw0', 'sw1');
-  pw.classList.add('sw' + i);
-  var imgs = pw.querySelectorAll('.art6 img');
-  if (imgs.length > 1) {
-    pw.style.setProperty('--b', 'url(' + imgs[1 - i].getAttribute('src') + ')');
-    var amb = pw.querySelector('.amb5');
-    if (amb) amb.style.setProperty('--a', 'url(' + imgs[i].getAttribute('src') + ')');
-  }
-  var art = pw.querySelector('.art6[data-cards]'), d = pw.querySelector('[data-sw="' + i + '"]');
-  if (art) {
-    var id = art.getAttribute('data-cards').split(' ')[i];
-    if (id) art.setAttribute('data-card', id);
-    if (d) art.setAttribute('aria-label', d.getAttribute('aria-label'));
-  }
-}
-function v6Pick(e) {
-  /* bấm vào mép thẻ thứ hai ló phía trên (.v5pw.stk.sel:before → e.target chính là .v5pw) */
-  if (e.type == 'click' && e.target && e.target.classList && e.target.classList.contains('v5pw') && e.target.classList.contains('sel')) {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    v6Sw(e.target, 1 - v6Cur(e.target));
-    return;
-  }
-  var t = e.target && e.target.closest && e.target.closest('.v5pw.sel [data-sw], .v5pw.sel .art6[data-cards]');
-  if (!t) return;
-  var pw = t.closest('.v5pw');
-  if (t.hasAttribute('data-sw')) {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    v6Sw(pw, +t.getAttribute('data-sw'));
-    return;
-  }
-  var i = v6Cur(pw), id = t.getAttribute('data-cards').split(' ')[i], d = pw.querySelector('[data-sw="' + i + '"]');
-  if (!id) return;
-  t.setAttribute('data-card', id);
-  if (d) t.setAttribute('aria-label', d.getAttribute('aria-label'));
-}
-document.addEventListener('click', v6Pick, true);
-document.addEventListener('keydown', function (e) {
-  if (e.key == 'Enter' || e.key == ' ') v6Pick(e);
-}, true);
-document.addEventListener('mouseover', function (e) {
-  var d = e.target && e.target.closest && e.target.closest('.v5pw.sel [data-sw]');
-  if (d) return v6Sw(d.closest('.v5pw'), +d.getAttribute('data-sw'));
-  var nm = e.target && e.target.closest && e.target.closest('.v5pw.sel .pn5a[data-card]');
-  if (nm) {
-    var pw = nm.closest('.v5pw'), art = pw.querySelector('.art6[data-cards]');
-    if (art) {
-      var idx = art.getAttribute('data-cards').split(' ').indexOf(nm.getAttribute('data-card'));
-      if (idx >= 0) v6Sw(pw, idx);
-    }
-  }
-});
 
 /* ---------- Banners ---------- */
 function v6Banners() {
@@ -14349,13 +14280,13 @@ function v6Banners() {
     h += '<section class="v6day" id="bn-' + d + '"><div class="v6dh"><div class="v6dt"><b>' + dd(d).getUTCDate() + '</b><span>' + MONS[dd(d).getUTCMonth()] + '</span></div><div class="v6dn">' +
       (dot ? '<b>' + esc(dot) + '</b>' : '<b>' + X('New banners', 'Banner mới') + '</b>') + '<small>' + dm(d) + ' – ' + dm(e) + '</small></div>' +
       '</div>' +
-      '<div class="v6body"><div class="scrl v5grid" style="--n:' + g.length + '">' + g.map(function (b) {
+      '<div class="v6body"><div class="bnls">' + g.map(function (b) {
         var on = nhIsPull(b), p = pk[b.k];
         var foot = on && p && p.after != null
           ? '<div class="pr5"><span class="pc5">−' + N(Math.round(p.cost || 0)) + '</span><span class="pa5">→ <b class="' + (p.after < 0 ? 'bad' : '') + '">' + N(Math.round(p.after)) + '</b>' + gradeB(p.after) + '</span></div>'
           : b.free > 0 ? '<div class="pr5"><span class="pa5">' + N(b.free) + X(' free pulls', ' lượt miễn phí') + '</span></div>' : '';
         var btn = live && b.e < TODAY ? '' : '<button class="chk5' + (on ? ' on' : '') + '" data-bnp="' + esc(b.k) + '" aria-pressed="' + on + '" title="' + (on ? X('Planned · tap to skip', 'Đã định · bấm để bỏ') : X('Add to plan', 'Thêm vào kế hoạch')) + '">' + (on ? '✓' : '+') + '</button>';
-        return v6Card(b, { on: true, date: d, foot: foot, btn: btn, noCal: 1 });
+        return v6Row(b, foot, btn);
       }).join('') + '</div>';
     var d1 = days[di + 1] != null ? days[di + 1] : d + 14, ev = evRows(di == 0 ? Math.min(d, TODAY) : d, d1);
     h += (ev ? '<details class="v6ev"' + (v51Mob() ? '' : ' open') + '><summary>' + X('Events & rewards', 'Sự kiện & phần thưởng') + '</summary>' + ev + '</details>' : '') + '</div></section>';
