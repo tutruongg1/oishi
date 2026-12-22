@@ -384,6 +384,7 @@ var WN_EN = {
   'v10.0': 'Look things up inside Oishi: CM has a Skill map (Strip / Track / Both, any CM or LoH course, offset from the Spurt); Collection gets a Skills tab (every Global skill, source cards you own lit with their LB); tap a card for Uma details (aptitude, growth, potential, evo, secret event, Fast Learner) or Support details (stats from LB0 to MLB). Hall of Fame has a League of Heroes switch. Data comes from GameTora and loads only when opened',
   'v10.1': 'The Skill map shows where a skill triggers on every course in the game (skills ranked by how many courses they trigger on and trigger in the Spurt; filter by distance, surface, every course), with colours for phases, corners, slopes and each skill. Bigger Uma cards in Collection with an always-reachable Details button; Fast Learner now marks only Uma with a 2nd Fast Learner event; fixed the Gold/Unique filter and the -999m label',
   'v12.0': 'Oishi 2.0: automatic teams for CM and LoH, and a new Home with the next one on stage',
+  'v12.2': 'Why each Uma lost, from your replays, and stamina checks in Team prep',
   'v12.1': 'Banners is now a compact list: one row per banner, double banners show both cards, tap a card for its details',
   'v11.2': 'Pull advice in Plan with reasons, and lookup for cards coming to Global',
   'v11.1': 'Team prep covers League of Heroes; weather and ground skills are listed apart',
@@ -3613,6 +3614,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
+  { 'Phiên bản': 'v12.2', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Khám trận: bấm một đội ở Thắng thua theo đội để xem từng Uma vì sao thua và cạn HP mấy trận, theo chính replay của bạn. Chuẩn bị đội có thêm Stamina (Đủ / Sát / Thiếu) và tự động chọn đội tránh Uma thiếu sức bền.' },
   { 'Phiên bản': 'v12.1', Ngày: 46378, Loại: 'Sửa', 'Nội dung': 'Banners thành danh sách gọn: mỗi banner một dòng, banner đôi hiện đủ hai thẻ, bấm thẻ nào mở chi tiết thẻ đó.' },
   { 'Phiên bản': 'v12.0', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Oishi 2.0: trang chủ mới. Oishi tự chọn đội cho từng kỳ CM / LoH, đội của kỳ kế tiếp đứng trên sân khấu, bên dưới là carat, pull kế tiếp và gợi ý pull.' },
   { 'Phiên bản': 'v11.2', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Plan có Gợi ý pull: mỗi banner sắp tới ghi Nên pull, Chờ hoặc Bỏ qua. Bấm ảnh để xem lý do: skill mới kích được ở CM, LoH sắp tới, Uma hợp sân bạn đang ít, số dư sau khi pull. Thẻ sắp ra Global cũng tra cứu được.' },
@@ -15935,7 +15937,9 @@ var RS_V = 1, RS_BIN = 100; /* 1 ô = 1 % cự ly */
 function rsNew() {
   /* f: file đã đọc, d: randomSeed đã tính, n: số trận, c: sân [trackId, cự ly, mặt sân],
      s: { skill: { sân: [lần học, lần kích, { ô: số lần }] } }, t: { sân: { đội: [Room trận, Room thắng, CM trận, CM thắng, giờ gần nhất] } } */
-  return { v: RS_V, f: {}, d: {}, n: 0, c: {}, s: {}, t: {} };
+  /* k (v12.2, chỉ trên PC): khám trận Room match / CM { seed: { c: sân, t: đội, src, ms, u: 3 Uma của mình theo mã thẻ [thẻ, về thứ, lý do của game, cạn HP cách đích mấy mét] } }
+     q (chỉ trên điện thoại): bản cộng dồn của k, xem rsSum */
+  return { v: RS_V, f: {}, d: {}, n: 0, c: {}, s: {}, t: {}, k: {}, q: {} };
 }
 var RS = rsNew(), RS_DIR = null, RS_ST = { busy: 0, need: 0, i: 0, all: 0, crs: '', full: 0 };
 
@@ -15995,6 +15999,39 @@ function rsAdd(A, o, ms) {
   }
   return true;
 }
+/* khám 1 trận Room match / CM: lý do thua do game ghi (raceHorse.defeat), HP lấy từ từng khung hình */
+function rsExam(d, sim, ms) {
+  var src = d.raceType == 'RoomMatch' ? 'R' : d.raceType == 'Champions' ? 'C' : '', cs = d.raceCourseSet || {}, mine = {};
+  (d.playerTeamMemberArray || []).forEach(function (h) { mine[h.horseIndex] = 1; });
+  var u = (d.raceHorse || []).filter(function (h) { return mine[h.horseIndex]; }).map(function (h) {
+    var i = h.horseIndex, out = 0;
+    if (sim.v2) sim.fr.forEach(function (f) {
+      if (!out && f[3][i] <= 0 && f[1][i] < cs.distance) out = Math.round(cs.distance - f[1][i]);
+    });
+    return [(h.responseHorseData || {}).card_id || 0, h.finishOrder + 1, h.defeat || '', out];
+  }).sort(function (a, b) { return a[0] - b[0]; });
+  if (!src || u.length != 3 || !cs.id) return null;
+  return { c: cs.id, t: u.map(function (x) { return x[0]; }).join(','), src: src, ms: ms || 0, u: u };
+}
+var RS_OUT = 10; /* cạn HP ở vài mét cuối gần như không ảnh hưởng: chỉ tính từ 10 m */
+/* cộng các trận của 1 đội ở 1 sân → mỗi Uma [thẻ, số trận, số trận cạn HP, xa đích nhất (m), { lý do: số lần }] */
+function rsSum(cid, team) {
+  if (RS.q && RS.q[cid] && RS.q[cid][team]) return RS.q[cid][team];
+  var L = rsRaces(cid, team);
+  return !L.length ? null : L[0].u.map(function (z, i) {
+    var o = [z[0], L.length, 0, 0, {}];
+    L.forEach(function (r) {
+      var x = r.u[i];
+      if (x[3] >= RS_OUT) { o[2]++; o[3] = Math.max(o[3], x[3]); }
+      if (x[1] > 1 && x[2]) o[4][x[2]] = (o[4][x[2]] || 0) + 1;
+    });
+    return o;
+  });
+}
+function rsRaces(cid, team) {
+  var K = RS.k || {};
+  return Object.keys(K).map(function (s) { return K[s]; }).filter(function (r) { return r.c == cid && r.t == team; }).sort(function (a, b) { return b.ms - a.ms; });
+}
 /* tổng của 1 skill: ở sân cid, hoặc mọi sân khi không có cid. null = chưa từng gặp trong replay */
 function rsSkill(id, cid) {
   var S = RS.s[id];
@@ -16020,10 +16057,13 @@ function rsCid(cc) {
 }
 
 /* ---------- đọc thư mục (chỉ PC) ---------- */
+var RS_PVP = /^(room match|champions meeting)$/i;
+/* RS.f[tên]: 1 = đã đếm skill, 2 = đã khám trận. File PvP đọc ở bản cũ (1) được đọc lại 1 lần để khám */
 async function rsFiles(dir, out) {
+  var pvp = RS_PVP.test(dir.name || '');
   for await (var e of dir.values()) {
     if (e.kind == 'directory') await rsFiles(e, out);
-    else if (/\.json$/i.test(e.name) && !RS.f[e.name]) out.push(e);
+    else if (/\.json$/i.test(e.name) && (!RS.f[e.name] || (pvp && RS.f[e.name] == 1))) out.push({ e: e, pvp: pvp });
   }
   return out;
 }
@@ -16045,14 +16085,18 @@ async function rsScan() {
       RS_ST.i = i;
       if (i % 10 == 0) rsBar();
       try {
-        var f = await L[i].getFile(), d = JSON.parse(await f.text());
+        var f = await L[i].e.getFile(), d = JSON.parse(await f.text());
         if (!d.raceHorse) d = rpNorm(d);
-        if (d.simDataBase64 && d.raceHorse) rsAdd(RS, rsRace(d, rpSim(await rpGunzip(d.simDataBase64))), f.lastModified);
-        RS.f[L[i].name] = 1;
+        if (d.simDataBase64 && d.raceHorse) {
+          var sim = rpSim(await rpGunzip(d.simDataBase64)), ex = rsExam(d, sim, f.lastModified);
+          rsAdd(RS, rsRace(d, sim), f.lastModified);
+          if (ex) RS.k[String(d.randomSeed)] = ex;
+        }
+        RS.f[L[i].e.name] = L[i].pvp ? 2 : 1;
         ch = 1;
       } catch (e) {
         /* file đang ghi dở hoặc hỏng: lần sau thử lại */
-        console.log('replay', L[i].name, e);
+        console.log('replay', L[i].e.name, e);
       }
       if (i % 200 == 199) await idb.set('replaySkill', RS);
     }
@@ -16089,7 +16133,7 @@ async function rsStart() {
   if (REMOTE) return;
   try {
     var o = await idb.get('replaySkill');
-    if (o && o.v == RS_V && !RS.n) RS = o;
+    if (o && o.v == RS_V && !RS.n) RS = Object.assign(rsNew(), o);
     RS_DIR = RS_DIR || (await idb.get('savedDir')) || null;
     if (typeof VSK != 'undefined' && !VSK) VSK = (await idb.get('vetSkill')) || null;
   } catch (e) {}
@@ -16099,12 +16143,16 @@ async function rsStart() {
 /* bản gửi điện thoại: chỉ số cộng dồn, không có tên file, mã trận hay người chơi khác */
 /* bản công khai cho điện thoại: không có ngày giờ (người dùng chốt 22/12/2026), giờ trận gần nhất chỉ nằm trên PC */
 function rsOut() {
-  var t = {};
+  var t = {}, Q = {};
   Object.keys(RS.t).forEach(function (c) {
     t[c] = {};
-    Object.keys(RS.t[c]).sort().forEach(function (k) { t[c][k] = RS.t[c][k].slice(0, 4); });
+    Object.keys(RS.t[c]).sort().forEach(function (k) {
+      t[c][k] = RS.t[c][k].slice(0, 4);
+      var q = rsSum(c, k);
+      if (q) (Q[c] = Q[c] || {})[k] = q;
+    });
   });
-  return { v: RS_V, n: RS.n, c: RS.c, s: RS.s, t: t };
+  return { v: RS_V, n: RS.n, c: RS.c, s: RS.s, t: t, q: Q };
 }
 function rsIn(j) {
   if (j && j.v == RS_V) RS = Object.assign(rsNew(), j);
@@ -16167,6 +16215,35 @@ function rsCrsName(cid) {
   var C = trc() && trc().crs, c = RS.c[cid] || [];
   return C && C[cid] ? crsName(C[cid]) : (TRACK_ID[c[0]] || '') + ' ' + c[1] + 'm' + (c[2] == 2 ? ' Dirt' : '');
 }
+/* lý do thua: tên của game → chữ hiện */
+var RS_WHY = {
+  Lose: ['Runner-up', 'Về nhì'], Speed: ['Low Speed', 'Thiếu Speed'], Stamina: ['Low Stamina', 'Thiếu Stamina'], GutsOrder: ['Low Guts', 'Thiếu Guts'],
+  BlockFrontTime: ['Blocked', 'Bị chặn'], Temptaion: ['Rushed', 'Mất bình tĩnh'], Motivation: ['Low mood', 'Tâm trạng kém'], PassiveSkillNum: ['Few green skills', 'Ít skill xanh'],
+  ProperGround: ['Wrong surface', 'Sai mặt sân'], ProperDistance: ['Wrong distance', 'Sai cự ly'], ProperRunningStyle: ['Wrong style', 'Sai chiến thuật'],
+};
+function rsWhy(k) {
+  return RS_WHY[k] ? X(RS_WHY[k][0], RS_WHY[k][1]) : X('Other', 'Khác');
+}
+function rsIcon(c) {
+  var n = (typeof M != 'undefined' && M && M.umaName && M.umaName[c]) || '';
+  return '<img loading="lazy" alt="' + esc(n) + '" title="' + esc(n) + '" src="' + GT + 'characters/icons/chr_icon_' + Math.floor(c / 100) + '.png">';
+}
+/* khám trận của 1 đội: mỗi Uma vì sao thua và cạn HP mấy trận; trên PC có thêm từng trận */
+function rsWhyBox(cid, team, S) {
+  var h = '<div class="exd">' + S.map(function (o) {
+    var W = Object.keys(o[4]).sort(function (a, b) { return o[4][b] - o[4][a]; });
+    return '<div class="exq">' + rsIcon(o[0]) + '<p>' + (o[2] ? '<span class="hp">' + X('Out of HP ', 'Cạn HP ') + '<b>' + o[2] + '/' + o[1] + '</b> · ' + X('up to ', 'xa nhất ') + o[3] + 'm</span>' : '') +
+      W.map(function (k) { return '<span>' + rsWhy(k) + ' <b>' + o[4][k] + '</b></span>'; }).join('') + (W.length || o[2] ? '' : '<span>' + X('Won every race', 'Thắng mọi trận') + '</span>') + '</p></div>';
+  }).join('');
+  var L = rsRaces(cid, team);
+  h += L.slice(0, RS_ST.races || 5).map(function (r) {
+    return '<div class="exx"><small>' + dm(Math.floor((r.ms - new Date(r.ms).getTimezoneOffset() * 6e4) / 864e5) + 25569) + '<br>' + (r.src == 'C' ? 'CM' : 'Room') + '</small>' + r.u.map(function (x) {
+      return '<span' + (x[1] == 1 ? ' class="w"' : '') + '><b>' + x[1] + '</b><small>' + (x[1] == 1 ? X('Won', 'Thắng') : rsWhy(x[2])) + (x[3] >= RS_OUT ? '<br>' + X('No HP ', 'Cạn HP ') + x[3] + 'm' : '') + '</small></span>';
+    }).join('') + '</div>';
+  }).join('');
+  if (L.length > (RS_ST.races || 5)) h += '<button type="button" class="phmore" data-rsmore="1">' + X('Show more', 'Xem thêm') + ' <small>' + (L.length - (RS_ST.races || 5)) + '</small></button>';
+  return h + '</div>';
+}
 function rsTeams() {
   var el = $('rsTeam');
   if (!el) return;
@@ -16184,23 +16261,27 @@ function rsTeams() {
       return '<option value="' + c + '"' + (c == cid ? ' selected' : '') + '>' + esc(rsCrsName(c)) + '</option>';
     }).join('') + '</select></div><div class="rst">' + L.slice(0, RS_ST.full ? L.length : 6).map(function (k) {
       var t = T[k];
-      return '<div class="rsr"><span class="rsu">' + k.split(',').map(function (c) {
-        var n = (typeof M != 'undefined' && M && M.umaName && M.umaName[c]) || '';
-        return '<img loading="lazy" alt="' + esc(n) + '" title="' + esc(n) + '" src="' + GT + 'characters/icons/chr_icon_' + Math.floor(c / 100) + '.png">';
-      }).join('') + '</span>' + cell(t[0], t[1], 'Room match') + cell(t[2], t[3], 'CM') + '</div>';
+      var S = rsSum(cid, k), op = S && RS_ST.team == k, tag = S ? 'button' : 'div';
+      return '<' + tag + ' class="rsr"' + (S ? ' type="button" data-rsteam="' + k + '" aria-expanded="' + !!op + '"' : '') + '><span class="rsu">' + k.split(',').map(rsIcon).join('') +
+        '</span>' + cell(t[0], t[1], 'Room match') + cell(t[2], t[3], 'CM') + '</' + tag + '>' + (op ? rsWhyBox(cid, k, S) : '');
     }).join('') + '</div>' + (L.length > 6 ? '<button type="button" class="phmore" data-rsfull="1">' + (RS_ST.full ? X('Show less', 'Thu gọn') : X('Show all', 'Xem tất cả') + ' <small>' + (L.length - 6) + '</small>') + '</button>' : '');
 }
 document.addEventListener('click', function (e) {
-  var t = e.target.closest && e.target.closest('[data-rspick],[data-rsfull]');
+  var t = e.target.closest && e.target.closest('[data-rspick],[data-rsfull],[data-rsteam],[data-rsmore]');
   if (!t) return;
   if (t.dataset.rspick) return rsPick();
-  RS_ST.full = RS_ST.full ? 0 : 1;
+  if (t.dataset.rsteam) {
+    RS_ST.team = RS_ST.team == t.dataset.rsteam ? '' : t.dataset.rsteam;
+    RS_ST.races = 5;
+  } else if (t.dataset.rsmore) RS_ST.races = (RS_ST.races || 5) + 10;
+  else RS_ST.full = RS_ST.full ? 0 : 1;
   rsTeams();
 });
 document.addEventListener('change', function (e) {
   if (e.target.id != 'rsCrs') return;
   RS_ST.crs = e.target.value;
   RS_ST.full = 0;
+  RS_ST.team = '';
   rsTeams();
 });
 document.addEventListener('visibilitychange', function () {
@@ -16304,6 +16385,35 @@ function cbSty(v) {
   var y = VSK && VSK.u[v.id] && VSK.u[v.id].y, a = v.aptitudes || {};
   return y || [1, 2, 3, 4].sort(function (p, q) { return (a[CB_Y[q]] || 0) - (a[CB_Y[p]] || 0) || p - q; })[0];
 }
+/* HP Uma tiêu cả cuộc đua theo công thức của game (tốc độ mục tiêu mỗi pha × mức tiêu HP). Không giả lập trận: không có vị trí, đối thủ hay ngẫu nhiên.
+   So với 372 lượt chạy PvP thật, 1.600–2.500 m: HP có ≥ 1,1 lần mức này thì 3/178 lượt cạn HP, 1–1,1 lần thì 35/179, dưới 1 thì 11/15 */
+var CB_SP = [0, [1, 0.98, 0.962], [0.978, 0.991, 0.975], [0.938, 0.998, 0.994], [0.931, 1, 1]], CB_HC = [0, 0.95, 0.89, 1, 0.995], CB_DP = [0, 0.1, 0.2, 0.4, 0.6, 0.8, 0.9, 1, 1.05];
+function cbCap(x) {
+  return x > 1200 ? 1200 + (x - 1200) / 2 : x || 1;
+}
+function cbNeed(L, y, spd, guts, dp, gm) {
+  var b = 20 - (L - 2000) / 1000, p = CB_SP[y], sp = Math.sqrt(500 * cbCap(spd)) * CB_DP[dp] * 0.002, g = cbCap(guts), v = [b * p[0], b * p[1], (b * p[2] + 0.01 * b) * 1.05 + sp + Math.pow(450 * g, 0.597) * 0.0001];
+  return [1 / 6, 1 / 2, 1 / 3].reduce(function (s, f, i) {
+    return s + ((L * f) / v[i]) * ((20 * Math.pow(v[i] - b + 12, 2)) / 144) * (i == 2 ? 1 + 200 / Math.sqrt(600 * g) : 1);
+  }, 0) * (gm || 1);
+}
+/* sức bền của 1 Uma ở sân C → { hp: HP có (cả hồi thể), need, r: tỉ lệ, heal, st: Stamina còn thiếu } */
+function cbHp(o, C) {
+  var s = o.v.stats;
+  if (!s || !o.di) return null;
+  var L = C.G.L, k = 0.8 * CB_HC[o.y], hp0 = k * cbCap(s.stamina) + L, heal = 0, wet = C.env.ground_condition;
+  (o.sk || []).forEach(function (id) {
+    var x = trc().sk[id], up = x && (x.e || []).reduce(function (a, e) { return a + (e[0] == 9 && e[1] > 0 ? e[1] : 0); }, 0);
+    if (!up || !cbEval(id, C, o.y).ok) return;
+    var rs = rsSkill(id); /* hồi thể không chắc kích: nhân tỉ lệ kích thật, chưa đủ 20 lần thì lấy 80 % */
+    heal += ((hp0 * up) / 10000) * (rs && rs.n >= 20 ? rs.k / rs.n : 0.8);
+  });
+  var need = cbNeed(L, o.y, s.speed, s.guts, o.di, wet >= 3 ? (C.sf == 'dirt' && wet == 3 ? 1.01 : 1.02) : 1), r = (hp0 + heal) / need;
+  return { hp: Math.round(hp0 + heal), need: Math.round(need), heal: Math.round(heal), r: r, st: r < 1.1 ? Math.ceil((1.1 * need - hp0 - heal) / k / 10) * 10 : 0 };
+}
+function cbHpTxt(p) {
+  return p.r >= 1.1 ? X('Enough', 'Đủ') : p.r >= 1 ? X('Tight', 'Sát') : X('Short', 'Thiếu');
+}
 function cbUma(v, C) {
   var a = v.aptitudes || {}, y = cbSty(v), sk = VSK && VSK.u[v.id] ? VSK.u[v.id].s : null;
   var o = { v: v, y: y, sf: a[C.sf] || 0, di: a[CB_D[C.di]] || 0, st: a[CB_Y[y]] || 0, sk: sk, on: 0, sp: 0 };
@@ -16313,13 +16423,17 @@ function cbUma(v, C) {
     if (e.ok) o.on++;
     if (e.ok && e.g) o.sp++;
   });
+  o.hp = trc() ? cbHp(o, C) : null;
   return o;
 }
-/* hợp sân trước (mặt sân, cự ly, chiến thuật đều từ A), rồi điểm của Uma trong game; mã Uma để PC và điện thoại ra cùng thứ tự */
+/* hợp sân trước (mặt sân, cự ly, chiến thuật đều từ A), không thiếu sức bền (v12.2), rồi điểm của Uma trong game; mã Uma để PC và điện thoại ra cùng thứ tự */
 function cbList(C) {
   return (VETS || []).map(function (v) { return cbUma(v, C); }).sort(function (a, b) {
-    return b.fit - a.fit || (a.fit ? 0 : b.sf + b.di + b.st - a.sf - a.di - a.st) || (b.v.rank_score || 0) - (a.v.rank_score || 0) || b.v.id - a.v.id;
+    return b.fit - a.fit || (a.fit ? cbLow(a) - cbLow(b) : b.sf + b.di + b.st - a.sf - a.di - a.st) || (b.v.rank_score || 0) - (a.v.rank_score || 0) || b.v.id - a.v.id;
   });
+}
+function cbLow(o) {
+  return !!(o.hp && o.hp.r < 1);
 }
 function cbCh(id) {
   var v = (VETS || []).filter(function (x) { return x.id == id; })[0];
@@ -16406,7 +16520,9 @@ function cbDetail(o, C) {
   });
   on.sort(function (a, b) { return cbEval(b, C, o.y).g - cbEval(a, C, o.y).g; });
   var sec = function (t, L, f) { return L.length ? '<h4>' + t + ' <small>' + L.length + '</small></h4><div class="cbsk">' + L.map(f).join('') + '</div>' : ''; };
-  return '<div class="cbd">' + sec(X('Triggers here', 'Kích được ở sân này'), on, function (id) { return cbSk(id, cbEval(id, C, o.y).t); }) +
+  var p = o.hp;
+  return '<div class="cbd">' + (p ? '<p class="cbhp"><span>HP <b>' + N(p.hp) + '</b></span><span>' + X('Needed', 'Cần') + ' <b>' + N(p.need) + '</b></span>' + (p.heal ? '<span>' + X('From heals', 'Nhờ hồi thể') + ' <b>+' + N(p.heal) + '</b></span>' : '') +
+    (p.st ? '<span>' + X('Safe with', 'An toàn khi thêm') + ' <b>+' + p.st + ' Stamina</b></span>' : '') + '</p>' : '') + sec(X('Triggers here', 'Kích được ở sân này'), on, function (id) { return cbSk(id, cbEval(id, C, o.y).t); }) +
     sec(X('Depends on weather or ground', 'Tuỳ thời tiết, mặt đất'), rnd, function (id) { return cbSk(id); }) +
     sec(X('Does not trigger here', 'Không kích ở sân này'), off, function (id) { return cbSk(id); }) + '</div>';
 }
@@ -16418,7 +16534,7 @@ function cbRow(o, C, T) {
   var v = o.v, nm = vtName(v.card_id), inT = T.indexOf(v.id) >= 0, op = CB.open == v.id;
   return '<div class="cbr' + (inT ? ' on' : '') + '"><button type="button" class="cbm" data-cbo="' + v.id + '"' + (o.sk ? ' aria-expanded="' + op + '"' : ' disabled') + '>' + cbImg(v.card_id, 'cbi') +
     '<span class="cbn"><b>' + esc(nm.c) + '</b><small>' + esc(nm.o) + ' · ' + N(v.rank_score) + '</small></span>' +
-    '<span class="cbp">' + cbApt(C.sf == 'dirt' ? 'Dirt' : 'Turf', o.sf) + cbApt(CB_DN[C.di], o.di) + cbApt(STY_N[o.y], o.st) + '</span>' +
+    '<span class="cbp">' + cbApt(C.sf == 'dirt' ? 'Dirt' : 'Turf', o.sf) + cbApt(CB_DN[C.di], o.di) + cbApt(STY_N[o.y], o.st) + (o.hp ? '<span class="cba' + (o.hp.r < 1 ? ' lo' : '') + '"><small>Stamina</small><b>' + cbHpTxt(o.hp) + '</b></span>' : '') + '</span>' +
     (o.sk ? '<span class="cbc"><b class="num">' + o.on + '/' + o.sk.length + '</b><small>' + X('skills trigger', 'skill kích được') + '</small></span><span class="cbc"><b class="num">' + o.sp + '</b><small>' + X('in Spurt', 'trong Spurt') + '</small></span>' : '') +
     '</button><button type="button" class="cbadd" data-cbt="' + v.id + '" aria-pressed="' + inT + '" aria-label="' + (inT ? X('Remove from team', 'Bỏ khỏi đội') : X('Add to team', 'Thêm vào đội')) + '">' + (inT ? '✓' : '+') + '</button>' +
     (op && o.sk ? cbDetail(o, C) : '') + '</div>';
@@ -16443,7 +16559,7 @@ function renderCb() {
     var o = TO[i];
     return o ? '<button type="button" class="cbs" data-cbt="' + o.v.id + '" aria-label="' + X('Remove from team', 'Bỏ khỏi đội') + '">' + cbImg(o.v.card_id, 'cbi') + '<b>' + esc(vtName(o.v.card_id).c) + '</b><small>' + STY_N[o.y] + ' ' + cbG(o.st) + '</small><small>' + (C.sf == 'dirt' ? 'Dirt ' : 'Turf ') + cbG(o.sf) + ' · <span>' + CB_DN[C.di] + ' ' + cbG(o.di) + '</span></small><small class="num">' + N(o.v.rank_score) + '</small></button>' : '<span class="cbs no">' + (i + 1) + '</span>';
   }).join('') + '</div><p class="cbau">' + (!tm.auto ? '<button type="button" data-cbz="' + C.id + '">' + X('Pick automatically', 'Tự động chọn lại') + '</button>'
-    : TO.length == 3 && TO.every(function (o) { return o.fit; }) ? X('Picked automatically: A or better here, highest score', 'Tự động chọn: hợp sân từ A trở lên, điểm cao nhất')
+    : TO.length == 3 && TO.every(function (o) { return o.fit; }) ? (TO.some(cbLow) ? X('Picked automatically: some Uma are short on stamina here', 'Tự động chọn: chưa đủ 3 Uma có sức bền cho sân này') : X('Picked automatically: A or better here, not short on stamina, highest score', 'Tự động chọn: hợp sân từ A trở lên, không thiếu sức bền, điểm cao nhất'))
       : X('Picked automatically: not enough Uma with A or better here', 'Tự động chọn: chưa đủ 3 Uma hợp sân từ A trở lên')) + '<span id="cbSync">' + cbSyncTxt() + '</span></p>';
   if (!VSK && !(REMOTE && REMOTE.share)) h += '<p class="mut">' + X('Learned skills are read on the PC from the Saved races folder.', 'Skill đã học được đọc trên PC, từ thư mục Saved races.') + '</p>' +
     (!REMOTE && 'showDirectoryPicker' in window && (rsSub(RS_DIR) || RS_ST.need) ? '<div class="rpq"><button type="button" data-rspick="1">' + X('Choose the Saved races folder', 'Chọn thư mục Saved races') + '</button></div>' : '');
@@ -16705,6 +16821,8 @@ var HM = { solo: false, io: null }; /* solo: chưa có đội (Veteran chưa t�
 /* đội của kỳ này (cbTeam) → [{ c: mã thẻ, y: chiến thuật }]. Nhớ lại trong CB.mem để vẽ được ngay khi VETS chưa tải */
 function homeTeam(cup) {
   if (!VETS || !VETS.length) return CB.mem[cup.id] || [];
+  /* chưa có danh mục skill thì chưa tính được sức bền: giữ đội đã nhớ, tải xong vẽ lại */
+  if (!trc() && CB.mem[cup.id] && !cbMy(cup.id).length) return CB.mem[cup.id];
   var by = {}, old = JSON.stringify(CB.mem);
   VETS.forEach(function (v) { by[v.id] = v; });
   CB.mem = {};
@@ -16747,7 +16865,7 @@ function renderHomeGy() {
   if (!trc()) {
     el.hidden = true;
     /* dữ liệu tra cứu khá nặng: đợi trang chủ hiện xong mới tải */
-    if (!HM.io && PAGE == 'home') HM.io = setTimeout(function () { trcLoad().then(function (d) { if (d) renderHomeGy(); else HM.io = null; }); }, 1500);
+    if (!HM.io && PAGE == 'home') HM.io = setTimeout(function () { trcLoad().then(function (d) { if (d) { renderStage(); renderHomeGy(); } else HM.io = null; }); }, 1500);
     return;
   }
   var L = homeGyList();

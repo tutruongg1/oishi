@@ -4060,6 +4060,22 @@ body.v5 #cm .cmcov img { width: 100%; display: block; }
 .rsh .b { bottom: 18px; max-height: 66px; border-radius: 2px 2px 0 0; background: #fff; box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.45); }
 .rst { display: grid; gap: 8px; margin-top: 12px; }
 .rsr { display: grid; grid-template-columns: minmax(0, 1fr) 150px 150px; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); }
+button.rsr { box-sizing: border-box; width: 100%; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+button.rsr[aria-expanded="true"] { background: rgba(255, 255, 255, 0.08); }
+button.rsr:focus-visible { outline: 2px solid var(--pink); outline-offset: -2px; }
+/* v12.2 khám trận: vì sao thua, cạn HP mấy trận, từng trận */
+.exd { display: grid; gap: 10px; padding: 2px 14px 10px; }
+.exq { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.exq img { width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.06); }
+.exq p { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.exq span { padding: 4px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.06); font-size: 12.5px; color: var(--t2); }
+.exq b { color: var(--tx); font-weight: 600; font-variant-numeric: tabular-nums; }
+.exq .hp { color: var(--pink); }
+.exx { display: grid; grid-template-columns: 60px repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.exx small { font-size: 11.5px; line-height: 1.4; color: var(--t3); }
+.exx span { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 6px; align-items: baseline; }
+.exx b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.exx .w b { color: var(--pink); }
 .rsu { display: flex; gap: 6px; }
 .rsu img { width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.06); }
 .rsw small { display: block; font-size: 11px; color: var(--t3); }
@@ -4067,6 +4083,9 @@ body.v5 #cm .cmcov img { width: 100%; display: block; }
 .rsw em { margin-left: 8px; font-style: normal; font-size: 13px; color: var(--t2); }
 @media (max-width: 700px) {
   .rsr { grid-template-columns: minmax(0, 1fr) 82px 82px; gap: 6px; padding: 8px 10px; }
+  .exd { padding: 0 2px 8px; }
+  .exq img { width: 34px; height: 34px; }
+  .exx { grid-template-columns: 44px repeat(3, minmax(0, 1fr)); gap: 6px; }
   .rsu { gap: 2px; }
   .rsu img { width: 34px; height: 34px; }
   .rsw em { margin-left: 4px; font-size: 12px; }
@@ -4093,14 +4112,16 @@ body.v5 #cm .cmcov img { width: 100%; display: block; }
 .cbl { display: grid; gap: 8px; }
 .cbr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-radius: 16px; background: rgba(255, 255, 255, 0.04); }
 .cbr.on { box-shadow: inset 0 0 0 1.2px var(--pink); }
-.cbm { all: unset; box-sizing: border-box; min-width: 0; display: grid; grid-template-columns: 48px minmax(0, 1fr) 210px 100px 76px; align-items: center; gap: 12px; padding: 8px 4px 8px 10px; cursor: pointer; }
+.cbm { all: unset; box-sizing: border-box; min-width: 0; display: grid; grid-template-columns: 48px minmax(0, 1fr) 280px 100px 76px; align-items: center; gap: 12px; padding: 8px 4px 8px 10px; cursor: pointer; }
 .cbm:disabled { cursor: default; }
 .cbm .cbi { width: 48px; height: 48px; }
 .cbn { min-width: 0; }
 .cbn b, .cbn small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cbn b { font-size: 14px; font-weight: 600; }
 .cbn small { font-size: 12px; color: var(--t3); }
-.cbp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cbhp { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 10px; font-size: 13px; color: var(--t2); }
+.cbhp b { color: var(--tx); font-weight: 600; }
+.cbp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .cbp small, .cbc small { display: block; font-size: 11px; color: var(--t3); }
 .cbp b, .cbc b { font-size: 14px; font-weight: 600; }
 .cba.lo b { color: var(--t3); }
