@@ -391,6 +391,7 @@ var WN_EN = {
   'v12.5': 'A richer 3D replay: clouds, textured turf and dirt, real sun shadows, leafy trees and a crowd in the stands',
   'v11.2': 'Pull advice in Plan with reasons, and lookup for cards coming to Global',
   'v11.1': 'Team prep covers League of Heroes; weather and ground skills are listed apart',
+  'v12.1.1': 'Reopening the app shows the full Home right away, and Back closes the Pull sheet',
   'v11.0': 'Team prep for the next CM: which Uma fit and what they lack',
   'v10.5.1': 'Pick the Saved races folder again after choosing a subfolder',
   'v10.5': 'Real skill triggers and team results from your replays',
@@ -3622,6 +3623,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v12.3', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Đơn nuôi (PvP): chọn kỳ CM hoặc LoH để xem nên nuôi Uma nào trong thẻ đang có, Stamina cần theo số skill hồi thể, skill nên học và Support của bạn dạy được.' },
   { 'Phiên bản': 'v12.2', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Khám trận: bấm một đội ở Thắng thua theo đội để xem từng Uma vì sao thua và cạn HP mấy trận, theo chính replay của bạn. Chuẩn bị đội có thêm Stamina (Đủ / Sát / Thiếu) và tự động chọn đội tránh Uma thiếu sức bền.' },
   { 'Phiên bản': 'v12.1', Ngày: 46378, Loại: 'Sửa', 'Nội dung': 'Banners thành danh sách gọn: mỗi banner một dòng, banner đôi hiện đủ hai thẻ, bấm thẻ nào mở chi tiết thẻ đó.' },
+  { 'Phiên bản': 'v12.1.1', Ngày: 46378, Loại: 'Sửa', 'Nội dung': 'Mở lại app: Trang chủ hiện đủ đội, carat và Pull kế tiếp ngay từ đầu. Bấm Back đóng tấm Pull.' },
   { 'Phiên bản': 'v12.0', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Oishi 2.0: trang chủ mới. Oishi tự chọn đội cho từng kỳ CM / LoH, đội của kỳ kế tiếp đứng trên sân khấu, bên dưới là carat, pull kế tiếp và gợi ý pull.' },
   { 'Phiên bản': 'v11.2', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Plan có Gợi ý pull: mỗi banner sắp tới ghi Nên pull, Chờ hoặc Bỏ qua. Bấm ảnh để xem lý do: skill mới kích được ở CM, LoH sắp tới, Uma hợp sân bạn đang ít, số dư sau khi pull. Thẻ sắp ra Global cũng tra cứu được.' },
   { 'Phiên bản': 'v11.1', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Chuẩn bị đội có thêm League of Heroes: skill chỉ kích khi trúng thời tiết, mặt đất được tách riêng vì LoH để ngẫu nhiên.' },
@@ -13695,6 +13697,7 @@ function v5Shell() {
     rl.innerHTML = '<svg class="v5i" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>';
   }
   window.addEventListener('hashchange', v5Active);
+  window.addEventListener('hashchange', v51Close); /* đổi trang hoặc bấm Back thì đóng tấm nhập */
   v5Active();
 }
 function v5Lbl(k) {
@@ -14955,12 +14958,15 @@ if (REMOTE) {
   $('btnReload').onclick = function () { remoteStart(); };
   var st = $('start');
   if (st) st.innerHTML = '<h1>Oishi<span style="color:var(--pink)">.</span></h1><div class="err" id="err"></div>';
-  /* mở ngay bằng bản đã lưu lần trước, rồi lấy bản mới phía sau */
-  try {
-    var c0 = JSON.parse(localStorage.getItem('oishi-pub') || 'null');
-    if (c0 && c0.eng) { remoteShow(c0); remoteExtras(c0); }
-  } catch (e) {}
-  remoteStart(!!M);
+  /* mở ngay bằng bản đã lưu lần trước, rồi lấy bản mới phía sau.
+     Đợi mọi file JS chạy xong (DOMContentLoaded): các file nạp sau 19_app.js cũng tham gia renderAll */
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      var c0 = JSON.parse(localStorage.getItem('oishi-pub') || 'null');
+      if (c0 && c0.eng) { remoteShow(c0); remoteExtras(c0); }
+    } catch (e) {}
+    remoteStart(!!M);
+  });
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState == 'visible') {
       remoteStart(1);
