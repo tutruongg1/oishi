@@ -8,6 +8,14 @@
   "orientation": "portrait",
   "background_color": "#08080c",
   "theme_color": "#0f0d12",
+  "lang": "en",
+  "id": "./",
+  "categories": ["games", "utilities"],
+  "shortcuts": [
+    { "name": "Log carats", "url": "./#/log", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Plan", "url": "./#/plan", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "PvP", "url": "./#/cm", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
