@@ -383,6 +383,7 @@ var WN_EN = {
   'v8.8': 'Journey: Year in review is now a season almanac (cover with your most-used Uma, 12-month rhythm, 3 key numbers, moment of the year, medals), Night / Print styles, save as PNG; the 2025 tab marks the start of your CM journey',
   'v10.0': 'Look things up inside Oishi: CM has a Skill map (Strip / Track / Both, any CM or LoH course, offset from the Spurt); Collection gets a Skills tab (every Global skill, source cards you own lit with their LB); tap a card for Uma details (aptitude, growth, potential, evo, secret event, Fast Learner) or Support details (stats from LB0 to MLB). Hall of Fame has a League of Heroes switch. Data comes from GameTora and loads only when opened',
   'v10.1': 'The Skill map shows where a skill triggers on every course in the game (skills ranked by how many courses they trigger on and trigger in the Spurt; filter by distance, surface, every course), with colours for phases, corners, slopes and each skill. Bigger Uma cards in Collection with an always-reachable Details button; Fast Learner now marks only Uma with a 2nd Fast Learner event; fixed the Gold/Unique filter and the -999m label',
+  'v10.5.1': 'Pick the Saved races folder again after choosing a subfolder',
   'v10.5': 'Real skill triggers and team results from your replays',
   'v10.4': 'Double banners: tap a dot to switch the art, tap the art to open the card showing. Skill map: placement conditions show real CM and LoH ranks, 2-column list on PC; on phones the course table shows 8 courses (Show all courses opens the rest), no longer traps swipes, and skill conditions show in full',
   'v10.3': 'Skills as a compact library: one line per skill on the map (condition, effect, phase bar, where it procs), Collection › Skills opens the popup; Target speed and Current speed split, new Start group (Focus, Concentration) procs at the start; map modes "All courses" / "CM · LoH"; one filter criterion per row; Uma card backs show every growth rate; tap a banner to open its card details; card details show the banner dates, Collection filters "Upcoming banner"',
@@ -3607,6 +3608,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
+  { 'Phiên bản': 'v10.5.1', Ngày: 46378, Loại: 'Sửa', 'Nội dung': 'Lỡ chọn thư mục con (như Champions meeting) thì nút Chọn thư mục Saved races vẫn còn để chọn lại, trận đã đọc không bị đếm hai lần.' },
   { 'Phiên bản': 'v10.5', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Kích thật: đọc replay trong thư mục Saved races (Career, Room match, CM) để hiện skill đã kích bao nhiêu lần và kích ở đâu, trên bản đồ skill và trong popup skill. PvP có thêm Thắng thua theo đội ở Room match và CM.' },
   { 'Phiên bản': 'v10.0', Ngày: 46376, Loại: 'Thêm', 'Nội dung': 'Tra cứu ngay trong Oishi: CM có Bản đồ kích skill (Strip / Track / Both, chọn mọi sân CM và LoH, lệch so với Spurt); Collection thêm mục Skills (mọi skill Global, thẻ nguồn bạn có sáng kèm LB); bấm thẻ mở trang chi tiết Uma (Aptitude, Growth, Potential, Evo, Secret event, Fast Learner) và Support (chỉ số LB0–MLB). Hall of Fame có công tắc League of Heroes. Dữ liệu từ GameTora, chỉ tải khi mở.' },
   { 'Phiên bản': 'v10.1', Ngày: 46376, Loại: 'Sửa', 'Nội dung': 'Bản đồ skill xem vị trí kích ở mọi sân trong game (xếp skill theo số sân kích được và kích trong Spurt, lọc cự ly / mặt sân / kích ở mọi sân), có màu cho pha, cua, dốc và từng skill; thẻ Uma ở Collection to hơn, nút Chi tiết luôn bấm được; Fast Learner chỉ đánh dấu Uma có event thứ 2; sửa lọc Gold/Unique và nhãn -999m.' },
@@ -16119,12 +16121,16 @@ async function rsScan() {
     rsShow();
   }
 }
+/* chưa chọn, hoặc lỡ chọn thư mục con của Saved races (vd Champions meeting): vẫn hiện nút chọn. Chọn lại không đếm trùng (theo tên file và randomSeed) */
+function rsSub(dir) {
+  return !dir || /^(career|champions meeting|room match|other|team trials|practice room)$/i.test(dir.name || '');
+}
 async function rsPick() {
   try {
-    if (RS_DIR && RS_ST.need) {
+    if (!rsSub(RS_DIR) && RS_ST.need) {
       if ((await RS_DIR.requestPermission({ mode: 'read' })) != 'granted') return;
     } else {
-      RS_DIR = await showDirectoryPicker({ id: 'oishi-saved', mode: 'read' });
+      RS_DIR = await showDirectoryPicker({ id: 'oishi-saved-races', startIn: 'documents', mode: 'read' });
       await idb.set('savedDir', RS_DIR);
     }
   } catch (e) {
@@ -16168,7 +16174,7 @@ function rsBar() {
   var h = '';
   if (!REMOTE && 'showDirectoryPicker' in window) {
     if (RS_ST.busy && RS_ST.all) h = '<span>' + X('Reading replays ', 'Đang đọc replay ') + (RS_ST.i + 1) + '/' + RS_ST.all + '</span>';
-    else if (!RS_DIR) h = '<button type="button" data-rspick="1">' + X('Choose the Saved races folder', 'Chọn thư mục Saved races') + '</button>';
+    else if (rsSub(RS_DIR)) h = '<button type="button" data-rspick="1">' + X('Choose the Saved races folder', 'Chọn thư mục Saved races') + '</button>';
     else if (RS_ST.need) h = '<button type="button" data-rspick="1">' + X('Read new replays', 'Đọc replay mới') + '</button>';
   }
   el.innerHTML = h ? '<div class="rpq">' + h + '</div>' : '';
