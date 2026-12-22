@@ -403,6 +403,7 @@ var WN_EN = {
   'v12.1': 'Banners is now a compact list: one row per banner, double banners show both cards, tap a card for its details',
   'v13.1': 'Banners: a compact month switcher, tap it to pick any month by year',
   'v13.0': 'Search everything in one place, Back closes what is open, and the phone app opens faster and works offline with images',
+  'v13.2': 'Banners: large art is back, tap the strip next to a double banner to open its second card; events are a slim column',
   'v12.8': '3D replay: full anime Uma models in their own colours with running motion, effects for skills, last spurt, speed and the finish, closer cameras and a full-screen mode at the highest quality',
   'v12.7': 'Jump bar on every long page, and sections and banner months that fold away with one tap',
   'v12.6': 'Ace score: team prep, training plan and pull advice now rate Uma the way top players pick an ace, measured in lengths, and pull advice is ranked',
@@ -3654,6 +3655,7 @@ var OST = (function () {
 var CL_WEB = [
   { 'Phiên bản': 'v13.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Banners: thanh tháng gọn lại thành tháng đang xem với nút trước / sau, chạm vào để chọn tháng theo năm.' },
   { 'Phiên bản': 'v13.0', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Tìm mọi thứ ở một chỗ (nút kính lúp, phím /). Nút Back đóng tấm đang mở. App điện thoại mở nhanh hơn và xem được khi mất mạng, có ảnh.' },
+  { 'Phiên bản': 'v13.2', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Banners: ảnh lớn trở lại, banner đôi bấm dải ảnh bên cạnh để mở thẻ thứ hai; sự kiện gọn thành cột hẹp.' },
   { 'Phiên bản': 'v12.7', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Thanh mục dính ở đầu mỗi trang dài để nhảy nhanh; chạm tiêu đề để thu gọn từng mục, từng tháng banner. PvP mở sẵn CM kế tiếp và Chuẩn bị đội.' },
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
@@ -4143,153 +4145,39 @@ function evList(d0, d1) {
       return a.d - b.d || b.c - a.c;
     });
 }
-function evRows(d0, d1) {
+/* v13.2: cột sự kiện hẹp cạnh banner: tổng carat, vé, SSR tặng rồi từng sự kiện một dòng.
+   Điện thoại: gập còn một dòng; kỳ chỉ có một banner (one) thì mở sẵn, đứng cạnh thẻ */
+function evPanel(d0, d1, one) {
   var E = evList(d0, d1);
   if (!E.length) return '';
-  var SE = typeof UCM != 'undefined' ? UCM.SE : {},
-    big = E.filter(function (e) {
-      return SE[e.n] && (SE[e.n][0] || SE[e.n][1]);
-    }),
-    small = E.filter(function (e) {
-      return big.indexOf(e) < 0;
-    });
-  var tc = E.reduce(function (a, e) {
-      return a + e.c;
-    }, 0),
-    tu = E.reduce(function (a, e) {
-      return a + e.tu;
-    }, 0),
-    ts = E.reduce(function (a, e) {
-      return a + e.ts;
-    }, 0),
-    lim = 5;
-  var rw = function (c, u, s_) {
-    return (
-      '<span class="rw">' +
-      (c ? '<i><img src="' + JEWEL + '" alt="">' + N(c) + '</i>' : '') +
-      (u ? '<i class="tu">' + X('Uma ticket', 'Vé Uma') + ' ×' + u + '</i>' : '') +
-      (s_ ? '<i class="ts">' + X('Support ticket', 'Vé Support') + ' ×' + s_ + '</i>' : '') +
-      '</span>'
-    );
-  };
-  var bigRow = function (e) {
-    var x = SE[e.n],
-      lg = x[0] ? UC + (x[0].indexOf('/') > 0 ? x[0] : 'story_events/' + x[0]) : '',
-      ids = x[1] ? x[1].split(',').map(Number) : [];
-    return (
-      '<div class="sev"><div class="slg">' +
-      (lg ? '<img loading="lazy" alt="" src="' + lg + '" onerror="this.remove()">' : '') +
-      '</div><div class="sb"><div class="stt">' +
-      esc(e.n) +
-      (e.est
-        ? ' ' +
-          conf(
-            'e',
-            X(
-              'Event not announced yet; date estimated from the JP schedule',
-              'Event chưa công bố; ngày ước tính theo lịch JP',
-            ),
-          )
-        : '') +
-      '</div><div class="sdd">' +
-      fdy(e.d) +
-      '</div>' +
-      rw(e.c, e.tu, e.ts) +
-      '</div>' +
-      (ids.length
-        ? '<div class="sf"><span class="lab">' +
-          X('Free SSR', 'SSR miễn phí') +
-          '</span><div class="sfc">' +
-          ids
-            .map(function (id) {
-              var x =
-                M.SP.filter(function (y) {
-                  return y.id == id;
-                })[0] || {};
-              return saSup({ id: id, n: x.c || x.n || '', own: x.own ? 'Có' : '' });
-            })
-            .join('') +
-          '</div></div>'
-        : '') +
-      '</div>'
-    );
-  };
+  var SE = typeof UCM != 'undefined' ? UCM.SE : {}, ids = [],
+    sum = function (k) { return E.reduce(function (a, e) { return a + e[k]; }, 0); },
+    tu = sum('tu'), ts = sum('ts'), tc = sum('c');
+  E.forEach(function (e) {
+    var x = SE[e.n];
+    if (x && x[1]) x[1].split(',').forEach(function (id) { if (ids.indexOf(+id) < 0) ids.push(+id); });
+  });
   return (
-    '<div class="evs"><div class="lab">' +
-    X('Events & rewards this period', 'Event & phần thưởng trong đợt') +
-    '<span>' +
-    X('Total', 'Tổng') +
-    ' ' +
-    N(tc) +
-    X(' carats', ' carat') +
-    (tu ? ' · ' + tu + X(' Uma tickets', ' vé Uma') : '') +
-    (ts ? ' · ' + ts + X(' Support tickets', ' vé Support') : '') +
-    '</span></div>' +
-    big.map(bigRow).join('') +
-    small
-      .slice(0, lim)
-      .map(function (e) {
-        return (
-          '<div class="er"><span class="d">' +
-          fd(e.d) +
-          '</span><span class="n">' +
-          esc(e.n) +
-          (e.est
-            ? ' ' +
-              conf(
-                'e',
-                X(
-                  'Event not announced yet; date estimated from the JP schedule',
-                  'Event chưa công bố; ngày ước tính theo lịch JP',
-                ),
-              )
-            : '') +
-          '</span>' +
-          rw(e.c, e.tu, e.ts) +
-          '</div>'
-        );
-      })
-      .join('') +
-    (small.length > lim
-      ? '<div class="mr">' +
-        X(
-          '+ ' + (small.length - lim) + ' more rewards',
-          '+ ' + (small.length - lim) + ' phần thưởng khác',
-        ) +
-        '</div>'
+    '<details class="v6ev"' + (one || !v51Mob() ? ' open' : '') + '><summary><span>' + X('Events', 'Sự kiện') + '</span>' +
+    (tc ? '<b>' + N(tc) + ' carat' + X('s', '') + '</b>' : '') + '</summary>' +
+    (tu || ts
+      ? '<div class="rw">' + (tu ? '<i class="tu">' + X('Uma ticket', 'Vé Uma') + ' ×' + tu + '</i>' : '') +
+        (ts ? '<i class="ts">' + X('Support ticket', 'Vé Support') + ' ×' + ts + '</i>' : '') + '</div>'
       : '') +
-    '</div>'
+    (ids.length
+      ? '<div class="evs"><span>' + X('Free SSR', 'SSR miễn phí') + '</span>' + ids.map(function (id) {
+          var n = M.supName[id] || '', s = ucSup(id);
+          return s ? '<img src="' + s + '" alt="' + esc(n) + '" title="' + esc(n) + '" role="button" tabindex="0" data-card="s' + id + '" loading="lazy" onerror="this.remove()">' : '';
+        }).join('') + '</div>'
+      : '') +
+    E.map(function (e) {
+      return '<div class="evr"><span class="d"' + (e.est ? ' title="' + X('Estimated from the JP schedule', 'Ước tính theo lịch JP') + '"' : '') + '>' + (e.est ? '≈ ' : '') + fd(e.d) + '</span>' +
+        '<span class="n" title="' + esc(e.n) + '">' + esc(e.n) + '</span><b>' + (e.c ? N(e.c) : '') + '</b></div>';
+    }).join('') + '</details>'
   );
 }
 function nm(c) {
   return String(c.n || '').replace(/^\[[^\]]*\]\s*/, '');
-}
-function saSup(c) {
-  var u = ucSup(c.id),
-    sp = cardTy(c.id),
-    cls = rarOf(c.id) || 'ssr',
-    own = c.own == 'Có';
-  var inner = u ? '<img loading="lazy" alt="" src="' + u + '" onerror="saErr(this)">' : cardImg(c.id, '', '', true);
-  return (
-    '<div class="sa ' +
-    cls +
-    (u ? '' : ' noart') +
-    '" data-id="' +
-    c.id +
-    '" title="' +
-    esc(c.n || '') +
-    '"><div class="sbx">' +
-    inner +
-    (sp ? tyIco(sp.type, 'tyb') : '') +
-    (own
-      ? sp && sp.lb != null
-        ? '<span class="own lb"><span class="lbd">' + lbInner(sp.lb) + '</span></span>'
-        : '<span class="own">' + X('Owned', 'Đã có') + '</span>'
-      : '') +
-    '</div><span class="n">' +
-    esc(nm(c)) +
-    '</span></div>'
-  );
 }
 
 ;
@@ -13634,7 +13522,7 @@ var revIO =
     : null;
 function reveal() {
   if (!revIO) return;
-  [].forEach.call(document.querySelectorAll('.card,.bnx,.kpi,.phead,.hero,.campb,.sev,.wv,.tro,.ji'), function (el) {
+  [].forEach.call(document.querySelectorAll('.card,.bnx,.kpi,.phead,.hero,.campb,.wv,.tro,.ji'), function (el) {
     if (el.classList.contains('rv')) return;
     el.classList.add('rv');
     var i = el.parentElement ? [].indexOf.call(el.parentElement.children, el) : 0;
@@ -15325,24 +15213,48 @@ function v6Tg(b) {
 function v6Name(b, tg) {
   return tg.map(function (c) { return v5Short(b.t == 'S' ? M.supName[c.id] || c.n : M.umaName[c.id] || c.n); }).join(' · ') || v5Short(bnName(b));
 }
-/* v10: bấm tên thẻ trên banner mở trang chi tiết Uma / Support (22_cards.js); v10.3: bấm ảnh cũng vậy */
-function v6NameLinks(b, tg) {
-  if (!tg.length) return esc(String(v6Name(b, tg)).replace(/ #\d+$/, ''));
-  return tg.map(function (c) {
-    var n = String(v5Short(b.t == 'S' ? M.supName[c.id] || c.n : M.umaName[c.id] || c.n)).replace(/ #\d+$/, '');
-    return '<span class="pn5a" role="button" tabindex="0" data-card="' + (b.t == 'S' ? 's' : 'u') + c.id + '">' + esc(n) + '</span>';
-  }).join(' · ');
+/* v13.2: thẻ lớn mở ra. Banner đơn: một ảnh lớn. Banner đôi: một ảnh mở và một dải hẹp cạnh bên, bấm dải để mở;
+   bấm ảnh đang mở thì vào chi tiết thẻ (22_cards.js). foot = html dòng dưới tên, btn = html nút thêm vào kế hoạch */
+var BNO = {}; /* banner đôi nào đang mở thẻ thứ hai: { khoá banner: 1 } */
+function v6Acc(b, foot, btn) {
+  var tg = v6Tg(b), k = b.t == 'S' ? 's' : 'u', o = tg.length > 1 && BNO[b.k] ? 1 : 0;
+  return '<div class="bna' + (tg.length > 1 ? ' two' : '') + (o ? ' o1' : '') + '" data-bna="' + esc(b.k) + '">' +
+    (tg.length ? tg : [null]).map(function (c, i) {
+      var n = v6Name(b, c ? [c] : []).replace(/ #\d+$/, ''), on = i == o;
+      return '<div class="bnp' + (on ? ' on' : '') + '"' + (c ? ' role="button" tabindex="0" data-id="' + k + c.id + '" ' + (on ? 'data-card="' + k + c.id + '"' : 'data-bno="' + i + '"') + ' aria-label="' + esc(n) + '"' : '') + '>' +
+        '<div class="art6 ' + (b.t == 'S' ? 'ts' : 'tu') + '">' + (c ? v6Art(b, [c]) : '') + '</div>' +
+        '<div class="bnb"><div class="pn5"><span>' + bnShy(n) + '</span>' + (c ? v7Lb(b, [c]) : '') + '</div>' + foot + '</div>' +
+        (tg.length > 1 ? '<span class="bnv" aria-hidden="true">' + esc(n.replace(/ \(.*/, '')) + '</span>' : '') + '</div>';
+    }).join('') + btn + '</div>';
 }
-/* v12.1: một banner = một dòng: tên bên trái, ảnh 3:4 cùng cỡ (1 hoặc 2 thẻ) và nút bên phải.
-   Bấm ảnh hay tên mở chi tiết thẻ đó. foot = html dòng dưới tên, btn = html nút thêm vào kế hoạch */
-function v6Row(b, foot, btn) {
-  var tg = v6Tg(b), k = b.t == 'S' ? 's' : 'u';
-  return '<div class="bnr"><div class="bnt">' +
-    (tg.length ? tg.map(function (c) { return '<div class="pn5">' + v6NameLinks(b, [c]) + v7Lb(b, [c]) + '</div>'; }).join('') : '<div class="pn5">' + v6NameLinks(b, tg) + '</div>') + foot + '</div>' +
-    '<div class="bni">' + tg.map(function (c) {
-      return '<div class="art6 ' + (b.t == 'S' ? 'ts' : 'tu') + '" role="button" tabindex="0" data-card="' + k + c.id + '" aria-label="' + esc(v6Name(b, [c])) + '">' + v6Art(b, [c]) + '</div>';
-    }).join('') + '</div>' + btn + '</div>';
+/* tên quá dài thì ngắt ở chỗ đọc được (Matikane-tannhauser) */
+function bnShy(n) {
+  return esc(n).replace(/Matikane(?=[a-z])/g, 'Matikane&shy;');
 }
+function v6Open(p) {
+  var w = p.closest('.bna'), i = +p.getAttribute('data-bno');
+  BNO[w.getAttribute('data-bna')] = i;
+  w.classList.toggle('o1', i == 1);
+  [].forEach.call(w.querySelectorAll('.bnp'), function (x, j) {
+    x.classList.toggle('on', j == i);
+    if (j == i) { x.removeAttribute('data-bno'); x.setAttribute('data-card', x.getAttribute('data-id')); }
+    else { x.removeAttribute('data-card'); x.setAttribute('data-bno', j); }
+  });
+}
+/* chạy ở pha capture, trước 22_cards.js: cú bấm mở dải không được mở luôn chi tiết thẻ */
+document.addEventListener('click', function (e) {
+  var p = e.target.closest && e.target.closest('[data-bno]');
+  if (!p) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  v6Open(p);
+}, true);
+document.addEventListener('keydown', function (e) {
+  if ((e.key != 'Enter' && e.key != ' ') || !e.target.matches || !e.target.matches('[data-bno]')) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  v6Open(e.target);
+}, true);
 
 /* ---------- Banners ---------- */
 var BN_M = [], bnShut = {}; /* v12.7: ngày đầu của từng tháng; tháng đang thu gọn (30_muc.js) */
@@ -15374,16 +15286,16 @@ function v6Banners() {
     h += '<section class="v6day" id="bn-' + d + '"><div class="v6dh"><div class="v6dt"><b>' + dd(d).getUTCDate() + '</b><span>' + mon3(dd(d)) + '</span></div><div class="v6dn">' +
       (dot ? '<b>' + esc(dot) + '</b>' : '<b>' + X('New banners', 'Banner mới') + '</b>') + '<small>' + dm(d) + ' – ' + dm(e) + '</small></div>' +
       '</div>' +
-      '<div class="v6body"><div class="bnls">' + g.map(function (b) {
+      '<div class="v6body' + (g.length < 2 ? ' one' : '') + '"><div class="bnls">' + g.map(function (b) {
         var on = nhIsPull(b), p = pk[b.k];
         var foot = on && p && p.after != null
           ? '<div class="pr5"><span class="pc5">−' + N(Math.round(p.cost || 0)) + '</span><span class="pa5">→ <b class="' + (p.after < 0 ? 'bad' : '') + '">' + N(Math.round(p.after)) + '</b>' + gradeB(p.after) + '</span></div>'
           : b.free > 0 ? '<div class="pr5"><span class="pa5">' + N(b.free) + X(' free pulls', ' lượt miễn phí') + '</span></div>' : '';
         var btn = live && b.e < TODAY ? '' : '<button class="chk5' + (on ? ' on' : '') + '" data-bnp="' + esc(b.k) + '" aria-pressed="' + on + '" title="' + (on ? X('Planned · tap to skip', 'Đã định · bấm để bỏ') : X('Add to plan', 'Thêm vào kế hoạch')) + '">' + (on ? '✓' : '+') + '</button>';
-        return v6Row(b, foot, btn);
+        return v6Acc(b, foot, btn);
       }).join('') + '</div>';
-    var d1 = days[di + 1] != null ? days[di + 1] : d + 14, ev = evRows(di == 0 ? Math.min(d, TODAY) : d, d1);
-    h += (ev ? '<details class="v6ev"' + (v51Mob() ? '' : ' open') + '><summary>' + X('Events & rewards', 'Sự kiện & phần thưởng') + '</summary>' + ev + '</details>' : '') + '</div></section>';
+    var d1 = days[di + 1] != null ? days[di + 1] : d + 14;
+    h += evPanel(di == 0 ? Math.min(d, TODAY) : d, d1, g.length < 2) + '</div></section>';
   });
   if (!days.length) h = '<p class="mut">' + X('Nothing matches this filter.', 'Không có banner nào khớp bộ lọc.') + '</p>';
   if (days.length > 10)
