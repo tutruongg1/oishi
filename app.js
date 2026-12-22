@@ -401,6 +401,7 @@ var WN_EN = {
   'v12.3': 'Training plan: who to raise for the next CM or LoH, stamina needed, skills to learn and which of your Support cards teach them',
   'v12.2': 'Why each Uma lost, from your replays, and stamina checks in Team prep',
   'v12.1': 'Banners is now a compact list: one row per banner, double banners show both cards, tap a card for its details',
+  'v13.1': 'Banners: a compact month switcher, tap it to pick any month by year',
   'v13.0': 'Search everything in one place, Back closes what is open, and the phone app opens faster and works offline with images',
   'v12.8': '3D replay: full anime Uma models in their own colours with running motion, effects for skills, last spurt, speed and the finish, closer cameras and a full-screen mode at the highest quality',
   'v12.7': 'Jump bar on every long page, and sections and banner months that fold away with one tap',
@@ -3651,6 +3652,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v13.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Banners: thanh tháng gọn lại thành tháng đang xem với nút trước / sau, chạm vào để chọn tháng theo năm.' },
   { 'Phiên bản': 'v13.0', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Tìm mọi thứ ở một chỗ (nút kính lúp, phím /). Nút Back đóng tấm đang mở. App điện thoại mở nhanh hơn và xem được khi mất mạng, có ảnh.' },
   { 'Phiên bản': 'v12.7', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Thanh mục dính ở đầu mỗi trang dài để nhảy nhanh; chạm tiêu đề để thu gọn từng mục, từng tháng banner. PvP mở sẵn CM kế tiếp và Chuẩn bị đội.' },
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
@@ -18654,7 +18656,7 @@ function aceSup(id, cups) {
 /* ===== v12.7: nhảy nhanh và thu gọn =====
    Mỗi trang dài có 1 thanh mục (.muc) dính dưới header: chạm để tới mục, mục đang xem sáng lên, nút cuối thu gọn / mở tất cả.
    Mỗi thẻ có id trong MUC thu gọn được bằng cách chạm tiêu đề; nhớ trên máy (localStorage oishi-muc).
-   Nhảy tới một mục đang đóng thì mở tạm, không đổi lựa chọn đã nhớ. Banners: mục = tháng (BN_M, bnShut ở 18_pages.js). */
+   Nhảy tới một mục đang đóng thì mở tạm, không đổi lựa chọn đã nhớ. Banners: mục = tháng (BN_M, bnShut ở 18_pages.js), thanh là ‹ tháng đang xem › + bảng chọn tháng theo năm (mucMon). */
 var MUC = {
   /* [id, nhãn Anh, nhãn Việt, 'x' = đóng sẵn, '-' = không thu gọn (thẻ đã có khung gọn riêng)] */
   home: [['sec-soon'], ['sec-new']],
@@ -18716,10 +18718,7 @@ function mucTop() {
 /* các mục đang có của trang: [khoá, nhãn, phần tử] */
 function mucItems(pg) {
   if (pg == 'banners')
-    return BN_M.map(function (d, i) {
-      var x = dd(d), m = x.getUTCMonth(), y = x.getUTCFullYear(), jan = i && dd(BN_M[i - 1]).getUTCFullYear() != y;
-      return ['bm-' + d, X(MONS[m], 'Thg ' + (m + 1)) + (jan ? X(' ', '/') + y : ''), $('bm-' + d)];
-    });
+    return BN_M.map(function (d) { return ['bm-' + d, monthLabel(Math.max(d, TODAY)), $('bm-' + d)]; });
   var L = (MUC[pg] || []).filter(function (m) { return m[1] && $(m[0]) && $(m[0]).getClientRects().length; })
     .map(function (m) { return [m[0], X(m[1], m[2]), $(m[0])]; });
   var yr = pg == 'journey' && L.length && !$('sec-tl').classList.contains('shut') ? document.querySelectorAll('#jOut .jyr') : [];
@@ -18733,6 +18732,33 @@ function mucAnyOpen(pg) {
   if (pg == 'banners') return BN_M.some(function (d) { return !bnShut[d]; });
   return mucFold(pg).some(function (m) { return !$(m[0]).classList.contains('shut'); });
 }
+/* v13.1: Banners có quá nhiều tháng để dàn một hàng */
+function mucMon() {
+  var Y = [], by = {}, ar = function (id, d, t) { return '<button type="button" class="mucn" data-mucn="' + id + '" title="' + t + '" aria-label="' + t + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>'; };
+  BN_M.forEach(function (d) {
+    var x = dd(Math.max(d, TODAY)), y = x.getUTCFullYear();
+    if (!by[y]) { by[y] = {}; Y.push(y); }
+    by[y][x.getUTCMonth()] = d;
+  });
+  return '<div class="mucm">' + ar(-1, 'M15 6l-6 6 6 6', X('Previous month', 'Tháng trước')) +
+    '<button type="button" class="muct" aria-haspopup="true" aria-expanded="false"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+    ar(1, 'M9 6l6 6-6 6', X('Next month', 'Tháng sau')) + '</div><div class="mucp" hidden>' + Y.map(function (y) {
+      return '<b>' + y + '</b><div>' + MONS.map(function (n, m) {
+        var r = m - (m % 4);
+        if (![0, 1, 2, 3].some(function (i) { return by[y][r + i] != null; })) return ''; /* hàng 4 tháng không có banner nào thì bỏ */
+        var d = by[y][m], t = X(n, 'Thg ' + (m + 1));
+        return d == null ? '<button type="button" disabled>' + t + '</button>' : '<button type="button" data-muc="bm-' + d + '">' + t + '</button>';
+      }).join('') + '</div>';
+    }).join('') + '</div>';
+}
+function mucPick(open) {
+  var p = document.querySelector('.mucp'), t = document.querySelector('.muct');
+  if (!p || p.hidden == !open) return;
+  p.hidden = !open;
+  t.setAttribute('aria-expanded', open);
+  var on = open && p.querySelector('.on');
+  if (on) p.scrollTop = on.offsetTop - p.clientHeight / 2;
+}
 var MUC_L = [], MUC_PIN = null; /* mục vừa chạm: giữ sáng tới khi người dùng tự cuộn (mục cuối trang không lên được sát đầu) */
 function mucDraw() {
   var page = document.querySelector('.page:not([hidden])'), n = page && page.querySelector(':scope > .muc');
@@ -18744,7 +18770,7 @@ function mucDraw() {
   n.hidden = MUC_L.length < 2;
   if (n.hidden) { MUC_L = []; return; }
   var op = mucAnyOpen(pg), all = op ? X('Collapse all', 'Thu gọn tất cả') : X('Expand all', 'Mở tất cả'),
-    h = '<div class="mucs">' + MUC_L.map(function (m) { return '<button type="button" data-muc="' + m[0] + '">' + esc(m[1]) + '</button>'; }).join('') + '</div>' +
+    h = (pg == 'banners' ? mucMon() : '<div class="mucs">' + MUC_L.map(function (m) { return '<button type="button" data-muc="' + m[0] + '">' + esc(m[1]) + '</button>'; }).join('') + '</div>') +
       (pg == 'banners' || mucFold(pg).length > 1
         ? '<button type="button" class="muca" data-muca="' + (op ? 0 : 1) + '" title="' + all + '" aria-label="' + all + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
           (op ? 'M7 4l5 5 5-5M7 20l5-5 5 5' : 'M7 9l5-5 5 5M7 15l5 5 5-5') + '"/></svg></button>'
@@ -18761,12 +18787,18 @@ function mucSpy() {
   if (MUC_PIN && L.some(function (m) { return m[0] == MUC_PIN; })) k = MUC_PIN;
   if (n.__on == k) return;
   n.__on = k;
-  var s = n.firstChild;
-  [].forEach.call(s.children, function (b) {
+  var s = n.querySelector('.mucs'), mt = n.querySelector('.muct');
+  if (mt) {
+    var i = MUC_L.map(function (m) { return m[0]; }).indexOf(k);
+    mt.firstChild.textContent = MUC_L[i][1];
+    [].forEach.call(n.querySelectorAll('.mucn'), function (b) { b.disabled = !MUC_L[i + +b.dataset.mucn]; });
+  }
+  [].forEach.call(n.querySelectorAll('[data-muc]'), function (b) {
     var on = b.dataset.muc == k;
     b.classList.toggle('on', on);
-    if (on) { b.setAttribute('aria-current', 'true'); s.scrollTo({ left: b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2, behavior: RM ? 'auto' : 'smooth' }); }
-    else b.removeAttribute('aria-current');
+    if (on) b.setAttribute('aria-current', 'true');
+    if (on && s) s.scrollTo({ left: b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2, behavior: RM ? 'auto' : 'smooth' });
+    if (!on) b.removeAttribute('aria-current');
   });
 }
 /* thu gọn / mở tất cả: giữ nguyên mục đang xem ở đầu màn hình */
@@ -18801,8 +18833,17 @@ function mucAll(open) {
     });
   });
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-muc],[data-muca],[data-bm],.fold > h2');
+    var t = e.target.closest && e.target.closest('[data-muc],[data-mucn],.muct,[data-muca],[data-bm],.fold > h2');
+    if (t && t.classList.contains('muct')) return mucPick(t.getAttribute('aria-expanded') != 'true');
+    if (!e.target.closest('.mucp') || (t && t.dataset.muc)) mucPick(false);
     if (!t) return;
+    if (t.dataset.mucn) {
+      var n = t.closest('.muc'), k = MUC_L.map(function (m) { return m[0]; }).indexOf(n.__on) + +t.dataset.mucn;
+      if (!MUC_L[k]) return;
+      MUC_PIN = MUC_L[k][0];
+      jumpTo(MUC_PIN);
+      return mucDraw();
+    }
     if (t.dataset.muc) {
       MUC_PIN = t.dataset.muc;
       jumpTo(MUC_PIN);
@@ -18833,6 +18874,12 @@ function mucAll(open) {
   ['wheel', 'touchmove', 'keydown', 'mousedown', 'hashchange'].forEach(function (ev) { window.addEventListener(ev, function () { MUC_PIN = null; }, { passive: true }); });
   window.addEventListener('scroll', function () { if (MUC_L.length) requestAnimationFrame(mucSpy); }, { passive: true });
   window.addEventListener('resize', soon);
+  document.addEventListener('keydown', function (e) {
+    if (e.key != 'Escape' || !document.querySelector('.mucp:not([hidden])')) return;
+    mucPick(false);
+    document.querySelector('.muct').focus({ preventScroll: true });
+  });
+  window.addEventListener('hashchange', function () { mucPick(false); });
   var _ra = renderAll;
   renderAll = function () {
     _ra.apply(this, arguments);
