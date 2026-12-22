@@ -383,6 +383,7 @@ var WN_EN = {
   'v8.8': 'Journey: Year in review is now a season almanac (cover with your most-used Uma, 12-month rhythm, 3 key numbers, moment of the year, medals), Night / Print styles, save as PNG; the 2025 tab marks the start of your CM journey',
   'v10.0': 'Look things up inside Oishi: CM has a Skill map (Strip / Track / Both, any CM or LoH course, offset from the Spurt); Collection gets a Skills tab (every Global skill, source cards you own lit with their LB); tap a card for Uma details (aptitude, growth, potential, evo, secret event, Fast Learner) or Support details (stats from LB0 to MLB). Hall of Fame has a League of Heroes switch. Data comes from GameTora and loads only when opened',
   'v10.1': 'The Skill map shows where a skill triggers on every course in the game (skills ranked by how many courses they trigger on and trigger in the Spurt; filter by distance, surface, every course), with colours for phases, corners, slopes and each skill. Bigger Uma cards in Collection with an always-reachable Details button; Fast Learner now marks only Uma with a 2nd Fast Learner event; fixed the Gold/Unique filter and the -999m label',
+  'v11.2': 'Pull advice in Plan with reasons, and lookup for cards coming to Global',
   'v11.1': 'Team prep covers League of Heroes; weather and ground skills are listed apart',
   'v11.0': 'Team prep for the next CM: which Uma fit and what they lack',
   'v10.5.1': 'Pick the Saved races folder again after choosing a subfolder',
@@ -3610,6 +3611,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
+  { 'Phiên bản': 'v11.2', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Plan có Gợi ý pull: mỗi banner sắp tới ghi Nên pull, Chờ hoặc Bỏ qua. Bấm ảnh để xem lý do: skill mới kích được ở CM, LoH sắp tới, Uma hợp sân bạn đang ít, số dư sau khi pull. Thẻ sắp ra Global cũng tra cứu được.' },
   { 'Phiên bản': 'v11.1', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Chuẩn bị đội có thêm League of Heroes: skill chỉ kích khi trúng thời tiết, mặt đất được tách riêng vì LoH để ngẫu nhiên.' },
   { 'Phiên bản': 'v11.0', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'PvP có Chuẩn bị đội: chọn kỳ CM để xem Uma nào của bạn hợp sân, skill đã học nào kích được ở đó, và đội 3 Uma còn thiếu skill gì (kèm Support, Uma bạn đang có dạy skill đó).' },
   { 'Phiên bản': 'v10.5.1', Ngày: 46378, Loại: 'Sửa', 'Nội dung': 'Lỡ chọn thư mục con (như Champions meeting) thì nút Chọn thư mục Saved races vẫn còn để chọn lại, trận đã đọc không bị đếm hai lần.' },
@@ -7868,7 +7870,7 @@ function renderScn() {
       bal: p.after != null ? p.after + scnDelta(last) : null };
   }).concat(
     U.filter(function (b) {
-      return SCN_ALL || SCN_Q || b.s <= TODAY + 45 || SCN.add[scnKey(b)];
+      return SCN_ALL || SCN_Q || (typeof V5 != 'undefined' && V5.tab == 'gy') || b.s <= TODAY + 45 || SCN.add[scnKey(b)];
     }).map(function (b) {
       var d = Math.max(b.s, TODAY), v = balAt(d);
       return { b: b, d: d, kind: 'ad', on: !!SCN.add[scnKey(b)], cost: scnEst(b), est: true, bal: v != null ? v + scnDelta(d) : null };
@@ -13386,7 +13388,7 @@ function v5Scn() {
     var art = v6Art(b, tg);
     var two = tg.length > 1;
     var name = tg.map(function (c) { return v5Short(b.t == 'S' ? M.supName[c.id] || c.n : M.umaName[c.id] || c.n); }).join(' · ') || bnName(b);
-    if (V5.tab != 'all' && !on && kind == 'ad' && !SCN_Q) return '';
+    if (V5.tab == 'gy' ? !SCN_Q && !gyHit(b) : V5.tab != 'all' && !on && kind == 'ad' && !SCN_Q) return '';
     var lowCls = /bad|g-c/.test(after) ? ' low' : '';
     return (
       v6Stk(b, tg) +
@@ -13398,15 +13400,16 @@ function v5Scn() {
       '<div class="pb5"><div class="cal5 ' + (kind == 'pl' ? 'pl' : '') + '"><span>' + MONS[x.getUTCMonth()] + '</span><b>' + x.getUTCDate() + '</b></div>' +
       '<div class="pn5">' + esc(String(name).replace(/ #\d+$/, '')) + (typeof v7Lb == 'function' ? v7Lb(b, tg) : '') + '</div>' +
       '<div class="pr5"><span class="pc5' + (on ? '' : ' dim') + '">' + esc(cost) + '</span>' +
-      (on ? '<span class="pa5">→ ' + after + '</span>' : '<span class="pa5">' + X('Not planned', 'Chưa định') + '</span>') +
+      (on ? '<span class="pa5">→ ' + after + '</span>' : '<span class="pa5">' + (gyTag(b) || X('Not planned', 'Chưa định')) + '</span>') +
       '</div></div></div></div>'
     );
   });
   var nPl = [].filter.call(rows, function (r) { return r.getAttribute('data-kind') == 'pl'; }).length;
   var tabs = document.createElement('div');
   tabs.className = 'v5tabs';
-  tabs.innerHTML = '<button data-t="pl" class="' + (V5.tab != 'all' ? 'on' : '') + '">' + X('Planned', 'Đã định') + '<b>' + nPl + '</b></button>' +
+  tabs.innerHTML = '<button data-t="pl" class="' + (V5.tab != 'all' && V5.tab != 'gy' ? 'on' : '') + '">' + X('Planned', 'Đã định') + '<b>' + nPl + '</b></button>' +
     '<button data-t="all" class="' + (V5.tab == 'all' ? 'on' : '') + '">' + X('All banners', 'Mọi banner') + '</button>' +
+    '<button data-t="gy" class="' + (V5.tab == 'gy' ? 'on' : '') + '">' + X('Advice', 'Gợi ý') + '</button>' +
     '<label class="v5q"><input id="scnQ" type="search" enterkeyhint="search" autocomplete="off" value="' + esc(SCN_Q) + '" placeholder="' +
     X('Search banners', 'Tìm banner') + '" aria-label="' + X('Search banners', 'Tìm banner') + '">' +
     '<button type="button" class="v5qx" aria-label="' + X('Clear', 'Xoá') + '"' + (SCN_Q ? '' : ' hidden') + '>×</button></label>';
@@ -13422,10 +13425,11 @@ function v5Scn() {
   };
   var sl = el.querySelector('.scrl');
   sl.parentNode.insertBefore(tabs, sl);
+  gyInit();
   if (V5.tab != 'all') { var mo = el.querySelector('.scmore'); if (mo) mo.hidden = true; }
   sl.className = 'scrl v5grid';
   cards = cards.filter(Boolean);
-  sl.innerHTML = cards.length ? cards.join('') : '<p class="mut v5q0">' + X('No banner matches', 'Không có banner khớp') + '</p>';
+  sl.innerHTML = cards.length ? cards.join('') : '<p class="mut v5q0">' + (V5.tab == 'gy' && !trc() ? X('Loading…', 'Đang tải…') : X('No banner matches', 'Không có banner khớp')) + '</p>';
   var sct = el.querySelector('.sct');
   if (sct) sct.remove();
 }
@@ -13641,6 +13645,7 @@ function v51Pull() {
     '<button type="button" class="v51x" data-v51="x" aria-label="' + X('Close', 'Đóng') + '">×</button></div>';
   if (!ended)
     h += '<div class="v51seg"><button type="button" data-v51="pull" class="' + (p ? 'on' : '') + '">Pull</button><button type="button" data-v51="skip" class="' + (p ? '' : 'on') + '">' + X('Skip', 'Bỏ qua') + '</button></div>';
+  if (!ended) h += gyBox(b);
   if (p && !ended)
     h += v51Row(X('Copies (pity)', 'Số pity'), OST.stepper('<input type="number" min="0" max="5" step="1" inputmode="numeric" data-v51n="po" value="' + (w && w.po != null ? w.po : '') + '" placeholder="' + nhPityDef(b) + '">'));
   if (p && (live || ended)) {
@@ -15037,7 +15042,7 @@ function skColl() {
     return;
   }
   var q = svState.q.toLowerCase(), cnt = {};
-  var all = Object.keys(D.sk).filter(function (id) { return !D.sk[id].gp && (D.sk[id].r != 'e' || (D.sk[id].su || []).length); });
+  var all = Object.keys(D.sk).filter(function (id) { return !D.sk[id].gp && !D.sk[id].so && (D.sk[id].r != 'e' || (D.sk[id].su || []).length); });
   var list = all.filter(function (id) {
     var s = D.sk[id];
     if (SK_ST.r != 'all' && s.r != SK_ST.r) return false;
@@ -15522,7 +15527,7 @@ function skmPick(G, R) {
   var D = trc(), q = SKM.q.toLowerCase(), ord = { g: 0, u: 1, e: 2, n: 3 }, all = SKM.mode == 'all', list = all ? skmCrsList() : null, cnt = {};
   var ids = Object.keys(D.sk).filter(function (id) {
     var s = D.sk[id];
-    if (s.k == 'pas' || s.gp || (s.r == 'e' && !(s.su || []).length)) return false;
+    if (s.k == 'pas' || s.gp || s.so || (s.r == 'e' && !(s.su || []).length)) return false;
     if (!all) { var r = R[id]; if (!r || !r.ok || r.kind == 'pas') return false; }
     if (SKM.k != 'all' && skKind(s) != SKM.k) return false;
     if (SKM.sty) { var y = all ? skStys(s) : R[id].sty; if (y.length && y.indexOf(SKM.sty) < 0) return false; }
@@ -16346,12 +16351,12 @@ function cbEval(id, C, sty) {
   return (CB.cache[k] = { ok: ok, rnd: rnd, r: r, t: b[0], g: b[1] == 'g' && /^(acc|spd)$/.test(s.k) });
 }
 /* các kỳ CM và LoH đang, sắp diễn ra có hình sân: { id: '24' / 'L1', n: tên, cc: hình sân, row } */
-function cbCups() {
+function cbCups(n) {
   var L = function (T, k, S, p, n) {
     return (T || []).filter(function (r) { return num(r['Kết thúc (Global)']) >= TODAY && S[r[k]]; }).map(function (r) { return { id: p + r[k], n: n + r[k], cc: S[r[k]], row: r }; });
   };
   return L(D.tblCM, 'CM', typeof CM_SAN != 'undefined' ? CM_SAN : {}, '', 'CM ').concat(L(D.tblLoH, 'LoH', typeof LOH_SAN != 'undefined' ? LOH_SAN : {}, 'L', 'LoH '))
-    .sort(function (a, b) { return a.row['Bắt đầu (Global)'] - b.row['Bắt đầu (Global)']; }).slice(0, 4);
+    .sort(function (a, b) { return a.row['Bắt đầu (Global)'] - b.row['Bắt đầu (Global)']; }).slice(0, n || 4);
 }
 var CB_D = ['', 'short', 'mile', 'medium', 'long'], CB_DN = ['', 'Sprint', 'Mile', 'Medium', 'Long'], CB_Y = ['', 'front', 'pace', 'late', 'end'], CB_G = ' GFEDCBAS';
 function cbCup(c) {
@@ -16390,7 +16395,7 @@ function cbMiss(C, T) {
   var S = trc().sk, G = {}, has = T.map(function (o) { var h = {}; (o.sk || []).forEach(function (id) { h[cbGrp(id)] = 1; }); return h; });
   Object.keys(S).forEach(function (id) {
     var s = S[id], g = cbGrp(id);
-    if (!/^[gn]$/.test(s.r) || s.gp || !/^(acc|spd|hea)$/.test(s.k)) return;
+    if (!/^[gn]$/.test(s.r) || s.gp || s.so || !/^(acc|spd|hea)$/.test(s.k)) return;
     var who = T.filter(function (o, i) { var e = !has[i][g] && cbEval(id, C, o.y); return e && e.ok && (e.g || s.k == 'hea'); });
     if (!who.length) return;
     var x = { id: id, s: s, who: who, e: cbEval(id, C, who[0].y), own: skSrcs(s).filter(function (y) { var o = y.u ? myIdx().u[y.id] : myIdx().s[y.id]; return o && o.own; }) };
@@ -16523,5 +16528,186 @@ document.addEventListener('click', function (e) {
   }
   cbShow();
 });
+
+;
+/* js/25_goi_y.js */
+/* Gợi ý pull (v11.2, Oishi 2.0 bước 3): mỗi banner sắp tới có 1 gợi ý pull / chờ / bỏ qua kèm lý do.
+   Lý do chỉ lấy từ dữ kiện: skill mới thẻ đó dạy mà thẻ của bạn chưa có, kích được ở CM / LoH sắp tới (cbEval, 24_chuan_bi.js),
+   skill đội đã chọn ở Chuẩn bị đội còn thiếu, Uma hợp sân mà bạn đang ít, LB đang có, số dư theo sổ carat.
+   Không xếp hạng meta: không chấm thẻ mạnh yếu, không chấm hiệu quả huấn luyện. */
+'use strict';
+
+var GY = { m: null, x: {} };
+var GY_STY = 3; /* dưới ngần này Uma cùng mặt sân, cự ly, chiến thuật (đều từ A) thì coi là đang ít */
+var AP_ORD = 'GFEDCBAS';
+
+function gyA(ap, i) {
+  return ap && AP_ORD.indexOf(ap[i]) >= 6;
+}
+/* Uma m hợp sân C bằng những chiến thuật nào (Aptitude gốc của thẻ, đều từ A) */
+function gyStys(m, C) {
+  if (!m || !gyA(m.ap, C.sf == 'dirt' ? 1 : 0) || !gyA(m.ap, 1 + C.di)) return [];
+  return [1, 2, 3, 4].filter(function (y) { return gyA(m.ap, 5 + y); });
+}
+/* thẻ chính của banner (thẻ người dùng chọn, không có thì mọi thẻ rate up SSR / 3★) */
+function gyCards(b) {
+  var L = b.c.filter(function (c) { return c.id && c.tgt; });
+  return L.length ? L : b.c.filter(function (c) { return c.id && (b.t == 'U' || c.id >= 30000); });
+}
+/* các kỳ CM / LoH bắt đầu sau khi banner mở: thẻ pull được còn kịp nuôi */
+function gyCups(b) {
+  if (!GY.cups) GY.cups = cbCups(12).filter(function (c) { return num(c.row['Bắt đầu (Global)']) <= TODAY + 183; }).map(function (c) { var C = cbCup(c); C.n = c.n; C.s = num(c.row['Bắt đầu (Global)']); return C; });
+  return GY.cups.filter(function (C) { return C.s > Math.max(b.s, TODAY); });
+}
+/* dòng skill mà thẻ đang có của bạn dạy được */
+function gyHave() {
+  if (GY.have) return GY.have;
+  var S = trc().sk, h = {};
+  Object.keys(S).forEach(function (id) { if (/^[gn]$/.test(S[id].r) && !S[id].gp && skOwnSrc(S[id])) h[cbGrp(id)] = 1; });
+  return (GY.have = h);
+}
+/* skill đội đã chọn ở Chuẩn bị đội còn thiếu cho kỳ C */
+function gyTeam(C) {
+  GY.team = GY.team || {};
+  if (GY.team[C.id]) return GY.team[C.id];
+  var ids = CB.team[C.id] || [], T = VSK ? (VETS || []).filter(function (v) { return ids.indexOf(v.id) >= 0; }).map(function (v) { return cbUma(v, C); }) : [], h = {};
+  if (T.length) cbMiss(C, T).forEach(function (x) { h[cbGrp(x.id)] = 1; });
+  return (GY.team[C.id] = h);
+}
+/* Support id: { nw: [{ id, cups: [tên kỳ] }] skill mới, tm: [{ id, cups }] skill đội còn thiếu } */
+function gySup(id, cups) {
+  var D = trc(), m = D.sp[id], nw = {}, tm = {};
+  if (!m) return null;
+  m.h.concat(m.ev).forEach(function (s) {
+    var k = D.sk[s], g = cbGrp(s);
+    if (!k || !/^[gn]$/.test(k.r) || !/^(acc|spd|hea)$/.test(k.k)) return;
+    cups.forEach(function (C) {
+      var e = cbEval(s, C, 0);
+      if (!e.ok || !(e.g || k.k == 'hea')) return;
+      var put = function (o) { o[g] = o[g] || { id: s, cups: [] }; if (k.r == 'g') o[g].id = s; if (o[g].cups.indexOf(C.n) < 0) o[g].cups.push(C.n); };
+      if (gyHave()[g]) return; /* thẻ của bạn đã dạy được thì không phải lý do để pull */
+      put(gyTeam(C)[g] ? tm : nw);
+    });
+  });
+  Object.keys(tm).forEach(function (g) { delete nw[g]; });
+  var L = function (o) { return Object.keys(o).map(function (g) { return o[g]; }).sort(function (a, b) { return (D.sk[b.id].r == 'g') - (D.sk[a.id].r == 'g') || b.cups.length - a.cups.length; }); };
+  return { nw: L(nw), tm: L(tm) };
+}
+/* Uma id: các kỳ hợp sân mà bạn đang có dưới GY_STY Uma cùng chiến thuật: [{ n: kỳ, y: chiến thuật, own: số Uma đang có }] */
+function gyUma(id, cups) {
+  var D = trc(), I = myIdx(), out = [];
+  if (!D.uma[id]) return null;
+  cups.forEach(function (C) {
+    gyStys(D.uma[id], C).forEach(function (y) {
+      var n = Object.keys(D.uma).filter(function (u) { return +u != +id && I.u[u] && I.u[u].own && gyStys(D.uma[u], C).indexOf(y) >= 0; }).length;
+      if (n < GY_STY) out.push({ n: C.n, y: y, own: n, di: C.di, sf: C.sf });
+    });
+  });
+  return out;
+}
+/* số dư sau khi pull banner b: đã định thì theo sổ, chưa định thì trừ thêm đủ 1 pity.
+   { af: số dư ngay sau, lo: banner đã định đầu tiên bị thiếu carat vì pull thêm b } */
+function gyBal(b) {
+  var p = M.pulls.filter(function (x) { return x.k == b.k; })[0];
+  if (p) return { af: p.after, cost: Math.round(p.cost || 0), lo: null, pl: 1 };
+  var d = Math.max(b.s, TODAY), r = M.S.filter(function (x) { return x.d == d; })[0], c = scnEst(b);
+  if (!r || r.bal == null) return { af: null, cost: c, lo: null };
+  var lo = M.pulls.filter(function (x) { return x.after != null && x.after >= 0 && Math.max.apply(null, x.ev.length ? x.ev : [x.ntx]) >= d && x.after - c < 0; })[0];
+  return { af: r.bal - c, cost: c, lo: lo || null };
+}
+/* gợi ý cho 1 banner → { v: 'pull' | 'wait' | 'skip', why: [...], bal } ; chưa có dữ liệu tra cứu → null */
+function gyOf(b) {
+  if (!trc() || !M) return null;
+  if (GY.m !== M || GY.vsk !== VSK || GY.vets !== VETS) GY = { m: M, vsk: VSK, vets: VETS, x: {} };
+  if (GY.x[b.k]) return GY.x[b.k];
+  var I = myIdx(), cups = gyCups(b), T = gyCards(b), bal = gyBal(b), o = { v: 'skip', why: [], bal: bal, k: b.k };
+  var done = T.length && T.every(function (c) { var y = b.t == 'S' ? I.s[c.id] : I.u[c.id]; return y && y.own && (b.t == 'U' || y.lb == 4); }), need = 0;
+  if (!T.length) return (GY.x[b.k] = null);
+  T.forEach(function (c) {
+    var y = b.t == 'S' ? I.s[c.id] : I.u[c.id], own = y && y.own;
+    if (b.t == 'S') {
+      var s = own && y.lb == 4 ? null : gySup(c.id, cups);
+      o.why.push({ t: 'own', id: c.id, own: !!own, lb: own ? y.lb || 0 : null });
+      if (!s) return;
+      if (s.tm.length) o.why.push({ t: 'tm', id: c.id, L: s.tm });
+      if (s.nw.length) o.why.push({ t: 'nw', id: c.id, L: s.nw });
+      if (s.tm.length || s.nw.length) need = 1;
+    } else {
+      o.why.push({ t: 'own', id: c.id, own: !!own });
+      var u = own ? [] : gyUma(c.id, cups) || [];
+      if (u.length) { o.why.push({ t: 'ap', id: c.id, L: u }); need = 1; }
+    }
+  });
+  o.need = need;
+  o.done = !!done;
+  if (!done && (need || bal.pl)) {
+    var again = cardBanners(T[0].id).filter(function (x) { return x.k != b.k && x.s > Math.max(b.s, TODAY); })[0];
+    if (bal.af != null && bal.af < 0) o.v = 'wait';
+    else if (bal.lo) o.v = 'wait';
+    else o.v = 'pull';
+    if (o.v == 'wait' && again) o.again = again.s;
+  }
+  return (GY.x[b.k] = o);
+}
+
+/* ---------- hiển thị (Plan: nhãn trên thẻ, tab Gợi ý; tấm Pull: lý do) ---------- */
+function gyName(v) {
+  return v == 'pull' ? X('Pull', 'Nên pull') : v == 'wait' ? X('Wait', 'Chờ') : X('Skip', 'Bỏ qua');
+}
+/* nhãn 1 chữ trên thẻ Plan; chưa tải dữ liệu tra cứu thì trả về '' */
+function gyTag(b) {
+  var o = gyOf(b);
+  return o ? '<span class="gyv ' + o.v + '">' + gyName(o.v) + '</span>' : '';
+}
+/* tab Gợi ý: banner chưa định mà có thứ bạn đang thiếu */
+function gyHit(b) {
+  var o = !b.pull && gyOf(b);
+  return !!(o && o.need && !o.done);
+}
+function gyCard(b, id) {
+  return esc(v5Short((b.t == 'S' ? M.supName : M.umaName)[id] || (b.c.filter(function (c) { return c.id == id; })[0] || {}).n || ''));
+}
+function gyBox(b) {
+  var o = gyOf(b);
+  if (!o) return '';
+  var one = gyCards(b).length == 1, ln = [], p = function (t) { ln.push('<p>' + t + '</p>'); }, own = o.why.filter(function (w) { return w.t == 'own' && w.own; });
+  own.slice(0, 3).forEach(function (w) { p(gyCard(b, w.id) + ': ' + (b.t == 'U' ? X('owned', 'đã có') : w.lb == 4 ? X('already MLB', 'đã MLB') : X('you have LB ', 'đang LB ') + w.lb)); });
+  ['tm', 'nw'].forEach(function (t) {
+    var seen = {}, L = [];
+    o.why.forEach(function (w) { if (w.t == t) w.L.forEach(function (x) { if (!seen[x.id]) { seen[x.id] = 1; L.push(x); } }); });
+    if (!L.length) return;
+    p(t == 'tm' ? X('Skills your chosen team lacks', 'Skill đội đã chọn còn thiếu') : X('New skills none of your cards teach', 'Skill mới, chưa thẻ nào của bạn dạy'));
+    ln.push('<div class="gys">' + L.slice(0, 4).map(function (x) { return cbSk(x.id, x.cups.slice(0, 2).join(', ') + (x.cups.length > 2 ? ' +' + (x.cups.length - 2) : '')); }).join('') + '</div>');
+  });
+  o.why.forEach(function (w) {
+    if (w.t != 'ap') return;
+    var by = {};
+    w.L.forEach(function (x) { (by[x.y] = by[x.y] || []).push(x); });
+    Object.keys(by).forEach(function (y) {
+      var L = by[y], lo = Math.min.apply(null, L.map(function (x) { return x.own; })), hi = Math.max.apply(null, L.map(function (x) { return x.own; }));
+      p((one ? X('Fits ', 'Hợp ') : gyCard(b, w.id) + ': ' + X('fits ', 'hợp ')) + L.slice(0, 2).map(function (x) { return x.n; }).join(', ') + (L.length > 2 ? ' +' + (L.length - 2) : '') + ' (' + STY_N[y] + '), ' +
+        (hi ? X('you own ', 'bạn mới có ') + (lo == hi ? lo : lo + '–' + hi) + X(' like that', ' Uma như vậy') : X('you own none like that', 'bạn chưa có Uma nào như vậy')));
+    });
+  });
+  if (!o.need && !o.done && !o.bal.pl) p(b.t == 'S' ? X('No new skill that triggers in the upcoming CM and LoH', 'Không có skill mới kích được ở CM, LoH sắp tới') : X('You already have enough Uma for the same courses and styles', 'Bạn đã đủ Uma cho cùng sân và chiến thuật'));
+  if (o.v != 'skip') {
+    if (!o.bal.pl && o.bal.af != null) p(X('Balance after a full pity: ', 'Pull đủ pity thì còn ') + N(Math.round(o.bal.af)) + ' carat');
+    if (o.bal.lo) p(X('Then not enough for ', 'Khi đó thiếu carat cho ') + esc(bnName(o.bal.lo)) + ' (' + dm(o.bal.lo.s) + ')');
+    if (o.again) p(X('Comes back on ', 'Có lại ngày ') + dm(o.again));
+  }
+  return '<div class="gyb"><b class="gyv ' + o.v + '">' + gyName(o.v) + '</b>' + ln.join('') + '</div>';
+}
+/* tải dữ liệu tra cứu khi khung Pull plan hiện ra lần đầu */
+var GY_IO = null;
+function gyInit() {
+  var el = $('scn');
+  if (!el || trc() || GY_IO || !('IntersectionObserver' in window)) return;
+  GY_IO = new IntersectionObserver(function (es) {
+    if (!es.some(function (e) { return e.isIntersecting; })) return;
+    GY_IO.disconnect();
+    trcLoad().then(function (d) { if (d) renderScn(); else GY_IO = null; });
+  }, { rootMargin: '200px' });
+  GY_IO.observe(el);
+}
 
 ;
