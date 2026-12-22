@@ -383,6 +383,7 @@ var WN_EN = {
   'v8.8': 'Journey: Year in review is now a season almanac (cover with your most-used Uma, 12-month rhythm, 3 key numbers, moment of the year, medals), Night / Print styles, save as PNG; the 2025 tab marks the start of your CM journey',
   'v10.0': 'Look things up inside Oishi: CM has a Skill map (Strip / Track / Both, any CM or LoH course, offset from the Spurt); Collection gets a Skills tab (every Global skill, source cards you own lit with their LB); tap a card for Uma details (aptitude, growth, potential, evo, secret event, Fast Learner) or Support details (stats from LB0 to MLB). Hall of Fame has a League of Heroes switch. Data comes from GameTora and loads only when opened',
   'v10.1': 'The Skill map shows where a skill triggers on every course in the game (skills ranked by how many courses they trigger on and trigger in the Spurt; filter by distance, surface, every course), with colours for phases, corners, slopes and each skill. Bigger Uma cards in Collection with an always-reachable Details button; Fast Learner now marks only Uma with a 2nd Fast Learner event; fixed the Gold/Unique filter and the -999m label',
+  'v11.0': 'Team prep for the next CM: which Uma fit and what they lack',
   'v10.5.1': 'Pick the Saved races folder again after choosing a subfolder',
   'v10.5': 'Real skill triggers and team results from your replays',
   'v10.4': 'Double banners: tap a dot to switch the art, tap the art to open the card showing. Skill map: placement conditions show real CM and LoH ranks, 2-column list on PC; on phones the course table shows 8 courses (Show all courses opens the rest), no longer traps swipes, and skill conditions show in full',
@@ -3608,6 +3609,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
+  { 'Phiên bản': 'v11.0', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'PvP có Chuẩn bị đội: chọn kỳ CM để xem Uma nào của bạn hợp sân, skill đã học nào kích được ở đó, và đội 3 Uma còn thiếu skill gì (kèm Support, Uma bạn đang có dạy skill đó).' },
   { 'Phiên bản': 'v10.5.1', Ngày: 46378, Loại: 'Sửa', 'Nội dung': 'Lỡ chọn thư mục con (như Champions meeting) thì nút Chọn thư mục Saved races vẫn còn để chọn lại, trận đã đọc không bị đếm hai lần.' },
   { 'Phiên bản': 'v10.5', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Kích thật: đọc replay trong thư mục Saved races (Career, Room match, CM) để hiện skill đã kích bao nhiêu lần và kích ở đâu, trên bản đồ skill và trong popup skill. PvP có thêm Thắng thua theo đội ở Room match và CM.' },
   { 'Phiên bản': 'v10.0', Ngày: 46376, Loại: 'Thêm', 'Nội dung': 'Tra cứu ngay trong Oishi: CM có Bản đồ kích skill (Strip / Track / Both, chọn mọi sân CM và LoH, lệch so với Spurt); Collection thêm mục Skills (mọi skill Global, thẻ nguồn bạn có sáng kèm LB); bấm thẻ mở trang chi tiết Uma (Aptitude, Growth, Potential, Evo, Secret event, Fast Learner) và Support (chỉ số LB0–MLB). Hall of Fame có công tắc League of Heroes. Dữ liệu từ GameTora, chỉ tải khi mở.' },
@@ -4224,6 +4226,7 @@ function saSup(c) {
 
 function renderCM() {
   if (typeof rsTeams == 'function') setTimeout(function () { rsBar(); rsTeams(); }); /* v10.5: 23_replay_skill.js */
+  if (typeof cbInit == 'function') setTimeout(cbInit); /* v11: chuẩn bị đội (24_chuan_bi.js) */
   if (typeof skMapInit == 'function') setTimeout(skMapInit); /* v10: bản đồ kích skill (21_skills.js) */
   var nc = M.nextCM,
     sc = cmSched(nc);
@@ -10390,9 +10393,11 @@ async function phoneSync(opt) {
       }));
     /* v10.5: số cộng dồn skill / đội từ replay (chỉ con số, không có người chơi khác) */
     if (typeof RS != 'undefined' && RS.n) files['skreal.json'] = JSON.stringify(rsOut());
+    /* v11: skill đã học của Veteran (người dùng đồng ý đưa lên 22/12/2026) */
+    if (typeof VSK != 'undefined' && VSK) files['vetskill.json'] = JSON.stringify(vskOut());
     /* dấu của từng file: điện thoại chỉ tải lại khi dấu đổi */
     S.xh = {};
-    for (var xn of ['races.json', 'vets.json', 'skreal.json']) if (files[xn]) S.xh[xn] = (await blobSha(files[xn])).slice(0, 10);
+    for (var xn of ['races.json', 'vets.json', 'skreal.json', 'vetskill.json']) if (files[xn]) S.xh[xn] = (await blobSha(files[xn])).slice(0, 10);
     S.build = build || st.build || null;
     /* "generated" đổi mỗi lần tạo: so dữ liệu với giờ của lần đẩy trước để không commit khi không có gì mới */
     S.generated = st.gen || gen;
@@ -14500,7 +14505,8 @@ function remoteShow(pub) {
 var REMOTE_X = {};
 async function remoteExtras(pub) {
   var xh = (pub && pub.xh) || {}, ch = 0;
-  for (var n of ['races.json', 'vets.json', 'skreal.json']) {
+  for (var n of ['races.json', 'vets.json', 'skreal.json', 'vetskill.json']) {
+    if (n == 'vetskill.json' && REMOTE.share) continue; /* trang bạn bè: không nạp skill đã học */
     if (!xh[n] || REMOTE_X[n] === xh[n]) continue;
     try {
       /* ?v=<dấu>: service worker giữ bản này, lần sau mở không tải lại */
@@ -14509,6 +14515,7 @@ async function remoteExtras(pub) {
       var j = await r.json();
       if (n == 'races.json') RACES = j || {};
       else if (n == 'skreal.json') rsIn(j);
+      else if (n == 'vetskill.json') vskIn(j);
       else VETS = Array.isArray(j) ? j : null;
       REMOTE_X[n] = xh[n];
       ch = 1;
@@ -16092,6 +16099,7 @@ async function rsScan() {
       return;
     }
     RS_ST.need = 0;
+    if (RS_DIR && typeof vskLoad == 'function') await vskLoad(RS_DIR); /* v11: skill đã học của Veteran */
     var L = await rsFiles(dir, []), ch = 0;
     RS_ST.all = L.length;
     for (var i = 0; i < L.length; i++) {
@@ -16144,6 +16152,7 @@ async function rsStart() {
     var o = await idb.get('replaySkill');
     if (o && o.v == RS_V && !RS.n) RS = o;
     RS_DIR = RS_DIR || (await idb.get('savedDir')) || null;
+    if (typeof VSK != 'undefined' && !VSK) VSK = (await idb.get('vetSkill')) || null;
   } catch (e) {}
   rsShow();
   rsScan();
@@ -16166,6 +16175,7 @@ function rsIn(j) {
 function rsShow() {
   rsBar();
   rsTeams();
+  if ($('cb') && $('cb').innerHTML) cbShow();
   if ($('skMap') && $('skMap').innerHTML && trc()) skmKeep(renderSkMap);
 }
 function rsBar() {
@@ -16256,6 +16266,240 @@ document.addEventListener('change', function (e) {
 });
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState == 'visible' && window.M && !REMOTE) setTimeout(rsScan, 2500);
+});
+
+;
+/* js/24_chuan_bi.js */
+/* Chuẩn bị CM (v11.0, Oishi 2.0 bước 1): chọn kỳ CM → Uma nào của mình hợp sân, skill đã học nào kích được ở sân đó, đội còn thiếu skill gì.
+   Skill đã học: Saved races\veterans.json (PC đọc, giữ ở idb 'vetSkill', chỉ mã skill + chiến thuật); điện thoại nhận bản vetskill.json (vskOut). Aptitude: VETS (Companion).
+   Vị trí kích: evalSkillOnCourse (21_skills.js). Tỉ lệ kích thật: rsSkill (23_replay_skill.js).
+   Chỉ đưa dữ kiện để người dùng tự chọn đội: không xếp hạng meta, không mô phỏng đua. */
+'use strict';
+
+var VSK = null; /* { ms, u: { trained_chara_id: { s: [mã skill], y: chiến thuật 1–4 } } } */
+var CB = { cm: null, team: {}, k: 'all', n: 8, all: 0, open: null, cache: {} };
+try { CB.team = JSON.parse(localStorage.getItem('oishi-cb') || '{}') || {}; } catch (e) {}
+
+/* ---------- đọc veterans.json ---------- */
+function vskParse(j) {
+  var L = Array.isArray(j) ? j : [], u = {};
+  L.forEach(function (v) {
+    if (v && v.trained_chara_id && Array.isArray(v.skill_array)) u[v.trained_chara_id] = { s: v.skill_array.map(function (s) { return s.skill_id; }), y: v.running_style || 0 };
+  });
+  return u;
+}
+async function vskLoad(dir) {
+  try {
+    var f = await (await dir.getFileHandle('veterans.json')).getFile();
+    if (VSK && VSK.ms == f.lastModified) return;
+    var u = vskParse(JSON.parse(await f.text()));
+    if (!Object.keys(u).length) return;
+    VSK = { ms: f.lastModified, u: u };
+    await idb.set('vetSkill', VSK);
+    cbShow();
+    if (typeof phoneSyncSoon == 'function') phoneSyncSoon(4000);
+  } catch (e) {} /* thư mục con, hoặc file đang ghi dở: giữ bản cũ */
+}
+
+/* bản công khai cho điện thoại: chỉ mã Veteran, mã skill, chiến thuật; không có giờ của file */
+function vskOut() {
+  return { v: 1, u: VSK.u };
+}
+function vskIn(j) {
+  if (j && j.v == 1 && j.u && Object.keys(j.u).length) VSK = { u: j.u };
+}
+
+/* ---------- tính ---------- */
+var CB_ENV = {
+  season: { Spring: 1, Summer: 2, Fall: 3, Autumn: 3, Winter: 4 },
+  weather: { Sunny: 1, Cloudy: 2, Rainy: 3, Snowy: 4 },
+  ground_condition: { Firm: 1, Good: 2, Soft: 3, Heavy: 4 },
+};
+function cbEnv(r) {
+  return { season: CB_ENV.season[r['Mùa']], weather: CB_ENV.weather[r['Thời tiết']], ground_condition: CB_ENV.ground_condition[r['Mặt đất']] };
+}
+/* điều kiện mùa / thời tiết / mặt đất của skill có đúng với kỳ này không; thông tin chưa biết thì không loại */
+function cbEnvOk(s, env) {
+  var alts = [];
+  (s.c || []).forEach(function (g) { alts = alts.concat(String(g).split('@')); });
+  return !alts.length || alts.some(function (a) {
+    return skTok(a).every(function (t) { return !(t[0] in env) || !env[t[0]] || skCmp(env[t[0]], t[1], t[2]) || (t[0] == 'season' && env.season == 1 && t[1] == '==' && t[2] == 5); });
+  });
+}
+/* 1 skill ở kỳ này, chạy chiến thuật sty → { ok, r, g: kích trong Spurt } */
+function cbEval(id, C, sty) {
+  var k = C.id + ':' + id + ':' + sty;
+  if (CB.cache[k]) return CB.cache[k];
+  var s = trc().sk[id], r = s && evalSkillOnCourse(s, C.G, sty), ok = !!(r && r.ok && cbEnvOk(s, C.env));
+  var b = ok && r.kind != 'pas' ? skmBadge(r, s, C.G) : ['', ''];
+  return (CB.cache[k] = { ok: ok, r: r, t: b[0], g: b[1] == 'g' && /^(acc|spd)$/.test(s.k) });
+}
+/* các kỳ CM đang và sắp diễn ra có hình sân */
+function cbCups() {
+  return (D.tblCM || []).filter(function (r) { return num(r['Kết thúc (Global)']) >= TODAY && typeof CM_SAN != 'undefined' && CM_SAN[r['CM']]; })
+    .sort(function (a, b) { return a['Bắt đầu (Global)'] - b['Bắt đầu (Global)']; }).slice(0, 3);
+}
+var CB_D = ['', 'short', 'mile', 'medium', 'long'], CB_DN = ['', 'Sprint', 'Mile', 'Medium', 'Long'], CB_Y = ['', 'front', 'pace', 'late', 'end'], CB_G = ' GFEDCBAS';
+function cbCup(r) {
+  var G = crsGeo(CM_SAN[r['CM']]);
+  return { id: r['CM'], row: r, G: G, env: cbEnv(r), sf: G.g == 'd' ? 'dirt' : 'turf', di: distType(G.L) };
+}
+/* chiến thuật: cái game lưu cho Uma đó, không có thì cái có Aptitude cao nhất */
+function cbSty(v) {
+  var y = VSK && VSK.u[v.id] && VSK.u[v.id].y, a = v.aptitudes || {};
+  return y || [1, 2, 3, 4].sort(function (p, q) { return (a[CB_Y[q]] || 0) - (a[CB_Y[p]] || 0) || p - q; })[0];
+}
+function cbUma(v, C) {
+  var a = v.aptitudes || {}, y = cbSty(v), sk = VSK && VSK.u[v.id] ? VSK.u[v.id].s : null;
+  var o = { v: v, y: y, sf: a[C.sf] || 0, di: a[CB_D[C.di]] || 0, st: a[CB_Y[y]] || 0, sk: sk, on: 0, sp: 0 };
+  o.fit = o.sf >= 7 && o.di >= 7;
+  if (sk && trc()) sk.forEach(function (id) {
+    var e = cbEval(id, C, y);
+    if (e.ok) o.on++;
+    if (e.ok && e.g) o.sp++;
+  });
+  return o;
+}
+/* hợp sân trước (A trở lên cả mặt sân và cự ly), rồi tổng Aptitude, rồi số skill kích được */
+function cbList(C) {
+  return (VETS || []).map(function (v) { return cbUma(v, C); }).sort(function (a, b) {
+    return b.fit - a.fit || b.sf + b.di + b.st - a.sf - a.di - a.st || b.on - a.on || (b.v.rank_score || 0) - (a.v.rank_score || 0);
+  });
+}
+/* nhóm skill: Gold / ◎ / ○ cùng dòng là một; Evo tính theo skill gốc */
+function cbGrp(id) {
+  var s = trc().sk[id];
+  return Math.floor((s && s.pe ? s.pe : id) / 10);
+}
+/* skill còn thiếu: tốc độ / tăng tốc kích trong Spurt và hồi thể kích được, mà ít nhất 1 Uma trong đội dùng được nhưng chưa học */
+function cbMiss(C, T) {
+  var S = trc().sk, G = {}, has = T.map(function (o) { var h = {}; (o.sk || []).forEach(function (id) { h[cbGrp(id)] = 1; }); return h; });
+  Object.keys(S).forEach(function (id) {
+    var s = S[id], g = cbGrp(id);
+    if (!/^[gn]$/.test(s.r) || s.gp || !/^(acc|spd|hea)$/.test(s.k)) return;
+    var who = T.filter(function (o, i) { var e = !has[i][g] && cbEval(id, C, o.y); return e && e.ok && (e.g || s.k == 'hea'); });
+    if (!who.length) return;
+    var x = { id: id, s: s, who: who, e: cbEval(id, C, who[0].y), own: skSrcs(s).filter(function (y) { var o = y.u ? myIdx().u[y.id] : myIdx().s[y.id]; return o && o.own; }) };
+    var rs = rsSkill(id);
+    x.rt = rs && rs.n >= 20 ? rs.k / rs.n : -1;
+    if (!G[g] || !!x.own.length > !!G[g].own.length || (!!x.own.length == !!G[g].own.length && s.r == 'g' && G[g].s.r != 'g')) G[g] = x;
+  });
+  return Object.keys(G).map(function (g) { return G[g]; }).sort(function (a, b) {
+    return !!b.own.length - !!a.own.length || b.who.length - a.who.length || b.rt - a.rt || (a.s.n < b.s.n ? -1 : 1);
+  });
+}
+
+/* ---------- hiển thị ---------- */
+function cbImg(id, cls) {
+  return '<img class="' + cls + '" loading="lazy" alt="" src="' + GT + 'characters/icons/chr_icon_' + Math.floor(id / 100) + '.png">';
+}
+function cbApt(n, l) {
+  return '<span class="cba' + (l >= 7 ? '' : ' lo') + '"><small>' + n + '</small><b>' + (CB_G[l] || '–').trim() + '</b></span>';
+}
+function cbRate(id) {
+  var r = rsSkill(id);
+  return r && r.n >= 20 ? '<em title="' + r.k + '/' + r.n + '">' + X('Real ', 'Kích thật ') + Math.round((r.k / r.n) * 100) + '%</em>' : '';
+}
+function cbSk(id, t) {
+  var s = trc().sk[id];
+  return '<button type="button" class="klr r' + s.r + '" data-skd="' + id + '" aria-haspopup="dialog">' + skIcon(s) + '<span class="klt"><b>' + esc(s.n) + '</b><small>' +
+    [skCat(s), t].filter(Boolean).join(' · ') + '</small></span>' + (s.k == 'pas' ? '' : cbRate(id)) + '</button>';
+}
+function cbDetail(o, C) {
+  var on = [], off = [];
+  o.sk.forEach(function (id) { if (trc().sk[id]) (cbEval(id, C, o.y).ok ? on : off).push(id); });
+  on.sort(function (a, b) { return cbEval(b, C, o.y).g - cbEval(a, C, o.y).g; });
+  var sec = function (t, L, f) { return L.length ? '<h4>' + t + ' <small>' + L.length + '</small></h4><div class="cbsk">' + L.map(f).join('') + '</div>' : ''; };
+  return '<div class="cbd">' + sec(X('Triggers here', 'Kích được ở sân này'), on, function (id) { return cbSk(id, cbEval(id, C, o.y).t); }) +
+    sec(X('Does not trigger here', 'Không kích ở sân này'), off, function (id) { return cbSk(id); }) + '</div>';
+}
+function cbRow(o, C, T) {
+  var v = o.v, nm = vtName(v.card_id), inT = T.indexOf(v.id) >= 0, op = CB.open == v.id;
+  return '<div class="cbr' + (inT ? ' on' : '') + '"><button type="button" class="cbm" data-cbo="' + v.id + '"' + (o.sk ? ' aria-expanded="' + op + '"' : ' disabled') + '>' + cbImg(v.card_id, 'cbi') +
+    '<span class="cbn"><b>' + esc(nm.c) + '</b><small>' + esc(nm.o) + ' · ' + N(v.rank_score) + '</small></span>' +
+    '<span class="cbp">' + cbApt(C.sf == 'dirt' ? 'Dirt' : 'Turf', o.sf) + cbApt(CB_DN[C.di], o.di) + cbApt(STY_N[o.y], o.st) + '</span>' +
+    (o.sk ? '<span class="cbc"><b class="num">' + o.on + '/' + o.sk.length + '</b><small>' + X('skills trigger', 'skill kích được') + '</small></span><span class="cbc"><b class="num">' + o.sp + '</b><small>' + X('in Spurt', 'trong Spurt') + '</small></span>' : '') +
+    '</button><button type="button" class="cbadd" data-cbt="' + v.id + '" aria-pressed="' + inT + '" aria-label="' + (inT ? X('Remove from team', 'Bỏ khỏi đội') : X('Add to team', 'Thêm vào đội')) + '">' + (inT ? '✓' : '+') + '</button>' +
+    (op && o.sk ? cbDetail(o, C) : '') + '</div>';
+}
+function renderCb() {
+  var el = $('cb');
+  if (!el || !M) return;
+  var cups = cbCups();
+  $('sec-cb').hidden = !(VETS && VETS.length && cups.length);
+  if ($('sec-cb').hidden) return;
+  if (!trc()) {
+    el.innerHTML = '<p class="mut">' + (TRC_P ? X('Loading skills…', 'Đang tải danh mục skill…') : X('Skill data needs internet the first time.', 'Lần đầu cần có mạng để tải danh mục skill.')) + '</p>';
+    return;
+  }
+  /* mặc định: kỳ chưa bắt đầu gần nhất (kỳ đang đá thì đội đã chốt) */
+  var r = cups.filter(function (c) { return c['CM'] == CB.cm; })[0] || cups.filter(function (c) { return num(c['Bắt đầu (Global)']) > TODAY; })[0] || cups[0];
+  var C = cbCup(r), L = cbList(C), ids = L.map(function (o) { return o.v.id; });
+  var T = (CB.team[C.id] || []).filter(function (id) { return ids.indexOf(id) >= 0; }), TO = T.map(function (id) { return L[ids.indexOf(id)]; });
+  var fit = L.filter(function (o) { return o.fit; }), sh = CB.all ? L : (fit.length ? fit : L).slice(0, 8);
+  var h = '<div class="tabs">' + cups.map(function (c) { return '<button type="button" data-cbc="' + c['CM'] + '"' + (c['CM'] == C.id ? ' class="on"' : '') + '>CM ' + c['CM'] + '</button>'; }).join('') + '</div>' +
+    '<p class="cbh"><b>' + esc(crsName(CM_SAN[C.id])) + '</b><span>' + [r['Mùa'], r['Thời tiết'], r['Mặt đất']].filter(Boolean).map(function (x) { return esc(V(x)); }).join(' · ') + '</span></p>';
+  h += '<div class="cbt">' + [0, 1, 2].map(function (i) {
+    var o = TO[i];
+    return o ? '<button type="button" class="cbs" data-cbt="' + o.v.id + '" aria-label="' + X('Remove from team', 'Bỏ khỏi đội') + '">' + cbImg(o.v.card_id, 'cbi') + '<b>' + esc(vtName(o.v.card_id).c) + '</b><small>' + STY_N[o.y] + '</small></button>' : '<span class="cbs no">' + (i + 1) + '</span>';
+  }).join('') + '</div>';
+  if (!VSK && !(REMOTE && REMOTE.share)) h += '<p class="mut">' + X('Learned skills are read on the PC from the Saved races folder.', 'Skill đã học được đọc trên PC, từ thư mục Saved races.') + '</p>' +
+    (!REMOTE && 'showDirectoryPicker' in window && (rsSub(RS_DIR) || RS_ST.need) ? '<div class="rpq"><button type="button" data-rspick="1">' + X('Choose the Saved races folder', 'Chọn thư mục Saved races') + '</button></div>' : '');
+  if (VSK && TO.length) {
+    var K = CB.k, W = cbMiss(C, TO).filter(function (x) { return K == 'all' || skKind(x.s) == K; });
+    h += '<h3>' + X('Skills the team lacks', 'Skill đội còn thiếu') + '</h3><div class="tabs">' + [['all', X('All types', 'Mọi loại')], ['acc'], ['tsp'], ['csp'], ['hea']].map(function (k) {
+      return '<button type="button" data-cbk="' + k[0] + '"' + (K == k[0] ? ' class="on"' : '') + '>' + (k[1] || X(SK_CAT[k[0]][0], SK_CAT[k[0]][1])) + '</button>';
+    }).join('') + '</div><div class="cbw">' + W.slice(0, CB.n).map(function (x) {
+      return '<div class="cbx">' + cbSk(x.id, x.e.t) + '<span class="cbf"><small>' + X('Missing', 'Thiếu') + '</small>' + x.who.map(function (o) { return cbImg(o.v.card_id, 'cbi s'); }).join('') + '</span>' +
+        (x.own.length ? '<span class="cbf"><small>' + X('You own', 'Bạn có') + '</small>' + x.own.slice(0, 4).map(function (y) { return skAva(y, y.u ? myIdx().u[y.id] : myIdx().s[y.id]); }).join('') + '</span>' : '') + '</div>';
+    }).join('') + '</div>' + (W.length ? '' : '<p class="mut">' + X('Nothing missing.', 'Không thiếu skill nào.') + '</p>') +
+      (W.length > CB.n ? '<button type="button" class="phmore" data-cbn="1">' + X('Show more', 'Xem thêm') + ' <small>' + (W.length - CB.n) + '</small></button>' : '');
+  }
+  h += '<h3>' + X('Your Uma', 'Uma của bạn') + '</h3><div class="cbl">' + sh.map(function (o) { return cbRow(o, C, T); }).join('') + '</div>' +
+    (L.length > 8 ? '<button type="button" class="phmore" data-cba="1" aria-expanded="' + !!CB.all + '">' + (CB.all ? X('Show less', 'Thu gọn') : X('Show all', 'Xem tất cả') + ' <small>' + L.length + '</small>') + '</button>' : '');
+  el.innerHTML = h;
+}
+function cbShow() {
+  var y = window.scrollY;
+  renderCb();
+  window.scrollTo(0, y);
+}
+/* thêm / bỏ 1 Uma: tối đa 3, mỗi nhân vật 1 con như luật CM */
+function cbToggle(L, id, chOf) {
+  if (L.indexOf(id) >= 0) return L.filter(function (x) { return x != id; });
+  var N1 = L.filter(function (x) { return chOf(x) != chOf(id); });
+  return N1.length < 3 ? N1.concat(id) : N1;
+}
+/* chỉ tải danh mục skill khi khung này hiện ra (như bản đồ skill) */
+var CB_IO = null;
+function cbInit() {
+  if (!$('cb')) return;
+  renderCb();
+  if (trc() || CB_IO || $('sec-cb').hidden) return;
+  var go = function () { trcLoad().then(renderCb); };
+  if (!('IntersectionObserver' in window)) return go();
+  CB_IO = new IntersectionObserver(function (es) {
+    if (!es.some(function (e) { return e.isIntersecting; })) return;
+    CB_IO.disconnect();
+    go();
+  }, { rootMargin: '200px' });
+  CB_IO.observe($('sec-cb'));
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-cbc],[data-cbo],[data-cbt],[data-cbk],[data-cbn],[data-cba]');
+  if (!t) return;
+  var d = t.dataset;
+  if (d.cbc) { CB.cm = d.cbc; CB.open = null; CB.n = 8; }
+  if (d.cbo) CB.open = CB.open == d.cbo ? null : +d.cbo;
+  if (d.cbk) { CB.k = d.cbk; CB.n = 8; }
+  if (d.cbn) CB.n += 16;
+  if (d.cba) CB.all = CB.all ? 0 : 1;
+  if (d.cbt) {
+    var cm = $('cb').querySelector('[data-cbc].on').dataset.cbc;
+    CB.team[cm] = cbToggle(CB.team[cm] || [], +d.cbt, function (id) { var v = (VETS || []).filter(function (x) { return x.id == id; })[0]; return v ? Math.floor(v.card_id / 100) : 0; });
+    try { localStorage.setItem('oishi-cb', JSON.stringify(CB.team)); } catch (x) {}
+  }
+  cbShow();
 });
 
 ;

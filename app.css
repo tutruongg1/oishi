@@ -4035,6 +4035,55 @@ body.v5 #cm .cmcov img { width: 100%; display: block; }
   .rsw b { font-size: 14px; }
 }
 
+/* ===== v11: Chuẩn bị đội (24_chuan_bi.js) ===== */
+#cb h3 { margin: 22px 0 12px; font-size: 14px; font-weight: 600; }
+.cbh { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 0 14px; font-size: 15px; }
+.cbh b { font-weight: 600; }
+.cbh span { color: var(--t2); }
+.cbi { display: block; border-radius: 50%; object-fit: cover; background: rgba(255, 255, 255, 0.06); }
+.cbt { display: grid; grid-template-columns: repeat(3, minmax(0, 170px)); gap: 10px; }
+.cbs { all: unset; box-sizing: border-box; min-width: 0; min-height: 116px; padding: 10px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); display: grid; justify-items: center; align-content: center; text-align: center; cursor: pointer; }
+.cbs .cbi { width: 60px; height: 60px; }
+.cbs b { max-width: 100%; margin-top: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cbs small { font-size: 12px; color: var(--t2); }
+.cbs.no { cursor: default; font-size: 20px; color: var(--t3); background: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.cbl { display: grid; gap: 8px; }
+.cbr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-radius: 16px; background: rgba(255, 255, 255, 0.04); }
+.cbr.on { box-shadow: inset 0 0 0 1.2px var(--pink); }
+.cbm { all: unset; box-sizing: border-box; min-width: 0; display: grid; grid-template-columns: 48px minmax(0, 1fr) 210px 100px 76px; align-items: center; gap: 12px; padding: 8px 4px 8px 10px; cursor: pointer; }
+.cbm:disabled { cursor: default; }
+.cbm .cbi { width: 48px; height: 48px; }
+.cbn { min-width: 0; }
+.cbn b, .cbn small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cbn b { font-size: 14px; font-weight: 600; }
+.cbn small { font-size: 12px; color: var(--t3); }
+.cbp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cbp small, .cbc small { display: block; font-size: 11px; color: var(--t3); }
+.cbp b, .cbc b { font-size: 14px; font-weight: 600; }
+.cba.lo b { color: var(--t3); }
+.cbadd { all: unset; box-sizing: border-box; width: 44px; height: 44px; margin-right: 8px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; color: var(--t2); cursor: pointer; }
+.cbr.on .cbadd { color: var(--pink); }
+:is(.cbm, .cbs, .cbadd):focus-visible { outline: 2px solid var(--pink); outline-offset: -2px; border-radius: 14px; }
+.cbd { grid-column: 1 / -1; padding: 2px 12px 14px; }
+.cbd h4 { margin: 12px 0 8px; font-size: 13px; font-weight: 600; }
+.cbd h4 small { color: var(--t3); }
+.cbsk, .cbw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+#cb .klr em { flex: none; font-style: normal; font-size: 12px; color: var(--t2); }
+.cbx { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding-bottom: 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); }
+.cbx .klr { flex: 1 0 100%; }
+.cbf { display: flex; align-items: center; gap: 6px; padding-left: 13px; }
+.cbf small { font-size: 11px; color: var(--t3); }
+.cbi.s { width: 30px; height: 30px; }
+@media (max-width: 700px) {
+  .cbm { grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-areas: "i n n" "i p p" "i c s"; gap: 4px 10px; }
+  .cbm .cbi { grid-area: i; width: 44px; height: 44px; align-self: start; }
+  .cbn { grid-area: n; }
+  .cbp { grid-area: p; }
+  .cbc { display: flex; align-items: baseline; gap: 5px; }
+  .cbs { min-height: 104px; padding: 8px 6px; }
+  .cbsk, .cbw { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ===== v10: Hall of Fame › League of Heroes ===== */
 .hofm { margin: 0 0 14px; }
 .tro.loh .lohb { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: var(--t3); }
