@@ -4132,7 +4132,7 @@ button.rsr:focus-visible { outline: 2px solid var(--pink); outline-offset: -2px;
 .cbd h4 { margin: 12px 0 8px; font-size: 13px; font-weight: 600; }
 .cbd h4 small { color: var(--t3); }
 .cbsk, .cbw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
-#cb .klr em, .gyb .klr em { flex: none; font-style: normal; font-size: 12px; color: var(--t2); }
+#cb .klr em, #dn .klr em, .gyb .klr em { flex: none; font-style: normal; font-size: 12px; color: var(--t2); }
 .cbx { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding-bottom: 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); }
 .cbx .klr { flex: 1 0 100%; }
 .cbf { display: flex; align-items: center; gap: 6px; padding-left: 13px; }
@@ -4171,6 +4171,49 @@ button.rsr:focus-visible { outline: 2px solid var(--pink); outline-offset: -2px;
   .lohf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lohd { padding: 14px; }
 }
+
+/* v12.3: Đơn nuôi (27_don_nuoi.js) */
+#dn h3 { margin: 24px 0 4px; font-size: 17px; font-weight: 600; }
+#dn h3 small { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--t3); }
+#dn h4 { margin: 20px 0 10px; font-size: 14px; font-weight: 600; }
+.dny { margin: 0 0 14px; font-size: 13px; color: var(--t2); }
+.dnl { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
+.dnu { all: unset; box-sizing: border-box; min-width: 0; text-align: center; cursor: pointer; }
+.dnu .frm { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; }
+.dnu .frm img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dnu[aria-pressed="true"] .frm { box-shadow: 0 0 0 2px var(--pink); }
+.dnu b { display: block; margin-top: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dnu small { font-size: 12px; color: var(--t3); }
+.dnu small.w { color: var(--tx); }
+.dnu:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; border-radius: 14px; }
+.dns { display: grid; grid-template-columns: repeat(4, minmax(0, 150px)); gap: 10px; }
+.dns span { padding: 10px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); }
+.dns small { display: block; font-size: 12px; color: var(--t3); }
+.dns b { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dnk { display: flex; flex-wrap: wrap; gap: 14px; }
+.dnk > span { display: grid; justify-items: center; gap: 6px; }
+.dnk .kla { width: 60px; height: 60px; }
+.dnk small { font-size: 12px; color: var(--t2); }
+@media (max-width: 720px) {
+  .dnl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
+  .dns { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .dns span { padding: 8px; }
+  .dns small { font-size: 11px; }
+  .dns b { font-size: 16px; }
+  .dnk { gap: 10px; }
+  .dnk .kla { width: 52px; height: 52px; }
+}
+
+/* v12.4: Phim CM (28_phim.js) */
+@media (min-width: 721px) { .fm .kxc { width: min(760px, calc(100vw - 24px)); max-width: none; } }
+.fm .kxh small { display: block; margin-top: 2px; font-size: 13px; color: var(--t2); }
+.fmv { margin-top: 14px; border-radius: 14px; overflow: hidden; background: #0b0a0f; }
+.fmv canvas, .fmv video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.fmp { margin-top: 14px; height: 4px; border-radius: 4px; overflow: hidden; background: rgba(255, 255, 255, 0.1); }
+.fmp i { display: block; height: 100%; background: var(--pink); transform: scaleX(0); transform-origin: left; }
+.fmn { margin: 12px 0 0; font-size: 13px; color: var(--t2); text-align: center; }
+.fms { position: fixed; left: -2000px; top: 0; width: 854px; height: 480px; pointer-events: none; }
+.fms .ov8 { position: relative; box-sizing: border-box; width: 854px; max-width: none; height: 480px; aspect-ratio: auto; margin: 0; border: 0; }
 
 /* css/7_races.css */
 /* Chi tiết cuộc đua (replay), biểu đồ cuộc đua, phân tích chung kết. */
