@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="oishi-build" content="da0120eea4">
+<meta name="oishi-build" content="8af8085a34">
 <meta name="oishi-app" content="share">
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -11,7 +11,7 @@
 <title>Oishi</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='og' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2316131d'/%3E%3Cstop offset='1' stop-color='%230c0a10'/%3E%3C/linearGradient%3E%3CradialGradient id='oh' cx='48.9' cy='22.0' r='13' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ff6aa9' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23ff6aa9' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='.75' y='.75' width='62.5' height='62.5' rx='18' fill='url%28%23og%29' stroke='%23fff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Ccircle cx='48.9' cy='22.0' r='13' fill='url%28%23oh%29'/%3E%3Cpath d='M51.9 25.5L52.5 27.0L52.8 28.7L52.9 30.4L52.6 32.1L52.1 33.9L51.3 35.6L50.2 37.4L48.8 39.0L47.2 40.6L45.4 42.1L43.4 43.5L41.3 44.7L39.0 45.8L36.6 46.7L34.2 47.4L31.7 48.0L29.2 48.3L26.8 48.4L24.4 48.3L22.2 48.0L20.1 47.5L18.1 46.7L16.4 45.9L14.8 44.8L13.5 43.6L12.5 42.2L11.8 40.7L11.3 39.1L11.1 37.4L11.2 35.7L11.6 33.9L12.3 32.2L13.3 30.4L14.5 28.7L16.0 27.1L17.7 25.6L19.6 24.1L21.7 22.8L23.9 21.7L26.3 20.7' fill='none' stroke='%23fff' stroke-width='5.6' stroke-linecap='round'/%3E%3Cpath d='M33.5 18.9L33.9 18.8L34.4 18.8L34.8 18.7L35.3 18.7L35.7 18.7L36.2 18.6L36.6 18.6L37.1 18.6L37.5 18.6L38.0 18.6L38.4 18.6L38.8 18.7L39.3 18.7L39.7 18.7L40.1 18.8L40.5 18.8L40.9 18.9L41.3 18.9L41.7 19.0L42.1 19.1L42.5 19.2L42.9 19.3L43.3 19.4L43.7 19.5L44.1 19.6L44.4 19.7L44.8 19.8L45.2 20.0L45.5 20.1L45.9 20.2L46.2 20.4L46.5 20.5L46.9 20.7L47.2 20.9L47.5 21.1L47.8 21.2L48.1 21.4L48.4 21.6L48.6 21.8L48.9 22.0' fill='none' stroke='%23ff6aa9' stroke-width='5.6' stroke-linecap='round'/%3E%3Ccircle cx='48.9' cy='22.0' r='4.5' fill='%23ff6aa9'/%3E%3Ccircle cx='48.9' cy='22.0' r='1.7' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="../app.css?v=da0120eea4">
+<link rel="stylesheet" href="../app.css?v=8af8085a34">
 
 
 
@@ -79,7 +79,7 @@
   <div class="hg2"><div class="hero" id="hero"></div><section class="card pullc" id="pullCard" style="--c:#2f9e62"></section></div>
   <a class="otd" id="otd" hidden></a>
   <section id="homeGy" hidden></section>
-  <section class="card" style="--c:#d9695f"><h2><span data-vi="Sắp tới">Coming up</span></h2><div id="soon"></div></section>
+  <section class="card" id="sec-soon" style="--c:#d9695f"><h2><span data-vi="Sắp tới">Coming up</span></h2><div id="soon"></div></section>
   <section class="card" id="sec-new" style="--c:#8a63d2"><h2><span data-vi="Oishi có gì mới">What's new in Oishi</span></h2><div id="whatsnew"></div></section>
 </section>
 <section class="page" data-page="banners" hidden>
@@ -97,13 +97,13 @@
   <section class="card" id="sec-dn" hidden><h2><span data-vi="Đơn nuôi">Training plan</span></h2><div id="dn"></div></section>
   <section class="card" id="sec-sk"><h2><span data-vi="Bản đồ kích skill">Skill map</span></h2><div id="rsBar"></div><div id="skMap"></div></section>
   <section class="card" id="sec-doi" hidden><h2><span data-vi="Thắng thua theo đội">Team results</span></h2><div id="rsTeam"></div></section>
-  <section class="card" style="--c:#8a63d2"><h2><span>Hall of Fame</span><span class="r" id="hofSum"></span></h2><div id="rpBar"></div><div id="hof"></div></section>
-  <section class="card"><h2><span data-vi="Phân tích chung kết">Finals analysis</span><span class="r" id="anSum"></span></h2><div id="cman"></div></section>
+  <section class="card" id="sec-hof" style="--c:#8a63d2"><h2><span>Hall of Fame</span><span class="r" id="hofSum"></span></h2><div id="rpBar"></div><div id="hof"></div></section>
+  <section class="card" id="sec-an"><h2><span data-vi="Phân tích chung kết">Finals analysis</span><span class="r" id="anSum"></span></h2><div id="cman"></div></section>
 </section>
 <section class="page" data-page="plan" hidden>
   <div class="phead" style="--pc:#ff6aa9"><h1 data-vi="Kế hoạch">Plan</h1><p data-vi="Số dư carat, thu chi theo tháng và kế hoạch pull.">Carat balance, monthly income and spend, and the pull plan.</p></div>
-  <section class="card" id="sec-bal" style="--c:#c2457f"><h2><span data-vi="Số dư carat">Carat balance</span><span class="r"><span data-vi="6 tháng tới">Next 6 months</span></span></h2><div id="balChart"></div><div class="scnw"><div class="sch"><span data-vi="Kế hoạch pull">Pull plan</span></div><div id="scn"></div></div></section>
-  <section class="card" style="--c:#2f9e62"><h2><span data-vi="Thu chi theo tháng">Monthly income and spend</span><span class="r"><span data-vi="12 tháng tới">Next 12 months</span></span></h2><div id="mChart"></div></section>
+  <section class="card" id="sec-bal" style="--c:#c2457f"><h2><span data-vi="Số dư carat">Carat balance</span><span class="r"><span data-vi="6 tháng tới">Next 6 months</span></span></h2><div id="balChart"></div><div class="scnw" id="sec-scn"><div class="sch"><span data-vi="Kế hoạch pull">Pull plan</span></div><div id="scn"></div></div></section>
+  <section class="card" id="sec-mon" style="--c:#2f9e62"><h2><span data-vi="Thu chi theo tháng">Monthly income and spend</span><span class="r"><span data-vi="12 tháng tới">Next 12 months</span></span></h2><div id="mChart"></div></section>
   <div class="grid2">
     <section class="card" id="sec-week" style="--c:#4a9fe8"><h2><span data-vi="Thu chi theo tuần">Weekly carats</span><span class="r"><span data-vi="4 tuần trước · 8 tuần tới">Last 4 weeks · next 8 weeks</span></span></h2><div id="weekly"></div></section>
     <section class="card" id="sec-fvr" style="--c:#c2457f"><h2><span data-vi="Dự báo và thực tế">Forecast vs real</span></h2><div id="fvr"></div></section>
@@ -114,7 +114,7 @@
   <div class="phead" style="--pc:#b48cff"><h1 data-vi="Bộ sưu tập">Collection</h1><p data-vi="Uma và Support bạn đã có.">Umamusume and Support Cards you own.</p></div>
   <div class="cstats" id="svStats"></div>
   <div class="compbar" id="compBar" hidden></div>
-  <section class="card" style="--c:#8a63d2"><h2><span data-vi="Album">Album</span><span class="r" id="svSum"></span></h2>
+  <section class="card" id="sec-alb" style="--c:#8a63d2"><h2><span data-vi="Album">Album</span><span class="r" id="svSum"></span></h2>
     <div class="svk" id="svKind"><button class="on" data-k="U">Umamusume<small id="svCntU"></small></button><button data-k="S">Support Cards<small id="svCntS"></small></button><button data-k="K">Skills</button></div>
     <div class="svbar"><div class="tabs" id="svOwn" style="margin:0"><button class="on" data-o="all"><span data-vi="Tất cả">All</span></button><button data-o="1"><span data-vi="Đã có">Owned</span></button><button data-o="0"><span data-vi="Chưa có">Missing</span></button></div><input id="svQ" type="search" placeholder="Search name or ID" data-ph-vi="Tìm tên hoặc ID"></div>
     <div class="tabs" id="svType"></div>
@@ -130,8 +130,8 @@
 <section class="page" data-page="journey" hidden>
   <div class="phead" style="--pc:#ff6aa9"><h1 data-vi="Hành trình">Journey</h1><p data-vi="Câu chuyện trainer của bạn, từng cột mốc một.">Your story as a trainer, milestone by milestone.</p></div>
   <div id="jStats" class="jstats"></div>
-  <section class="card"><h2><span data-vi="Nhìn lại năm">Year in review</span></h2><div id="recap"></div></section>
-  <section class="card" style="--c:#c2457f"><h2><span data-vi="Dòng thời gian">Timeline</span><span class="r" id="jCount"></span></h2>
+  <section class="card" id="sec-rc"><h2><span data-vi="Nhìn lại năm">Year in review</span></h2><div id="recap"></div></section>
+  <section class="card" id="sec-tl" style="--c:#c2457f"><h2><span data-vi="Dòng thời gian">Timeline</span><span class="r" id="jCount"></span></h2>
     <div class="tabs" id="jView"><button data-v="tl" class="on" data-vi="Dòng thời gian">Timeline</button><button data-v="tb" data-vi="Bảng">Table</button></div>
     <div class="tabs" id="jType"></div>
     <div id="jOut"></div>
@@ -141,7 +141,8 @@
 <footer><span data-vi="Oishi · Dữ liệu: umacaratcalculator, GameTora, UmaLadder Companion">Oishi · Data: umacaratcalculator, GameTora, UmaLadder Companion</span></footer>
 </main>
 </div>
-<script src="../app.js?v=da0120eea4"></script>
+<script src="../app.js?v=8af8085a34"></script>
+
 
 
 

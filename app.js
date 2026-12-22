@@ -388,6 +388,7 @@ var WN_EN = {
   'v12.3': 'Training plan: who to raise for the next CM or LoH, stamina needed, skills to learn and which of your Support cards teach them',
   'v12.2': 'Why each Uma lost, from your replays, and stamina checks in Team prep',
   'v12.1': 'Banners is now a compact list: one row per banner, double banners show both cards, tap a card for its details',
+  'v12.7': 'Jump bar on every long page, and sections and banner months that fold away with one tap',
   'v12.6': 'Ace score: team prep, training plan and pull advice now rate Uma the way top players pick an ace, measured in lengths, and pull advice is ranked',
   'v12.5': 'A richer 3D replay: clouds, textured turf and dirt, real sun shadows, leafy trees and a crowd in the stands',
   'v11.2': 'Pull advice in Plan with reasons, and lookup for cards coming to Global',
@@ -3620,6 +3621,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v12.7', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Thanh mục dính ở đầu mỗi trang dài để nhảy nhanh; chạm tiêu đề để thu gọn từng mục, từng tháng banner. PvP mở sẵn CM kế tiếp và Chuẩn bị đội.' },
   { 'Phiên bản': 'v4.0', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Chạy bằng dữ liệu tải về (carat calc + GameTora), tự dựng danh mục trên web.' },
   { 'Phiên bản': 'v4.1', Ngày: 46370, Loại: 'Thêm', 'Nội dung': 'Cài đặt chia 5 nhóm trên PC và điện thoại, thanh tác động lên số dư, ô nhập liệu gọn gàng hơn.' },
   { 'Phiên bản': 'v4.2', Ngày: 46370, Loại: 'Sửa', 'Nội dung': 'Tách hẳn Excel, bỏ các ghi chú phụ cho giao diện gọn và chuyên nghiệp.' },
@@ -13071,10 +13073,22 @@ function route() {
   if (h[1] && M) jumpTo(h[1]);
   else if (ch) window.scrollTo(0, 0);
 }
+/* cuộn (hàm go) rồi chỉnh lại vài lần vì ảnh phía trên tải xong đẩy bố cục; người dùng tự cuộn thì thôi */
+var SETTLE = 0;
+['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, function () { SETTLE++; }, { passive: true }); });
+function settle(go) {
+  var k = ++SETTLE;
+  go();
+  [250, 800, 1600, 3000].forEach(function (t) { setTimeout(function () { if (k == SETTLE) go(); }, t); });
+}
 /* Cuộn tới đúng phần (#/plan/bal → #sec-bal, #/banners/bn-<ngày> → thẻ banner) và nháy viền một chút */
 function jumpTo(k) {
+  if (/^bm-/.test(k) && bnShut[k.slice(3)]) {
+    delete bnShut[k.slice(3)];
+    renderBanners();
+  }
   var el = $('sec-' + k) || $(k);
-  if (!el && /^bn-/.test(k) && typeof renderBanners == 'function') {
+  if (!el && /^b[nm]-/.test(k) && typeof renderBanners == 'function') {
     if (bnF != 'all') {
       bnF = 'all';
       [].forEach.call($('bnTabs').children, function (x) {
@@ -13082,21 +13096,22 @@ function jumpTo(k) {
       });
     }
     bnMore = true;
+    bnShut = {};
     renderBanners();
     el = $(k);
   }
   if (!el) return window.scrollTo(0, 0);
+  mucOpen(el);
   el.classList.add('in');
   var go = function () {
-    var hd = document.querySelector('header'),
-      off = (hd && getComputedStyle(hd).position == 'sticky' ? hd.getBoundingClientRect().height : 0) + 14;
-    var y = Math.round(el.getBoundingClientRect().top + window.scrollY - off);
-    if (Math.abs(window.scrollY - y) > 6) window.scrollTo(0, y);
+    if (!el.isConnected) el = $('sec-' + k) || $(k); /* dữ liệu mới về, mục được vẽ lại */
+    if (!el) return;
+    var y = Math.round(el.getBoundingClientRect().top + window.scrollY - mucTop() - 14),
+      d = Math.abs(window.scrollY - y);
+    /* xa hơn 2 màn hình thì tới thẳng, không lướt qua cả trang */
+    if (d > 6) window.scrollTo({ top: y, behavior: d > innerHeight * 2 ? 'instant' : 'auto' });
   };
-  go();
-  /* ảnh / hiệu ứng phía trên có thể đẩy bố cục: chỉnh lại sau khi trang ổn định */
-  setTimeout(go, 250);
-  setTimeout(go, 800);
+  settle(go);
   el.classList.remove('jump');
   void el.offsetWidth;
   el.classList.add('jump');
@@ -13106,10 +13121,12 @@ function jumpTo(k) {
 }
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a[href^="#/"]');
-  if (a && a.getAttribute('href') == location.hash) {
+  if (!a) return;
+  if (a.getAttribute('href') == location.hash) {
     e.preventDefault();
     route();
   }
+  if (a.getAttribute('href') == '#/' + PAGE) window.scrollTo(0, 0); /* chạm lại tab đang mở: về đầu trang */
 });
 window.addEventListener('hashchange', route);
 
@@ -13283,7 +13300,8 @@ function cmanGo(e) {
   if (tr.dataset.t) RPLAY.go = { cm: hofSel, t: +tr.dataset.t };
   renderHof();
   var d = document.querySelector(tr.dataset.t ? '#hof .rp' : '.cabdet') || document.querySelector('.cabdet');
-  if (d) d.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: tr.dataset.t ? 'center' : 'start' });
+  mucOpen(d);
+  if (d) settle(function () { if (d.isConnected) d.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: tr.dataset.t ? 'center' : 'start' }); });
 }
 $('cman').addEventListener('click', cmanGo);
 $('cman').addEventListener('keydown', function (e) {
@@ -13335,6 +13353,7 @@ function jYear(e) {
   if (recapYears().indexOf(+y.dataset.ry) < 0) return true;
   RC_Y = +y.dataset.ry;
   renderRecap();
+  mucOpen($('recap'));
   $('recap').closest('.card').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
   return true;
 }
@@ -13690,7 +13709,7 @@ function v5Shell() {
     lg.setAttribute('role', 'link');
     lg.tabIndex = 0;
     lg.title = 'Home';
-    lg.onclick = function () { location.hash = '#/home'; };
+    lg.onclick = function () { if (PAGE == 'home') window.scrollTo(0, 0); location.hash = '#/home'; };
     lg.onkeydown = function (e) { if (e.key == 'Enter') location.hash = '#/home'; };
   }
   /* cụm công cụ góc phải: dữ liệu · tải lại · ngôn ngữ · điện thoại trong 1 khối kính */
@@ -14647,7 +14666,7 @@ document.addEventListener('keydown', function (e) {
   } else if (e.key == '/' && $('svQ')) {
     e.preventDefault();
     if (PAGE != 'collection') location.hash = '#/collection';
-    setTimeout(function () { var q = $('svQ'); q.focus({ preventScroll: true }); q.scrollIntoView({ block: 'center' }); }, 60);
+    setTimeout(function () { var q = $('svQ'); mucOpen(q); q.focus({ preventScroll: true }); q.scrollIntoView({ block: 'center' }); }, 60);
   }
 });
 
@@ -14734,6 +14753,7 @@ function v6Row(b, foot, btn) {
 }
 
 /* ---------- Banners ---------- */
+var BN_M = [], bnShut = {}; /* v12.7: ngày đầu của từng tháng; tháng đang thu gọn (30_muc.js) */
 function v6Banners() {
   var el = $('bcols');
   if (!el) return;
@@ -14746,11 +14766,17 @@ function v6Banners() {
   days.sort(function (a, b) { return a - b; });
   var pk = {};
   M.pulls.forEach(function (p) { pk[p.k] = p; });
-  var lim = bnMore ? days.length : Math.min(days.length, 10), h = '', lastM = '';
+  BN_M = days.filter(function (d, i) { return !i || monthLabel(Math.max(d, TODAY)) != monthLabel(Math.max(days[i - 1], TODAY)); });
+  var lim = bnMore ? days.length : Math.min(days.length, 10), h = '', lastM = '', shut = false;
   days.slice(0, lim).forEach(function (d, di) {
     var g = byS[d].sort(function (a, b) { return a.t == b.t ? 0 : a.t == 'U' ? -1 : 1; }), e = Math.max.apply(null, g.map(function (b) { return b.e; }));
     var m = monthLabel(Math.max(d, TODAY));
-    if (m != lastM) { h += '<h3 class="v6m">' + m + '</h3>'; lastM = m; }
+    if (m != lastM) {
+      shut = !!bnShut[d];
+      h += '<h3 class="v6m" id="bm-' + d + '"><button type="button" data-bm="' + d + '" aria-expanded="' + !shut + '">' + m + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>';
+      lastM = m;
+    }
+    if (shut) return;
     var dot = g[0].dot ? String(g[0].dot).replace(/[,\s]*part\s*\d+/i, '') : '';
     var live = d <= TODAY;
     h += '<section class="v6day" id="bn-' + d + '"><div class="v6dh"><div class="v6dt"><b>' + dd(d).getUTCDate() + '</b><span>' + MONS[dd(d).getUTCMonth()] + '</span></div><div class="v6dn">' +
@@ -16098,8 +16124,7 @@ function skMapGo(src, id, sk) {
   setTimeout(function () {
     trcLoad().then(function () {
       renderSkMap();
-      var s = $('sec-sk');
-      if (s) s.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      jumpTo('sec-sk');
     });
   }, 60);
 }
@@ -18011,5 +18036,196 @@ function aceSup(id, cups) {
   });
   return Object.keys(o).map(function (g) { return o[g]; }).sort(function (a, b) { return b.v - a.v; });
 }
+
+;
+/* js/30_muc.js */
+/* ===== v12.7: nhảy nhanh và thu gọn =====
+   Mỗi trang dài có 1 thanh mục (.muc) dính dưới header: chạm để tới mục, mục đang xem sáng lên, nút cuối thu gọn / mở tất cả.
+   Mỗi thẻ có id trong MUC thu gọn được bằng cách chạm tiêu đề; nhớ trên máy (localStorage oishi-muc).
+   Nhảy tới một mục đang đóng thì mở tạm, không đổi lựa chọn đã nhớ. Banners: mục = tháng (BN_M, bnShut ở 18_pages.js). */
+var MUC = {
+  /* [id, nhãn Anh, nhãn Việt, 'x' = đóng sẵn, '-' = không thu gọn (thẻ đã có khung gọn riêng)] */
+  home: [['sec-soon'], ['sec-new']],
+  cm: [
+    ['sec-cm', 'Next CM', 'CM kế tiếp'],
+    ['sec-cb', 'Team prep', 'Chuẩn bị đội'],
+    ['sec-dn', 'Training plan', 'Đơn nuôi', 'x'],
+    ['sec-sk', 'Skill map', 'Bản đồ skill', 'x'],
+    ['sec-doi', 'Team results', 'Theo đội', 'x'],
+    ['sec-hof', 'Hall of Fame', 'Hall of Fame', 'x'],
+    ['sec-an', 'Finals', 'Chung kết', 'x'],
+  ],
+  plan: [
+    ['sec-bal', 'Balance', 'Số dư', '-'],
+    ['sec-scn', 'Pull plan', 'Kế hoạch pull', '-'],
+    ['sec-mon', 'Monthly', 'Theo tháng'],
+    ['sec-week', 'Weekly', 'Theo tuần', '-'],
+    ['sec-fvr', 'Forecast', 'Dự báo', '-'],
+    ['sec-kt', 'Checks', 'Kiểm tra', '-'],
+  ],
+  collection: [['sec-alb', 'Album', 'Album'], ['vtBox', 'Veterans', 'Veterans']],
+  journey: [['sec-rc', 'Year in review', 'Nhìn lại năm'], ['sec-tl', 'Timeline', 'Dòng thời gian']],
+};
+var MUC_V = {}; /* id → 1 mở, 0 đóng (người dùng đã chọn) */
+try { MUC_V = JSON.parse(localStorage.getItem('oishi-muc') || '{}') || {}; } catch (e) {}
+
+function mucIsOpen(m, saved) {
+  return m[0] in saved ? !!saved[m[0]] : m[3] != 'x';
+}
+/* mục đang xem: mục cuối cùng có mép trên đã qua vạch y; ở cuối trang thì là mục cuối */
+function mucAt(tops, y, end) {
+  if (end) return tops.length - 1;
+  var k = 0;
+  tops.forEach(function (t, i) { if (t <= y) k = i; });
+  return k;
+}
+function mucSet(card, open) {
+  card.classList.toggle('shut', !open);
+  var b = card.querySelector(':scope > h2 > .mucx');
+  if (b) b.setAttribute('aria-expanded', open);
+}
+function mucSave(id, open) {
+  MUC_V[id] = open ? 1 : 0;
+  try { localStorage.setItem('oishi-muc', JSON.stringify(MUC_V)); } catch (e) {}
+}
+/* mở thẻ chứa el (jumpTo, Bản đồ skill, Hall of Fame… gọi trước khi cuộn tới) */
+function mucOpen(el) {
+  var c = el && el.closest && el.closest('.card.shut');
+  if (c) mucSet(c, true);
+  var d = el && /^sec-/.test(el.id) && el.querySelector('.pdet:not([open])');
+  if (d) d.open = true;
+}
+/* phần che ở đầu màn hình: header + thanh mục của trang đang mở */
+function mucTop() {
+  var h = document.querySelector('header'), n = document.querySelector('.page:not([hidden]) > .muc:not([hidden])');
+  return (h && getComputedStyle(h).position == 'sticky' ? h.offsetHeight : 0) + (n ? n.offsetHeight + 4 : 0);
+}
+
+/* các mục đang có của trang: [khoá, nhãn, phần tử] */
+function mucItems(pg) {
+  if (pg == 'banners')
+    return BN_M.map(function (d, i) {
+      var x = dd(d), m = x.getUTCMonth(), y = x.getUTCFullYear(), jan = i && dd(BN_M[i - 1]).getUTCFullYear() != y;
+      return ['bm-' + d, X(MONS[m], 'Thg ' + (m + 1)) + (jan ? X(' ', '/') + y : ''), $('bm-' + d)];
+    });
+  var L = (MUC[pg] || []).filter(function (m) { return m[1] && $(m[0]) && $(m[0]).getClientRects().length; })
+    .map(function (m) { return [m[0], X(m[1], m[2]), $(m[0])]; });
+  var yr = pg == 'journey' && L.length && !$('sec-tl').classList.contains('shut') ? document.querySelectorAll('#jOut .jyr') : [];
+  if (yr.length > 1) [].forEach.call(yr, function (e) { e.id = 'jy-' + e.textContent; L.push([e.id, e.textContent, e]); });
+  return L;
+}
+function mucFold(pg) {
+  return (MUC[pg] || []).filter(function (m) { return m[3] != '-' && $(m[0]) && $(m[0]).getClientRects().length; });
+}
+function mucAnyOpen(pg) {
+  if (pg == 'banners') return BN_M.some(function (d) { return !bnShut[d]; });
+  return mucFold(pg).some(function (m) { return !$(m[0]).classList.contains('shut'); });
+}
+var MUC_L = [], MUC_PIN = null; /* mục vừa chạm: giữ sáng tới khi người dùng tự cuộn (mục cuối trang không lên được sát đầu) */
+function mucDraw() {
+  var page = document.querySelector('.page:not([hidden])'), n = page && page.querySelector(':scope > .muc');
+  MUC_L = [];
+  if (!M || !n) return;
+  var pg = page.dataset.page, was = n.hidden;
+  n.hidden = false;
+  MUC_L = mucItems(pg);
+  n.hidden = MUC_L.length < 2;
+  if (n.hidden) { MUC_L = []; return; }
+  var op = mucAnyOpen(pg), all = op ? X('Collapse all', 'Thu gọn tất cả') : X('Expand all', 'Mở tất cả'),
+    h = '<div class="mucs">' + MUC_L.map(function (m) { return '<button type="button" data-muc="' + m[0] + '">' + esc(m[1]) + '</button>'; }).join('') + '</div>' +
+      (pg == 'banners' || mucFold(pg).length > 1
+        ? '<button type="button" class="muca" data-muca="' + (op ? 0 : 1) + '" title="' + all + '" aria-label="' + all + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
+          (op ? 'M7 4l5 5 5-5M7 20l5-5 5 5' : 'M7 9l5-5 5 5M7 15l5 5 5-5') + '"/></svg></button>'
+        : '');
+  if (n.__h != h) { n.innerHTML = h; n.__h = h; n.__on = null; }
+  if (was) n.__on = null;
+  mucSpy();
+}
+function mucSpy() {
+  if (!MUC_L.length) return;
+  var L = MUC_L.filter(function (m) { return m[2] && m[2].isConnected; }), n = document.querySelector('.page:not([hidden]) > .muc');
+  if (!n || !L.length) return;
+  var k = L[mucAt(L.map(function (m) { return m[2].getBoundingClientRect().top; }), mucTop() + 40, window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2)][0];
+  if (MUC_PIN && L.some(function (m) { return m[0] == MUC_PIN; })) k = MUC_PIN;
+  if (n.__on == k) return;
+  n.__on = k;
+  var s = n.firstChild;
+  [].forEach.call(s.children, function (b) {
+    var on = b.dataset.muc == k;
+    b.classList.toggle('on', on);
+    if (on) { b.setAttribute('aria-current', 'true'); s.scrollTo({ left: b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2, behavior: RM ? 'auto' : 'smooth' }); }
+    else b.removeAttribute('aria-current');
+  });
+}
+/* thu gọn / mở tất cả: giữ nguyên mục đang xem ở đầu màn hình */
+function mucAll(open) {
+  var pg = PAGE, n = document.querySelector('.page:not([hidden]) > .muc'), k = window.scrollY > 40 && n ? n.__on : null;
+  if (pg == 'banners') {
+    bnShut = {};
+    if (!open) BN_M.forEach(function (d) { bnShut[d] = 1; });
+    renderBanners();
+  } else mucFold(pg).forEach(function (m) { mucSet($(m[0]), open); mucSave(m[0], open); });
+  mucDraw();
+  var el = k && $(k);
+  if (el && el.getClientRects().length) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - mucTop() - 14, behavior: 'instant' });
+}
+
+(function () {
+  if (!$('app')) return;
+  Object.keys(MUC).concat('banners').forEach(function (pg) {
+    var page = document.querySelector('.page[data-page="' + pg + '"]');
+    if (pg != 'home') {
+      var n = document.createElement('nav');
+      n.className = 'muc';
+      n.hidden = true;
+      page.querySelector('.phead').after(n);
+    }
+    (MUC[pg] || []).forEach(function (m) {
+      var c = $(m[0]);
+      if (m[3] == '-' || !c) return;
+      c.classList.add('fold');
+      c.querySelector(':scope > h2').insertAdjacentHTML('beforeend', '<button type="button" class="mucx" aria-label="' + c.querySelector('h2 > span').textContent.trim() + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>');
+      mucSet(c, mucIsOpen(m, MUC_V));
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-muc],[data-muca],[data-bm],.fold > h2');
+    if (!t) return;
+    if (t.dataset.muc) {
+      MUC_PIN = t.dataset.muc;
+      jumpTo(MUC_PIN);
+      return mucDraw();
+    }
+    if (t.dataset.muca) return mucAll(t.dataset.muca == '1');
+    if (t.dataset.bm) {
+      bnShut[t.dataset.bm] = !bnShut[t.dataset.bm];
+      renderBanners();
+      var b = document.querySelector('[data-bm="' + t.dataset.bm + '"]');
+      return b && b.focus({ preventScroll: true });
+    }
+    var x = e.target.closest('button, a');
+    if (x && !x.classList.contains('mucx')) return; /* nút khác trên tiêu đề, vd Nhập kết quả CM */
+    var c = t.parentElement, open = c.classList.contains('shut');
+    mucSet(c, open);
+    mucSave(c.id, open);
+  });
+  /* mục hiện / ẩn / đổi nội dung thì vẽ lại thanh (gộp trong 1 khung hình) */
+  var q = 0, soon = function () {
+    if (q) return;
+    q = 1;
+    requestAnimationFrame(function () { q = 0; mucDraw(); });
+  };
+  var mo = new MutationObserver(soon);
+  [].forEach.call(document.querySelectorAll('.page, .page .card[id]'), function (el) { mo.observe(el, { attributes: true, attributeFilter: ['hidden', 'class'] }); });
+  ['bcols', 'jOut'].forEach(function (id) { mo.observe($(id), { childList: true }); });
+  ['wheel', 'touchmove', 'keydown', 'mousedown', 'hashchange'].forEach(function (ev) { window.addEventListener(ev, function () { MUC_PIN = null; }, { passive: true }); });
+  window.addEventListener('scroll', function () { if (MUC_L.length) requestAnimationFrame(mucSpy); }, { passive: true });
+  window.addEventListener('resize', soon);
+  var _ra = renderAll;
+  renderAll = function () {
+    _ra.apply(this, arguments);
+    soon();
+  };
+})();
 
 ;
