@@ -437,8 +437,6 @@ h3,
 .kpi .v,
 .tt,
 .mh b,
-.cmf b,
-.stp b,
 .pnav a {
   font-family: var(--f5);
 }
@@ -1615,20 +1613,6 @@ img.fb {
   height: 7px;
   animation-delay: 1.4s;
 }
-#cm {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 16px;
-  align-items: start;
-  display: block;
-}
-#cm > p {
-  grid-column: 1/-1;
-}
-@media (max-width: 760px) {
-  #cm {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 .hero .ag {
   top: auto;
   bottom: 0;
@@ -1896,7 +1880,7 @@ body.v5 table td, body.v5 table th { border-color: rgba(255, 255, 255, 0.06); }
 }
 /* ---- ô con bên trong thẻ: bo tròn mềm, không viền xám ---- */
 body.v5 :is(.tl, .vt, .sg, .ev, .legend.st3 > div, .campb, .bnx, .also .ch, .bart, .bp, .cstrip,
-  .hc, .cab, .cmtop .cmcov, .cmf div, .moment, .rpbar, .rp, .sk, .rch, .fvs > div, .scc, .nhb) {
+  .hc, .cab, .moment, .rpbar, .rp, .sk, .rch, .fvs > div, .scc, .nhb) {
   border: 0;
   border-radius: 20px;
   background-color: rgba(255, 255, 255, 0.045);
@@ -3115,34 +3099,6 @@ a.new7::after { content: ''; position: absolute; top: 6px; right: 8px; width: 7p
   color: var(--gold);
   font-weight: 700;
 }
-.cmcov {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: 12px;
-  aspect-ratio: 16/9;
-  background: #252a34;
-}
-.cmcov img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.cmcov .o {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 10px 12px;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.85), transparent);
-}
-.cmcov .o b {
-  font-size: 17px;
-  display: block;
-}
-.cmcov .o span {
-  font-size: 12px;
-  color: #d6dbe3;
-}
 .hc {
   background: var(--c2);
   border: 1px solid var(--ln);
@@ -3492,129 +3448,6 @@ a.new7::after { content: ''; position: absolute; top: 6px; right: 8px; width: 7p
 .cabdet .hc {
   max-width: 420px;
 }
-.cmtop {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 16px;
-  align-items: stretch;
-}
-.cmtop .cmcov {
-  margin: 0;
-  aspect-ratio: auto;
-  min-height: 200px;
-  display: flex;
-  flex-direction: column;
-  background: #151a21;
-  border: 1px solid #232a35;
-}
-.cmf {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  align-content: start;
-}
-.cmf div {
-  background: #151a21;
-  border: 1px solid #232a35;
-  border-radius: 12px;
-  padding: 9px 12px;
-}
-.cmf small {
-  display: block;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--t3);
-  font-weight: 800;
-}
-.cmf b {
-  font-size: 15px;
-  font-weight: 600;
-}
-/* v14: 5 mốc CM là danh sách dọc ở mọi cỡ màn hình; PC đứng cạnh ảnh bìa */
-.stp > .s {
-  position: relative;
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-  min-height: 52px;
-}
-.stp > .s + .s:before {
-  content: "";
-  position: absolute;
-  left: 13px;
-  bottom: calc(50% + 14px);
-  height: calc(100% - 28px);
-  width: 2px;
-  background: rgba(255, 255, 255, 0.14);
-}
-.stp > .s.done:before {
-  background: var(--au);
-}
-.stp .dt {
-  box-sizing: border-box;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.22);
-  display: grid;
-  place-items: center;
-  font: 600 12px var(--f5);
-  color: var(--t3);
-}
-.stp .s.done .dt {
-  background: var(--au);
-  border-color: var(--au);
-  color: var(--au2);
-}
-.stp .s.nx .dt {
-  border-color: var(--au);
-  color: var(--au);
-  box-shadow: 0 0 0 5px rgba(255, 106, 169, 0.14);
-}
-.stp .k {
-  font-size: 14px;
-  color: var(--t2);
-}
-.stp b {
-  font-size: 14px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-.stp .s.nx :is(.k, b) {
-  color: #fff;
-  font-weight: 600;
-}
-.stp .s.done b {
-  color: var(--t3);
-}
-@media (max-width: 760px) {
-  .cmtop {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 560px) {
-  .stp > .s {
-    min-height: 44px;
-    gap: 12px;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .stp .s.nx .dt {
-    animation: pulseau 1.8s ease-in-out infinite;
-  }
-}
-.cmtop .cmcov img {
-  height: auto;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-}
-.cmtop .cmcov .o {
-  position: static;
-  background: none;
-  padding: 10px 14px;
-}
 .cabhd .tc b {
   font-size: 17px;
   color: var(--tx);
@@ -3753,14 +3586,82 @@ a.new7::after { content: ''; position: absolute; top: 6px; right: 8px; width: 7p
 }
 
 /* ===== Giao diện ColorOS (v5+), trước ở 14_v5.css ===== */
-body.v5 #sec-cm > h2 { flex-wrap: wrap; row-gap: 12px; }
+/* sự kiện hiện tại / kế tiếp (05_cm.js): ảnh bìa, tổng thắng và 5 mốc ở trên; 3 Uma và các vòng ở dưới */
 body.v5 #sec-cm > h2 .v6pill { order: 2; margin: 0; }
-body.v5 #cm .cmf, body.v5 #cm > p.mut { display: none; }
-body.v5 #cm .cmtop { display: block; }
-body.v5 #cm .cmcov { border-radius: 20px; overflow: hidden; }
-body.v5 #cm { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 40px; align-items: center; }
-@media (max-width: 900px) { body.v5 #cm { grid-template-columns: minmax(0, 1fr); } }
-body.v5 #cm .cmcov img { width: 100%; display: block; }
+.ech { display: grid; grid-template-columns: 384px minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 0 32px; }
+.ecb { grid-row: 1 / 3; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 20px; }
+.ecn { padding-top: 6px; }
+.ecn h3 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+.ecn p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--t2); }
+.ecw { text-align: right; font-variant-numeric: tabular-nums; }
+.ecw b { display: block; font-size: 48px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+.ecw small { font-size: 24px; font-weight: 400; color: var(--t2); }
+.ecw span { font-size: 15px; font-weight: 600; color: var(--pink); }
+.ecs { grid-column: 2 / 4; align-self: end; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0 0 4px; list-style: none; text-align: center; font-size: 13px; color: var(--t2); }
+.ecs li { position: relative; }
+.ecs li + li:before { content: ""; position: absolute; top: 13px; right: calc(50% + 14px); width: calc(100% - 28px); height: 2px; background: rgba(255, 255, 255, 0.14); }
+.ecs .done:before, .ecs .nx:before { background: var(--pink); }
+.ecs i { box-sizing: border-box; display: grid; place-items: center; width: 28px; height: 28px; margin: 0 auto 8px; border: 2px solid rgba(255, 255, 255, 0.22); border-radius: 50%; font: 600 12px var(--f5); color: var(--t3); }
+.ecs .done i { background: var(--pink); border-color: var(--pink); color: var(--au2); }
+.ecs .nx i { border-color: var(--pink); color: var(--pink); box-shadow: 0 0 0 5px rgba(255, 106, 169, 0.14); }
+.ecs b { display: block; font-size: 14px; font-weight: 500; line-height: 1.35; }
+.ecs .nx b { font-weight: 600; color: #fff; }
+.ecs em { display: block; font-style: normal; color: var(--pink); }
+.ecg { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 28px; }
+.ecg > .ecr:only-child { grid-column: 1 / 3; }
+.ect { overflow-x: clip; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: 400px; background: radial-gradient(ellipse 50% 55% at 50% 55%, rgba(255, 106, 169, 0.26), transparent 74%); }
+.ect > div { position: relative; display: flex; align-items: flex-end; justify-content: center; text-align: center; }
+.ect .gtr { position: absolute; left: 50%; top: 0; height: 560px; max-width: none; transform: translateX(-50%); -webkit-mask: linear-gradient(#000 40%, transparent 56%); mask: linear-gradient(#000 40%, transparent 56%); pointer-events: none; }
+.ect span { position: relative; min-width: 0; }
+.ect b { display: block; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ect small { font-size: 13px; color: var(--t2); }
+.ect em { display: block; font-style: normal; font-size: 30px; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.ect em small { margin-left: 5px; font-weight: 400; }
+.ecr section { padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.ecr section:first-child { border: 0; }
+.ecr h3 { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 17px; font-weight: 600; }
+.ecr h3 small { font-size: 14px; font-weight: 500; color: var(--pink); }
+.ecr h3 b { margin-left: auto; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ecr h3 .w { font-size: 20px; font-weight: 600; color: var(--pink); }
+.ecd { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 12px 8px; margin-top: 14px; }
+.ecd span { display: flex; gap: 6px; }
+.ecd i { box-sizing: border-box; width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.07); }
+.ecd .w { background: var(--pink); }
+.ecd .l { background: none; border: 1.5px solid rgba(255, 255, 255, 0.3); }
+.ecf { display: flex; align-items: center; gap: 14px; }
+.ecf img { width: 56px; height: 56px; }
+.ecf h3 { flex: 1; }
+.ecc { display: grid; justify-items: center; gap: 4px; color: #fff; text-align: center; text-decoration: none; }
+.ecc .jfl { width: 100%; max-width: 480px; margin-bottom: 14px; color: rgba(255, 255, 255, 0.5); }
+.ecc .v6pill { margin: 10px 0 0; }
+.ecc span { font-size: 14px; color: var(--t2); }
+@media (max-width: 1300px) {
+  .ech { grid-template-columns: 300px minmax(0, 1fr) auto; gap: 0 24px; }
+  .ecd i { width: 10px; height: 10px; }
+  .ecd span { gap: 4px; }
+}
+@media (max-width: 900px) {
+  .ech { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; gap: 16px 12px; }
+  .ecb { grid-area: 1 / 1 / 2 / 3; }
+  .ecn { padding: 0; }
+  .ecn h3 { font-size: 20px; }
+  .ecn p { font-size: 13px; }
+  .ecw b { font-size: 28px; }
+  .ecw small { font-size: 15px; }
+  .ecw span { font-size: 13px; }
+  .ecs { grid-column: 1 / 3; margin: 0 -8px; font-size: 12px; }
+  .ecs b { font-size: 12px; }
+  .ecs span { display: block; }
+  .ecg { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  .ecg > .ecr:only-child { grid-column: 1; }
+  .ect { height: 300px; margin: 0 -10px; }
+  .ect .gtr { height: 400px; }
+  .ect b { font-size: 14px; }
+  .ect em { font-size: 24px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ecs .nx i { animation: pulseau 1.8s ease-in-out infinite; }
+}
 
 /* ===== v10: Bản đồ vùng kích skill (21_skills.js) =====
    v10.1: bản đồ dùng nhiều màu (ngoại lệ luật 1 màu nhấn, AGENTS.md): pha Early/Mid/Late/Last, cua tím, dốc lên cam / xuống xanh ngọc,
