@@ -4083,6 +4083,12 @@ button.cbr:hover { background: rgba(255, 255, 255, 0.04); }
 .cbc.num { font-weight: 400; }
 .cbc.s { font-weight: 600; color: var(--pink); }
 .cbc.w { color: var(--warn); }
+.tcj > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 6px; }
+.tcj button { all: unset; display: grid; justify-items: center; gap: 4px; font-size: 12px; color: var(--t2); opacity: 0.55; cursor: pointer; }
+.tcj button.on { opacity: 1; }
+.tcj button.on .cbi { box-shadow: 0 0 0 2px var(--pink); }
+.tcj button:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; border-radius: 8px; }
+.tcj .cbi { width: 40px; height: 40px; }
 .cbs p { display: flex; justify-content: space-between; margin: 0; padding: 9px 0; font-size: 14px; color: var(--t2); }
 .cbs p + p { border-top: 1px solid rgba(255, 255, 255, 0.07); }
 .cbs b { font-weight: 500; color: var(--tx); }

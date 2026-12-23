@@ -359,12 +359,14 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v14.6': 'CM / LoH and pull suggestions now come with real numbers: how often an Uma finished 1st in CM 16–23, the strongest Uma in the same cup in Japan, and how many Class 6 decks use a Support',
   'v14.4': 'Team results are split by CM and LoH, cups on the same course are no longer mixed',
   'v14.3': 'Training plan now runs on race simulation: your Uma ranked by chance to finish 1st, target stats, and how many lengths each skill and each 100 stat points are worth',
   'v14.2': 'Separate layouts for PC and phone: a side menu with one screen per section and a Team prep table on PC; a Log carats button on Home and Uma details in a bottom sheet on the phone',
   'v14.1': 'Oishi opens faster: only the page you are on is drawn, and pull advice and the 3D race no longer freeze the screen',
   'v14.0': 'Cleaner look on every page: easier to read, less scrolling in PvP, Collection and Journey',
   'v14.4.1': '3D race: Uma follow the real ground on every course, no more sinking into the slope past the finish or jumping on races over one lap',
+  'v14.4.2': 'Fixed the phone app getting stuck on the opening screen',
   'v13.9': 'Team prep: the automatic team is the one that does best in race simulation, and stamina warnings match it',
   'v13.8.2': 'CM film: the race no longer turns black when the page refreshes while the video is being made, another encoder is tried if one fails, and phone videos show every Uma',
   'v13.8.1': 'Plan: trying a banner and the Short label now use your pity, tickets and pay day, the same numbers you get after saving',
@@ -910,6 +912,11 @@ var CC_ACE = {
 };
 var CC_SUP = { 30134: 3, 30160: 3, 30161: 3, 30141: 2, 30147: 2, 30172: 2, 30173: 2, 30178: 2, 30179: 2,
   30187: 3, 30188: 3, 30201: 2, 30207: 3, 30208: 3, 30210: 2, 30215: 3, 30226: 3, 30227: 3, 30233: 2, 30234: 2, 30241: 3, 30242: 3 };
+
+;
+/* data/thuc_chien.js */
+/* Tự tạo bởi tools/du_lieu/thuc_chien.py (nguồn, cách đọc ghi ở đó). Không sửa tay. */
+var TC = {"cm":"CM 16–23","u":{"100101":{"2":[-0.29,8,2],"3":[0.41,14,2]},"100103":{"2":[-0.36,8,1],"3":[0.11,13,1],"4":[0.64,19,1]},"100201":{"1":[-0.81,6,4]},"100301":{"2":[0.39,13,3]},"100302":{"2":[-0.02,12,1]},"100401":{"1":[-1.37,1,4]},"100402":{"1":[-0.69,7,8]},"100501":{"2":[-0.08,11,3]},"100502":{"2":[-0.12,10,3]},"100601":{"2":[-0.07,10,8],"3":[0.52,14,6],"4":[0.64,16,2]},"100602":{"1":[0.43,15,1],"2":[0.89,18,6],"3":[1.02,21,2],"4":[2.07,29,3]},"100701":{"4":[-0.41,9,4]},"100801":{"3":[-0.27,9,1]},"100901":{"1":[-0.15,9,2],"2":[-0.68,6,3]},"100902":{"1":[0.11,11,2]},"101001":{"1":[-0.35,7,1],"2":[-0.1,9,5]},"101002":{"2":[1.3,19,5]},"101101":{"3":[-0.74,5,5]},"101201":{"4":[-0.05,10,4]},"101301":{"2":[-0.36,8,1]},"101302":{"1":[0.32,16,1]},"101303":{"2":[0.09,13,1]},"101401":{"1":[0.49,16,1],"2":[-0.6,6,7],"3":[-0.3,4,1]},"101402":{"3":[-0.61,4,2]},"101501":{"2":[0.01,9,1]},"101502":{"2":[-0.06,10,3],"3":[0.64,16,2]},"101602":{"2":[0.36,16,1]},"101701":{"2":[-0.56,4,1],"3":[-0.48,5,3],"4":[0.17,10,1]},"101702":{"2":[0.12,14,1]},"101801":{"2":[-0.59,7,2],"3":[0.24,13,2]},"101802":{"2":[-0.36,9,3]},"101901":{"2":[-0.6,4,2],"3":[0.11,11,5],"4":[0.56,15,2]},"101902":{"3":[-0.63,4,1],"4":[-0.22,8,1]},"102001":{"1":[0.1,11,5]},"102002":{"1":[0.52,18,1]},"102101":{"3":[0.3,12,2],"4":[0.36,16,1]},"102102":{"2":[0.3,13,2]},"102201":{"2":[0.17,13,2]},"102202":{"2":[0.5,17,1]},"102401":{"1":[-0.86,2,2],"2":[-0.25,7,2],"3":[0.11,10,1],"4":[-0.19,10,1]},"102402":{"2":[0.25,13,1],"3":[0.58,14,2]},"102501":{"3":[-0.27,10,2]},"102602":{"1":[0.28,12,7]},"102701":{"3":[-0.32,8,3]},"102801":{"2":[-0.53,7,2]},"102901":{"2":[0.08,12,2]},"103001":{"2":[-0.3,10,4]},"103002":{"2":[0.29,14,3]},"103102":{"1":[0.56,14,2]},"103201":{"2":[-0.93,3,4]},"103301":{"4":[0.47,14,5]},"103401":{"3":[0.47,16,1],"4":[0.13,11,2]},"103402":{"4":[0.29,13,3]},"103702":{"3":[-0.23,7,1]},"103801":{"1":[-0.85,2,1],"2":[-0.35,8,2]},"103802":{"2":[0.37,14,2]},"103901":{"3":[-0.27,9,2]},"104001":{"3":[-0.39,7,3]},"104002":{"3":[-0.54,6,3]},"104101":{"1":[-1.18,2,2],"2":[-0.46,8,2]},"104201":{"2":[0.36,14,2],"4":[0.63,18,1]},"104401":{"4":[0.03,11,6]},"104501":{"2":[-0.8,5,2]},"104601":{"1":[-0.44,7,4]},"104602":{"1":[0.03,10,2]},"104701":{"2":[0.04,9,1]},"104801":{"2":[0.09,10,1]},"104901":{"3":[-0.05,10,3]},"105001":{"4":[0.45,14,6]},"105002":{"4":[0.75,17,2]},"105101":{"2":[0.51,15,3]},"105201":{"3":[-0.91,1,2],"4":[-0.54,5,1]},"105202":{"3":[-0.18,9,2],"4":[0.37,14,1]},"105301":{"3":[0.07,12,3],"4":[0.67,18,1]},"105701":{"4":[0.33,12,1]},"105801":{"2":[-0.19,6,1]},"105802":{"2":[0.28,13,4]},"105901":{"3":[-0.19,9,2]},"105902":{"3":[0.36,14,2]},"106001":{"3":[-0.83,2,3]},"106002":{"3":[-0.39,6,3]},"106101":{"2":[-0.56,5,1],"3":[-0.61,6,2],"4":[-0.14,10,1]},"106102":{"3":[-0.21,9,2],"4":[1.25,24,1]},"106201":{"3":[-0.29,9,1]},"106501":{"1":[-0.02,10,1],"2":[-0.02,10,1]},"106701":{"3":[0.25,13,3]},"106801":{"1":[-0.24,9,2]},"106802":{"1":[1.63,24,1]},"106901":{"2":[0.28,12,4]},"107101":{"2":[0.04,11,4]},"107401":{"3":[-0.27,9,1],"4":[-0.25,9,1]},"107801":{"2":[0.17,12,2]},"108701":{"1":[-0.39,9,2],"2":[0.28,14,1]},"109801":{"1":[1.32,21,2],"2":[0.83,17,2],"3":[1.17,26,1]},"109901":{"2":[0.05,11,1]},"110001":{"2":[-0.12,9,1]}},"jp":{"24":{"n":"Aries Cup 04/2023","d":{"106702":11.6,"105701":9.8,"105001":6.8,"106801":5.6,"101602":5.4,"101303":3.7,"107401":3.1,"106001":2.9,"100602":2.5,"107601":2.6,"100701":2.0,"101301":1.9},"h":["Game8",{"105001":"SS","101602":"SS","106702":"SS","105701":"SS","107401":"S","101303":"S","107601":"S","102501":"A","100602":"A","106801":"A","102002":"A","103402":"A","108301":"A","100102":"B","102101":"B","102602":"B"}]},"25":{"n":"Mile 06/2023","h":["Game8",{"105001":"SS","106501":"SS","108501":"SS","101401":"S","106901":"S","101002":"S","104201":"S","100601":"A","105101":"A","106102":"A","102202":"A","105301":"A","107801":"A","105701":"A","100201":"B","101802":"B","100501":"B","102602":"B","103402":"B","103102":"B","108401":"B"}]},"L1":{"n":"LoH 05/2023","h":["GameWith",{"106802":"★5","103102":"★5","102102":"★5","100301":"★5","110501":"★5","100802":"★5","100201":"★4","102602":"★4","103101":"★4","100602":"★4","105002":"★4","100401":"★3","104801":"★3","103901":"★3","101701":"★3","101601":"★3","105901":"★3","105701":"★3"}]}},"sp":{"30137":[99.1,94.2],"30134":[88.8,61.8],"30028":[71.7,68.4],"30101":[47.3,22.2],"30010":[47.1,30.0],"30019":[46.2,0],"30107":[33.7,37.8],"30016":[16.4,57.6],"30097":[9.9,18.0],"30066":[9.8,0],"30078":[8.0,14.4],"20015":[6.4,0],"30054":[6.0,7.8],"20023":[5.8,0],"30130":[5.6,0],"20002":[4.0,0],"30122":[3.3,9.6],"30084":[3.2,0],"20050":[3.0,0],"30111":[2.9,19.2],"30070":[2.8,0],"30007":[2.7,0],"30133":[2.4,0],"30074":[2.2,0],"20012":[2.1,0],"20041":[2.1,0],"30109":[2.1,0],"30118":[0,10.8],"30139":[0,7.8],"30034":[0,6.6]}};
 
 ;
 /* data/uma_meta.js */
@@ -3671,12 +3678,14 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v14.6', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Gợi ý CM / LoH và pull có số liệu thật đi kèm: tỉ lệ về nhất của Uma ở CM 16–23, Uma mạnh cùng kỳ ở Nhật, Support có trong bao nhiêu bộ bài Class 6.' },
   { 'Phiên bản': 'v14.4', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Thắng thua theo đội chia theo từng kỳ CM / LoH, không còn gộp các kỳ cùng sân.' },
   { 'Phiên bản': 'v14.3', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Đơn nuôi dựa trên mô phỏng đua: xếp Uma đang có theo cơ hội về nhất, chỉ số cần đạt, mỗi skill và mỗi 100 điểm chỉ số đáng bao nhiêu thân.' },
   { 'Phiên bản': 'v14.2', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Bố cục riêng cho PC và điện thoại: PC có menu bên trái, mỗi mục một màn hình, Chuẩn bị đội dạng bảng; điện thoại có nút Ghi số carat ở đầu Home và chi tiết Uma trượt lên từ dưới.' },
   { 'Phiên bản': 'v14.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Mở app nhanh hơn: chỉ vẽ trang đang xem, Gợi ý pull và sân đua 3D tính sau, không làm đơ màn hình.' },
   { 'Phiên bản': 'v14.0', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Giao diện gọn và rõ hơn ở mọi trang: chữ dễ đọc hơn, tiêu đề và thanh mục chung một hàng, CM kế tiếp, Album và Dòng thời gian ngắn lại.' },
   { 'Phiên bản': 'v14.4.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Đua 3D: Uma bám đúng mặt sân trên mọi sân, hết chìm vào dốc sau vạch đích và hết nhảy chỗ ở sân chạy hơn 1 vòng' },
+  { 'Phiên bản': 'v14.4.2', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Sửa lỗi app điện thoại đứng ở màn hình mở, không vào được.' },
   { 'Phiên bản': 'v13.9', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Chuẩn bị đội: đội tự động là đội đua tốt nhất khi mô phỏng, và báo đúng Uma nào thiếu sức bền.' },
   { 'Phiên bản': 'v13.8.2', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Phim CM: hết cảnh đua bị đen khi trang tự cập nhật lúc đang tạo video, tự thử cách mã hoá khác khi máy báo lỗi; trên điện thoại video hiện đủ Uma.' },
   { 'Phiên bản': 'v13.8.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Plan: thử thêm / bỏ banner và nhãn Thiếu carat tính đúng số pity, ticket và ngày trừ, khớp với số sau khi lưu.' },
@@ -11084,6 +11093,18 @@ async function fsBin(dir, path) {
   for (var i = 0; i < parts.length; i++) dir = await dir.getDirectoryHandle(parts[i]);
   return new Uint8Array(await (await (await dir.getFileHandle(name)).getFile()).arrayBuffer());
 }
+/* gộp mọi css / js mà trang nạp, get(đường dẫn trong dashboard/) trả về nội dung. CI cũng dùng hàm này để thử đúng bản điện thoại */
+async function appBundle(shell, get) {
+  var css = '', js = '', seen = {}, m, re = /(?:href|src)="dashboard\/([^"?]+)"/g;
+  while ((m = re.exec(shell))) {
+    if (seen[m[1]]) continue;
+    seen[m[1]] = 1;
+    var tx = await get(m[1]);
+    if (/\.css$/.test(m[1])) css += '/* ' + m[1] + ' */\n' + tx + '\n';
+    else js += '/* ' + m[1] + ' */\n' + tx + '\n;\n';
+  }
+  return { 'app.css': css, 'app.js': js };
+}
 function appIndex(shell, build) {
   /* gộp mọi css thành app.css và mọi js thành app.js: điện thoại tải 2 file thay vì ~40 file */
   var first = 1, firstJs = 1;
@@ -11116,18 +11137,8 @@ async function phoneCode(ask) {
   if (!pdir) pdir = await permOk(await idb.get('phoneDir').catch(function () { return null; }), ask);
   if (root) {
     try {
-      var shell = await fsGet(root, 'Oishi_Dashboard.html'), dash = await root.getDirectoryHandle('dashboard'), files = {}, seen = {}, m, re = /(?:href|src)="dashboard\/([^"?]+)"/g, all = shell;
-      var css = '', js = '';
-      while ((m = re.exec(shell))) {
-        if (seen[m[1]]) continue;
-        seen[m[1]] = 1;
-        var tx = await fsGet(dash, m[1]);
-        if (/\.css$/.test(m[1])) css += '/* ' + m[1] + ' */\n' + tx + '\n';
-        else js += '/* ' + m[1] + ' */\n' + tx + '\n;\n';
-      }
-      files['app.css'] = css;
-      files['app.js'] = js;
-      all += '\n' + css + '\n' + js;
+      var shell = await fsGet(root, 'Oishi_Dashboard.html'), dash = await root.getDirectoryHandle('dashboard');
+      var files = await appBundle(shell, function (f) { return fsGet(dash, f); }), all = shell + '\n' + files['app.css'] + '\n' + files['app.js'];
       for (var i = 0; i < APP_ASSETS.length; i++) {
         var a = APP_ASSETS[i];
         files[a[1]] = a[2] ? await fsBin(dash, a[0]) : await fsGet(dash, a[0]);
@@ -13426,9 +13437,10 @@ function route(ev) {
   [].forEach.call(document.querySelectorAll('#pnav a'), function (a) {
     a.classList.toggle('on', a.getAttribute('href') == '#/' + p);
   });
-  /* PC: mỗi mục một màn hình (37_pc.js); lần route() lúc nạp file thì 37_pc.js chưa có */
-  if ((ch || ev) && typeof pcRoute == 'function') pcRoute(p, h[1]);
-  var vua = typeof veFlush == 'function' && veFlush(); /* trang chưa vẽ hoặc có dữ liệu mới (36_ve.js) */
+  /* PC: mỗi mục một màn hình (37_pc.js). Lần route() lúc nạp file thì 36_ve.js và 37_pc.js chưa chạy: hỏi biến của chúng,
+     không hỏi typeof hàm, vì trong app.js gộp của điện thoại hàm của file sau đã có sẵn còn biến thì chưa */
+  if ((ch || ev) && window.PC) pcRoute(p, h[1]);
+  var vua = !!window.VE_Q && veFlush(); /* trang chưa vẽ hoặc có dữ liệu mới (36_ve.js) */
   if (M && p == 'plan') balChart();
   reveal();
   /* PvP hiện khung bằng setTimeout sau khi vẽ: nhảy sau đó */
@@ -17416,7 +17428,7 @@ function cbPanel(o, C, T, top) {
   var A = o.ace, S = cbSkills(o, C, CB.k);
   return '<div class="cbp" id="cbP"><div class="cbph">' + cbName(o, top) + cbAdd(o, T) + '</div>' +
     (A ? '<p class="cbhp">' + [[X('Stats over 1,200', 'Chỉ số so với 1,200'), A.st], [CB_DN[C.di] + ' ' + cbG(o.di), A.di], [(C.sf == 'dirt' ? 'Dirt ' : 'Turf ') + cbG(o.sf), A.sf], ['Skill', A.sk]].filter(function (x) { return Math.abs(x[1]) >= 0.05; }).map(function (x) { return '<span>' + x[0] + ' <b>' + aceT(x[1]) + '</b></span>'; }).join('') + '</p>' : '') +
-    (S ? cbKinds('cbk', CB.k, ['acc', 'tsp', 'csp', 'hea']) + '<div class="cb2">' + S.join('') + '</div>' : '') + '</div>';
+    tcLine(o.v.card_id, C, o.y) + (S ? cbKinds('cbk', CB.k, ['acc', 'tsp', 'csp', 'hea']) + '<div class="cb2">' + S.join('') + '</div>' : '') + '</div>';
 }
 /* điện thoại: chạm một Uma thì tấm chi tiết trượt lên từ dưới (dùng khung .cxs của 22_cards.js) */
 function cbSheet(open, dn) {
@@ -17454,7 +17466,7 @@ function cbSheetDraw() {
     return dmBar();
   }
   var S = cbSkills(n.o, n.C, 'all'), t = S ? CB.tab : 's', p = w.querySelector('.cxp'), y = p.scrollTop;
-  p.innerHTML = '<i class="cxgrab"></i><div class="cbph cxh">' + cbName(n.o, n.top) + cbAdd(n.o, n.T) + '</div><div class="tabs cbseg">' +
+  p.innerHTML = '<i class="cxgrab"></i><div class="cbph cxh">' + cbName(n.o, n.top) + cbAdd(n.o, n.T) + '</div>' + tcLine(n.o.v.card_id, n.C, n.o.y) + '<div class="tabs cbseg">' +
     [S && ['h', X('Has', 'Đã có')], S && ['l', X('Lacks', 'Còn thiếu')], n.o.hp && ['s', X('Stamina', 'Sức bền')]].filter(Boolean).map(function (x) { return '<button type="button" data-cbv="' + x[0] + '"' + (x[0] == t ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>' +
     (t == 's' ? cbSta(n.o) : S[t == 'h' ? 0 : 1]);
   p.scrollTop = y;
@@ -17738,6 +17750,7 @@ function gyBox(b) {
   if (!o) return '';
   var one = gyCards(b).length == 1, ln = [], p = function (t) { ln.push('<p>' + t + '</p>'); }, own = o.why.filter(function (w) { return w.t == 'own' && w.own; });
   own.slice(0, 3).forEach(function (w) { p(gyCard(b, w.id) + ': ' + (b.t == 'U' ? X('owned', 'đã có') : w.lb == 4 ? X('already MLB', 'đã MLB') : X('you have LB ', 'đang LB ') + w.lb)); });
+  if (b.t == 'S') gyCards(b).slice(0, 3).forEach(function (c) { var t = tcSup(c.id); if (t) p((one ? '' : gyCard(b, c.id) + ': ') + t); });
   o.why.forEach(function (w) {
     var nm = one ? '' : gyCard(b, w.id) + ': ';
     if (w.t == 'cc') p(nm + (w.cc == 3 ? X('must pull according to uma.guide', 'uma.guide khuyên nên pull') : X('good but not a must according to uma.guide', 'uma.guide đánh giá tốt, không bắt buộc')));
@@ -17750,8 +17763,9 @@ function gyBox(b) {
     }
     if (w.t == 'ace') w.L.slice(0, 3).forEach(function (x) {
       p(nm + x.n + ' (' + STY_N[x.a.y] + '): ' + X('ace score ', 'điểm ace ') + '<b>' + aceN(x.a.p) + '</b>, ' + (x.me.id ? X('your best is ', 'tốt nhất của bạn là ') + esc(vtName(x.me.id).c) + ' ' + aceN(x.me.p) : X('you have none', 'bạn chưa có ai')) +
-        (x.a.cc ? ' · carat calc ' + x.a.cc + '★' : '') + (x.a.kit.L[0] ? ' · ' + esc(trc().sk[x.a.kit.L[0].id].n) + ' ' + aceT(x.a.kit.L[0].g) : ''));
+        (x.a.cc ? ' · carat calc ' + x.a.cc + '★' : '') + (x.a.kit.L[0] ? ' · ' + esc(trc().sk[x.a.kit.L[0].id].n) + ' ' + aceT(x.a.kit.L[0].g) : '') + tcJp(w.id, x.C).map(function (t) { return ' · ' + t; }).join(''));
     });
+    if (w.t == 'ace') w.L.slice(0, 3).map(function (x) { return x.a.y; }).filter(function (y, i, L) { return L.indexOf(y) == i && tcWin(w.id, y); }).forEach(function (y) { p(nm + tcWin(w.id, y) + ' (' + STY_N[y] + ')'); });
   });
   if (!o.need && !o.done && !o.bal.pl) p(b.t == 'S' ? X('No standout reason: nothing decisive that your cards do not already teach', 'Chưa có lý do nổi bật: không dạy skill quyết định nào mà thẻ của bạn chưa có') : X('Not clearly stronger than your own Uma in the upcoming CM and LoH', 'Không mạnh hơn hẳn Uma bạn đang có ở CM, LoH sắp tới'));
   if (o.v != 'skip') {
@@ -17999,7 +18013,7 @@ function dnSty(n) {
 /* điện thoại: chi tiết ở tấm trượt chung với Chuẩn bị đội (cbSheet) */
 function dnSheet() {
   var n = DN.now, S = dnLists(n, 'all');
-  return '<div class="cbph cxh">' + dnName(n) + '</div>' + dnSty(n) + '<div class="tabs cbseg">' + [['b', X('Build', 'Đơn')], ['l', X('To learn', 'Nên học')], ['o', X('Its own', 'Tự có')]].map(function (x) {
+  return '<div class="cbph cxh">' + dnName(n) + '</div>' + dnSty(n) + tcLine(n.c.id, n.C, n.y) + '<div class="tabs cbseg">' + [['b', X('Build', 'Đơn')], ['l', X('To learn', 'Nên học')], ['o', X('Its own', 'Tự có')]].map(function (x) {
     return '<button type="button" data-dnv="' + x[0] + '"' + (x[0] == DN.tab ? ' class="on"' : '') + '>' + x[1] + '</button>';
   }).join('') + '</div>' + (DN.tab == 'b' ? dnWin(n) + dnStats(n) + dnSup(n) : S[DN.tab == 'l' ? 0 : 1]);
 }
@@ -18020,8 +18034,9 @@ function renderDn() {
   h += '<div class="cbpc"><div class="cbt">' + dmBarHtml('c') + (REMOTE && VSK && !NH_SHARE && !(D1 && D1.L.length) ? '<div class="rpq"><button type="button" data-dng="c">' + X('Compare in races', 'So bằng mô phỏng') + '</button></div>' : '') +
     dnHead() + R.map(function (x) { return dnItem(x, rk[x.id] && rk[x.id].r, x == c); }).join('') +
     (L.length > 8 ? '<button type="button" class="phmore" data-dna="1" aria-expanded="' + !!DN.all + '">' + (DN.all ? X('Show less', 'Thu gọn') : X('Show all', 'Xem tất cả') + ' <small>' + L.length + '</small>') + '</button>' : '') + '</div>';
-  if (!ph) h += '<aside><div class="cbsb"><h3>' + X('Build', 'Đơn') + '<small>' + esc(c.m.n) + '</small></h3>' + dnWin(n) + dnStats(n) + '</div>' + (n.P.K.length ? '<div class="cbsb">' + dnSup(n) + '</div>' : '') + '</aside>' +
-    '<div class="cbp" id="dnP"><div class="cbph">' + dnName(n) + '</div>' + dnSty(n) + cbKinds('dnk', DN.k, ['acc', 'tsp', 'csp', 'hea', 'pas']) + '<div class="cb2" id="dnSk">' + dnLists(n, DN.k).join('') + '</div></div>';
+  if (!ph) h += '<aside><div class="cbsb"><h3>' + X('Build', 'Đơn') + '<small>' + esc(c.m.n) + '</small></h3>' + dnWin(n) + dnStats(n) + '</div>' + (n.P.K.length ? '<div class="cbsb">' + dnSup(n) + '</div>' : '') + tcCup(C) + '</aside>' +
+    '<div class="cbp" id="dnP"><div class="cbph">' + dnName(n) + '</div>' + dnSty(n) + tcLine(n.c.id, C, y) + cbKinds('dnk', DN.k, ['acc', 'tsp', 'csp', 'hea', 'pas']) + '<div class="cb2" id="dnSk">' + dnLists(n, DN.k).join('') + '</div></div>';
+  else h += tcCup(C);
   el.innerHTML = h + '</div>';
   if (CB.dn) cbSheetDraw();
   pcDraw();
@@ -18350,7 +18365,8 @@ window.addEventListener('hashchange', fmClose);
    Cách CC chọn ace: 1) tăng tốc nổ ngay cửa Spurt, 2) Aptitude cự ly (S), 3) skill Target speed cuối trận, 4) tốc độ giữa trận, 5) độ chắc kích (vị trí, bị chặn đường).
    Phần tự tính: chạy 1 Uma theo công thức tốc độ / gia tốc của game, có và không có thứ đang xét, đổi thời gian tiết kiệm ra "thân" (1 thân = 2,5 m).
    Không có đối thủ, không ngẫu nhiên: vị trí trong đoàn chỉ là xác suất ước lượng theo chiến thuật (ACE_PO).
-   Phần cộng đồng: số sao trong data/cc_ace.js, chỉ có ở kỳ đã chép tay. */
+   Phần cộng đồng: số sao trong data/cc_ace.js, chỉ có ở kỳ đã chép tay. Kỳ không có sao thì nửa còn lại là thành tích thật ở các CM Global đã qua (data/thuc_chien.js, v14.6)
+   Đối chiếu với số liệu thật: node tools/mo_phong/doi_chieu_ace.mjs */
 'use strict';
 
 var ACE_DP = [0, 0.1, 0.2, 0.4, 0.6, 0.8, 0.9, 1, 1.05], ACE_SF = [0, 0.1, 0.3, 0.5, 0.7, 0.8, 0.9, 1, 1.05];
@@ -18497,7 +18513,22 @@ function aceCC(id, C, y) {
   var t = typeof CC_ACE != 'undefined' && CC_ACE[C.id];
   return t ? ((t.u[id] || {})[y] || 0) : null;
 }
-/* điểm ace 0–10 của 1 thẻ Uma ở kỳ C, chiến thuật hợp nhất → { p, y, kit, cc }. Có sao của cộng đồng thì mỗi bên một nửa */
+/* v14.6: thành tích thật của thẻ + chiến thuật ở các CM Global đã qua → [r, % về nhất, số kỳ] hoặc null; ra thang 0–1.
+   Chưa có số liệu thì coi như ngang mặt bằng, kể cả thẻ mới: ở CM 16–23 chỉ 29/93 lượt thẻ ra trong 60 ngày lọt nhóm 40 được dùng nhiều nhất */
+function tcRec(id, y) {
+  return (typeof TC != 'undefined' && TC && (TC.u[id] || {})[y]) || null;
+}
+function tcP(id, y) {
+  var r = tcRec(id, y);
+  return Math.max(0, Math.min(1, ((r ? r[0] : 0) + 1.2) / 2.8));
+}
+/* chia điểm 0–10: v = phần tự tính (thân), mx = cao nhất ở kỳ đó */
+function aceMix(v, mx, id, C, y) {
+  var cc = aceCC(id, C, y);
+  if (cc != null) return (v / mx) * 5 + cc;
+  return typeof TC != 'undefined' && TC ? (v / mx) * 5 + tcP(id, y) * 5 : (v / mx) * 10;
+}
+/* điểm ace 0–10 của 1 thẻ Uma ở kỳ C, chiến thuật hợp nhất → { p, y, kit, cc }. Một nửa tự tính, một nửa là sao của cộng đồng; kỳ chưa có sao thì là thành tích thật */
 function aceUma(id, C) {
   var D = trc(), nk = C.id + ':' + C.G.L;
   if (ACE.ctx !== D) aceGain(0, C, 1);
@@ -18506,8 +18537,8 @@ function aceUma(id, C) {
     Object.keys(D.uma).forEach(function (u) { aceStys(D.uma[u], C).forEach(function (y) { mx = Math.max(mx, aceKit(u, C, y).v); }); });
     Object.keys(D.uma).forEach(function (u) {
       aceStys(D.uma[u], C).forEach(function (y) {
-        var k = aceKit(u, C, y), cc = aceCC(u, C, y), p = (k.v / mx) * (cc == null ? 10 : 5) + (cc || 0);
-        (o[u] = o[u] || {})[y] = { p: p, y: y, kit: k, cc: cc };
+        var k = aceKit(u, C, y);
+        (o[u] = o[u] || {})[y] = { p: aceMix(k.v, mx, u, C, y), y: y, kit: k, cc: aceCC(u, C, y) };
       });
     });
     ACE.n[nk] = o;
@@ -18585,6 +18616,43 @@ function aceSup(id, cups) {
     });
   });
   return Object.keys(o).map(function (g) { return o[g]; }).sort(function (a, b) { return b.v - a.v; });
+}
+/* ---------- dẫn chứng từ số liệu thật (v14.6) ---------- */
+/* thẻ Uma ở cùng kỳ của bản Nhật → [câu, …] */
+function tcJp(id, C) {
+  var j = typeof TC != 'undefined' && TC && TC.jp[C.id], o = [];
+  if (j && (j.d || {})[id]) o.push(X('Japan: ', 'Nhật: ') + '<b class="num">' + Math.round(j.d[id]) + '%</b> ' + X('of opponents', 'đối thủ dùng'));
+  if (j && j.h[1][id]) o.push(j.h[0] + ' <b>' + j.h[1][id] + '</b>');
+  return o;
+}
+/* thành tích ở các CM Global đã qua → câu hoặc '' */
+function tcWin(id, y) {
+  var r = tcRec(id, y);
+  return r ? TC.cm + ': <b class="num">' + r[1] + '%</b> ' + X('finish 1st', 'về nhất') : '';
+}
+function tcUma(id, C, y) {
+  return tcJp(id, C).concat(tcWin(id, y) || []);
+}
+function tcLine(id, C, y) {
+  var L = tcUma(id, C, y);
+  return L.length ? '<p class="cbhp">' + L.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</p>' : '';
+}
+/* Uma mạnh nhất ở kỳ này của bản Nhật, thẻ bạn có thì sáng */
+function tcCup(C) {
+  var j = typeof TC != 'undefined' && TC && TC.jp[C.id], I = myIdx();
+  if (!j) return '';
+  var L = Object.keys(j.d || j.h[1]).filter(function (u) { return trc().uma[u]; });
+  var H = ['SS', '★5', 'S', '★4', 'A', '★3', 'B'], rk = function (u) { return j.d ? -j.d[u] : H.indexOf(j.h[1][u]); };
+  L.sort(function (a, b) { return rk(a) - rk(b); });
+  return '<div class="cbsb tcj"><h3>' + X('Japan, same cup', 'Nhật, cùng kỳ') + '<small>' + (j.d ? X('Share of opponents', 'Đối thủ dùng') : j.h[0]) + '</small></h3><div>' + L.slice(0, 10).map(function (u) {
+    var m = trc().uma[u], own = I.u[u] && I.u[u].own;
+    return '<button type="button" data-card="u' + u + '"' + (own ? ' class="on"' : '') + ' title="' + esc(m.n + ' ' + (m.tt || '')) + (own ? X(', owned', ', đã có') : '') + '">' + cbImg(u, 'cbi') + '<b class="num">' + (j.d ? Math.round(j.d[u]) + '%' : j.h[1][u]) + '</b></button>';
+  }).join('') + '</div></div>';
+}
+/* Support trong bộ bài Class 6 Global và ở kỳ CM 24 của Nhật; dưới 3 % thì không nói */
+function tcSup(id) {
+  var s = typeof TC != 'undefined' && TC && TC.sp[id], p = function (v) { return '<b class="num">' + Math.round(v) + '%</b>'; };
+  return !s || Math.max(s[0], s[1]) < 3 ? '' : [s[0] >= 3 ? X('in ', 'có trong ') + p(s[0]) + X(' of Class 6 decks on Global', ' bộ bài Class 6 Global') : '', s[1] >= 3 ? p(s[1]) + X(' in Japan for CM 24', ' ở Nhật kỳ CM 24') : ''].filter(Boolean).join(', ');
 }
 
 ;
