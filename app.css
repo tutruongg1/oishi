@@ -5456,6 +5456,24 @@ button.cbr:hover { background: rgba(255, 255, 255, 0.04); }
   .kh-mi { display: none; }
 }
 
+/* ===== v14.9: Pull theo style (39_loop.js) ===== */
+#loop .v5tabs { margin: 0 0 14px; }
+.lpg { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+.lpg h3, .lpg-s h4 { margin: 0 0 6px; font: 600 15px/1.4 var(--f5); color: #fff; }
+.lpg .kh-b + h3, .lpg .kh-l + h3, .lpg-s > div + div { margin-top: 26px; }
+.lpg .kh-b[disabled] { opacity: 0.6; cursor: default; }
+.lpg .tag { margin-left: 4px; font-size: 12px; font-weight: 500; vertical-align: 1px; }
+.kh-n .lpg-b { display: none; }
+#loop .cbq small { display: block; }
+@media (max-width: 860px) {
+  .lpg { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+}
+@media (max-width: 700px) {
+  .kh-n .lpg-b { display: block; }
+  .lpg-s { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .lpg .lpg-s > div + div { margin-top: 0; }
+}
+
 /* css/9_collection.css */
 /* Trang Collection. */
 .cstat .k {
