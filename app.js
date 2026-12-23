@@ -401,11 +401,14 @@ var WN_EN = {
   'v12.3': 'Training plan: who to raise for the next CM or LoH, stamina needed, skills to learn and which of your Support cards teach them',
   'v12.2': 'Why each Uma lost, from your replays, and stamina checks in Team prep',
   'v12.1': 'Banners is now a compact list: one row per banner, double banners show both cards, tap a card for its details',
+  'v13.6': 'Team prep: Race simulation runs 200 races against sample opponents to estimate your team’s chance to win a CM or LoH',
   'v13.1': 'Banners: a compact month switcher, tap it to pick any month by year',
   'v13.0': 'Search everything in one place, Back closes what is open, and the phone app opens faster and works offline with images',
+  'v13.8': 'New Plan page: 12-month carat line with card art, what to consider, month by month',
   'v13.2': 'Banners: large art is back, tap the strip next to a double banner to open its second card; events are a slim column',
   'v12.8': '3D replay: full anime Uma models in their own colours with running motion, effects for skills, last spurt, speed and the finish, closer cameras and a full-screen mode at the highest quality',
   'v13.3': '3D replay: Umas are the in-game chibi art in their own outfits, bouncing along at real speed, and the winner waves after the line. The old 3D models are gone, so it opens faster',
+  'v13.5': 'Team prep and Training plan in two columns: pick an Uma on the left, see the skills it has and lacks, with cards that teach them, on the right',
   'v12.7': 'Jump bar on every long page, and sections and banner months that fold away with one tap',
   'v12.6': 'Ace score: team prep, training plan and pull advice now rate Uma the way top players pick an ace, measured in lengths, and pull advice is ranked',
   'v12.5': 'A richer 3D replay: clouds, textured turf and dirt, real sun shadows, leafy trees and a crowd in the stands',
@@ -413,6 +416,8 @@ var WN_EN = {
   'v12.6.1': 'Vietnamese letters and symbols now show in the right font on every device, even offline, and Team prep says who is fastest and how far behind the others are',
   'v11.1': 'Team prep covers League of Heroes; weather and ground skills are listed apart',
   'v12.1.1': 'Reopening the app shows the full Home right away, and Back closes the Pull sheet',
+  'v13.7': 'Parents: the best pairs from your Veterans for the Uma you raise next, by affinity, Aptitude and blue spark',
+  'v13.4': 'Training events: what every choice gives, for each Uma and Support, in Collection, card details and search',
   'v11.0': 'Team prep for the next CM: which Uma fit and what they lack',
   'v10.5.1': 'Pick the Saved races folder again after choosing a subfolder',
   'v10.5': 'Real skill triggers and team results from your replays',
@@ -1963,7 +1968,7 @@ function build(D) {
   m.avg30 = nxt.length ? m.thu30 / nxt.length : 0;
   var low = null;
   S.forEach(function (r) {
-    if (r.d >= TODAY && r.d <= TODAY + 183 && (low == null || r.bal < low.bal)) low = r;
+    if (r.d >= TODAY && r.d <= TODAY + 365 && (low == null || r.bal < low.bal)) low = r;
   });
   m.low = low;
   m.neg =
@@ -3649,6 +3654,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v13.5', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Chuẩn bị đội và Đơn nuôi chia hai cột: chọn Uma bên trái, xem ngay skill đã có và skill còn thiếu kèm thẻ dạy được ở bên phải.' },
   { 'Phiên bản': 'v13.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Banners: thanh tháng gọn lại thành tháng đang xem với nút trước / sau, chạm vào để chọn tháng theo năm.' },
   { 'Phiên bản': 'v13.0', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Tìm mọi thứ ở một chỗ (nút kính lúp, phím /). Nút Back đóng tấm đang mở. App điện thoại mở nhanh hơn và xem được khi mất mạng, có ảnh.' },
   { 'Phiên bản': 'v13.2', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Banners: ảnh lớn trở lại, banner đôi bấm dải ảnh bên cạnh để mở thẻ thứ hai; sự kiện gọn thành cột hẹp.' },
@@ -3662,15 +3668,19 @@ var CL_WEB = [
   { 'Phiên bản': 'v8.4', Ngày: 46375, Loại: 'Sửa', 'Nội dung': 'Collection: biểu tượng loại Support không còn phủ kín ảnh thẻ.' },
   { 'Phiên bản': 'v8.3', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Oishi Extra: lưu báo cáo CM / LoH thành ảnh 1080×1350 (Bản Đêm hoặc Báo giấy). Veterans tinh giản (bục Top 3 + danh sách 1 dòng); ký ức Veteran (làm cha mẹ, chung kết CM, cha mẹ) chuyển sang mặt sau thẻ Uma ở Collection. Sửa tên kịch bản Veteran (Grand Live và Trackblazer bị tráo).' },
   { 'Phiên bản': 'v8.6', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'CM: tủ cúp nhật ký, mỗi kỳ là thẻ 3:4 có Uma của bạn, huy hiệu tròn, tên cúp và kết quả ở chân thẻ, kệ kính theo năm.' },
+  { 'Phiên bản': 'v13.6', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Chuẩn bị đội: Mô phỏng đua, chạy 200 trận với đối thủ mẫu để ước tính cơ hội thắng của đội ở CM / LoH.' },
   { 'Phiên bản': 'v8.2', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'Replay CM: sa bàn 3D có độ dốc thật, Uma dạng ghim đứng, nút chuyển 3D / 2D.' },
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
   { 'Phiên bản': 'v12.6', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Điểm ace: Chuẩn bị đội, Đơn nuôi và Gợi ý pull chấm theo cách CC chọn ace (tăng tốc ở cửa Spurt, Aptitude S, skill Target speed), đổi ra số thân lợi được. Gợi ý pull xếp thứ tự ưu tiên.' },
+  { 'Phiên bản': 'v13.8', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Trang Plan mới: pull đang xem ở đầu trang, đường carat 12 tháng có ảnh thẻ, danh sách Đáng cân nhắc ghi rõ thiếu bao nhiêu cho banner nào, sổ theo tháng. Thử banner xong lưu thẳng vào kế hoạch.' },
   { 'Phiên bản': 'v12.8', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Replay 3D: Uma là model anime đầy đủ (mặt, tóc, tai, đuôi, đồng phục, màu theo từng thẻ) có dáng chạy; hiệu ứng lúc kích skill theo độ hiếm, vào nước rút, vệt tốc độ, bụi và về đích; camera gần hơn; nút xem toàn màn hình ở chất lượng cao nhất; tên skill hết ô vuông.' },
   { 'Phiên bản': 'v12.6.1', Ngày: 46378, Loại: 'Sửa', 'Nội dung': 'Phông chữ đủ chữ Việt và ký hiệu ở mọi máy, kể cả khi không có mạng; Chuẩn bị đội ghi ai nhanh nhất và các Uma sau cách mấy thân.' },
   { 'Phiên bản': 'v12.5', Ngày: 46378, Loại: 'Sửa', 'Nội dung': 'Sân đấu 3D của replay đẹp hơn: trời có mây, cỏ và đất có vân, bóng nắng, cây có tán lá, khán đài có khán giả.' },
   { 'Phiên bản': 'v12.4', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Phim CM: nút Tạo video ở Hall of Fame xuất trận chung kết 3D thành video MP4 khoảng 45 giây, làm ngay trên máy, lưu hoặc chia sẻ được.' },
+  { 'Phiên bản': 'v13.7', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Chọn Parent (Bộ sưu tập › Parents): cặp hợp nhất trong Veteran của bạn cho Uma sắp nuôi, theo độ hợp, Aptitude cần nâng và spark xanh.' },
+  { 'Phiên bản': 'v13.4', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Tra event khi nuôi: mỗi lựa chọn cho gì, theo Uma và Support. Có ở Bộ sưu tập › Events, trang chi tiết thẻ và ô tìm.' },
   { 'Phiên bản': 'v12.3', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Đơn nuôi (PvP): chọn kỳ CM hoặc LoH để xem nên nuôi Uma nào trong thẻ đang có, Stamina cần theo số skill hồi thể, skill nên học và Support của bạn dạy được.' },
   { 'Phiên bản': 'v12.2', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Khám trận: bấm một đội ở Thắng thua theo đội để xem từng Uma vì sao thua và cạn HP mấy trận, theo chính replay của bạn. Chuẩn bị đội có thêm Stamina (Đủ / Sát / Thiếu) và tự động chọn đội tránh Uma thiếu sức bền.' },
   { 'Phiên bản': 'v12.1', Ngày: 46378, Loại: 'Sửa', 'Nội dung': 'Banners thành danh sách gọn: mỗi banner một dòng, banner đôi hiện đủ hai thẻ, bấm thẻ nào mở chi tiết thẻ đó.' },
@@ -8617,12 +8627,13 @@ function fx3Lines(S, c, H, t) {
 
 ;
 /* js/07_plan.js */
-/* Trang Plan: biểu đồ số dư, kịch bản pull, thu chi theo tháng/tuần, kế hoạch pull, kiểm tra dữ liệu. */
+/* Trang Plan (v13.8): pull đang xem + đường carat 12 tháng có ảnh thẻ, Đã định / Đáng cân nhắc, sổ theo tháng, sổ carat (tuần, dự báo, kiểm tra). */
 'use strict';
 
 /* ===== Pull scenarios: switch planned pulls off / add unplanned banners, see the balance change ===== */
-var SCN = { off: {}, add: {} },
-  SCN_ALL = false;
+var SCN = { off: {}, add: {} };
+var KH_D = 365; /* trang Plan nhìn trước 12 tháng */
+var KH = { k: null, tab: 'gy', all: {}, R: null, m: null }; /* k: banner đang xem to; tab: khung bên phải; all: khung đang mở hết */
 function scnKey(b) {
   return b.s + '|' + b.t + '|' + bnName(b);
 }
@@ -8676,168 +8687,230 @@ function scnHit(b) {
     return h.indexOf(w) >= 0;
   });
 }
+/* sổ từng ngày trong 12 tháng tới (nhớ theo M) */
+function khRows() {
+  if (KH.m !== M) {
+    KH.m = M;
+    KH.R = M.S.filter(function (r) { return r.d >= TODAY && r.d <= TODAY + KH_D && r.bal != null; });
+  }
+  return KH.R;
+}
+function khLast(p) {
+  return p.ev && p.ev.length ? Math.max.apply(null, p.ev) : p.ntx || p.s;
+}
+/* 1 banner → { b, pl: đã định, on: đang tính vào số dư, d: ngày trừ, cost, before, after } theo kịch bản đang thử */
+function khItem(b) {
+  var p = M.pulls.filter(function (x) { return x.k == b.k; })[0], k = scnKey(b);
+  if (p) {
+    var on = !SCN.off[k], c = Math.round(p.cost || 0), l = khLast(p), f = p.ev && p.ev.length ? Math.min.apply(null, p.ev) : l;
+    var bf = p.before == null ? null : p.before + scnDelta(f - 1), af = p.after == null ? null : p.after + scnDelta(l);
+    return { b: p, k: k, pl: true, on: on, est: false, d: l, cost: c, before: bf, after: af };
+  }
+  var d = Math.max(b.s, TODAY), r = khRows().filter(function (x) { return x.d == d; })[0], add = !!SCN.add[k], cost = scnEst(b),
+    v = r ? r.bal + scnDelta(d) : null;
+  return { b: b, k: k, pl: false, on: add, est: true, d: d, cost: cost, before: v == null ? null : v + (add ? cost : 0), after: v == null ? null : v - (add ? 0 : cost) };
+}
+function khPlanned() {
+  return M.pulls.filter(function (p) { return p.ntx <= TODAY + KH_D && p.after != null; }).map(khItem).sort(function (a, b) { return a.d - b.d; });
+}
+/* pull banner chưa định này thì thiếu bao nhiêu: { v: số carat thiếu, p: banner đã định bị thiếu (null = thiếu ngay lúc pull) } */
+function khShort(it) {
+  if (it.after != null && it.after < 0) return { v: -it.after, p: null };
+  var back = it.on ? it.cost : 0, out = null;
+  M.pulls.forEach(function (p) {
+    if (p.k == it.b.k || p.after == null || SCN.off[scnKey(p)] || khLast(p) < it.d) return;
+    var v = p.after + scnDelta(khLast(p)) + back; /* số dư khi chưa pull banner này */
+    if (v >= 0 && v < it.cost && (!out || khLast(p) < khLast(out.p))) out = { v: it.cost - v, p: p };
+  });
+  return out;
+}
+function khShortT(it) {
+  var s = khShort(it);
+  if (!s) return '<em class="ok">' + X('Enough carats', 'Đủ carat') + '</em>';
+  return '<em class="warn">' + X('Short ', 'Thiếu ') + N(Math.round(s.v)) + (s.p ? X(' for ', ' cho ') + esc(v6Name(s.p, v6Tg(s.p).slice(0, 1))) + ' ' + dm(khLast(s.p)) : ' carat') + '</em>';
+}
+/* lý do 1 dòng, rút từ gợi ý pull (25_goi_y.js) */
+function khWhy(b) {
+  var o = gyOf(b), cups = [], cc = 0, pl = null;
+  if (!o) return '';
+  o.why.forEach(function (w) {
+    if (w.t == 'ace') w.L.forEach(function (x) { cups.push(x.n); });
+    if (w.t == 'sk') w.L.forEach(function (x) { if (x.v >= GY_SK) cups = cups.concat(x.cups); });
+    if (w.t == 'cc') cc = Math.max(cc, w.cc);
+    if (w.t == 'pl') pl = w.s;
+  });
+  cups = cups.filter(function (c, i) { return cups.indexOf(c) == i; }).slice(0, 2);
+  return [cups.length ? X('Good for ', 'Hợp ') + cups.join(', ') : '', cc == 3 ? X('uma.guide: must pull', 'uma.guide: nên pull') : cc ? X('uma.guide: good', 'uma.guide: tốt') : '', !cups.length && !cc && pl ? X('Planned on ', 'Đã định ') + dm(pl) : '']
+    .filter(Boolean).slice(0, 2).join(' · ');
+}
+function khImg(b, c) {
+  return '<img src="' + (b.t == 'S' ? ucSup(c.id) : cardSrc(c.id)) + '" alt="" loading="lazy" onerror="' + (b.t == 'S' ? 'this.remove()' : 'imgFb(this)') + '">';
+}
+function khName(b) {
+  return esc(String(v6Name(b, v6Tg(b))).replace(/ #\d+$/, ''));
+}
+function khBal(v) {
+  return v == null ? '—' : '<span class="' + (v < 0 ? 'bad' : '') + '">' + N(Math.round(v)) + '</span>';
+}
+function khRow(it) {
+  var b = it.b, c = (it.est ? '≈ ' : '') + '−' + N(it.cost), t = it.on ? X('Take out to compare', 'Bỏ ra để thử') : X('Add to compare', 'Thêm vào để thử');
+  return '<div class="kh-r' + (it.on ? '' : ' off') + '"><button type="button" class="kh-m" data-khs="' + esc(b.k) + '" aria-haspopup="dialog">' +
+    '<span class="kh-d">' + dm(it.d) + '</span><span class="kh-t">' + v6Tg(b).map(function (x) { return khImg(b, x); }).join('') + '</span>' +
+    '<span class="kh-n"><b>' + khName(b) + '</b><small>' + (it.pl ? c + (it.on ? '<i> → ' + khBal(it.after) + '</i>' : '') : khWhy(b) || c) + '</small>' + (it.pl ? '' : '<small>' + khShortT(it) + '</small>') + '</span>' +
+    (it.on ? '<span class="kh-a">' + khBal(it.after) + '</span>' : '') + '</button>' +
+    '<button type="button" class="kh-c' + (it.on ? ' on' : '') + '" data-kht="' + esc(b.k) + '" aria-pressed="' + it.on + '" title="' + t + '" aria-label="' + t + ': ' + khName(b) + '">' + (it.on ? '✓' : '+') + '</button></div>';
+}
+/* khung danh sách: hiện n dòng đầu, nút cuối mở hết */
+function khList(key, L, n) {
+  var all = KH.all[key];
+  return '<div class="kh-l">' + (all ? L : L.slice(0, n)).map(khRow).join('') + '</div>' + khMore(key, L.length > n);
+}
+function khMore(key, show) {
+  return show ? '<button type="button" class="kh-more" data-kham="' + key + '">' + (KH.all[key] ? X('Show less', 'Thu gọn') : X('Show all', 'Xem tất cả')) + '</button>' : '';
+}
+/* banner chưa định đáng xem, đáng nhất trước */
+function khGood() {
+  if (!trc()) return [];
+  return M.B.filter(function (b) { return b.e >= TODAY && !b.pull && gyHit(b); }).sort(function (a, b) { return gyRank(a) - gyRank(b); });
+}
+function khFind(k) {
+  return M.pulls.concat(M.B).filter(function (b) { return b.k == k; })[0] || null;
+}
+/* đầu trang: pull đang xem (mặc định là pull kế tiếp), số dư hôm nay và thấp nhất, nút lưu / bỏ kịch bản thử */
+function khFocus(P) {
+  var b = KH.k && khFind(KH.k);
+  if (b && b.e < TODAY) b = null;
+  if (b) return khItem(b);
+  return P.filter(function (x) { return x.on; })[0] || P[0] || (khGood()[0] ? khItem(khGood()[0]) : null);
+}
+function renderKhHero(P) {
+  var el = $('khHero'), R = khRows(), it = khFocus(P), next = P.filter(function (x) { return x.on; })[0], lo = null;
+  R.forEach(function (r) {
+    var v = r.bal + scnDelta(r.d);
+    if (!lo || v < lo.v) lo = { v: v, d: r.d };
+  });
+  var h = '';
+  if (it) {
+    var b = it.b, tg = v6Tg(b), why = khWhy(b);
+    h = '<div class="kh-f' + (it.on ? '' : ' off') + '" data-k="' + esc(b.k) + '"><div class="kh-art">' + tg.map(function (c) {
+      return '<button type="button" class="' + (b.t == 'S' ? 's' : 'u') + '" data-card="' + (b.t == 'S' ? 's' : 'u') + c.id + '" aria-label="' + esc(v6Name(b, [c])) + '">' +
+        (b.t == 'S' ? '<img src="' + ucSup(c.id) + '" alt="" onerror="this.remove()">' : '<img src="' + V5_RENDER + c.id + '.png" alt="" onerror="this.remove()">') + '</button>';
+    }).join('') + '</div><div class="kh-x"><small>' + (next && next.b.k == b.k ? X('Next pull · ', 'Pull kế tiếp · ') : it.pl ? X('Planned · ', 'Đã định · ') : X('Not planned · ', 'Chưa định · ')) + dm(it.d) + '</small>' +
+      '<h3>' + khName(b) + '</h3>' + (it.before == null ? '' : '<div class="kh-v">' + khBal(it.before) + (it.pl && !it.on ? '' : ' <i>→</i> ' + khBal(it.after)) + '</div>') +
+      (why ? '<small>' + why + '</small>' : '') +
+      (NH_SHARE ? '' : '<button type="button" class="kh-b" data-khs="' + esc(b.k) + '" aria-haspopup="dialog">' + X('Details', 'Chi tiết') + '</button>') + '</div></div>';
+  }
+  if (R.length)
+    h += '<div class="kh-s"><div><small>' + X('Today', 'Hôm nay') + '</small><b>' + khBal(R[0].bal) + '</b></div><div><small>' + X('Lowest · ', 'Thấp nhất · ') + dm(lo.d) + '</small><b id="khLow">' + khBal(lo.v) + '</b></div>' +
+      (scnOn() ? '<div class="kh-act">' + (NH_SHARE ? '' : '<button type="button" class="kh-b on" data-khsave="1">' + X('Save plan', 'Lưu kế hoạch') + '</button>') +
+        '<button type="button" class="kh-b" data-khreset="1">' + X('Undo', 'Bỏ thử') + '</button></div>' : '') + '</div>';
+  el.innerHTML = h;
+}
 function renderScn() {
   var el = $('scn');
   if (!el) return;
-  var P = M.pulls.filter(function (p) {
-      return p.ntx <= TODAY + 183;
-    }),
-    U = M.B.filter(function (b) {
-      return !b.pull && b.e >= TODAY && b.s <= TODAY + 183;
-    });
-  var R = M.S.filter(function (r) {
-    return r.d >= TODAY && r.d <= TODAY + 183 && r.bal != null;
-  });
-  if (R.length < 2) {
-    el.innerHTML = '';
-    return;
-  }
-  var lowP = Math.min.apply(
-      null,
-      R.map(function (r) {
-        return r.bal;
-      }),
-    ),
-    endP = R[R.length - 1].bal,
-    sc = R.map(function (r) {
-      return r.bal + scnDelta(r.d);
-    }),
-    lowS = Math.min.apply(null, sc),
-    endS = sc[sc.length - 1];
-  var balAt = function (d) {
-    var r = M.S.filter(function (x) {
-      return x.d == d;
-    })[0];
-    return r ? r.bal : null;
-  };
-  /* Một danh sách theo ngày: banner đã định pull + banner khác, bật/tắt để thử */
-  var items = P.map(function (p) {
-    var last = Math.max.apply(null, p.ev.length ? p.ev : [p.ntx]);
-    return { b: p, d: p.ntx, kind: 'pl', on: !SCN.off[scnKey(p)], cost: Math.round(p.cost || 0), est: false,
-      bal: p.after != null ? p.after + scnDelta(last) : null };
-  }).concat(
-    U.filter(function (b) {
-      return SCN_ALL || SCN_Q || (typeof V5 != 'undefined' && V5.tab == 'gy') || b.s <= TODAY + 45 || SCN.add[scnKey(b)];
-    }).map(function (b) {
-      var d = Math.max(b.s, TODAY), v = balAt(d);
-      return { b: b, d: d, kind: 'ad', on: !!SCN.add[scnKey(b)], cost: scnEst(b), est: true, bal: v != null ? v + scnDelta(d) : null };
-    }),
-  );
-  items = items.filter(function (it) {
-    return scnHit(it.b);
-  });
-  items.sort(function (a, b) {
-    return a.d - b.d || (a.kind == 'pl' ? -1 : 1);
-  });
-  window.SCN_ITEMS = items; /* 5.x đọc thẳng dữ liệu này để dựng thẻ ảnh */
-  var row = function (it) {
-    var b = it.b,
-      tg = b.c.filter(function (c) {
-        return c.tgt && c.id;
-      });
-    if (!tg.length)
-      tg = b.c.filter(function (c) {
-        return c.id;
-      });
-    var av = tg
-      .slice(0, 2)
-      .map(function (c) {
-        return fr(c.id, '<img class="av" loading="lazy" src="' + cardSrc(c.id) + '" alt="" onerror="imgFb(this)">', 'sm');
-      })
-      .join('');
-    var cls = it.on ? (it.kind == 'pl' ? 'pl on' : 'ad on') : it.kind == 'pl' ? 'pl off' : 'ad';
-    return (
-      '<button class="scr ' + cls + '" data-k="' + esc(scnKey(b)) + '" data-kind="' + it.kind + '" aria-pressed="' + it.on + '">' +
-      '<span class="scb"></span>' +
-      '<span class="scav">' + av + '</span>' +
-      '<span class="scn2"><b>' + esc(bnName(b)) + '</b><small>' + (b.t == 'U' ? 'Uma' : 'Support') + ' · ' + fd(it.d) +
-      '<span class="mc"> · ' + (it.est ? '≈ ' : '') + '−' + N(it.cost) + '</span>' + (it.kind == 'pl' ? ' · <i>' + X('Planned', 'Đã định') + '</i>' : '') + '</small></span>' +
-      '<span class="r scc2">' + (it.est ? '≈ ' : '') + '−' + N(it.cost) + '</span>' +
-      '<span class="r scb2">' + (it.on && it.bal != null ? '<b class="' + (it.bal < 0 ? 'bad' : '') + '">' + N(Math.round(it.bal)) + '</b>' + gradeB(it.bal) : '<span class="mut">—</span>') + '</span>' +
-      '</button>'
-    );
-  };
-  var cmp = function (lb, a, b) {
-    var dlt = b - a;
-    return (
-      '<div><small>' +
-      lb +
-      '</small><b>' +
-      N(Math.round(b)) +
-      ' ' +
-      gradeB(b) +
-      '</b>' +
-      (scnOn()
-        ? '<em class="' +
-          (dlt >= 0 ? 'up' : 'dn') +
-          '">' +
-          (dlt >= 0 ? '+' : '−') +
-          N(Math.abs(Math.round(dlt))) +
-          X(' vs plan', ' so với kế hoạch') +
-          '</em>'
-        : '') +
-      '</div>'
-    );
-  };
-  var nOther = U.length - U.filter(function (b) {
-    return b.s <= TODAY + 45;
-  }).length;
-  el.innerHTML =
-    '<div class="scs">' +
-    cmp(X('Lowest balance, next 6 months', 'Số dư thấp nhất, 6 tháng tới'), lowP, lowS) +
-    cmp(X('Balance in 6 months', 'Số dư sau 6 tháng'), endP, endS) +
-    '</div>' +
-    '<div class="sct"><span></span><span></span><span>Banner</span><span class="r">' + X('Carats', 'Carat') + '</span><span class="r">' + X('Balance after', 'Còn lại') + '</span></div>' +
-    '<div class="scrl">' + items.map(row).join('') + '</div>' +
-    '<div class="scf">' +
-    (nOther > 0 && !SCN_Q
-      ? '<button class="scmore">' +
-        (SCN_ALL
-          ? X('Show only the next 45 days', 'Chỉ hiện 45 ngày tới')
-          : X('Show all banners in the next 6 months', 'Hiện mọi banner trong 6 tháng tới')) +
-        '</button>'
-      : '') +
-    (scnOn() ? '<button class="screset">' + X('Back to the current plan', 'Về lại kế hoạch hiện tại') + '</button>' : '') +
-    '</div>';
-  scnCount([lowS, endS]);
+  /* banner đã lưu vào kế hoạch, đã bỏ hoặc đã hết thì không còn là kịch bản thử */
+  Object.keys(SCN.off).forEach(function (k) { if (!M.pulls.some(function (p) { return scnKey(p) == k; })) delete SCN.off[k]; });
+  Object.keys(SCN.add).forEach(function (k) { if (!M.B.some(function (b) { return !b.pull && b.e >= TODAY && scnKey(b) == k; })) delete SCN.add[k]; });
+  var P = khPlanned(), G = khGood().map(khItem), mob = typeof v51Mob == 'function' && v51Mob();
+  renderKhHero(P);
+  $('khPl').innerHTML = '<h2><span>' + X('Planned', 'Đã định') + '<b class="kh-ct">' + P.length + '</b></span></h2>' +
+    (P.length ? khList('pl', P, 4) : '<p class="mut">' + X('No banners planned.', 'Chưa có banner nào trong kế hoạch.') + '</p>');
+  var all = KH.tab == 'all', L = G;
+  if (all) L = P.concat(M.B.filter(function (b) { return !b.pull && b.e >= TODAY && b.s <= TODAY + KH_D; }).map(khItem)).filter(function (x) { return scnHit(x.b); }).sort(function (a, b) { return a.d - b.d; });
+  el.innerHTML = '<div class="v5tabs" role="group"><button type="button" data-t="gy" class="' + (all ? '' : 'on') + '" aria-pressed="' + !all + '">' + X('Worth considering', 'Đáng cân nhắc') + (G.length ? '<b>' + G.length + '</b>' : '') + '</button>' +
+    '<button type="button" data-t="all" class="' + (all ? 'on' : '') + '" aria-pressed="' + all + '">' + X('All banners', 'Mọi banner') + '</button>' +
+    (all ? '<label class="v5q"><input id="scnQ" type="search" enterkeyhint="search" autocomplete="off" value="' + esc(SCN_Q) + '" placeholder="' + X('Search banners', 'Tìm banner') + '" aria-label="' + X('Search banners', 'Tìm banner') + '">' +
+      '<button type="button" class="v5qx" aria-label="' + X('Clear', 'Xoá') + '"' + (SCN_Q ? '' : ' hidden') + '>×</button></label>' : '') + '</div>' +
+    (L.length ? khList(all ? 'all' : 'gy', L, mob && !all ? 3 : 4)
+      : '<p class="mut">' + (!all && !trc() ? X('Loading…', 'Đang tải…') : all ? X('No banner matches', 'Không có banner khớp') : X('Nothing stands out right now.', 'Chưa có banner nào nổi bật.')) + '</p>');
+  renderMonthly();
+  gyInit();
 }
-/* 7.9: 2 số tổng kết đếm chuyển mượt từ giá trị cũ sang mới khi bật/tắt banner thử */
-var SCN_CNT = { v: null, raf: 0 };
-function scnCount(to) {
-  var from = SCN_CNT.cur || SCN_CNT.v;
-  SCN_CNT.v = to;
-  cancelAnimationFrame(SCN_CNT.raf);
-  SCN_CNT.cur = null;
-  if (!from || (typeof RM != 'undefined' && RM) || (from[0] == to[0] && from[1] == to[1])) return;
-  var t0 = performance.now();
-  (function step(t) {
-    var k = Math.min(1, (t - t0) / 320), e = 1 - Math.pow(1 - k, 3);
-    var cur = [0, 1].map(function (i) { return from[i] + (to[i] - from[i]) * e; });
-    SCN_CNT.cur = k < 1 ? cur : null;
-    [].forEach.call(document.querySelectorAll('#scn .scs > div > b'), function (b, i) {
-      var n = [].filter.call(b.childNodes, function (x) { return x.nodeType == 3 && /\d/.test(x.textContent); })[0];
-      if (n && i < 2) n.textContent = N(Math.round(cur[i])) + ' ';
-    });
-    if (k < 1) SCN_CNT.raf = requestAnimationFrame(step);
-  })(t0);
+/* gõ tìm thì dựng lại danh sách, giữ focus và vị trí con trỏ */
+function khQ(v, pos) {
+  SCN_Q = v;
+  renderScn();
+  var q = $('scnQ');
+  if (!q) return;
+  q.focus({ preventScroll: true });
+  try { q.setSelectionRange(pos, pos); } catch (e) {}
+}
+/* bật / tắt 1 banner trong kịch bản thử (chưa ghi gì vào kế hoạch) */
+function khToggle(k) {
+  var b = khFind(k);
+  if (!b) return;
+  var o = M.pulls.some(function (p) { return p.k == k; }) ? SCN.off : SCN.add, s = scnKey(b);
+  if (o[s]) delete o[s];
+  else o[s] = 1;
+  KH.k = k;
+}
+/* ghi kịch bản thử vào kế hoạch thật (nhap.json, như chọn Pull / Bỏ qua trong tấm Pull) */
+function khSave() {
+  var L = M.pulls.filter(function (p) { return SCN.off[scnKey(p)]; }).map(function (p) { return [p, 'Không']; })
+    .concat(M.B.filter(function (b) { return !b.pull && SCN.add[scnKey(b)]; }).map(function (b) { return [b, 'Pull']; }));
+  SCN = { off: {}, add: {} };
+  L.forEach(function (x) { nhSetPull(x[0], x[1]); });
+}
+(function () {
+  var pg = document.querySelector('.page[data-page="plan"]');
+  if (!pg) return;
+  pg.addEventListener('click', function (e) {
+    var t = function (a) { var x = e.target.closest('[' + a + ']'); return x && pg.contains(x) ? x : null; }, x;
+    if ((x = t('data-khs'))) return v51Open('pull', x, x.getAttribute('data-khs'));
+    if ((x = t('data-kham'))) { KH.all[x.dataset.kham] = !KH.all[x.dataset.kham]; return renderScn(); }
+    if ((x = e.target.closest('.v5tabs [data-t]'))) { KH.tab = x.dataset.t; return renderScn(); }
+    if (e.target.closest('.v5qx')) return khQ('', 0);
+    var foc = null;
+    if ((x = t('data-khf'))) { KH.k = x.getAttribute('data-khf'); foc = '[data-khf="' + CSS.escape(KH.k) + '"]'; }
+    else if ((x = t('data-kht'))) {
+      foc = '#' + (x.closest('[id]').id) + ' [data-kht="' + CSS.escape(x.getAttribute('data-kht')) + '"]';
+      khToggle(x.getAttribute('data-kht'));
+    } else if (t('data-khsave')) khSave();
+    else if (t('data-khreset')) SCN = { off: {}, add: {} };
+    else return;
+    renderScn();
+    balChart();
+    var f = foc && pg.querySelector(foc);
+    if (f) f.focus({ preventScroll: true });
+  });
+  pg.addEventListener('input', function (e) {
+    if (e.target.id == 'scnQ') khQ(e.target.value, e.target.selectionStart);
+  });
+})();
+/* đẩy các ảnh trên đường carat ra khỏi nhau: x mong muốn → x không chồng, nằm trong 0..W */
+function khDodge(xs, w, gap, W) {
+  var x = xs.slice(), n = x.length, i, k;
+  for (k = 0; k < 60; k++)
+    for (i = 1; i < n; i++) {
+      var o = x[i - 1] + w + gap - x[i];
+      if (o > 0) { x[i - 1] -= o / 2; x[i] += o / 2; }
+    }
+  for (i = 0; i < n; i++) x[i] = Math.max(x[i], i ? x[i - 1] + w + gap : 0);
+  for (i = n - 1; i >= 0; i--) x[i] = Math.min(x[i], i < n - 1 ? x[i + 1] - w - gap : W - w);
+  return x;
 }
 /* 7.9: biểu đồ số dư uốn mượt: cùng số ngày và cùng bề rộng thì nội suy toạ độ Y từ lần vẽ trước (~320ms) */
 var BAL_TW = { prev: null, raf: 0 };
 function balChart() {
-  var R = M.S.filter(function (r) {
-    return r.d >= TODAY && r.d <= TODAY + 183 && r.bal != null;
-  });
-  var box = $('balChart');
+  var R = khRows(), box = $('balChart');
   if (R.length < 2) {
     box.innerHTML =
       '<div class="s">' + X('Not enough ledger rows to draw the chart.', 'Sổ carat chưa đủ dòng để vẽ.') + '</div>';
     return;
   }
-  var W = Math.max(320, Math.round(box.clientWidth || 1000)),
-    H = W < 600 ? 200 : 230,
-    L = 44,
-    Rr = 12,
-    Tp = 14,
+  var W = Math.max(240, Math.round(box.clientWidth || 1000)),
+    mob = W < 600,
+    L = mob ? 36 : 44,
+    Rr = 8,
+    /* ảnh thẻ đứng trên đường carat: banner đã định + banner đang thử */
+    PI = khPlanned().concat(M.B.filter(function (b) { return !b.pull && SCN.add[scnKey(b)]; }).map(khItem))
+      .filter(function (x) { return x.d <= R[R.length - 1].d; }).sort(function (a, b) { return a.d - b.d; }),
+    gap = mob ? 3 : 8,
+    tw = Math.min(mob ? 28 : 66, (W - gap * (PI.length - 1)) / (PI.length || 1)),
+    th = (tw * 4) / 3,
+    Tp = PI.length ? Math.round(th) + (mob ? 26 : 36) : 14,
+    H = (mob ? 190 : 270) + Tp,
     Bt = 26,
     x0 = R[0].d,
     x1 = R[R.length - 1].d;
@@ -8888,7 +8961,7 @@ function balChart() {
       '</text>';
   R.forEach(function (r) {
     var d = dd(r.d);
-    if (d.getUTCDate() == 1)
+    if (d.getUTCDate() == 1 && (!mob || d.getUTCMonth() % 2 == 0))
       g +=
         '<line x1="' +
         X_(r.d) +
@@ -8917,10 +8990,18 @@ function balChart() {
       return 'M' + xs[0].toFixed(1) + ',' + yb.toFixed(1) + 'L' + ptsOf(ys).join('L') + 'L' + xs[xs.length - 1].toFixed(1) + ',' + yb.toFixed(1) + 'Z';
     };
   var pts = ptsOf(yM),
-    area = areaOf(yM, yB);
+    area = areaOf(yS, yB);
   var byD = {};
-  M.pev.forEach(function (e) {
-    if (e.d <= x1) (byD[e.d] = byD[e.d] || []).push(e.p);
+  PI.forEach(function (x) {
+    if (x.on) (byD[x.d] = byD[x.d] || []).push(x.b);
+  });
+  var fk = (khFocus(PI) || { b: {} }).b.k,
+    tx = khDodge(PI.map(function (x) { return X_(x.d) - tw / 2; }), tw, gap, W), lead = '', ths = '';
+  PI.forEach(function (x, i) {
+    var c = v6Tg(x.b)[0], cl = (x.on ? '' : ' off') + (x.pl ? '' : ' try') + (x.b.k == fk ? ' cur' : '');
+    lead += '<path class="kh-ld' + cl + '" d="M' + (tx[i] + tw / 2).toFixed(1) + ',' + (th + 3).toFixed(1) + 'v6L' + X_(x.d).toFixed(1) + ',' + (Tp - 6) + 'V' + (H - Bt) + '"/>';
+    ths += '<button type="button" class="kh-th' + cl + '" data-khf="' + esc(x.b.k) + '" aria-pressed="' + (x.b.k == fk) + '" aria-label="' + khName(x.b) + ' ' + dm(x.d) + '" title="' + khName(x.b) + ' · ' + dm(x.d) +
+      '" style="left:' + tx[i].toFixed(1) + 'px;width:' + tw.toFixed(1) + 'px;height:' + th.toFixed(1) + 'px">' + (c ? khImg(x.b, c) : '') + '</button>';
   });
   var dotI = [];
   var dots = Object.keys(byD)
@@ -8929,18 +9010,18 @@ function balChart() {
       R.some(function (x, j) { if (x.d == d) { i = j; return true; } });
       if (i < 0) return '';
       dotI.push(i);
-      return '<circle class="bdot" cx="' + xs[i] + '" cy="' + yM[i] + '" r="5" fill="#ffc83d" stroke="#171a21" stroke-width="2"/>';
+      return '<circle class="bdot" cx="' + xs[i] + '" cy="' + yS[i] + '" r="' + (mob ? 4 : 5) + '"/>';
     })
     .join('');
-  var pv = BAL_TW.prev, tw = pv && pv.n == R.length && pv.W == W && !(typeof RM != 'undefined' && RM);
-  /* 8.9: điểm chạm đáy Carat trong 6 tháng: chấm hồng + nhãn 1 dòng (ngày · số dư thấp nhất) */
+  var pv = BAL_TW.prev, mv = pv && pv.n == R.length && pv.W == W && pv.H == H && !(typeof RM != 'undefined' && RM);
+  /* 8.9: điểm chạm đáy Carat trong 12 tháng: chấm hồng + nhãn 1 dòng (ngày · số dư thấp nhất) */
   /* 9.3: đang thử kịch bản thì chấm đáy theo đường kịch bản (đường hồng liền) */
   var vLo = SC || R.map(function (r) { return r.bal; }), yLo = SC ? yS : yM, iLo = 0;
   vLo.forEach(function (v, i) {
     if (v < vLo[iLo]) iLo = i;
   });
   var lx = xs[iLo],
-    lUp = yLo[iLo] - Tp > 22,
+    lUp = H - Bt - yLo[iLo] < 26,
     lOff = lUp ? -12 : 20,
     lab =
       '<g class="bdip' +
@@ -8966,33 +9047,25 @@ function balChart() {
       N(Math.abs(Math.round(vLo[iLo]))) +
       '</text></g>';
   box.innerHTML =
-    '<div class="lg"><span>' +
     (SC
-      ? '<i style="width:16px;height:0;border-top:2px dashed rgba(255,106,169,.45)"></i>' + X('Original plan', 'Kế hoạch gốc')
-      : '<i style="width:16px;height:2px;background:#ff6aa9"></i>' + X('Projected balance', 'Số dư dự báo')) +
-    '</span><span><i style="width:10px;height:10px;border-radius:50%;background:#ffc83d"></i>' +
-    X('Planned pull', 'Ngày pull') +
-    '</span>' +
-    (SC
-      ? '<span><i style="width:16px;height:2px;background:#ff6aa9"></i>' +
-        X('Your scenario', 'Kịch bản thử') +
-        '</span>'
+      ? '<div class="lg"><span><i style="width:16px;height:0;border-top:2px dashed rgba(255,106,169,.45)"></i>' + X('Original plan', 'Kế hoạch gốc') +
+        '</span><span><i style="width:16px;height:2px;background:#ff6aa9"></i>' + X('Your scenario', 'Kịch bản thử') + '</span></div>'
       : '') +
-    '</div>' +
+    '<div class="kh-ch">' +
     '<svg viewBox="0 0 ' +
     W +
     ' ' +
     H +
     '" role="img" aria-label="' +
-    X('Projected carat balance for the next 6 months', 'Số dư carat dự báo 6 tháng tới') +
+    X('Projected carat balance for the next 12 months', 'Số dư carat dự báo 12 tháng tới') +
     '"><defs><linearGradient id="balG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff6aa9" stop-opacity=".28"/><stop offset="1" stop-color="#ff6aa9" stop-opacity="0"/></linearGradient></defs>' +
-    g +
+    g + lead +
     '<path class="barea" d="' +
     area +
     '" fill="url(#balG)"/><polyline class="bmain' + (SC ? ' ghost' : '') + '" points="' +
     pts.join(' ') +
     '" fill="none" stroke="#ff6aa9" stroke-width="2" stroke-linejoin="round"/>' +
-    (SC || (tw && pv.sc)
+    (SC || (mv && pv.sc)
       ? '<polyline class="bscn" points="' +
         ptsOf(yS).join(' ') +
         '" fill="none" stroke="#ff6aa9" stroke-width="2" stroke-linejoin="round"/>'
@@ -9005,17 +9078,17 @@ function balChart() {
     (H - Bt) +
     '" stroke="#a3abb8" stroke-width="1" visibility="hidden"/><circle id="balP" r="5" fill="#ff6aa9" stroke="#171a21" stroke-width="2" visibility="hidden"/><rect id="balHit" x="' +
     L +
-    '" y="0" width="' +
+    '" y="' + Tp + '" width="' +
     (W - L - Rr) +
     '" height="' +
-    H +
-    '" fill="transparent"/></svg><div id="balTip" hidden></div>';
+    (H - Tp) +
+    '" fill="transparent"/></svg>' + ths + '<div id="balTip" hidden></div></div>';
   var svg = box.querySelector('svg'),
     hit = $('balHit'),
     tip = $('balTip');
   cancelAnimationFrame(BAL_TW.raf);
-  var to = { n: R.length, W: W, m: yM, s: yS, b: yB, sc: !!SC };
-  if (tw) {
+  var to = { n: R.length, W: W, H: H, m: yM, s: yS, b: yB, sc: !!SC };
+  if (mv) {
     var from = BAL_TW.cur || pv,
       eA = svg.querySelector('.barea'), eM = svg.querySelector('.bmain'), eS = svg.querySelector('.bscn'),
       eD = svg.querySelectorAll('.bdot'), eL = svg.querySelector('.bdip'), t0 = performance.now(),
@@ -9023,14 +9096,14 @@ function balChart() {
     (function step(t) {
       var k = Math.min(1, (t - t0) / 320), e = 1 - Math.pow(1 - k, 3);
       var m = lerp(from.m, yM, e), sy = lerp(from.s, yS, e), b = from.b + (yB - from.b) * e;
-      eA.setAttribute('d', areaOf(m, b));
+      eA.setAttribute('d', areaOf(sy, b));
       eM.setAttribute('points', ptsOf(m).join(' '));
       if (eS) eS.setAttribute('points', ptsOf(sy).join(' '));
-      [].forEach.call(eD, function (c, j) { c.setAttribute('cy', m[dotI[j]].toFixed(1)); });
+      [].forEach.call(eD, function (c, j) { c.setAttribute('cy', sy[dotI[j]].toFixed(1)); });
       [].forEach.call(eL.children, function (c) {
         c.setAttribute(c.tagName == 'text' ? 'y' : 'cy', ((SC ? sy : m)[iLo] + (c.tagName == 'text' ? lOff : 0)).toFixed(1));
       });
-      BAL_TW.cur = k < 1 ? { n: R.length, W: W, m: m, s: sy, b: b, sc: from.sc || !!SC } : null;
+      BAL_TW.cur = k < 1 ? { n: R.length, W: W, H: H, m: m, s: sy, b: b, sc: from.sc || !!SC } : null;
       if (k < 1) BAL_TW.raf = requestAnimationFrame(step);
       else if (eS && !SC) eS.remove();
     })(t0);
@@ -9048,7 +9121,7 @@ function balChart() {
     $('balX').setAttribute('x2', X_(r.d));
     $('balX').setAttribute('visibility', 'visible');
     $('balP').setAttribute('cx', X_(r.d));
-    $('balP').setAttribute('cy', Y_(r.bal));
+    $('balP').setAttribute('cy', Y_(r.bal + (SC ? scnDelta(r.d) : 0)));
     $('balP').setAttribute('visibility', 'visible');
     var ps = byD[r.d] || [];
     tip.innerHTML =
@@ -9073,8 +9146,8 @@ function balChart() {
         .join('');
     tip.hidden = false;
     var px = (X_(r.d) / W) * bb.width,
-      tw = tip.offsetWidth;
-    tip.style.left = Math.min(Math.max(0, px + 12), bb.width - tw) + 'px';
+      tpw = tip.offsetWidth;
+    tip.style.left = Math.min(Math.max(0, px + 12), bb.width - tpw) + 'px';
     tip.style.top = (Y_(r.bal) / H) * bb.height + 22 + 'px';
   }
   function hide() {
@@ -9087,57 +9160,10 @@ function balChart() {
   hit.addEventListener('touchmove', show, { passive: true });
   hit.addEventListener('mouseleave', hide);
 }
-function renderPlan() {
-  if (!$('plan')) return; /* đã gộp vào danh sách banner dưới biểu đồ số dư */
-  var P = M.pulls.filter(function (p) {
-    return p.ntx <= TODAY + 183;
-  });
-  if (!P.length) {
-    $('plan').innerHTML =
-      '<p class="mut">' +
-      X('No banners planned.', 'Chưa có banner nào trong kế hoạch.') +
-      '</p>';
-    return;
-  }
-  $('plan').innerHTML =
-    '<table><thead><tr><th>Banner</th><th>' +
-    X('Pull date', 'Ngày trừ') +
-    '</th><th class="r">' +
-    X('Carats spent', 'Chi') +
-    '</th><th class="r">' +
-    X('Balance after', 'Còn') +
-    '</th></tr></thead><tbody>' +
-    P.map(function (p) {
-      return (
-        '<tr><td>' +
-        (p.c
-          .filter(function (c) {
-            return c.tgt && c.id;
-          })
-          .slice(0, 2)
-          .map(function (c) {
-            return fr(c.id, '<img class="av" src="' + cardSrc(c.id) + '" alt="" onerror="imgFb(this)">', 'sm');
-          })
-          .join('') || '') +
-        esc(bnName(p)) +
-        '</td><td class="nw">' +
-        (p.ev.length > 1 ? fd(p.ev[0]) + ' + ' + fdy(p.ev[1]) : fdy(p.ev[0] || p.nt)) +
-        '</td><td class="r">' +
-        N(p.cost) +
-        '</td><td class="r ' +
-        (p.after < 0 ? 'bad' : p.after < 10000 ? 'warn' : 'ok') +
-        '">' +
-        N(p.after) +
-        gradeB(p.after) +
-        '</td></tr>'
-      );
-    }).join('') +
-    '</tbody></table>';
-}
-/* 8.9: bảng phụ gọn trong <details> có tiêu đề 1 dòng: điện thoại đóng sẵn, PC mở sẵn; nhớ lựa chọn trong phiên */
+/* 8.9: bảng phụ gọn trong <details> có tiêu đề 1 dòng, đóng sẵn (v13.8); nhớ lựa chọn trong phiên */
 var PDET = {};
 function pDet(k, sum, body) {
-  var op = k in PDET ? PDET[k] : !(typeof v51Mob == 'function' ? v51Mob() : innerWidth <= 700);
+  var op = !!PDET[k];
   return '<details class="pdet" data-k="' + k + '"' + (op ? ' open' : '') + '><summary>' + sum + '</summary>' + body + '</details>';
 }
 document.addEventListener(
@@ -9153,13 +9179,11 @@ function renderChecks() {
     bad = C.filter(function (c) {
       return num(c[1]) > 0;
     });
-  $('checks').innerHTML = !C.length
-    ? '<p class="mut">' + X('No checks.', 'Không có mục kiểm tra.') + '</p>'
-    : !bad.length
-      ? '<p class="ok" style="margin:0">' +
-        X('All OK (' + C.length + ' checks).', 'Tất cả OK (' + C.length + ' phép kiểm tra).') +
-        '</p>'
-      : pDet(
+  /* không có gì mới cần xem thì ẩn hẳn */
+  $('sec-kt').hidden = !bad.some(function (c) { return !KNOWN_CK(c); });
+  $('checks').innerHTML = !bad.length
+    ? ''
+    : pDet(
           'kt',
           X(
             bad.length + ' of ' + C.length + ' checks to review',
@@ -9223,11 +9247,10 @@ function renderWeekly() {
     cn = cur ? cur.thu - cur.chi : 0;
   $('weekly').innerHTML = pDet(
     'wk',
-    cur && cur.bal != null
-      ? X('This week', 'Tuần này') +
-          ' <b class="' + (cn < 0 ? 'bad' : 'ok') + '">' + (cn > 0 ? '+' : cn < 0 ? '−' : '') + N(Math.abs(cn)) + '</b> · ' +
+    '<span class="kh-ln">' + X('Weekly', 'Theo tuần') + '</span>' + (cur && cur.bal != null
+      ? '<b class="' + (cn < 0 ? 'bad' : 'ok') + '">' + (cn > 0 ? '+' : cn < 0 ? '−' : '') + N(Math.abs(cn)) + '</b> · ' +
           X('balance ', 'số dư ') + N(cur.bal)
-      : order.length + X(' weeks', ' tuần'),
+      : order.length + X(' weeks', ' tuần')),
     '<div class="tw"><table class="wk"><thead><tr><th>' +
     X('Week of', 'Tuần từ') +
     '</th><th class="r">' +
@@ -9321,11 +9344,10 @@ function renderFvr() {
     '</div></div>';
   var nR = Math.min(8, R.length);
   $('fvr').innerHTML =
-    sum +
     pDet(
       'fvr',
-      X('Last ' + nR + ' balance checks', nR + ' lần ghi số dư gần nhất'),
-    '<div class="tw"><table><thead><tr><th>' +
+      '<span class="kh-ln">' + X('Forecast vs real', 'Dự báo và thực tế') + '</span><b class="' + (p30 < 0 ? 'bad' : 'ok') + '">' + (p30 >= 0 ? '+' : '−') + N(Math.abs(Math.round(p30))) + '</b>' + X('per 30 days', 'mỗi 30 ngày'),
+    sum + '<div class="tw"><table><thead><tr><th>' +
     X('Date', 'Ngày') +
     '</th><th class="r">' +
     X('Forecast', 'Dự báo') +
@@ -9362,155 +9384,44 @@ function renderFvr() {
     '</tbody></table></div>',
     );
 }
+/* sổ theo tháng: mỗi tháng 1 dòng gồm thẻ đã định (viền hồng), thẻ đáng cân nhắc (mờ), thu, chi và số dư cuối tháng; tính cả kịch bản thử */
+function khMonths(R) {
+  var L = [], pd = 0;
+  R.forEach(function (r) {
+    var x = dd(r.d), k = x.getUTCFullYear() * 12 + x.getUTCMonth(), m = L[L.length - 1], dl = scnDelta(r.d);
+    if (!m || m.k != k) L.push((m = { k: k, m: x.getUTCMonth(), y: x.getUTCFullYear(), thu: 0, chi: 0, bal: 0 }));
+    m.thu += r.d == TODAY ? 0 : r.thu; /* số dư hôm nay đã gồm phần thu hôm nay */
+    m.chi += (r.d == TODAY ? 0 : r.chi) - (dl - pd);
+    m.bal = r.bal + dl;
+    pd = dl;
+  });
+  return L;
+}
 function renderMonthly() {
-  var t0 = dd(TODAY),
-    m0 = Date.UTC(t0.getUTCFullYear(), t0.getUTCMonth(), 1) / 864e5 + 25569;
-  var th = M.TH.filter(function (r) {
-      return r['Tháng'] >= m0;
-    }).slice(0, 12),
-    box = $('mChart');
-  if (!th.length) {
-    box.innerHTML =
-      '<p class="mut">' + X('No monthly data.', 'Chưa có dữ liệu theo tháng.') + '</p>';
+  var box = $('mChart'), L = khMonths(khRows()), n = 6;
+  if (!L.length) {
+    box.innerHTML = '<p class="mut">' + X('No monthly data.', 'Chưa có dữ liệu theo tháng.') + '</p>';
     return;
   }
-  var W = 1000,
-    H = 240,
-    L = 44,
-    R = 10,
-    Tp = 14,
-    Bm = 26,
-    mx = 0;
-  th.forEach(function (r) {
-    mx = Math.max(mx, num(r['Tổng thu']) || 0, num(r['Chi (carat)']) || 0);
+  var by = {}, put = function (it) {
+    var x = dd(it.d), k = x.getUTCFullYear() * 12 + x.getUTCMonth();
+    (by[k] = by[k] || []).push(it);
+  };
+  khPlanned().forEach(put);
+  khGood().slice(0, 9).map(khItem).sort(function (a, b) { return a.d - b.d; }).forEach(put);
+  M.B.forEach(function (b) { /* banner ngoài gợi ý mà đang thử */
+    var it = !b.pull && SCN.add[scnKey(b)] ? khItem(b) : null;
+    if (it && !Object.keys(by).some(function (k) { return by[k].some(function (x) { return x.k == it.k; }); })) put(it);
   });
-  var step =
-    [10000, 20000, 25000, 50000].filter(function (x) {
-      return mx / x <= 5;
-    })[0] || 100000;
-  mx = Math.ceil(mx / step) * step || step;
-  var Y = function (v) {
-      return Tp + (H - Tp - Bm) * (1 - v / mx);
-    },
-    bw = (W - L - R) / th.length,
-    g = '';
-  for (var v = 0; v <= mx; v += step)
-    g +=
-      '<line x1="' +
-      L +
-      '" x2="' +
-      (W - R) +
-      '" y1="' +
-      Y(v) +
-      '" y2="' +
-      Y(v) +
-      '" stroke="' +
-      (v ? '#272c36' : '#6f7886') +
-      '"/><text x="' +
-      (L - 8) +
-      '" y="' +
-      (Y(v) + 4) +
-      '" text-anchor="end">' +
-      v / 1000 +
-      'k</text>';
-  th.forEach(function (r, i) {
-    var x = L + i * bw,
-      w = Math.min(26, bw * 0.32),
-      a = num(r['Tổng thu']) || 0,
-      c = num(r['Chi (carat)']) || 0,
-      d = dd(r['Tháng']),
-      cx = x + bw / 2;
-    var bar = function (x0, v, col) {
-      if (!v) return '';
-      var y = Y(v),
-        h = H - Bm - y;
-      return (
-        '<path d="M' +
-        x0 +
-        ',' +
-        (H - Bm) +
-        'V' +
-        (y + 4) +
-        'q0,-4 4,-4h' +
-        (w - 8) +
-        'q4,0 4,4V' +
-        (H - Bm) +
-        'Z" fill="' +
-        col +
-        '"/>'
-      );
-    };
-    g +=
-      '<g class="band" data-i="' +
-      i +
-      '"><rect class="bg" x="' +
-      x +
-      '" y="' +
-      Tp +
-      '" width="' +
-      bw +
-      '" height="' +
-      (H - Tp - Bm) +
-      '" fill="transparent"/>' +
-      bar(cx - w - 1, a, '#4a9fe8') +
-      bar(cx + 1, c, '#e8508f') +
-      '<text x="' +
-      cx +
-      '" y="' +
-      (H - 8) +
-      '" text-anchor="middle">' +
-      (LANG == 'vi' ? 'Th' + (d.getUTCMonth() + 1) : MONS[d.getUTCMonth()]) +
-      (d.getUTCMonth() == 0 ? ' ' + String(d.getUTCFullYear()).slice(2) : '') +
-      '</text></g>';
-  });
-  box.innerHTML =
-    '<div class="lg"><span><i style="width:10px;height:10px;border-radius:2px;background:#4a9fe8"></i>' +
-    X('Income', 'Thu') +
-    '</span><span><i style="width:10px;height:10px;border-radius:2px;background:#e8508f"></i>' +
-    X('Spent on pulls', 'Chi cho pull') +
-    '</span></div><div style="position:relative"><svg viewBox="0 0 ' +
-    W +
-    ' ' +
-    H +
-    '" role="img" aria-label="' +
-    X('Monthly carat income and spend', 'Thu chi carat theo tháng') +
-    '">' +
-    g +
-    '</svg><div id="mTip" class="ctip" hidden></div></div>';
-  var tip = $('mTip'),
-    svg = box.querySelector('svg');
-  [].forEach.call(box.querySelectorAll('.band'), function (el) {
-    el.addEventListener('mouseenter', function () {
-      var r = th[+el.dataset.i],
-        d = dd(r['Tháng']),
-        bb = svg.getBoundingClientRect(),
-        x = ((L + (+el.dataset.i + 0.5) * bw) / W) * bb.width;
-      tip.innerHTML =
-        '<div class="m">' +
-        (LANG == 'vi'
-          ? 'Tháng ' + (d.getUTCMonth() + 1) + '/' + d.getUTCFullYear()
-          : MONS[d.getUTCMonth()] + ' ' + d.getUTCFullYear()) +
-        '</div>' +
-        X('Income', 'Thu') +
-        ' <b>+' +
-        N(r['Tổng thu']) +
-        '</b><br>' +
-        X('Spent', 'Chi') +
-        ' <b>' +
-        (num(r['Chi (carat)']) ? '−' + N(r['Chi (carat)']) : '0') +
-        '</b><br>' +
-        X('End balance', 'Số dư cuối tháng') +
-        ' <b>' +
-        N(r['Số dư cuối tháng']) +
-        '</b>';
-      tip.hidden = false;
-      tip.style.left = Math.min(Math.max(0, x - tip.offsetWidth / 2), bb.width - tip.offsetWidth) + 'px';
-      tip.style.top = '8px';
-    });
-    el.addEventListener('mouseleave', function () {
-      tip.hidden = true;
-    });
-  });
+  var mx = Math.max.apply(null, L.map(function (m) { return m.bal; }).concat(1));
+  box.innerHTML = '<div class="kh-ms">' + (KH.all.mo ? L : L.slice(0, n)).map(function (m, i) {
+    return '<div class="kh-mr"><div class="kh-mm"><b>' + (LANG == 'vi' ? m.m + 1 : MON3[m.m]) + '</b>' + (!i || !m.m ? '<small>' + m.y + '</small>' : '') + '</div><div class="kh-mp">' +
+      (by[m.k] || []).map(function (it) {
+        return '<button type="button" class="' + (it.on ? 'on' : '') + '" data-khs="' + esc(it.b.k) + '" aria-haspopup="dialog" title="' + khName(it.b) + ' · ' + dm(it.d) + '" aria-label="' + khName(it.b) + ' ' + dm(it.d) + '"><span>' +
+          v6Tg(it.b).slice(0, it.on ? 2 : 1).map(function (c) { return khImg(it.b, c); }).join('') + '</span>' + (it.on ? '<em>' + khName(it.b) + '</em>' : '') + '</button>';
+      }).join('') + '</div><div class="kh-mi"><small>+' + N(Math.round(m.thu)) + '</small>' + (m.chi > 0 ? '<small class="sp">−' + N(Math.round(m.chi)) + '</small>' : '') +
+      '</div><div class="kh-mb"><b>' + khBal(m.bal) + '</b><i style="width:' + Math.max(0, (m.bal / mx) * 100).toFixed(1) + '%"></i></div></div>';
+  }).join('') + '</div>' + khMore('mo', L.length > n);
 }
 
 ;
@@ -9592,9 +9503,11 @@ function renderColl() {
   [].forEach.call($('svKind').children, function (b) {
     b.classList.toggle('on', b.dataset.k == svState.k);
   });
-  $('svQ').placeholder = svState.k == 'K' ? X('Search skill or card', 'Tìm skill hoặc thẻ') : X('Search name or ID', 'Tìm tên hoặc ID');
+  $('svOwn').style.display = svState.k == 'E' ? 'none' : '';
+  $('svQ').placeholder = svState.k == 'E' ? X('Search event or card', 'Tìm event hoặc thẻ') : svState.k == 'K' ? X('Search skill or card', 'Tìm skill hoặc thẻ') : X('Search name or ID', 'Tìm tên hoặc ID');
   /* v10: mục Skills (21_skills.js) */
   if (svState.k == 'K') return skColl();
+  if (svState.k == 'E') return evtColl(); /* v13.4: 33_su_kien.js */
   var S = svState.k == 'S';
   /* 9.3: ký ức CM của từng Uma (lọc "Từng đá CM" + mặt sau thẻ) */
   var mem = !S && typeof vtMem == 'function' ? vtMem() : {},
@@ -11075,8 +10988,8 @@ async function blobSha(text) {
    + dashboard/app (manifest, service worker, icon) rồi dựng bản cho GitHub Pages:
    index.html = vỏ dashboard + <meta oishi-app remote> + manifest, mọi file kèm ?v=<build> để điện thoại không giữ bản cũ.
    ask = đang có cú bấm chuột nên được xin lại quyền thư mục. */
-/* v10: data/tra_cuu.js đi kèm (tải lười trên app, sw.js giữ lại để mất mạng vẫn mở được). data/chibi/ KHÔNG đưa lên: repo app là công khai, app lấy hình thẳng từ GameTora */
-var APP_ASSETS = [['app/manifest.webmanifest', 'manifest.webmanifest'], ['app/sw.js', 'sw.js'], ['app/icon-192.png', 'icon-192.png', 1], ['app/icon-512.png', 'icon-512.png', 1], ['data/tra_cuu.js', 'tra_cuu.js']];
+/* v10: data/tra_cuu.js, v13.4: data/su_kien.js, v13.7: data/hop.js đi kèm (tải lười trên app, sw.js giữ lại để mất mạng vẫn mở được). data/chibi/ KHÔNG đưa lên: repo app là công khai, app lấy hình thẳng từ GameTora */
+var APP_ASSETS = [['app/manifest.webmanifest', 'manifest.webmanifest'], ['app/sw.js', 'sw.js'], ['app/icon-192.png', 'icon-192.png', 1], ['app/icon-512.png', 'icon-512.png', 1], ['data/tra_cuu.js', 'tra_cuu.js'], ['data/su_kien.js', 'su_kien.js'], ['data/hop.js', 'hop.js']];
 async function fsBin(dir, path) {
   var parts = path.split('/'), name = parts.pop();
   for (var i = 0; i < parts.length; i++) dir = await dir.getDirectoryHandle(parts[i]);
@@ -13198,6 +13111,7 @@ function renderVetStage(L) {
 }
 var VT_COLL = null;
 function renderVets() {
+  if (typeof renderPar == 'function' && (document.activeElement || {}).id != 'vtQ') rTry(renderPar); /* v13.7: 35_parent.js dùng chung VETS */
   var box = $('vtBox');
   if (!box) return;
   /* Veterans đổi (Companion mới, app điện thoại tải vets.json): vẽ lại mặt sau thẻ Collection */
@@ -13276,7 +13190,7 @@ var JS_FILES = { api: 'calculator-data.json', gtc: 'gametora_character-cards.jso
 
 function renderAll() {
   $('today').textContent = dmy(TODAY);
-  [renderPullCard, renderSoon, renderOtd, renderBanners, renderCM, renderHof, renderPlan, renderScn, renderMonthly, renderChecks, renderColl, renderVets,
+  [renderPullCard, renderSoon, renderOtd, renderBanners, renderCM, renderHof, renderScn, renderChecks, renderColl, renderVets,
     renderJourney, renderRecap, staleWarn, whatsNew, renderWeekly, renderFvr, nhRender, reveal].forEach(rTry);
   countUp(document.querySelector('.hero .v'), M.today.bal);
   if (PAGE == 'plan') rTry(balChart);
@@ -13565,13 +13479,14 @@ $('svOwn').onclick = function (e) {
 };
 $('svType').onclick = function (e) {
   var b = e.target.closest('button');
-  if (!b || svState.k == 'K') return; /* mục Skills: lọc độ hiếm / loại ở 21_skills.js */
+  if (!b || svState.k == 'K' || svState.k == 'E') return; /* mục Skills: lọc độ hiếm / loại ở 21_skills.js */
   if (b.dataset.mlb) svState.mlb = !svState.mlb;
   else if (b.dataset.bnf) svState.bn = !svState.bn;
   else svState.t = b.dataset.t;
   renderColl();
 };
 $('svQ').oninput = function () {
+  EVT_ST.n = 20;
   svState.q = this.value;
   renderColl();
 };
@@ -13616,22 +13531,6 @@ $('hof').onclick = function (e) {
   /* 8.0: điện thoại cuộn hẳn xuống chi tiết; PC chỉ cuộn khi chi tiết khuất */
   if (d) d.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: sm ? 'start' : 'nearest' });
 };
-$('scn').addEventListener('click', function (e) {
-  var b = e.target.closest('.scr');
-  if (b) {
-    var k = b.dataset.k,
-      o = b.dataset.kind == 'pl' ? SCN.off : SCN.add;
-    if (o[k]) delete o[k];
-    else o[k] = 1;
-  } else if (e.target.closest('.screset')) SCN = { off: {}, add: {} };
-  else if (e.target.closest('.scmore')) {
-    SCN_ALL = !SCN_ALL;
-    renderScn();
-    return;
-  } else return;
-  renderScn();
-  balChart();
-});
 $('recap').addEventListener('click', function (e) {
   var y = e.target.closest('[data-y]');
   if (y) {
@@ -14213,89 +14112,6 @@ function v5Next() {
 function v5Short(n) {
   return String(n || '').replace(/\s*\[[^\]]*\]/g, '').replace(/\s*[–-]\s*(Speed|Stamina|Power|Guts|Wit|Wisdom|Pal|Group)\b/i, '').replace(/\s*#\d+$/, '').trim();
 }
-function v5Scn() {
-  var el = $('scn');
-  if (!el) return;
-  if (el.querySelector('.v5grid')) return;
-  var rows = el.querySelectorAll('.scr');
-  if (!rows.length && !SCN_Q) return;
-  var byKey = {};
-  M.B.concat(M.pulls).forEach(function (b) { byKey[scnKey(b)] = b; });
-  var itm = {};
-  (window.SCN_ITEMS || []).forEach(function (it) { itm[scnKey(it.b)] = it; });
-  if (V5.tab == 'gy' && trc()) rows = [].slice.call(rows).sort(function (p, q) { /* tab Gợi ý: đáng pull nhất trước */
-    var a = byKey[p.getAttribute('data-k')], b = byKey[q.getAttribute('data-k')];
-    return (a ? gyRank(a) : 0) - (b ? gyRank(b) : 0);
-  });
-  var cards = [].map.call(rows, function (r) {
-    var it = itm[r.getAttribute('data-k')], b = it ? it.b : byKey[r.getAttribute('data-k')];
-    if (!b) return r.outerHTML;
-    var on = it ? it.on : r.getAttribute('aria-pressed') == 'true', kind = it ? it.kind : r.getAttribute('data-kind');
-    var tg = b.c.filter(function (c) { return c.tgt && c.id; });
-    if (!tg.length) tg = b.c.filter(function (c) { return c.id; });
-    tg = tg.slice(0, 2);
-    var cost = it ? (it.est ? '≈ ' : '') + '−' + N(it.cost) : '';
-    var after = it && it.on && it.bal != null ? '<b class="' + (it.bal < 0 ? 'bad' : '') + '">' + N(Math.round(it.bal)) + '</b>' + gradeB(it.bal) : '—';
-    var x = dd(kind == 'pl' ? b.ntx || b.s : Math.max(b.s, TODAY));
-    var art = v6Art(b, tg);
-    var two = tg.length > 1;
-    var name = tg.map(function (c) { return v5Short(b.t == 'S' ? M.supName[c.id] || c.n : M.umaName[c.id] || c.n); }).join(' · ') || bnName(b);
-    if (V5.tab == 'gy' ? !SCN_Q && !gyHit(b) : V5.tab != 'all' && !on && kind == 'ad' && !SCN_Q) return '';
-    var lowCls = /bad|g-c/.test(after) ? ' low' : '';
-    return (
-      v6Stk(b, tg) +
-      '<div class="v5pc le ' + (on ? '' : 'off') + lowCls + '" data-bk="' + esc(b.k) + '">' +
-      '<div class="art6 ' + (b.t == 'S' ? 'ts' : 'tu') + '">' + art + '</div>' +
-      (two ? '<span class="dots5"><i class="on"></i><i></i></span>' : '') +
-      '<button class="scr chk5' + (on ? ' on' : '') + '" data-k="' + esc(scnKey(b)) + '" data-kind="' + kind + '" aria-pressed="' + on + '" title="' +
-      (on ? X('Remove from plan', 'Bỏ khỏi kế hoạch') : X('Add to plan', 'Thêm vào kế hoạch')) + '">' + (on ? '✓' : '+') + '</button>' +
-      '<div class="pb5"><div class="cal5 ' + (kind == 'pl' ? 'pl' : '') + '"><span>' + mon3(x) + '</span><b>' + x.getUTCDate() + '</b></div>' +
-      '<div class="pn5">' + esc(String(name).replace(/ #\d+$/, '')) + (typeof v7Lb == 'function' ? v7Lb(b, tg) : '') + '</div>' +
-      '<div class="pr5"><span class="pc5' + (on ? '' : ' dim') + '">' + esc(cost) + '</span>' +
-      (on ? '<span class="pa5">→ ' + after + '</span>' : '<span class="pa5">' + (gyTag(b) || X('Not planned', 'Chưa định')) + '</span>') +
-      '</div></div></div></div>'
-    );
-  });
-  var nPl = [].filter.call(rows, function (r) { return r.getAttribute('data-kind') == 'pl'; }).length;
-  var tabs = document.createElement('div');
-  tabs.className = 'v5tabs';
-  tabs.innerHTML = '<button data-t="pl" class="' + (V5.tab != 'all' && V5.tab != 'gy' ? 'on' : '') + '">' + X('Planned', 'Đã định') + '<b>' + nPl + '</b></button>' +
-    '<button data-t="all" class="' + (V5.tab == 'all' ? 'on' : '') + '">' + X('All banners', 'Mọi banner') + '</button>' +
-    '<button data-t="gy" class="' + (V5.tab == 'gy' ? 'on' : '') + '">' + X('Advice', 'Gợi ý') + '</button>' +
-    '<label class="v5q"><input id="scnQ" type="search" enterkeyhint="search" autocomplete="off" value="' + esc(SCN_Q) + '" placeholder="' +
-    X('Search banners', 'Tìm banner') + '" aria-label="' + X('Search banners', 'Tìm banner') + '">' +
-    '<button type="button" class="v5qx" aria-label="' + X('Clear', 'Xoá') + '"' + (SCN_Q ? '' : ' hidden') + '>×</button></label>';
-  tabs.onclick = function (e) {
-    if (e.target.closest('.v5qx')) return v5ScnQ('', 0);
-    var t = e.target.closest('[data-t]');
-    if (!t) return;
-    V5.tab = t.getAttribute('data-t');
-    renderScn();
-  };
-  tabs.oninput = function (e) {
-    if (e.target.id == 'scnQ') v5ScnQ(e.target.value, e.target.selectionStart);
-  };
-  var sl = el.querySelector('.scrl');
-  sl.parentNode.insertBefore(tabs, sl);
-  gyInit();
-  if (V5.tab != 'all') { var mo = el.querySelector('.scmore'); if (mo) mo.hidden = true; }
-  sl.className = 'scrl v5grid';
-  cards = cards.filter(Boolean);
-  sl.innerHTML = cards.length ? cards.join('') : '<p class="mut v5q0">' + (V5.tab == 'gy' && !trc() ? X('Loading…', 'Đang tải…') : X('No banner matches', 'Không có banner khớp')) + '</p>';
-  var sct = el.querySelector('.sct');
-  if (sct) sct.remove();
-}
-
-/* 8.0: gõ tìm thì dựng lại danh sách, giữ focus và vị trí con trỏ */
-function v5ScnQ(v, pos) {
-  SCN_Q = v;
-  renderScn();
-  var q = $('scnQ');
-  if (!q) return;
-  q.focus({ preventScroll: true });
-  try { q.setSelectionRange(pos, pos); } catch (e) {}
-}
-
 /* ======================================================================
    5.1: Log nằm sau dữ liệu. Bấm vào con số (Carat hôm nay, Pull kế tiếp,
    thẻ Plan, CM) để mở một tấm kính nhỏ chỉ hỏi đúng số đó.
@@ -14735,9 +14551,6 @@ function v51Hook() {
       v51Tap(nb, function (el) { v51Open('pull', el, M.next.k); });
     }
   }
-  [].forEach.call(document.querySelectorAll('.v5pc[data-bk] .art6:not([data-card])'), function (a) {
-    v51Tap(a, function (el) { v51Open('pull', el.closest('.v5pc'), el.closest('.v5pc').getAttribute('data-bk')); });
-  });
   [].forEach.call(document.querySelectorAll('#soon .si[data-cm]'), function (si) {
     v51Tap(si, function (el) { v51Open('cm', el, +el.getAttribute('data-cm')); });
   });
@@ -14966,7 +14779,7 @@ function v66Motion() {
   }
   /* thẻ ảnh, ô số: hiện dần từng cái khi cuộn tới */
   if (typeof revIO != 'undefined' && revIO)
-    [].forEach.call(document.querySelectorAll('.v5pw, .st5, .pf7, #soon .si, .v6d'), function (el) {
+    [].forEach.call(document.querySelectorAll('.st5, .pf7, #soon .si, .v6d'), function (el) {
       if (el.classList.contains('rv')) return;
       el.classList.add('rv');
       var i = el.parentElement ? [].indexOf.call(el.parentElement.children, el) : 0;
@@ -15028,12 +14841,7 @@ document.addEventListener('keydown', function (e) {
   renderAll = function () {
     _ra.apply(this, arguments);
     /* từng phần riêng: một phần lỗi thì các phần sau vẫn vẽ */
-    [v5Shell, v5Date, renderStage, v5Hero, v5Next, renderHomeGy, v5Scn, v5Now, v5Active, v51Hook, v51Again, v66Motion].forEach(rTry);
-  };
-  var _rs = renderScn;
-  renderScn = function () {
-    _rs.apply(this, arguments);
-    try { v5Scn(); v51Hook(); } catch (e) { console.error('v5', e); }
+    [v5Shell, v5Date, renderStage, v5Hero, v5Next, renderHomeGy, v5Now, v5Active, v51Hook, v51Again, v66Motion].forEach(rTry);
   };
   setInterval(function () { if (window.M && M.nextCM) v5Now(); }, 30000);
 })();
@@ -15049,12 +14857,6 @@ function v6Art(b, tg) {
     return tg.map(function (c, i) { var s = ucSup(c.id); return s ? '<img class="sart' + (i ? ' s2' : '') + '" src="' + s + '" alt="" loading="lazy" onerror="this.remove()">' : ''; }).join('');
   return tg[0] ? '<span class="amb5" style="--a:url(' + V5_RENDER + tg[0].id + '.png)"></span>' +
     tg.map(function (c, i) { return '<img class="rend' + (i ? ' s2' : '') + '" src="' + V5_RENDER + c.id + '.png" alt="" loading="lazy" onerror="this.remove()">'; }).join('') : '';
-}
-/* thẻ Plan của banner đôi (2 Support hoặc 2 Uma): chồng thẻ, ảnh thứ hai ló phía sau */
-function v6Stk(b, tg) {
-  if (tg.length < 2) return '<div class="v5pw">';
-  var u = b.t != 'S', src = u ? V5_RENDER + tg[1].id + '.png' : ucSup(tg[1].id);
-  return '<div class="v5pw stk' + (u ? ' u' : '') + '" style="--b:url(' + src + ')">';
 }
 /* 7.0: Support đã có thì hiện LB (4 hình thoi) cạnh tên trên thẻ banner / thẻ Plan, để biết banner nào còn cần */
 function v7Lb(b, tg) {
@@ -16747,6 +16549,7 @@ function cdUma(D, id) {
     h += cdSec(X('Yours', 'Của bạn'), '<div class="cxmy">' +
       (mem.cms.length ? '<span><small>' + X('CM finals', 'Chung kết CM') + '</small><b>' + mem.cms.map(function (c) { return 'CM ' + c.cm + (c.fo == 0 ? ' ★' : ''); }).join(' · ') + '</b></span>' : '') +
       (mem.cnt ? '<span><small>' + X('Personal best', 'Kỷ lục') + '</small><b class="num">' + N(mem.best) + '</b></span><span><small>' + X('Trained', 'Đã train') + '</small><b class="num">' + mem.cnt + '</b></span>' : '') + '</div>');
+  h += evtCard('u', id);
   return h;
 }
 function cdSup(D, id) {
@@ -16772,6 +16575,7 @@ function cdSup(D, id) {
   h += cdSec('Gold skill', m.g.map(function (s) { return cdSk(D, s); }).join(''));
   h += cdSec(X('Hint skills', 'Skill gợi ý'), '<div class="cxsks">' + m.h.filter(function (s) { return m.g.indexOf(s) < 0; }).map(function (s) { return cdSk(D, s, null, 'h'); }).join('') + '</div>');
   h += cdSec(X('From events', 'Từ event'), '<div class="cxsks">' + m.ev.filter(function (s) { return m.g.indexOf(s) < 0; }).map(function (s) { return cdSk(D, s, null, 'e'); }).join('') + '</div>');
+  h += evtCard('s', id);
   return h;
 }
 function cdClick(e) {
@@ -17164,14 +16968,14 @@ document.addEventListener('visibilitychange', function () {
 
 ;
 /* js/24_chuan_bi.js */
-/* Chuẩn bị đội (v11.0 CM, v11.1 LoH; Oishi 2.0 bước 1–2): chọn kỳ CM / LoH → Uma nào của mình hợp sân, skill đã học nào kích được ở sân đó, đội còn thiếu skill gì.
+/* Chuẩn bị đội (v11.0 CM, v11.1 LoH; hai cột từ v13.5): chọn kỳ CM / LoH → Uma nào của mình hợp sân, skill đã học nào kích được ở sân đó, đội còn thiếu skill gì.
    Skill đã học: Saved races\veterans.json (PC đọc, giữ ở idb 'vetSkill', chỉ mã skill + chiến thuật); điện thoại nhận bản vetskill.json (vskOut). Aptitude: VETS (Companion).
    Vị trí kích: evalSkillOnCourse (21_skills.js). Tỉ lệ kích thật: rsSkill (23_replay_skill.js).
    Đội (v12.0): Oishi tự chọn (cbTeam) theo Aptitude, sức bền và điểm ace (aceVet, 29_ace.js, v12.6) ở sân đó, người dùng sửa được. */
 'use strict';
 
 var VSK = null; /* { ms, u: { trained_chara_id: { s: [mã skill], y: chiến thuật 1–4 } } } */
-var CB = { cm: null, mem: {}, k: 'all', n: 8, all: 0, open: null, cache: {} };
+var CB = { cm: null, mem: {}, k: 'all', n: 12, all: 0, u: null, cache: {} };
 try { CB.mem = JSON.parse(localStorage.getItem('oishi-cb-mem') || '{}') || {}; } catch (e) {} /* thẻ + chiến thuật của Uma đã chọn, cho trang chủ */
 
 /* ---------- đọc veterans.json ---------- */
@@ -17374,9 +17178,6 @@ function cbImg(id, cls) {
 function cbG(l) {
   return (CB_G[l] || '–').trim();
 }
-function cbApt(n, l) {
-  return '<span class="cba' + (l >= 7 ? '' : ' lo') + '"><small>' + n + '</small><b>' + cbG(l) + '</b></span>';
-}
 function cbRate(id) {
   var r = rsSkill(id);
   return r && r.n >= 20 ? '<em title="' + r.k + '/' + r.n + '">' + X('Real ', 'Kích thật ') + Math.round((r.k / r.n) * 100) + '%</em>' : '';
@@ -17386,34 +17187,62 @@ function cbSk(id, t) {
   return '<button type="button" class="klr r' + s.r + '" data-skd="' + id + '" aria-haspopup="dialog">' + skIcon(s) + '<span class="klt"><b>' + esc(s.n) + '</b><small>' +
     [skCat(s), t].filter(Boolean).join(' · ') + '</small></span>' + (s.k == 'pas' ? '' : cbRate(id)) + '</button>';
 }
-function cbDetail(o, C) {
-  var on = [], rnd = [], off = [];
+/* hai cột (v13.5, dùng chung với Đơn nuôi): danh sách bên trái, skill của Uma đang chọn bên phải */
+function cbLine(id, v, ow) {
+  var s = trc().sk[id];
+  return '<div class="cbq r' + s.r + '"><button type="button" data-skd="' + id + '" aria-haspopup="dialog">' + skIcon(s) + '<b>' + esc(s.n) + '</b>' + (v > 0.05 ? '<small class="num" title="' + aceT(v) + '">' + aceN(v, 1) + '</small>' : '') + '</button>' + (ow || '') + '</div>';
+}
+function cbCol(t, L, no) {
+  return '<div><h4>' + t + '</h4>' + (L.join('') || '<p class="mut">' + no + '</p>') + '</div>';
+}
+/* lọc loại skill, dùng cho cả hai cột; at: thuộc tính data của nút */
+function cbKinds(at, k, L) {
+  return '<div class="tabs">' + ['all'].concat(L).map(function (x) {
+    return '<button type="button" data-' + at + '="' + x + '"' + (k == x ? ' class="on"' : '') + '>' + (x == 'all' ? X('All types', 'Mọi loại') : X(SK_CAT[x][0], SK_CAT[x][1])) + '</button>';
+  }).join('') + '</div>';
+}
+/* điện thoại: danh sách nằm trên, chọn Uma ở dòng cuối thì đưa phần skill vào màn hình */
+function cbSee(q) {
+  var el = document.querySelector(q), t = el && el.getBoundingClientRect().top;
+  if (el && innerWidth <= 700 && t > innerHeight * 0.6) window.scrollBy({ top: t - mucTop() - 14, behavior: RM ? 'auto' : 'smooth' });
+}
+function cbApts(o, C) {
+  return (C.sf == 'dirt' ? 'Dirt ' : 'Turf ') + cbG(o.sf) + ' · ' + CB_DN[C.di] + ' ' + cbG(o.di) + ' · ' + STY_N[o.y] + ' ' + cbG(o.st);
+}
+function cbSub(o, top) {
+  return [o.hp ? 'Stamina ' + cbHpTxt(o.hp) : '', o.ace && top != null ? aceGap(o.ace.v, top).join(' ').trim() : ''].filter(Boolean).join(' · ');
+}
+function cbItem(o, C, T, top, sel) {
+  var inT = T.indexOf(o.v.id) >= 0;
+  return '<button type="button" class="cbu' + (inT ? ' on' : '') + '" data-cbo="' + o.v.id + '" aria-pressed="' + sel + '">' + cbImg(o.v.card_id, 'cbi') + '<span><b>' + esc(vtName(o.v.card_id).c) + '</b><small>' + cbApts(o, C) + '</small><small>' + cbSub(o, top) + '</small></span>' + (inT ? '<i title="' + X('In the team', 'Trong đội') + '">✓</i>' : '') + '</button>';
+}
+/* skill của Uma đang chọn: đã có và kích được | còn thiếu kèm thẻ của bạn dạy được */
+function cbPanel(o, C, T, top) {
+  var v = o.v, nm = vtName(v.card_id), inT = T.indexOf(v.id) >= 0, A = o.ace, p = o.hp, K = CB.k;
+  var h = '<div class="cbp" id="cbP"><div class="cbph"><span><h3>' + esc(nm.c) + '</h3><small>' + esc(nm.o) + ' · ' + N(v.rank_score) + '</small><small class="cbm">' + cbApts(o, C) + '</small><small class="cbm">' + cbSub(o, top) + '</small></span>' +
+    '<button type="button" class="cbadd" data-cbt="' + v.id + '" aria-pressed="' + inT + '" aria-label="' + (inT ? X('Remove from team', 'Bỏ khỏi đội') : X('Add to team', 'Thêm vào đội')) + '">' + (inT ? X('Remove', 'Bỏ khỏi đội') : X('Add', 'Thêm vào đội')) + '</button></div>';
+  if (A) h += '<p class="cbhp">' + [[X('Stats over 1,200', 'Chỉ số so với 1,200'), A.st], [CB_DN[C.di] + ' ' + cbG(o.di), A.di], [(C.sf == 'dirt' ? 'Dirt ' : 'Turf ') + cbG(o.sf), A.sf], ['Skill', A.sk]].filter(function (x) { return Math.abs(x[1]) >= 0.05; }).map(function (x) { return '<span>' + x[0] + ' <b>' + aceT(x[1]) + '</b></span>'; }).join('') + '</p>';
+  if (p) h += '<p class="cbhp"><span>HP <b>' + N(p.hp) + '</b></span><span>' + X('Needed', 'Cần') + ' <b>' + N(p.need) + '</b></span>' + (p.heal ? '<span>' + X('From heals', 'Nhờ hồi thể') + ' <b>+' + N(p.heal) + '</b></span>' : '') +
+    (p.st ? '<span>' + X('Safe with', 'An toàn khi thêm') + ' <b>+' + p.st + ' Stamina</b></span>' : '') + '</p>';
+  if (!o.sk) return h + '</div>';
+  var on = [], rnd = [], off = [], gn = {};
   o.sk.forEach(function (id) {
-    var e = trc().sk[id] && cbEval(id, C, o.y);
+    var e = trc().sk[id] && (K == 'all' || skKind(trc().sk[id]) == K) && cbEval(id, C, o.y);
     if (e) (e.ok ? on : e.rnd ? rnd : off).push(id);
   });
-  var gn = {}, A = o.ace;
   if (A) A.L.forEach(function (x) { gn[x.id] = x.g; });
   on.sort(function (a, b) { return (gn[b] || 0) - (gn[a] || 0) || cbEval(b, C, o.y).g - cbEval(a, C, o.y).g; });
-  var sec = function (t, L, f) { return L.length ? '<h4>' + t + ' <small>' + L.length + '</small></h4><div class="cbsk">' + L.map(f).join('') + '</div>' : ''; };
-  var p = o.hp;
-  return '<div class="cbd">' + (A ? '<p class="cbhp">' + [[X('Stats over 1,200', 'Chỉ số so với 1,200'), A.st], [CB_DN[C.di] + ' ' + cbG(o.di), A.di], [(C.sf == 'dirt' ? 'Dirt ' : 'Turf ') + cbG(o.sf), A.sf], ['Skill', A.sk]].filter(function (x) { return Math.abs(x[1]) >= 0.05; }).map(function (x) { return '<span>' + x[0] + ' <b>' + aceT(x[1]) + '</b></span>'; }).join('') + '</p>' : '') + (p ? '<p class="cbhp"><span>HP <b>' + N(p.hp) + '</b></span><span>' + X('Needed', 'Cần') + ' <b>' + N(p.need) + '</b></span>' + (p.heal ? '<span>' + X('From heals', 'Nhờ hồi thể') + ' <b>+' + N(p.heal) + '</b></span>' : '') +
-    (p.st ? '<span>' + X('Safe with', 'An toàn khi thêm') + ' <b>+' + p.st + ' Stamina</b></span>' : '') + '</p>' : '') + sec(X('Triggers here', 'Kích được ở sân này'), on, function (id) { return cbSk(id, [gn[id] ? aceT(gn[id]) : '', cbEval(id, C, o.y).t].filter(Boolean).join(' · ')); }) +
-    sec(X('Depends on weather or ground', 'Tuỳ thời tiết, mặt đất'), rnd, function (id) { return cbSk(id); }) +
-    sec(X('Does not trigger here', 'Không kích ở sân này'), off, function (id) { return cbSk(id); }) + '</div>';
+  var W = cbMiss(C, [o]).filter(function (x) { return K == 'all' || skKind(x.s) == K; }), line = function (id) { return cbLine(id, gn[id]); };
+  var more = function (t, L) { return L.length ? '<h4>' + t + '</h4>' + L.map(line).join('') : ''; };
+  return h + cbKinds('cbk', K, ['acc', 'tsp', 'csp', 'hea']) + '<div class="cb2">' + '<div><h4>' + X('Skills it has', 'Skill đã có') + '</h4>' + (on.map(line).join('') || '<p class="mut">' + X('None trigger here.', 'Không có skill nào kích được.') + '</p>') +
+    more(X('Depends on weather or ground', 'Tuỳ thời tiết, mặt đất'), rnd) + more(X('Does not trigger here', 'Không kích ở sân này'), off) + '</div>' +
+    cbCol(X('Lacks', 'Còn thiếu'), W.slice(0, CB.n).map(function (x) {
+      return cbLine(x.id, x.v, x.own.slice().sort(function (a, b) { return !!a.u - !!b.u; }).slice(0, 2).map(function (y) { return skAva(y, y.u ? myIdx().u[y.id] : myIdx().s[y.id]); }).join(''));
+    }).concat(W.length > CB.n ? ['<button type="button" class="phmore" data-cbn="1">' + X('Show more', 'Xem thêm') + ' <small>' + (W.length - CB.n) + '</small></button>'] : []), X('Nothing missing.', 'Không thiếu skill nào.')) + '</div></div>';
 }
 function cbEnvTxt(r) {
   var w = r['Thời tiết'], g = r['Mặt đất'], v = function (x) { return x && esc(V(x)); };
   return (w == 'Random' && g == 'Random' ? [v(r['Mùa']), X('Random weather and ground', 'Thời tiết, mặt đất ngẫu nhiên')] : [v(r['Mùa']), v(w), v(g)]).filter(Boolean).join(' · ');
-}
-function cbRow(o, C, T, top) {
-  var v = o.v, nm = vtName(v.card_id), gap = o.ace && top != null ? aceGap(o.ace.v, top) : null, inT = T.indexOf(v.id) >= 0, op = CB.open == v.id;
-  return '<div class="cbr' + (inT ? ' on' : '') + '"><button type="button" class="cbm" data-cbo="' + v.id + '"' + (o.sk ? ' aria-expanded="' + op + '"' : ' disabled') + '>' + cbImg(v.card_id, 'cbi') +
-    '<span class="cbn"><b>' + esc(nm.c) + '</b><small>' + esc(nm.o) + ' · ' + N(v.rank_score) + '</small></span>' +
-    '<span class="cbp">' + cbApt(C.sf == 'dirt' ? 'Dirt' : 'Turf', o.sf) + cbApt(CB_DN[C.di], o.di) + cbApt(STY_N[o.y], o.st) + (o.hp ? '<span class="cba' + (o.hp.r < 1 ? ' lo' : '') + '"><small>Stamina</small><b>' + cbHpTxt(o.hp) + '</b></span>' : '') + '</span>' +
-    (o.sk ? '<span class="cbc"><b class="num">' + o.on + '/' + o.sk.length + '</b><small>' + X('skills trigger', 'skill kích') + '</small></span>' + (gap ? '<span class="cbc"><b class="num">' + gap[0] + '</b><small>' + gap[1] + '</small></span>' : '') : '') +
-    '</button><button type="button" class="cbadd" data-cbt="' + v.id + '" aria-pressed="' + inT + '" aria-label="' + (inT ? X('Remove from team', 'Bỏ khỏi đội') : X('Add to team', 'Thêm vào đội')) + '">' + (inT ? '✓' : '+') + '</button>' +
-    (op && o.sk ? cbDetail(o, C) : '') + '</div>';
 }
 function renderCb() {
   var el = $('cb');
@@ -17430,29 +17259,18 @@ function renderCb() {
   var C = cbCup(cup), r = C.row, L = cbList(C), ids = L.map(function (o) { return o.v.id; });
   var tm = cbTeam(C, L), T = tm.ids, TO = T.map(function (id) { return L[ids.indexOf(id)]; });
   var tv = TO.filter(function (o) { return o && o.ace; }).map(function (o) { return o.ace.v; }), top = tv.length ? Math.max.apply(null, tv) : null;
-  var fit = L.filter(function (o) { return o.fit; }), sh = CB.all ? L : (fit.length ? fit : L).slice(0, 8);
+  var fit = L.filter(function (o) { return o.fit; }), RW = TO.concat((CB.all ? L : fit.length ? fit : L).filter(function (o) { return T.indexOf(o.v.id) < 0; }));
+  if (!CB.all) RW = RW.slice(0, 8);
+  var cur = RW.filter(function (o) { return o.v.id == CB.u; })[0] || RW[0];
   var h = '<div class="tabs">' + cups.map(function (c) { return '<button type="button" data-cbc="' + c.id + '"' + (c.id == C.id ? ' class="on"' : '') + '>' + c.n + '</button>'; }).join('') + '</div>' +
     '<p class="cbh"><b>' + esc(crsName(cup.cc)) + '</b><span>' + cbEnvTxt(r) + '</span></p>';
-  h += '<div class="cbt">' + [0, 1, 2].map(function (i) {
-    var o = TO[i];
-    return o ? '<button type="button" class="cbs" data-cbt="' + o.v.id + '" aria-label="' + X('Remove from team', 'Bỏ khỏi đội') + '">' + cbImg(o.v.card_id, 'cbi') + '<b>' + esc(vtName(o.v.card_id).c) + '</b><small>' + STY_N[o.y] + ' ' + cbG(o.st) + '</small><small>' + (C.sf == 'dirt' ? 'Dirt ' : 'Turf ') + cbG(o.sf) + ' · <span>' + CB_DN[C.di] + ' ' + cbG(o.di) + '</span></small><small class="num">' + (o.ace ? aceGapT(o.ace.v, top) : N(o.v.rank_score)) + '</small></button>' : '<span class="cbs no">' + (i + 1) + '</span>';
-  }).join('') + '</div><p class="cbau">' + (!tm.auto ? '<button type="button" data-cbz="' + C.id + '">' + X('Pick automatically', 'Tự động chọn lại') + '</button>'
+  h += '<p class="cbau">' + (!tm.auto ? '<button type="button" data-cbz="' + C.id + '">' + X('Pick automatically', 'Tự động chọn lại') + '</button>'
     : TO.length == 3 && TO.every(function (o) { return o.fit; }) ? (TO.some(cbLow) ? X('Picked automatically: some Uma are short on stamina here', 'Tự động chọn: chưa đủ 3 Uma có sức bền cho sân này') : X('Picked automatically: A or better here, not short on stamina, fastest on this course', 'Tự động chọn: hợp sân từ A trở lên, không thiếu sức bền, nhanh nhất ở sân này'))
-      : X('Picked automatically: not enough Uma with A or better here', 'Tự động chọn: chưa đủ 3 Uma hợp sân từ A trở lên')) + '<span id="cbSync">' + cbSyncTxt() + '</span></p>';
+      : X('Picked automatically: not enough Uma with A or better here', 'Tự động chọn: chưa đủ 3 Uma hợp sân từ A trở lên')) + '<span id="cbSync">' + cbSyncTxt() + '</span></p>' + mpBox(C, TO);
   if (!VSK && !(REMOTE && REMOTE.share)) h += '<p class="mut">' + X('Learned skills are read on the PC from the Saved races folder.', 'Skill đã học được đọc trên PC, từ thư mục Saved races.') + '</p>' +
     (!REMOTE && 'showDirectoryPicker' in window && (rsSub(RS_DIR) || RS_ST.need) ? '<div class="rpq"><button type="button" data-rspick="1">' + X('Choose the Saved races folder', 'Chọn thư mục Saved races') + '</button></div>' : '');
-  if (VSK && TO.length) {
-    var K = CB.k, W = cbMiss(C, TO).filter(function (x) { return K == 'all' || skKind(x.s) == K; });
-    h += '<h3>' + X('Skills the team lacks', 'Skill đội còn thiếu') + '</h3><div class="tabs">' + [['all', X('All types', 'Mọi loại')], ['acc'], ['tsp'], ['csp'], ['hea']].map(function (k) {
-      return '<button type="button" data-cbk="' + k[0] + '"' + (K == k[0] ? ' class="on"' : '') + '>' + (k[1] || X(SK_CAT[k[0]][0], SK_CAT[k[0]][1])) + '</button>';
-    }).join('') + '</div><div class="cbw">' + W.slice(0, CB.n).map(function (x) {
-      return '<div class="cbx">' + cbSk(x.id, [x.v > 0.05 ? aceT(x.v) : '', x.e.t].filter(Boolean).join(' · ')) + '<span class="cbf"><small>' + X('Missing', 'Thiếu') + '</small>' + x.who.map(function (o) { return cbImg(o.v.card_id, 'cbi s'); }).join('') + '</span>' +
-        (x.own.length ? '<span class="cbf"><small>' + X('You own', 'Bạn có') + '</small>' + x.own.slice(0, 4).map(function (y) { return skAva(y, y.u ? myIdx().u[y.id] : myIdx().s[y.id]); }).join('') + '</span>' : '') + '</div>';
-    }).join('') + '</div>' + (W.length ? '' : '<p class="mut">' + X('Nothing missing.', 'Không thiếu skill nào.') + '</p>') +
-      (W.length > CB.n ? '<button type="button" class="phmore" data-cbn="1">' + X('Show more', 'Xem thêm') + ' <small>' + (W.length - CB.n) + '</small></button>' : '');
-  }
-  h += '<h3>' + X('Your Uma', 'Uma của bạn') + '</h3><div class="cbl">' + sh.map(function (o) { return cbRow(o, C, T, top); }).join('') + '</div>' +
-    (L.length > 8 ? '<button type="button" class="phmore" data-cba="1" aria-expanded="' + !!CB.all + '">' + (CB.all ? X('Show less', 'Thu gọn') : X('Show all', 'Xem tất cả') + ' <small>' + L.length + '</small>') + '</button>' : '');
+  h += '<div class="cbg"><div class="cbl">' + RW.map(function (o) { return cbItem(o, C, T, top, o == cur); }).join('') +
+    (L.length > 8 ? '<button type="button" class="phmore" data-cba="1" aria-expanded="' + !!CB.all + '">' + (CB.all ? X('Show less', 'Thu gọn') : X('Show all', 'Xem tất cả') + ' <small>' + L.length + '</small>') + '</button>' : '') + '</div>' + cbPanel(cur, C, T, top) + '</div>';
   el.innerHTML = h;
 }
 /* chỉ báo khi lần sửa đội chưa lên được GitHub: máy kia chưa thấy */
@@ -17493,11 +17311,12 @@ document.addEventListener('click', function (e) {
   var t = e.target.closest && e.target.closest('[data-cbc],[data-cbo],[data-cbt],[data-cbk],[data-cbn],[data-cba],[data-cbz]');
   if (!t) return;
   var d = t.dataset;
-  if (d.cbc) { CB.cm = d.cbc; CB.open = null; CB.n = 8; }
-  if (d.cbo) CB.open = CB.open == d.cbo ? null : +d.cbo;
-  if (d.cbk) { CB.k = d.cbk; CB.n = 8; }
+  if (d.cbc) { CB.cm = d.cbc; CB.u = null; CB.n = 12; }
+  if (d.cbo) { CB.u = +d.cbo; CB.n = 12; }
+  if (d.cbk) { CB.k = d.cbk; CB.n = 12; }
   if (d.cbn) CB.n += 16;
   if (d.cba) CB.all = CB.all ? 0 : 1;
+  if (d.cbt) CB.u = +d.cbt;
   if (d.cbt || d.cbz) {
     var cm = $('cb').querySelector('[data-cbc].on').dataset.cbc, C = cbCup(cbCups().filter(function (c) { return c.id == cm; })[0]);
     cbSave(cm, d.cbz ? [] : cbToggle(cbTeam(C).ids, +d.cbt, cbCh));
@@ -17505,6 +17324,7 @@ document.addEventListener('click', function (e) {
     if (trc()) { renderScn(); renderHomeGy(); }
   }
   cbShow();
+  if (d.cbo) cbSee('#cbP');
 });
 
 ;
@@ -17669,10 +17489,10 @@ function gyBox(b) {
   }
   return '<div class="gyb">' + gyLab(b, o, 'b') + ln.join('') + '</div>';
 }
-/* tải dữ liệu tra cứu khi khung Pull plan hiện ra lần đầu */
+/* tải dữ liệu tra cứu khi mở trang Plan lần đầu (cả ba phần của trang đều cần) */
 var GY_IO = null;
 function gyInit() {
-  var el = $('scn');
+  var el = $('sec-bal');
   if (!el || trc() || GY_IO || !('IntersectionObserver' in window)) return;
   GY_IO = new IntersectionObserver(function (es) {
     if (!es.some(function (e) { return e.isIntersecting; })) return;
@@ -17762,7 +17582,7 @@ document.addEventListener('click', function (e) {
    Uma xếp theo điểm ace ở kỳ đó, skill xếp theo số thân lợi được (29_ace.js, v12.6). Không chấm hiệu quả huấn luyện của Support. */
 'use strict';
 
-var DN = { cm: null, u: null, y: null, all: 0, k: 'all', n: 8 };
+var DN = { cm: null, u: null, y: null, all: 0, k: 'all', n: 12 };
 var DN_ST = ['speed', 'stamina', 'power', 'guts', 'wiz'], DN_SN = ['Speed', 'Stamina', 'Power', 'Guts', 'Wit'];
 
 /* Uma đang có chạy được sân này (Aptitude gốc từ A, hoặc kế thừa kéo lên được: aceApt), mỗi thẻ 1 dòng, điểm ace cao trước */
@@ -17846,6 +17666,17 @@ function dnHeal(c, y, C, W) {
   }).sort(function (a, b) { return b - a; });
 }
 
+/* skill thẻ này tự có (Unique, có sẵn, tiềm năng, Evo) mà có ích ở sân này, lợi nhiều thân trước; mỗi dòng skill lấy bản mạnh nhất */
+function dnKit(m, y, C) {
+  var S = trc().sk, G = {};
+  (m.u || []).concat(m.i || [], m.p || [], (m.evo || []).map(function (e) { return e[1]; })).forEach(function (id) {
+    var s = S[id], v = s && cbEval(id, C, y).ok ? aceGain(id, C, y) : -1, g = cbGrp(id);
+    if (v < 0 || !(v > 0.05 || s.k == 'hea' || (s.k == 'pas' && dnSure(s)))) return;
+    if (!G[g] || v > G[g].v || (v == G[g].v && s.r == 'g')) G[g] = { id: id, s: s, v: v };
+  });
+  return Object.keys(G).map(function (g) { return G[g]; }).sort(function (a, b) { return b.v - a.v; });
+}
+
 /* ---------- hiển thị ---------- */
 function dnTag(c) {
   return !c.best ? X('None yet', 'Chưa có') : cbHpTxt(c.best.hp || { r: 9 });
@@ -17863,35 +17694,31 @@ function renderDn() {
   var h = '<div class="tabs">' + cups.map(function (c) { return '<button type="button" data-dnc="' + c.id + '"' + (c.id == C.id ? ' class="on"' : '') + '>' + c.n + '</button>'; }).join('') + '</div>' +
     '<p class="cbh"><b>' + esc(crsName(cup.cc)) + '</b><span>' + cbEnvTxt(C.row) + '</span></p>';
   if (!L.length) { el.innerHTML = h + '<p class="mut">' + X('None of your Uma fit this course.', 'Chưa có Uma nào hợp sân này.') + '</p>'; return; }
-  var c = L.filter(function (x) { return x.id == DN.u; })[0] || L[0], y = c.ys.indexOf(DN.y) >= 0 ? DN.y : c.ys[0], top = innerWidth <= 720 ? 6 : 8;
-  h += '<div class="dnl">' + (DN.all ? L : L.slice(0, top)).map(function (x) {
-    return '<button type="button" class="dnu" data-dnu="' + x.id + '" aria-pressed="' + (x == c) + '">' + vtImg(x.id) + '<b>' + esc(x.m.n) + '</b><small' + (x.g < 2 ? ' class="w"' : '') + '>' + aceN(x.A[0].p) + ' · ' + dnTag(x) + '</small></button>';
-  }).join('') + '</div>' + (L.length > top ? '<button type="button" class="phmore" data-dna="1" aria-expanded="' + !!DN.all + '">' + (DN.all ? X('Show less', 'Thu gọn') : X('Show all', 'Xem tất cả') + ' <small>' + L.length + '</small>') + '</button>' : '');
+  var R = DN.all ? L : L.slice(0, 8), c = R.filter(function (x) { return x.id == DN.u; })[0] || R[0], y = c.ys.indexOf(DN.y) >= 0 ? DN.y : c.ys[0];
+  h += '<div class="cbg"><div class="cbl">' + R.map(function (x) {
+    return '<button type="button" class="cbu" data-dnu="' + x.id + '" aria-pressed="' + (x == c) + '">' + vtImg(x.id, 'cbv') + '<span><b>' + esc(x.m.n) + '</b><small>' + esc(x.m.tt || '') + '</small><small>' + STY_N[x.ys[0]] + ' · Ace ' + aceN(x.A[0].p) + ' · ' + dnTag(x) + '</small></span></button>';
+  }).join('') + (L.length > 8 ? '<button type="button" class="phmore" data-dna="1" aria-expanded="' + !!DN.all + '">' + (DN.all ? X('Show less', 'Thu gọn') : X('Show all', 'Xem tất cả') + ' <small>' + L.length + '</small>') + '</button>' : '') + '</div>';
   var why = [c.best ? X('Your best here', 'Uma tốt nhất của bạn ở sân này') + ' ' + N(c.best.v.rank_score) + ', Stamina ' + cbHpTxt(c.best.hp || { r: 9 }) : X('You have not raised one for this course', 'Bạn chưa nuôi Uma này cho sân này')];
   var ac = c.A.filter(function (a) { return a.y == y; })[0], ap = dnApt(c.m, C, y);
   why.unshift(X('Ace score ', 'Điểm ace ') + aceN(ac.p) + (ac.cc ? ' (carat calc ' + ac.cc + '★)' : ''));
   if (ap) why.push(X('Raise with inheritance: ', 'Cần kế thừa: ') + ap);
   why.push(CB_DN[C.di] + ' S ' + aceT(aceS(C, y)));
-  h += '<h3>' + esc(c.m.n) + ' <small>' + esc(c.m.tt || '') + '</small></h3><p class="dny">' + why.join(' · ') + '</p>';
+  h += '<div class="cbp" id="dnP"><div class="cbph"><span><h3>' + esc(c.m.n) + '</h3><small>' + esc(c.m.tt || '') + '</small></span></div><p class="dny">' + why.join(' · ') + '</p>';
   if (c.ys.length > 1) h += '<div class="tabs">' + c.ys.map(function (s) { return '<button type="button" data-dny="' + s + '"' + (s == y ? ' class="on"' : '') + '>' + STY_N[s] + '</button>'; }).join('') + '</div>';
   var ref = dnRef(C), W = dnSkills(c, y, C), H = dnHeal(c, y, C, W), up = 0, cell = function (a, b) { return '<span><small>' + a + '</small><b>' + b + '</b></span>'; };
-  h += '<h4>' + X('Stamina needed', 'Stamina cần có') + '</h4><div class="dns">' + [0, 1, 2, 3].filter(function (n) { return n <= H.length; }).map(function (n) {
+  h += '<div class="dns"><div><h4>' + X('Stamina needed', 'Stamina cần có') + '</h4><p>' + [0, 1, 2, 3].filter(function (n) { return n <= H.length; }).map(function (n) {
     if (n) up += H[n - 1];
-    return cell(n ? n + X(n > 1 ? ' heals' : ' heal', ' hồi thể') : X('No heal', 'Không hồi thể'), N(dnSta(C, y, ref, up)));
-  }).join('') + '</div>';
-  if (ref) h += '<h4>' + X('Other stats, average of your best 3 here', 'Chỉ số khác, trung bình 3 Uma tốt nhất của bạn ở sân này') + '</h4><div class="dns">' + [0, 2, 3, 4].map(function (i) { return cell(DN_SN[i], N(ref[DN_ST[i]])); }).join('') + '</div>';
-  var K = dnDeck(W), I = myIdx(), sp = trc().sp;
-  if (K.length) h += '<h4>' + X('Your Support cards that teach the most valuable skills here', 'Support của bạn dạy được skill đáng nhất cho sân này') + '</h4><div class="dnk">' + K.map(function (d) {
-    return '<span>' + skAva({ u: 0, id: d.id, m: sp[d.id] }, I.s[d.id]) + '<small>+' + d.n + ' ' + X(d.n > 1 ? 'skills' : 'skill', 'skill') + '</small></span>';
-  }).join('') + '</div>';
-  var F = W.filter(function (x) { return DN.k == 'all' || skKind(x.s) == DN.k; });
-  h += '<h4 id="dnSk">' + X('Skills to learn', 'Skill nên học') + '</h4><div class="tabs">' + [['all', X('All types', 'Mọi loại')], ['acc'], ['tsp'], ['csp'], ['hea'], ['pas']].map(function (k) {
-    return '<button type="button" data-dnk="' + k[0] + '"' + (DN.k == k[0] ? ' class="on"' : '') + '>' + (k[1] || X(SK_CAT[k[0]][0], SK_CAT[k[0]][1])) + '</button>';
-  }).join('') + '</div><div class="cbw">' + F.slice(0, DN.n).map(function (x) {
-    var inK = function (o) { return K.some(function (d) { return d.id == o; }); };
-    return '<div class="cbx">' + cbSk(x.id, [x.v > 0.05 ? aceT(x.v) : '', x.e.t].filter(Boolean).join(' · ')) + '<span class="cbf">' + x.own.slice().sort(function (a, b) { return inK(b) - inK(a) || (I.s[b].lb || 0) - (I.s[a].lb || 0); }).slice(0, 5).map(function (o) { return skAva({ u: 0, id: o, m: sp[o] }, I.s[o]); }).join('') + '</span></div>';
-  }).join('') + '</div>' + (F.length ? '' : '<p class="mut">' + X('None of your Support cards teach one here.', 'Support của bạn chưa dạy skill loại này cho sân này.') + '</p>') +
-    (F.length > DN.n ? '<button type="button" class="phmore" data-dnn="1">' + X('Show more', 'Xem thêm') + ' <small>' + (F.length - DN.n) + '</small></button>' : '');
+    return cell(n ? n + X(n > 1 ? ' heals' : ' heal', ' hồi thể') : X('No heal', 'Không hồi'), N(dnSta(C, y, ref, up)));
+  }).join('') + '</p></div>';
+  if (ref) h += '<div><h4 title="' + X('Average of your best 3 here', 'Trung bình 3 Uma tốt nhất của bạn ở sân này') + '">' + X('Your best 3 here', '3 Uma tốt nhất của bạn') + '</h4><p>' + [0, 2, 3, 4].map(function (i) { return cell(DN_SN[i], N(ref[DN_ST[i]])); }).join('') + '</p></div>';
+  var K = dnDeck(W), I = myIdx(), sp = trc().sp, inK = function (o) { return K.some(function (d) { return d.id == o; }); };
+  if (K.length) h += '<div><h4>' + X('Support to bring', 'Support nên mang') + '</h4><p>' + K.map(function (d) { return skAva({ u: 0, id: d.id, m: sp[d.id] }, I.s[d.id]); }).join('') + '</p></div>';
+  var kind = function (x) { return DN.k == 'all' || skKind(x.s) == DN.k; }, F = W.filter(kind);
+  h += '</div>' + cbKinds('dnk', DN.k, ['acc', 'tsp', 'csp', 'hea', 'pas']) + '<div class="cb2" id="dnSk">' +
+    cbCol(X('Skills of its own', 'Skill tự có'), dnKit(c.m, y, C).filter(kind).map(function (x) { return cbLine(x.id, x.v); }), X('None of this type.', 'Không có skill loại này.')) +
+    cbCol(X('To learn', 'Nên học'), F.slice(0, DN.n).map(function (x) {
+      return cbLine(x.id, x.v, x.own.slice().sort(function (a, b) { return inK(b) - inK(a) || (I.s[b].lb || 0) - (I.s[a].lb || 0); }).slice(0, 2).map(function (o) { return skAva({ u: 0, id: o, m: sp[o] }, I.s[o]); }).join(''));
+    }).concat(F.length > DN.n ? ['<button type="button" class="phmore" data-dnn="1">' + X('Show more', 'Xem thêm') + ' <small>' + (F.length - DN.n) + '</small></button>'] : []), X('None of your Support cards teach one here.', 'Support của bạn chưa dạy skill loại này cho sân này.')) + '</div></div></div>';
   el.innerHTML = h;
 }
 document.addEventListener('click', function (e) {
@@ -17903,9 +17730,10 @@ document.addEventListener('click', function (e) {
   if (d.dny) DN.y = +d.dny;
   if (d.dnk) DN.k = d.dnk;
   if (d.dna) DN.all = DN.all ? 0 : 1;
-  DN.n = d.dnn ? DN.n + 16 : 8;
+  DN.n = d.dnn ? DN.n + 16 : 12;
   renderDn();
   window.scrollTo(0, y);
+  if (d.dnu) cbSee('#dnP');
 });
 
 ;
@@ -18422,6 +18250,489 @@ function aceSup(id, cups) {
 }
 
 ;
+/* js/33_su_kien.js */
+/* ===== v13.4: Event khi nuôi (Collection › Events, chi tiết thẻ, ô tìm chung) =====
+   Dữ liệu: data/su_kien.js (tools/du_lieu/su_kien.py, tải lười): e = [tên, [[mã…] mỗi lựa chọn], nhóm]; c / u / s = event theo nhân vật / trang phục / Support;
+   g = event chung mọi Uma. Lựa chọn đánh số từ trên xuống như trong game. Mã: 'loại:giá trị:chi tiết', ! ở đầu = ngẫu nhiên có.
+   Lượt nuôi đang chọn (1 Uma + 6 Support) nhớ trên máy: localStorage oishi-nuoi. */
+'use strict';
+
+var EVT_P = null, EVT_KEY = 'oishi-nuoi';
+function evt() {
+  return typeof SU_KIEN != 'undefined' && SU_KIEN && SU_KIEN.e ? SU_KIEN : null;
+}
+function evtLoad() {
+  if (evt()) return Promise.resolve(evt());
+  if (EVT_P) return EVT_P;
+  EVT_P = new Promise(function (ok) {
+    var s = document.createElement('script');
+    s.src = trcSrc('su_kien.js');
+    s.onload = function () { ok(evt()); };
+    s.onerror = function () { EVT_P = null; ok(null); };
+    document.head.appendChild(s);
+  });
+  return EVT_P;
+}
+
+/* ---------- 1 mã → chữ ---------- */
+var EVT_N = { sp: 'Speed', st: 'Stamina', po: 'Power', gu: 'Guts', in: 'Wit', pt: 'Skill Pts', '5s': ['All stats', 'Mọi chỉ số'], en: 'Energy', me: 'Max Energy', mo: 'Mood', fa: 'Fans', mt: 'Mental',
+  ls: ['Last trained stat', 'Chỉ số vừa train'] };
+var EVT_T = { ds: ['Can start dating', 'Mở đi chơi'], ee: ['Event chain ends', 'Dừng chuỗi event'], ha: ['Heals every bad status', 'Hết mọi trạng thái xấu'], fe: ['Full Energy', 'Đầy Energy'], no: ['Nothing', 'Không có gì'],
+  rr: ['Race rewards', 'Thưởng cuộc đua'], race_related_hint: ['Hint for a race skill', 'Gợi ý skill theo cuộc đua'], brian_tryhard: ['Harder goals, better rewards', 'Mục tiêu khó hơn, thưởng cao hơn'],
+  rf: ['Red fragment', 'Mảnh đỏ'], bf: ['Blue fragment', 'Mảnh xanh'], yf: ['Yellow fragment', 'Mảnh vàng'], rc: ['Changes a race goal', 'Đổi mục tiêu đua'],
+  et: ['Another event follows next turn', 'Lượt sau có event tiếp'], event_block: ['Blocks another event', 'Mất một event khác'], event_unlock: ['Unlocks another event', 'Mở một event khác'] };
+/* điều kiện: đứng đầu một dòng kết quả */
+var EVT_C = { other_cases: ['Otherwise', 'Còn lại'], both_previous_chain_good: ['Both earlier events went well', 'Hai event trước đều tốt'], one_previous_chain_good: ['One earlier event went well', 'Một event trước tốt'],
+  both_previous_chain_bad: ['Both earlier events went badly', 'Hai event trước đều xấu'] };
+function evtX(a) {
+  return typeof a == 'string' ? a : X(a[0], a[1]);
+}
+/* → { h: HTML, c: lớp } | { br: 1, h: nhãn } (bắt đầu kết quả khác) | { cond: chữ } */
+function evtTok(tok, o) {
+  var S = evt(), D = trc(), r = tok[0] == '!', p = (r ? tok.slice(1) : tok).split(':'), t = p[0], v = p[1] || '', d = p[2] || '';
+  if (t == 'ny') { t = (o && o.ny) || ''; if (!t) return { h: X('Main stat ', 'Chỉ số chính ') + v }; }
+  if (t == 'da') { t = ((o && o.da) || [])[+v]; if (!t) return { h: X('A stat set by the Uma +10', 'Chỉ số tuỳ Uma +10') }; v = t == 'pt' ? '+20' : '+10'; }
+  var tail = r ? ' <i>' + X('chance', 'có thể') + '</i>' : '', neg = /^-/.test(v) ? 'neg' : '';
+  if (t == 'di') return { br: 1, h: d ? esc(d) + '%' : X('or', 'hoặc') };
+  if (t == 'di_s') return { br: 1, h: X('or', 'hoặc') };
+  if (t == 'nl') return { br: 1, h: '' };
+  if (t == 'gr') return { cond: { 100: 'G1', '200,300': 'G2 / G3', '400,700': X('Other races', 'Cuộc đua khác') }[d] || d };
+  if (t == 'ct') return { cond: esc(d.replace(/^[#※]\s*/, '')) + X(' times', ' lần') };
+  if (t == 'brp') return { cond: X('Picked ' + v + ' in event ' + d, 'Đã chọn ' + v + ' ở event ' + d) };
+  if (t == 'brg') return { cond: X('Event ' + d + ' went well', 'Event ' + d + ' tốt') };
+  if (t == 'se_has') return { cond: X('With ', 'Đang có ') + esc(S.tt[d] || '') };
+  if (EVT_C[t]) return { cond: evtX(EVT_C[t]) };
+  if (t == 'brf') return { h: X('Affects chain event ' + d, 'Ảnh hưởng event ' + d + ' của chuỗi'), c: 'dim' };
+  if (t == 'sk' || t == 'sg') {
+    var s = D && D.sk[d];
+    return { h: '<button type="button" class="evsk r' + (s ? s.r : 'n') + '" data-skd="' + esc(d) + '">' + skIcon(s) + '<span>' + esc(s ? s.n : 'Skill') + '</span>' + (t == 'sk' ? ' <b>' + esc(v) + '</b>' : '') + tail + '</button>', raw: 1 };
+  }
+  if (t == 'sr') return { h: d.split(',').map(function (i) { return D && D.sk[i] ? esc(D.sk[i].n) : 'Skill'; }).join(X(' or ', ' hoặc ')) };
+  if (t == 'se') return { h: esc(S.tt[d] || '?') + tail, c: +d <= 6 ? 'neg' : 'pos' };
+  if (t == 'he') return { h: (S.tt[d] ? X('Heals ', 'Hết ') + esc(S.tt[d]) : X('Heals a bad status', 'Hết một trạng thái xấu')) + tail };
+  if (t == 'rs') return { h: X((d > 1 ? d + ' random stats ' : '1 random stat '), d + ' chỉ số ngẫu nhiên ') + v, c: neg };
+  if (t == 'fd') return { h: X(d + ' trainings locked next turn', 'Lượt sau khoá ' + d + ' bài tập'), c: 'neg' };
+  if (t == 'bo') return { h: 'Bond ' + v + (S.n[d] && !(o && o.ch == d) ? ' <i>' + esc(S.n[d]) + '</i>' : ''), c: neg || 'dim' };
+  if (EVT_T[t]) return { h: evtX(EVT_T[t]) + tail, c: t == 'ee' || t == 'event_block' ? 'neg' : '' };
+  return { h: (EVT_N[t] ? evtX(EVT_N[t]) : esc(t)) + ' ' + esc(v) + tail, c: neg };
+}
+/* Bond giống nhau ở mọi lựa chọn thì không giúp chọn: bỏ */
+function evtSame(C) {
+  var b = C.map(function (c) { return c.filter(function (r) { return /^bo:/.test(r); }).join('|'); });
+  return C.length > 1 && b[0] && b.every(function (x) { return x == b[0]; }) ? function (r) { return !/^bo:/.test(r); } : function () { return true; };
+}
+function evtHtml(e, o, id) {
+  var ok = evtSame(e[1]), many = e[1].length > 1;
+  return '<div class="evk"' + (id != null ? ' data-evid="' + id + '"' : '') + '><h5>' + esc(e[0]) + (typeof e[2] == 'number' ? '<small>' + X('Chain ', 'Chuỗi ') + e[2] + '</small>' : '') + '</h5><ol' + (many ? '' : ' class="one"') + '>' +
+    e[1].map(function (c) {
+      return '<li><div><p>' + c.filter(ok).map(function (r, i) {
+        var x = evtTok(r, o);
+        if (x.br) return (i ? '</p><p>' : '') + (x.h ? '<em>' + x.h + '</em>' : '');
+        if (x.cond) return '<em>' + x.cond + '</em>';
+        return x.raw ? x.h : '<span' + (x.c ? ' class="' + x.c + '"' : '') + '>' + x.h + '</span>';
+      }).join('') + '</p></div></li>';
+    }).join('') + '</ol></div>';
+}
+
+/* ---------- event của 1 thẻ ---------- */
+function evtOf(k, id) {
+  var S = evt(), D = trc();
+  if (!S) return [];
+  if (k == 's') return S.s[id] || [];
+  var ch = D && D.uma[id] ? D.uma[id].ch : Math.floor(id / 100), c = S.c[ch];
+  return (S.u[id] || []).concat(c ? c.e : []);
+}
+function evtCtx(k, id) {
+  var S = evt(), D = trc(), m = D && (k == 'u' ? D.uma[id] : D.sp[id]), ch = m && m.ch, c = (S && k == 'u' && S.c[ch]) || {};
+  return { ch: ch, ny: c.ny, da: c.da };
+}
+function evtList(k, id) {
+  var S = evt(), o = evtCtx(k, id);
+  return evtOf(k, id).map(function (i) { return evtHtml(S.e[i], o, i); }).join('') +
+    (k == 'u' && o.ny ? evtHtml(S.g[0], o, 'g0') + evtHtml(S.g[3], o, 'g3') : '');
+}
+/* phần cuối trang chi tiết thẻ (22_cards.js) */
+function evtCard(k, id) {
+  if (!evt()) {
+    evtLoad().then(function (s) { if (s && CD.id == id) cdDraw(); });
+    return '';
+  }
+  return cdSec(X('Training events', 'Event khi nuôi'), evtList(k, id));
+}
+
+/* ---------- tìm: mỗi event 1 dòng, kèm thẻ có event đó (thẻ đang nuôi, rồi thẻ đã có đứng trước) ---------- */
+var EVT_I = null;
+function evtIndex() {
+  var S = evt(), D = trc();
+  if (!S || !D) return [];
+  if (EVT_I && EVT_I.m === M && EVT_I.s === S) return EVT_I.L;
+  var by = {}, I = myIdx();
+  var add = function (i, k, id) { (by[i] = by[i] || []).push({ k: k, id: String(id), own: !!((k == 'u' ? I.u : I.s)[id] || {}).own }); };
+  Object.keys(D.uma).forEach(function (id) { evtOf('u', id).forEach(function (i) { add(i, 'u', id); }); });
+  Object.keys(S.s).forEach(function (id) { if (D.sp[id]) S.s[id].forEach(function (i) { add(i, 's', id); }); });
+  var L = Object.keys(by).map(function (i) {
+    var c = by[i].sort(function (a, b) { return b.own - a.own; }), m = (c[0].k == 'u' ? D.uma : D.sp)[c[0].id];
+    return { i: i, n: S.e[i][0], k: timNorm(S.e[i][0]), c: c, w: m.n };
+  }).concat(S.g.map(function (e, i) { return { i: 'g' + i, n: e[0], k: timNorm(e[0]), c: [], w: X('Every Uma', 'Mọi Uma') }; }));
+  EVT_I = { m: M, s: S, L: L };
+  return L;
+}
+function evtEv(i) {
+  return i[0] == 'g' ? evt().g[+i.slice(1)] : evt().e[i];
+}
+/* mở từ ô tìm chung: chi tiết thẻ, cuộn tới event; event chung thì mở mục Events */
+function evtGo(i) {
+  var x = evtIndex().filter(function (y) { return y.i == i; })[0];
+  if (!x) return;
+  if (x.c.length) {
+    cdOpen(x.c[0].k, x.c[0].id);
+    var el = $('cxs').querySelector('[data-evid="' + i + '"]');
+    if (el) { el.classList.add('hit'); el.scrollIntoView({ block: 'center' }); }
+    return;
+  }
+  timClose();
+  svState.k = 'E';
+  svState.q = $('svQ').value = x.n;
+  renderColl();
+  if (location.hash == '#/collection/sec-alb') route();
+  else location.hash = '#/collection/sec-alb';
+}
+
+/* ---------- lượt nuôi đang chọn ---------- */
+var EVT_R = { u: null, s: [] };
+try {
+  var evtSv = JSON.parse(localStorage.getItem(EVT_KEY) || '{}') || {};
+  EVT_R = { u: evtSv.u ? String(evtSv.u) : null, s: (Array.isArray(evtSv.s) ? evtSv.s : []).map(String).slice(0, 6) };
+} catch (e) {}
+function evtHas(k, id) {
+  return k == 'u' ? EVT_R.u == id : EVT_R.s.indexOf(String(id)) >= 0;
+}
+/* thêm / bỏ 1 thẻ; Uma mới thay Uma cũ; đủ 6 Support thì không thêm. Trả về true nếu có đổi */
+function evtPick(R, k, id) {
+  id = String(id);
+  if (k == 'u') R.u = R.u == id ? null : id;
+  else if (R.s.indexOf(id) >= 0) R.s = R.s.filter(function (x) { return x != id; });
+  else if (R.s.length < 6) R.s = R.s.concat(id);
+  else return false;
+  return true;
+}
+function evtToggle(k, id) {
+  if (!evtPick(EVT_R, k, id)) return v51Toast(X('6 Support cards already picked', 'Đã đủ 6 Support'));
+  try { localStorage.setItem(EVT_KEY, JSON.stringify(EVT_R)); } catch (e) {}
+  renderColl();
+}
+function evtSlot(k, id) {
+  var D = trc(), m = id && (k == 'u' ? D.uma[id] : D.sp[id]);
+  if (!m) return '<button type="button" class="evx none" data-evadd="' + k + '" aria-label="' + (k == 'u' ? X('Add an Uma', 'Thêm Uma') : X('Add a Support', 'Thêm Support')) + '"><i>+</i><small>' + (k == 'u' ? 'Uma' : 'Support') + '</small></button>';
+  return '<div class="evx"><button type="button" class="evi" data-card="' + k + id + '" aria-label="' + esc(m.n) + '"><img loading="lazy" alt="" src="' + (k == 's' ? ucSup(+id) || cardSrc(+id) : cardSrc(+id)) + '" onerror="this.remove()"></button>' +
+    '<button type="button" class="evd" data-evt="' + k + id + '" aria-label="' + X('Remove ', 'Bỏ ') + esc(m.n) + '">×</button><small>' + esc(m.n) + '</small></div>';
+}
+
+/* ---------- Collection › Events ---------- */
+var EVT_ST = { n: 20 };
+function evtColl() {
+  $('svApt').style.display = 'none';
+  $('svType').innerHTML = '';
+  $('svSum').textContent = '';
+  if (!evt() || !trc()) {
+    $('svOut').innerHTML = '<p class="mut klwait">' + X('Loading events…', 'Đang tải event…') + '</p>';
+    Promise.all([trcLoad(), evtLoad()]).then(function (a) {
+      if (svState.k != 'E') return;
+      if (a[0] && a[1]) renderColl();
+      else $('svOut').innerHTML = '<p class="mut klwait">' + X('Event data is not on this device yet. Open once with internet.', 'Chưa có dữ liệu event trên máy này. Mở lại khi có mạng.') + '</p>';
+    });
+    return;
+  }
+  var D = trc(), I = myIdx(), q = timNorm(svState.q), h = '';
+  /* đang tìm thì nhường chỗ cho kết quả (điện thoại còn bàn phím) */
+  var run = q ? '' : '<div class="evrun">' + evtSlot('u', EVT_R.u) + EVT_R.s.concat(EVT_R.s.length < 6 ? [null] : []).map(function (s) { return evtSlot('s', s); }).join('') + '</div>';
+  if (q) {
+    var C = [];
+    [['u', D.uma, I.u], ['s', D.sp, I.s]].forEach(function (g) {
+      Object.keys(g[1]).forEach(function (id) {
+        var m = g[1][id], s = timScore(q, timNorm(m.n + ' ' + m.tt)), my = g[2][id];
+        if (s && evtOf(g[0], id).length) C.push({ k: g[0], id: id, m: m, my: my, s: s + (my && my.own ? 2 : 0) + (m.r || 0) / 10 });
+      });
+    });
+    C.sort(function (a, b) { return b.s - a.s; });
+    if (C.length) h += '<h4 class="evh">' + X('Cards', 'Thẻ') + '</h4><div class="evc">' + C.slice(0, EVT_ST.n > 20 ? 40 : 6).map(function (x) {
+      var on = evtHas(x.k, x.id);
+      return '<div class="evp"><button type="button" data-card="' + x.k + x.id + '"><img loading="lazy" alt="" src="' + cardSrc(+x.id) + '" onerror="this.remove()"><span><b>' + esc(x.m.n) + '</b><small>' +
+        esc(x.k == 'u' ? x.m.tt : ['', 'R', 'SR', 'SSR'][x.m.r] + ' · ' + timTy(x.m.ty) + (x.my && x.my.own ? ' · ' + (x.my.lb == 4 ? 'MLB' : 'LB' + (x.my.lb || 0)) : '')) + '</small></span></button>' +
+        '<button type="button" class="eva' + (on ? ' on' : '') + '" data-evt="' + x.k + x.id + '" aria-pressed="' + on + '" aria-label="' + X('In this run: ', 'Trong lượt nuôi: ') + esc(x.m.n) + '">' + (on ? '✓' : '+') + '</button></div>';
+    }).join('') + '</div>';
+    var L = evtIndex().map(function (x) {
+      var s = timScore(q, x.k), r = s && x.c.filter(function (c) { return evtHas(c.k, c.id); })[0];
+      return s ? { x: x, c: r || x.c[0], s: s + (r ? 10 : 0) + (x.c[0] && x.c[0].own ? 0.5 : 0), run: !!r } : null;
+    }).filter(Boolean).sort(function (a, b) { return b.s - a.s || (a.x.n < b.x.n ? -1 : 1); });
+    if (L.length) h += '<h4 class="evh">Event</h4><div class="evl">' + L.slice(0, EVT_ST.n).map(function (y) {
+      var m = y.c && (y.c.k == 'u' ? D.uma : D.sp)[y.c.id];
+      return '<section><h4' + (y.run ? ' class="run"' : '') + '>' + (m ? '<button type="button" data-card="' + y.c.k + y.c.id + '"><img loading="lazy" alt="" src="' + cardSrc(+y.c.id) + '" onerror="this.remove()">' + esc(m.n) + '</button>' : y.x.w) + '</h4>' + evtHtml(evtEv(y.x.i), y.c ? evtCtx(y.c.k, y.c.id) : evtCtx('u', EVT_R.u)) + '</section>';
+    }).join('') + '</div>' + (L.length > EVT_ST.n ? '<button type="button" class="phmore" data-evm="1">' + X('Show more', 'Xem thêm') + ' <small>' + (L.length - EVT_ST.n) + '</small></button>' : '');
+    if (!h) h = '<p class="mut" style="text-align:center">' + X('No event or card matches.', 'Không có event hay thẻ nào khớp.') + '</p>';
+  } else {
+    var R = (EVT_R.u ? [['u', EVT_R.u]] : []).concat(EVT_R.s.map(function (s) { return ['s', s]; })).filter(function (r) { return (r[0] == 'u' ? D.uma : D.sp)[r[1]]; });
+    if (!R.length) h += '<p class="mut evn">' + X('Search an event name, or add the cards of your run.', 'Tìm theo tên event, hoặc thêm các thẻ của lượt nuôi.') + '</p>';
+    h += R.map(function (r) {
+      return '<section class="evg"><h4 class="evh">' + esc((r[0] == 'u' ? D.uma : D.sp)[r[1]].n) + '</h4><div class="evl">' + evtList(r[0], r[1]) + '</div></section>';
+    }).join('');
+    h += '<section class="evg"><h4 class="evh">' + X('Every Uma', 'Mọi Uma') + '</h4><div class="evl">' + evt().g.map(function (e, i) { return EVT_R.u && (i == 0 || i == 3) ? '' : evtHtml(e, evtCtx('u', EVT_R.u)); }).join('') + '</div></section>';
+  }
+  $('svOut').innerHTML = run + h;
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-evt],[data-evadd],[data-evm]');
+  if (!t) return;
+  if (t.dataset.evm) { EVT_ST.n += 40; return renderColl(); }
+  if (t.dataset.evadd) { $('svQ').focus(); return; }
+  evtToggle(t.dataset.evt[0], t.dataset.evt.slice(1));
+});
+
+;
+/* js/35_parent.js */
+/* ===== v13.7: Chọn Parent (Collection › Parents) =====
+   Từ Veterans của bạn (VETS: spark, G1 đã thắng, lineage) tìm cặp Parent cho Uma sắp nuôi.
+   Độ hợp như trong game: con–Parent, Parent–Parent, con–Parent–ông bà (data/hop.js) + 3 điểm mỗi G1 cả hai cùng thắng
+   (Parent với Parent, Parent với ông bà của nó). Trên 50 là ○, trên 150 là ◎.
+   Tỉ lệ kích của từng spark mỗi lần kế thừa = gốc × (1 + độ hợp riêng của Uma đó / 100); 1 lượt nuôi có 2 lần. */
+'use strict';
+
+var PR_P = null, PR_KEY = 'oishi-parent', PR = { u: null, a: '', b: '', q: '' };
+try { Object.assign(PR, JSON.parse(localStorage.getItem(PR_KEY) || '{}') || {}); } catch (e) {}
+function hop() {
+  return typeof HOP != 'undefined' && HOP && HOP.p ? HOP : null;
+}
+function hopLoad() {
+  if (hop()) return Promise.resolve(hop());
+  if (PR_P) return PR_P;
+  PR_P = new Promise(function (ok) {
+    var s = document.createElement('script');
+    s.src = trcSrc('hop.js');
+    s.onload = function () { ok(hop()); };
+    s.onerror = function () { PR_P = null; ok(null); };
+    document.head.appendChild(s);
+  });
+  return PR_P;
+}
+
+/* ---------- tính ---------- */
+/* mã trận thắng (win saddle) là G1: đối chiếu với spark G1 trên Veterans thật. 1-9 là danh hiệu, 40 trở lên là G2/G3 trừ Kawasaki Kinen, Nambu Hai */
+function prG1(w) {
+  return (w >= 10 && w <= 39) || w == 165 || w == 168;
+}
+/* điểm hợp của 2-3 nhân vật; trùng nhau thì 0 */
+var PR_IX = null, PR_MEM = {};
+function prRel(a, b, c) {
+  var H = hop();
+  if (!PR_IX || PR_IX.H !== H) {
+    PR_IX = { H: H, o: {} };
+    PR_MEM = {};
+    H.p.forEach(function (g, i) { g[1].forEach(function (u) { (PR_IX.o[u] = PR_IX.o[u] || {})[i] = g[0]; }); });
+  }
+  if (a == b || a == c || b == c) return 0;
+  var key = [a, b, c || 0].sort().join();
+  if (key in PR_MEM) return PR_MEM[key];
+  var A = PR_IX.o[a] || {}, B = PR_IX.o[b] || {}, C = c ? PR_IX.o[c] || {} : null, s = 0;
+  for (var k in A) if (B[k] && (!C || C[k])) s += A[k];
+  return (PR_MEM[key] = s);
+}
+function prShare(a, b) {
+  var n = 0;
+  for (var k in a) if (b[k]) n++;
+  return n;
+}
+/* 1 Uma trong cây: nhân vật, G1, spark đã tách */
+function prNode(x) {
+  var g = {}, o = { card: x.card_id, ch: Math.floor(x.card_id / 100), g: g, blue: 0, bs: 0, pink: 0, ps: 0, sk: [] };
+  (x.wins || []).forEach(function (w) { if (prG1(w)) g[w] = 1; });
+  (x.factors || []).forEach(function (f) {
+    var t = Math.floor(f / 100), st = f % 10;
+    if (f < 1000) { o.blue = t; o.bs = st; }
+    else if (f < 10000) { o.pink = t; o.ps = st; }
+    else if (f >= 2e6 && f < 3e6) o.sk.push([t, st]);
+  });
+  return o;
+}
+function prVet(v) {
+  var L = {}, o = prNode(v);
+  (v.lineage || []).forEach(function (p) { L[p.position] = p; });
+  o.v = v;
+  o.gp = [L[10], L[20]].filter(Boolean).map(prNode);
+  o.sh = o.gp.map(function (p) { return prShare(o.g, p.g); });
+  return o;
+}
+var PR_AP = [11, 12, 21, 22, 23, 24, 31, 32, 33, 34], PR_R = { pink: [0.01, 0.03, 0.05], sk: [0.03, 0.06, 0.09] };
+function prRate(k, st, aff) {
+  return Math.min(1, PR_R[k][Math.min(3, st) - 1] * (1 + aff / 100));
+}
+/* số bậc Aptitude cộng ngay đầu lượt nuôi theo tổng sao hồng của 6 Uma: 1, 4, 7, 10 sao */
+function prUp(st) {
+  return st > 0 ? Math.min(4, 1 + Math.floor((st - 1) / 3)) : 0;
+}
+/* xác suất có ít nhất n lần kích trong các lần thử P */
+function prAtLeast(P, n) {
+  var d = [1];
+  P.forEach(function (p) {
+    var e = d.map(function (x) { return x * (1 - p); });
+    e.push(0);
+    d.forEach(function (x, i) { e[i + 1] += x * p; });
+    d = e;
+  });
+  return d.slice(n).reduce(function (a, b) { return a + b; }, 0);
+}
+/* cặp a, b (prVet) cho con ch: t = độ hợp, M = 6 Uma kèm độ hợp riêng */
+function prPair(ch, a, b) {
+  var ab = prRel(a.ch, b.ch) + 3 * prShare(a.g, b.g), t = ab, M = [];
+  [a, b].forEach(function (p) {
+    var own = prRel(ch, p.ch), G = p.gp.map(function (g, i) { return prRel(ch, p.ch, g.ch) + 3 * p.sh[i]; }), s = own + G.reduce(function (x, y) { return x + y; }, 0);
+    t += s;
+    M.push({ x: p, f: s + ab });
+    p.gp.forEach(function (g, i) { M.push({ x: g, f: G[i] }); });
+  });
+  return { a: a, b: b, t: t, M: M };
+}
+function prStars(p, k, id) {
+  return p.M.reduce(function (s, m) { return s + (m.x[k] == id ? m.x[k == 'blue' ? 'bs' : 'ps'] : 0); }, 0);
+}
+/* Aptitude i của con (bậc gốc lv, 8 = S): bậc đầu lượt nuôi (tối đa A) và xác suất lên S nhờ kế thừa giữa chừng */
+function prApt(p, i, lv) {
+  var id = PR_AP[i], st = prStars(p, 'pink', id), at = Math.max(lv, Math.min(7, lv + prUp(st))), P = [];
+  p.M.forEach(function (m) {
+    if (m.x.pink == id) { var r = prRate('pink', m.x.ps, m.f); P.push(r, r); }
+  });
+  return { st: st, at: at, s: at >= 8 ? 1 : prAtLeast(P, 8 - at) };
+}
+/* skill có spark trong cặp: [skill_id, xác suất kích ít nhất 1 lần cả lượt nuôi] */
+function prSkills(p) {
+  var o = {}, H = hop();
+  p.M.forEach(function (m) {
+    m.x.sk.forEach(function (s) { var r = 1 - prRate('sk', s[1], m.f); o[s[0]] = (o[s[0]] == null ? 1 : o[s[0]]) * r * r; });
+  });
+  return Object.keys(o).filter(function (k) { return H.k[k]; }).map(function (k) { return [H.k[k], 1 - o[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+}
+/* mọi cặp hợp lệ, xếp: Aptitude đã chọn đầu lượt nuôi → cơ hội lên S + sao xanh đã chọn → độ hợp; cặp dưới ◎ luôn đứng sau. Mỗi Parent có mặt tối đa 2 lần để các gợi ý khác nhau */
+function prFind(ch, ap, V, o, n) {
+  var L = [], i, j, w = o.a === '' ? -1 : +o.a;
+  V = V.filter(function (v) { return v.ch != ch; });
+  for (i = 0; i < V.length; i++)
+    for (j = i + 1; j < V.length; j++) {
+      if (V[i].ch == V[j].ch) continue;
+      var p = prPair(ch, V[i], V[j]);
+      p.k = [p.t > 150 ? 2 : p.t > 50 ? 1 : 0, 0, o.b ? prStars(p, 'blue', +o.b) : 0, p.t];
+      if (w >= 0) { var A = prApt(p, w, ap[w]); p.k[1] = A.at; p.k[2] += Math.round(A.s * 20); } /* 5% cơ hội lên S đổi ngang 1 sao xanh */
+      L.push(p);
+    }
+  L.sort(function (x, y) { for (var k = 0; k < 4; k++) if (x.k[k] != y.k[k]) return y.k[k] - x.k[k]; return 0; });
+  var c = {};
+  return L.filter(function (p) {
+    if ((c[p.a.v.id] || 0) > 1 || (c[p.b.v.id] || 0) > 1) return false;
+    c[p.a.v.id] = (c[p.a.v.id] || 0) + 1;
+    c[p.b.v.id] = (c[p.b.v.id] || 0) + 1;
+    return true;
+  }).slice(0, n);
+}
+
+/* ---------- hiển thị ---------- */
+function prPct(x) {
+  return x < 0.01 ? '<1%' : Math.round(x * 100) + '%';
+}
+function prSpk(x) {
+  return (x.blue ? '<i class="b">' + VT_BLUE[x.blue] + ' ' + x.bs + '★</i>' : '') + (x.pink ? '<i class="p">' + VT_PINK[x.pink] + ' ' + x.ps + '★</i>' : '');
+}
+function prUma() {
+  var U = trc().uma, own = {}, q = PR.q.trim().toLowerCase();
+  M.U.forEach(function (u) { if (u.own) own[u.id] = 1; });
+  var L = Object.keys(U).filter(function (id) { return !U[id].so && (q ? (U[id].n + ' ' + (U[id].tt || '')).toLowerCase().indexOf(q) >= 0 : own[id]); });
+  /* gợi ý sẵn: Uma đáng nuôi nhất cho kỳ CM / LoH kế tiếp (Đơn nuôi) */
+  var c = !q && cbCups().filter(function (x) { return num(x.row['Bắt đầu (Global)']) > TODAY; })[0], R = {};
+  if (c) dnCards(cbCup(c)).forEach(function (x, i) { R[x.id] = i + 1; });
+  return L.sort(function (a, b) { return (R[a] || 999) - (R[b] || 999) || !own[a] - !own[b] || U[a].n.localeCompare(U[b].n); });
+}
+function prCard(p, m, ap) {
+  var up = PR_AP.map(function (k, i) { return [i, prApt(p, i, ap[i])]; }), w = PR.a === '' ? null : up[+PR.a][1];
+  var ch = [['◎○△'.charAt(p.t > 150 ? 0 : p.t > 50 ? 1 : 2) + ' ' + p.t, 'Affinity']];
+  if (w) {
+    ch.push([(w.at > ap[+PR.a] ? CB_G[ap[+PR.a]] + ' → ' : '') + CB_G[w.at], VT_PINK[PR_AP[+PR.a]]]);
+    if (w.at == 7) ch.push([prPct(w.s), X('Chance of S', 'Cơ hội lên S')]);
+  }
+  if (PR.b) ch.push([prStars(p, 'blue', +PR.b) + '★', VT_BLUE[PR.b]]);
+  var r = up.filter(function (x) { return x[1].at > ap[x[0]] && !(w && x[0] == +PR.a); }).map(function (x) { return VT_PINK[PR_AP[x[0]]] + ' ' + CB_G[ap[x[0]]] + ' → ' + CB_G[x[1].at]; });
+  var sk = prSkills(p).filter(function (s) { return trc().sk[s[0]]; }).slice(0, 6);
+  return '<article class="prc"><div class="prm">' + ch.map(function (c) { return '<span><small>' + c[1] + '</small><b>' + c[0] + '</b></span>'; }).join('') + '</div>' +
+    '<div class="prp">' + [p.a, p.b].map(function (x) {
+      return '<div class="prv">' + vtImg(x.card) + '<div><b>' + esc(vtName(x.card).c) + '</b><small>' + N(x.v.rank_score) + '</small><span class="prs">' + prSpk(x) + '</span>' +
+        x.gp.map(function (g) { return '<span class="prg">' + vtImg(g.card) + '<span class="prs">' + prSpk(g) + '</span></span>'; }).join('') + '</div></div>';
+    }).join('') + '</div>' +
+    (r.length ? '<p class="pru">' + r.join(' · ') + '</p>' : '') +
+    (sk.length ? '<details><summary>' + X('Skill sparks', 'Spark skill') + '</summary><div class="prw">' + sk.map(function (s) { var k = trc().sk[s[0]]; return '<button type="button" class="klr r' + k.r + '" data-skd="' + s[0] + '" aria-haspopup="dialog">' + skIcon(k) + '<span class="klt"><b>' + esc(k.n) + '</b><small>' + X('Inherited ', 'Kế thừa ') + prPct(s[1]) + '</small></span></button>'; }).join('') + '</div></details>' : '') + '</article>';
+}
+function renderPar() {
+  var el = $('par'), box = $('sec-par');
+  if (!el) return;
+  box.hidden = !(VETS && VETS.length > 1 && VETS[0].lineage);
+  if (box.hidden || !el.dataset.on) return;
+  if (!trc() || !hop()) {
+    Promise.all([trcLoad(), hopLoad()]).then(function (a) {
+      if (a[0] && a[1]) renderPar();
+      else el.innerHTML = '<p class="mut">' + X('Could not load the data. Try again when online.', 'Chưa tải được dữ liệu. Thử lại khi có mạng.') + '</p>';
+    });
+    return;
+  }
+  if (!$('prQ')) el.innerHTML = '<input id="prQ" type="search" autocomplete="off"><div id="prOut"></div>';
+  $('prQ').placeholder = X('Uma to raise', 'Uma sắp nuôi');
+  if ($('prQ').value != PR.q) $('prQ').value = PR.q;
+  var L = prUma(), U = trc().uma, top = innerWidth <= 720 ? 6 : 8, h = '';
+  if (!U[PR.u]) PR.u = L[0];
+  if (!PR.q) L = [String(PR.u)].concat(L.filter(function (x) { return x != PR.u; }));
+  h += L.length ? '<div class="prn">' + L.slice(0, top).map(function (id) {
+    return '<button type="button" class="prb" data-pru="' + id + '" aria-pressed="' + (id == PR.u) + '">' + vtImg(id) + '<b>' + esc(U[id].n) + '</b><small>' + esc(U[id].tt || '') + '</small></button>';
+  }).join('') + '</div>' : '<p class="mut">' + X('No Uma matches.', 'Không có Uma nào khớp.') + '</p>';
+  var m = U[PR.u];
+  if (m) {
+    var ap = m.ap.map(function (g) { return CB_G.indexOf(g); }), tab = function (k, v, t) { return '<button type="button" data-pr' + k + '="' + v + '"' + (String(PR[k]) === String(v) ? ' class="on"' : '') + '>' + t + '</button>'; };
+    h += '<h3>' + esc(m.n) + ' <small>' + esc(m.tt || '') + '</small></h3>' +
+      '<h4>' + X('Aptitude to raise', 'Aptitude cần nâng') + '</h4><div class="tabs">' + tab('a', '', X('Any', 'Bất kỳ')) + PR_AP.map(function (k, i) { return ap[i] > 7 ? '' : tab('a', i, VT_PINK[k] + ' <small>' + m.ap[i] + '</small>'); }).join('') + '</div>' +
+      '<h4>' + X('Blue spark', 'Spark xanh') + '</h4><div class="tabs">' + tab('b', '', X('Any', 'Bất kỳ')) + [1, 2, 3, 4, 5].map(function (k) { return tab('b', k, VT_BLUE[k]); }).join('') + '</div>';
+    if (!PR.V || PR.V.src !== VETS) { PR.V = VETS.map(prVet); PR.V.src = VETS; }
+    var F = prFind(m.ch, ap, PR.V, PR, 4);
+    h += '<h4>' + X('Best pairs from your Veterans', 'Cặp tốt nhất trong Veteran của bạn') + '</h4><div class="prl">' + F.map(function (p) { return prCard(p, m, ap); }).join('') + '</div>';
+    if (!F.length) h += '<p class="mut">' + X('No pair yet.', 'Chưa có cặp nào.') + '</p>';
+  }
+  $('prOut').innerHTML = h;
+}
+function prSave() {
+  try { localStorage.setItem(PR_KEY, JSON.stringify({ u: PR.u, a: PR.a, b: PR.b })); } catch (e) {}
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-pru],[data-pra],[data-prb]');
+  if (!t) return;
+  var d = t.dataset, y = window.scrollY;
+  if (d.pru) { PR.u = d.pru; PR.q = ''; PR.a = ''; }
+  if (d.pra != null) PR.a = d.pra;
+  if (d.prb != null) PR.b = d.prb;
+  prSave();
+  renderPar();
+  window.scrollTo(0, y);
+});
+document.addEventListener('input', function (e) {
+  if (e.target.id != 'prQ') return;
+  PR.q = e.target.value;
+  renderPar();
+});
+/* dữ liệu nặng: chỉ tính khi mục vào gần màn hình */
+(function () {
+  var el = $('par');
+  if (!el || !window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function (L) {
+    if (!L.some(function (x) { return x.isIntersecting; })) return;
+    io.disconnect();
+    el.dataset.on = 1;
+    renderPar();
+  }, { rootMargin: '600px' });
+  io.observe(el);
+})();
+
+;
 /* js/30_muc.js */
 /* ===== v12.7: nhảy nhanh và thu gọn =====
    Mỗi trang dài có 1 thanh mục (.muc) dính dưới header: chạm để tới mục, mục đang xem sáng lên, nút cuối thu gọn / mở tất cả.
@@ -18440,14 +18751,12 @@ var MUC = {
     ['sec-an', 'Finals', 'Chung kết', 'x'],
   ],
   plan: [
-    ['sec-bal', 'Balance', 'Số dư', '-'],
-    ['sec-scn', 'Pull plan', 'Kế hoạch pull', '-'],
+    ['sec-bal', 'Carats', 'Carat', '-'],
+    ['sec-scn', 'Banners', 'Banner', '-'],
     ['sec-mon', 'Monthly', 'Theo tháng'],
-    ['sec-week', 'Weekly', 'Theo tuần', '-'],
-    ['sec-fvr', 'Forecast', 'Dự báo', '-'],
-    ['sec-kt', 'Checks', 'Kiểm tra', '-'],
+    ['sec-led', 'Ledger', 'Sổ carat', '-'],
   ],
-  collection: [['sec-alb', 'Album', 'Album'], ['vtBox', 'Veterans', 'Veterans']],
+  collection: [['sec-alb', 'Album', 'Album'], ['vtBox', 'Veterans', 'Veterans'], ['sec-par', 'Parents', 'Parents']],
   journey: [['sec-rc', 'Year in review', 'Nhìn lại năm'], ['sec-tl', 'Timeline', 'Dòng thời gian']],
 };
 var MUC_V = {}; /* id → 1 mở, 0 đóng (người dùng đã chọn) */
@@ -18687,7 +18996,8 @@ function timScore(q, key) {
 var TIM_IDX = null;
 function timIndex() {
   var T = trc();
-  if (TIM_IDX && TIM_IDX.m === M && TIM_IDX.t === T && TIM_IDX.l == LANG) return TIM_IDX.L;
+  var E = evt();
+  if (TIM_IDX && TIM_IDX.m === M && TIM_IDX.t === T && TIM_IDX.e === E && TIM_IDX.l == LANG) return TIM_IDX.L;
   var L = [], I = myIdx(), ali = window.UMA_ALIAS || {};
   var add = function (g, id, n, s, more, o) { L.push(Object.assign({ g: g, id: String(id), n: n, s: s || '', k: timNorm(n + ' ' + (more || '')) }, o)); };
   Object.keys(V5.ic).forEach(function (p) { if (document.querySelector('.page[data-page="' + p + '"]')) add('p', p, v5Lbl(p), '', p); });
@@ -18713,7 +19023,8 @@ function timIndex() {
   ((M && M.CMS) || []).filter(function (c) { return c.r || c.m; }).forEach(function (c) {
     add('c', c.id, 'CM ' + c.id + ' · ' + (c.cup || ''), 'Hall of Fame', 'champions meeting cm' + c.id, { r: c.id / 1000 });
   });
-  TIM_IDX = { m: M, t: T, l: LANG, L: L };
+  evtIndex().forEach(function (x) { add('e', x.i, x.n, x.w, '', { own: !!(x.c[0] && x.c[0].own), im: x.c[0] && x.c[0].id }); });
+  TIM_IDX = { m: M, t: T, e: E, l: LANG, L: L };
   return L;
 }
 function timTy(t) {
@@ -18731,17 +19042,17 @@ function timFind(q, L) {
   return Object.keys(G).map(function (g) {
     G[g].sort(function (a, b) { return b[0] - a[0] || (a[1].n < b[1].n ? -1 : 1); });
     return [g, G[g].map(function (y) { return y[1]; }), G[g][0][0]];
-  }).sort(function (a, b) { return Math.floor(b[2]) - Math.floor(a[2]) || 'pusbkc'.indexOf(a[0]) - 'pusbkc'.indexOf(b[0]); });
+  }).sort(function (a, b) { return Math.floor(b[2]) - Math.floor(a[2]) || 'pusbkce'.indexOf(a[0]) - 'pusbkce'.indexOf(b[0]); });
 }
 function timGrp(g) {
-  return { p: X('In Oishi', 'Trong Oishi'), u: 'Umamusume', s: 'Support', k: 'Skill', b: 'Banner', c: 'Champions Meeting' }[g];
+  return { p: X('In Oishi', 'Trong Oishi'), u: 'Umamusume', s: 'Support', k: 'Skill', b: 'Banner', c: 'Champions Meeting', e: 'Event' }[g];
 }
 function timRecent() {
   try { return JSON.parse(localStorage.getItem(TIM_KEY) || '[]') || []; } catch (e) { return []; }
 }
 function timRow(x, i) {
-  var T = trc(), im = x.g == 'k' ? skIcon(T && T.sk[x.id]) : x.g == 'u' || x.g == 's' || (x.g == 'b' && x.im) ? '<img loading="lazy" alt="" src="' + cardSrc(+(x.im || x.id)) + '" onerror="this.remove()">'
-    : x.g == 'c' ? v5svg('cm') : v5svg(V5.ic[x.id.split('/')[0]] ? x.id.split('/')[0] : 'log');
+  var T = trc(), im = x.g == 'k' ? skIcon(T && T.sk[x.id]) : x.g == 'u' || x.g == 's' || (/[be]/.test(x.g) && x.im) ? '<img loading="lazy" alt="" src="' + cardSrc(+(x.im || x.id)) + '" onerror="this.remove()">'
+    : x.g == 'c' ? v5svg('cm') : x.g == 'e' ? v5svg('log') : v5svg(V5.ic[x.id.split('/')[0]] ? x.id.split('/')[0] : 'log');
   return '<button type="button" role="option" id="tim' + i + '" class="tmr x-' + x.g + (x.own ? ' own' : '') + (i == TIM.hi ? ' on' : '') + '" aria-selected="' + (i == TIM.hi) + '" data-tim="' + i + '"><span class="tmi">' + im + '</span><span class="tmt"><b>' + esc(x.n) + '</b>' + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</span></button>';
 }
 function timDraw() {
@@ -18809,7 +19120,7 @@ function timOpen() {
   timDraw();
   $('timQ').focus();
   $('timQ').select();
-  if (!trc()) { trcLoad().then(function () { if (!w.hidden) timDraw(); }); }
+  if (!trc() || !evt()) Promise.all([trcLoad(), evtLoad()]).then(function () { if (!w.hidden) timDraw(); });
 }
 function timClose() {
   var w = $('tim');
@@ -18822,6 +19133,7 @@ function timGo(x) {
   /* thẻ và skill mở đè lên ô tìm: đóng lại là về đúng kết quả đang xem */
   if (x.g == 'u' || x.g == 's') return cdOpen(x.g, x.id);
   if (x.g == 'k') return skPop(x.id);
+  if (x.g == 'e') return evtGo(x.id);
   timClose();
   if (x.id == '@bal') return v51Open('bal', $('hero'));
   if (x.id == '@set') return v51Full('set');
@@ -18958,5 +19270,584 @@ function lopWatch() {
   lopSync();
 }
 new MutationObserver(lopWatch).observe(document.body, { childList: true });
+
+;
+/* js/34_mo_phong.js */
+/* Mô phỏng đua (v13.6): chạy cả trận nhiều Uma theo công thức công khai của game, lặp lại nhiều lần để ước tính cơ hội thắng.
+   Phần máy (mp*): không đụng DOM, chạy được trong node để đối chiếu với replay thật (tools/mo_phong/doi_chieu.mjs).
+   Có: tốc độ / gia tốc / HP theo pha, ngẫu nhiên theo Wit từng đoạn, giữ vị trí, mất bình tĩnh, tranh đầu, dồn sức (Power trên 1.200), đấu tay đôi,
+   dốc, chọn tốc độ nước rút khi thiếu HP, bị chặn, đổi làn, skill kích theo diễn biến trận.
+   Đơn giản hoá: đổi làn chỉ né Uma ngay phía trước; bỏ skill tầm nhìn và cấp của Unique. */
+'use strict';
+
+var MP_AC = [0, [1, 1, 0.996], [0.985, 1, 0.996], [0.975, 1, 1], [0.945, 1, 0.997]];
+var MP_WA = [0, 0.1, 0.2, 0.4, 0.6, 0.75, 0.85, 1, 1.1]; /* Aptitude chiến thuật nhân vào Wit */
+var MP_DA = [0, 0.4, 0.5, 0.6, 1, 1, 1, 1, 1]; /* Aptitude cự ly thấp làm giảm gia tốc */
+var MP_MD = [0, 0.96, 0.98, 1, 1.02, 1.04];
+/* dồn sức: hệ số theo chiến thuật × loại cự ly, và thời lượng theo loại cự ly */
+var MP_CP = [0, [1, 1, 1, 1], [0.7, 0.8, 0.9, 0.9], [0.75, 0.7, 0.875, 1], [0.7, 0.75, 0.86, 0.9]], MP_CD = [0.45, 1, 0.875, 0.8];
+var MP_GP = [[0, 0, 0, 0, 0], [0, 0, -50, -50, -50], [0, -100, -50, -100, -100]]; /* mặt đất trừ Power: [cỏ, dirt][Firm … Heavy] */
+var MP_GH = [0, [0, 1, 1, 1.02, 1.02], [0, 1, 1, 1.02, 1.02]];
+var MP_HL = 1 / 18, MP_DT = 1 / 15;
+/* biến chỉ phụ thuộc sân / kỳ: đã lọc ở mpSkills hoặc trong evalSkillOnCourse */
+var MP_ENV = /^(season|weather|ground_condition)$/;
+
+/* bộ sinh số ngẫu nhiên có mầm: cùng đội, cùng kỳ thì PC và điện thoại ra cùng kết quả */
+function mpRng(a) {
+  return function () {
+    a = (a + 0x6d2b79f5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* biến tuỳ diễn biến trận → giá trị hiện tại của Uma h. Trả về null = chưa mô phỏng được biến này */
+var MP_VAR = {
+  order: function (h) { return h.o; },
+  distance_diff_top: function (h, R) { return R.top.x - h.x; },
+  distance_diff_top_float: function (h, R) { return (R.top.x - h.x) * 10; },
+  distance_diff_rate: function (h, R) { return R.top.x > R.lastU.x ? ((R.top.x - h.x) / (R.top.x - R.lastU.x)) * 100 : 0; },
+  bashin_diff_infront: function (h, R) { return h.o > 1 ? (R.ord[h.o - 2].x - h.x) / 2.5 : 99; },
+  bashin_diff_behind: function (h, R) { return h.o < R.n ? (h.x - R.ord[h.o].x) / 2.5 : 99; },
+  near_count: function (h, R) { return mpCount(h, R, 3, 4); },
+  is_overtake: function (h) { return h.tgT > 0 ? 1 : 0; },
+  overtake_target_time: function (h) { return h.tgT; },
+  overtake_target_no_order_up_time: function (h) { return Math.min(h.tgT, h.upT); },
+  change_order_onetime: function (h) { return h.dO; },
+  change_order_up_end_after: function (h) { return h.upE; },
+  change_order_up_middle: function (h) { return h.upM; },
+  change_order_up_finalcorner_after: function (h) { return h.upF; },
+  blocked_front: function (h) { return h.bl ? 1 : 0; },
+  blocked_front_continuetime: function (h) { return h.blT; },
+  blocked_side_continuetime: function (h) { return h.sdT; },
+  infront_near_lane_time: function (h) { return h.inT; },
+  behind_near_lane_time: function (h) { return h.beT; },
+  behind_near_lane_time_set1: function (h) { return h.beT; },
+  is_surrounded: function (h) { return h.bl && h.sdT > 0 && h.beT > 0 ? 1 : 0; },
+  is_behind_in: function (h, R) { return h.o < R.n && R.ord[h.o].y < h.y ? 1 : 0; },
+  is_move_lane: function (h) { return h.vy > 0.001 ? 2 : h.vy < -0.001 ? 1 : 0; },
+  lane_type: function (h) { return h.y < 0.2 ? 0 : h.y < 0.4 ? 1 : h.y < 0.6 ? 2 : 3; },
+  accumulatetime: function (h, R) { return R.t; },
+  hp_per: function (h) { return (h.hp / h.hpM) * 100; },
+  temptation_count: function (h) { return h.ruN; },
+  is_temptation: function (h) { return h.ru > 0 ? 1 : 0; },
+  temptation_opponent_count_behind: function (h, R) { return R.H.filter(function (q) { return q.ru > 0 && q.x < h.x; }).length; },
+  temptation_opponent_count_infront: function (h, R) { return R.H.filter(function (q) { return q.ru > 0 && q.x > h.x; }).length; },
+  activate_count_all: function (h) { return h.aN; },
+  activate_count_start: function (h) { return h.aP[0]; },
+  activate_count_middle: function (h) { return h.aP[1]; },
+  activate_count_end_after: function (h) { return h.aP[2]; },
+  activate_count_later_half: function (h) { return h.aL; },
+  activate_count_heal: function (h) { return h.aH; },
+  activate_count_all_team: function (h, R) { return R.H.reduce(function (s, q) { return s + (q.d.team == h.d.team ? q.aN : 0); }, 0); },
+  is_activate_any_skill: function (h) { return h.aF ? 1 : 0; },
+  is_activate_other_skill_detail: function (h) { return h.aN ? 1 : 0; },
+  compete_fight_count: function (h) { return h.duN; },
+  popularity: function (h) { return h.d.pop; },
+  post_number: function (h, R) { return Math.min(8, h.gate); },
+  running_style_count_same: function (h, R) { return R.sty[h.d.y]; },
+  running_style_count_same_rate: function (h, R) { return (R.sty[h.d.y] / R.n) * 100; },
+  running_style_count_nige_otherself: function (h, R) { return R.sty[1] - (h.d.y == 1); },
+  running_style_count_senko_otherself: function (h, R) { return R.sty[2] - (h.d.y == 2); },
+  running_style_count_sashi_otherself: function (h, R) { return R.sty[3] - (h.d.y == 3); },
+  running_style_count_oikomi_otherself: function (h, R) { return R.sty[4] - (h.d.y == 4); },
+  running_style_equal_popularity_one: function (h, R) { return R.pop1 == h.d.y ? 1 : 0; },
+  base_speed: function (h) { return h.d.s[0]; }, base_stamina: function (h) { return h.d.s[1]; }, base_power: function (h) { return h.d.s[2]; }, base_guts: function (h) { return h.d.s[3]; }, base_wiz: function (h) { return h.d.s[4]; },
+  motivation: function (h) { return h.d.m; },
+  is_badstart: function (h) { return h.dl >= 0.08 ? 1 : 0; },
+  visiblehorse: function (h, R) { var n = 0; for (var i = 0; i < h.o - 1; i++) if (R.ord[i].x - h.x < 20) n++; return n; },
+  same_skill_horse_count: function () { return 1; },
+  running_style_temptation_opponent_count_nige: function (h, R) { return mpRush(h, R, 1); }, running_style_temptation_opponent_count_senko: function (h, R) { return mpRush(h, R, 2); }, running_style_temptation_opponent_count_sashi: function (h, R) { return mpRush(h, R, 3); }, running_style_temptation_opponent_count_oikomi: function (h, R) { return mpRush(h, R, 4); },
+  is_exist_chara_id: function () { return 0; },
+  grade: function () { return 100; },
+};
+function mpRush(h, R, y) {
+  return R.H.filter(function (q) { return q !== h && q.ru > 0 && q.d.y == y; }).length;
+}
+function mpCount(h, R, m, l) {
+  var n = 0;
+  for (var i = 0; i < R.n; i++) { var q = R.H[i]; if (q !== h && Math.abs(q.x - h.x) < m && Math.abs(q.y - h.y) < l * MP_HL) n++; }
+  return n;
+}
+/* 3 skill gây nhiễu này kích cả ở cự ly khác, nửa sau trận, khi đứng ở nửa sau đoàn: thấy trong replay thật (Keen Eye 83/125, Dominator 63/79 lượt), dữ liệu GameTora chưa ghi */
+var MP_THEM = { 200691: 1, 201151: 1, 201161: 1 };
+var MP_CONT = /^order_rate_(in|out)(\d+)_continue$/;
+/* 1 điều kiện → hàm (h, R) → đúng / sai; null = luôn đúng */
+function mpTok(t) {
+  var v = t[0], op = t[1], x = t[2], m;
+  if (v == 'order_rate') return function (h, R) { return skCmp(h.o, op, Math.round((R.n * x) / 100)); };
+  if ((m = v.match(MP_CONT))) return m[1] == 'in' ? function (h, R) { return h.wo <= Math.round((R.n * m[2]) / 100); } : function (h, R) { return h.bo > Math.round((R.n * m[2]) / 100); };
+  if (/^random_lot/.test(v)) return function (h) { return h.lot < x; };
+  if (v == 'is_used_skill_id') return function (h) { return !!h.used[x]; };
+  var f = MP_VAR[v];
+  return f ? function (h, R) { return skCmp(f(h, R), op, x); } : null;
+}
+/* skill của 1 Uma ở kỳ C → { L: skill chủ động [{ id, alts: [{ z: vùng kích, rnd, f: điều kiện động, pre }], hiệu ứng… }], ps: skill bị động }.
+   Đọc điều kiện khá tốn nên nhớ lại theo kỳ, thời tiết, chiến thuật (C.mk) */
+function mpSkills(ids, C, y) {
+  var L = [], ps = [], E = C.env, k0 = [y, E.season, E.weather, E.ground_condition].join(), m = C.mk || (C.mk = {});
+  ids.forEach(function (id) {
+    var k = id + ':' + k0, o = k in m ? m[k] : (m[k] = mpSkill(id, C.G, E, y));
+    if (o) (o.pas ? ps : L).push(o);
+  });
+  return { L: L, ps: ps };
+}
+function mpSkill(id, G, env, y) {
+  var s = trc().sk[id], alts = [];
+  if (!s) return null;
+  (s.c && s.c.length ? s.c : ['always==1']).forEach(function (g, gi) {
+    String(g).split('@').forEach(function (c) {
+      var ok = skTok(c).every(function (t) { return !MP_ENV.test(t[0]) || (env[t[0]] && (skCmp(env[t[0]], t[1], t[2]) || (t[0] == 'season' && env.season == 1 && t[2] == 5))); });
+      var r = ok && evalSkillOnCourse({ c: [c], t: s.t, e: s.e }, G, y);
+      if (!r || !r.ok) return;
+      var dyn = skTok(c).filter(function (t) { return r.st.indexOf(t[0]) >= 0 && !MP_ENV.test(t[0]); }).map(mpTok).filter(Boolean);
+      alts.push({ z: r.z, rnd: r.kind == 'rnd', pas: r.kind == 'pas', f: dyn, pre: s.p && s.p[gi] ? mpPre(s.p[gi], G, y) : null });
+    });
+  });
+  if (!alts.length && MP_THEM[id]) alts.push({ z: [[G.L / 2, G.L]], rnd: true, f: [mpTok(['order_rate', '>', 50])], pre: null });
+  if (!alts.length) return null;
+  if (alts[0].pas) return { pas: 1, a: s.a, f: alts[0].f, e: s.e };
+  var o = { id: +id, a: s.a, alts: alts, dur: s.t > 0 ? (s.t / 10000) * (G.L / 1000) : 0, ts: 0, cs: 0, ac: 0, hp: 0, st: 0, risk: 0, deb: [] };
+  (s.e || []).forEach(function (e) {
+    var v = e[1] / 10000;
+    if (e[2] && e[2] != 11) { o.deb.push({ k: e[0] == 9 ? 'hp' : e[0] == 21 || e[0] == 22 || e[0] == 27 ? 'ts' : e[0] == 31 ? 'ac' : '', v: v, to: e[2], n: e[3] }); return; }
+    if (e[0] == 27) o.ts += v;
+    else if (e[0] == 21 || e[0] == 22) o.cs += v;
+    else if (e[0] == 31) o.ac += v;
+    else if (e[0] == 9) { if (v == -1) o.risk = 1; else o.hp += v; }
+    else if (e[0] == 10) o.st = v;
+  });
+  return o;
+}
+function mpPre(p, G, y) {
+  var c = String(p).split('@')[0], r = evalSkillOnCourse({ c: [c], t: 1, e: [[27, 1]] }, G, y);
+  if (!r || !r.ok) return null;
+  return { z: r.z, f: skTok(c).filter(function (t) { return r.st.indexOf(t[0]) >= 0; }).map(mpTok).filter(Boolean) };
+}
+
+/* chuẩn bị 1 trận: C = { G: crsGeo, env, sf: 'turf' | 'dirt', di: 1–4, tc: chỉ số được sân cộng }.
+   U = [{ s: [Speed, Stamina, Power, Guts, Wit] gốc, m: tâm trạng 1–5, y: chiến thuật, di, sf, st: Aptitude 1–8, sk: [mã skill], team, pop, gate }] */
+function mpPrep(C, U) {
+  var G = C.G, L = G.L, gc = C.env.ground_condition || 1, dirt = C.sf == 'dirt' ? 2 : 1;
+  return {
+    C: C, G: G, L: L, base: 20 - (L - 2000) / 1000, sec: L / 24, gh: MP_GH[dirt][gc],
+    U: U.map(function (u, i) {
+      var k = mpSkills(u.sk || [], C, u.y), md = MP_MD[u.m || 5], a = u.s.map(function (x) { return cbCap(x) * md; }), tc = C.tc || [];
+      if (tc.length) a[0] *= 1 + tc.reduce(function (q, t) { var x = a[t - 1]; return q + (x > 900 ? 0.2 : x > 600 ? 0.15 : x > 300 ? 0.1 : 0.05); }, 0) / tc.length;
+      a[2] += MP_GP[dirt][gc];
+      if (gc == 4) a[0] -= 50;
+      return Object.assign({ m: 5, pop: i + 1, team: i }, u, { a: a, wr: cbCap(u.s[4]) * md, K: k.L, ps: k.ps });
+    }),
+  };
+}
+function mpZ(z, x) {
+  for (var i = 0; i < z.length; i++) if (x >= z[i][0] && x <= z[i][1]) return true;
+  return false;
+}
+function mpAll(f, h, R) {
+  for (var i = 0; i < f.length; i++) if (!f[i](h, R)) return false;
+  return true;
+}
+
+/* chạy 1 trận → { ord: chỉ số Uma theo thứ tự về đích, t: giây, H, sk: các lần kích [giây, Uma, skill, mét] khi bật trace } */
+function mpRun(P, rnd, trace) {
+  var L = P.L, B = P.base, G = P.G, n = P.U.length, dt = MP_DT, ph1 = L / 6, ph2 = (L * 2) / 3, pkE = (L * 10) / 24, cf = 0.0008 * (L - 1000) + 1, dti = distType(L) - 1;
+  var R = { t: 0, n: n, H: null, ord: null, top: null, lastU: null, sty: [0, 0, 0, 0, 0], pop1: 0 };
+  var gates = P.U.map(function (u, i) { return i; });
+  for (var i = n - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), q = gates[i]; gates[i] = gates[j]; gates[j] = q; }
+  R.H = P.U.map(function (u, i) {
+    R.sty[u.y]++;
+    if (u.pop == 1) R.pop1 = u.y;
+    var g = u.gate || gates[i] + 1;
+    return { d: u, i: i, gate: g, x: 0, v: 3, y: (g - 1) * MP_HL, vy: 0, o: g, wo: g, bo: g, lot: Math.floor(rnd() * 100), used: {}, act: [], aP: [0, 0, 0], aN: 0, aL: 0, aH: 0, aF: 0,
+      tgT: 0, upT: 0, dO: 0, upE: 0, upM: 0, upF: 0, bl: null, blT: 0, sdT: 0, inT: 0, beT: 0, ru: 0, ruN: 0, ruM: 0, pk: 0, pkX: 0, pkC: 0, pkG: 0, du: 0, duC: 0, duN: 0, dhl: 0, sp: 0, fin: 0, cp: 0, cpC: 0, cpT: 0, ssT: 0, ss: 0 };
+  });
+  var H = R.H;
+  H.forEach(function (h) {
+    var u = h.d, a = u.a.slice(), w = u.wr, pr = Math.max(0.2, 1 - 90 / Math.max(1, w));
+    u.ps.forEach(function (p) {
+      if ((p.a !== 0 && rnd() > pr) || !mpAll(p.f, h, R)) return;
+      h.aP[0]++; h.aN++;
+      p.e.forEach(function (e) { if (e[0] <= 5) a[e[0] - 1] = Math.max(1, a[e[0] - 1] + e[1] / 10000); });
+    });
+    var wi = a[4] * MP_WA[u.st];
+    h.a = a; h.w = wi;
+    h.sq = Math.sqrt(500 * a[0]) * CB_DP[u.di] * 0.002;
+    h.tg = [B * CB_SP[u.y][0], B * CB_SP[u.y][1], B * CB_SP[u.y][2] + h.sq];
+    h.vm = (h.tg[2] + 0.01 * B) * 1.05 + h.sq + Math.pow(450 * a[3], 0.597) * 0.0001;
+    h.mn = 0.85 * B + Math.sqrt(200 * a[3]) * 0.001;
+    h.ak = Math.sqrt(500 * a[2]) * ACE_SF[u.sf] * MP_DA[u.di];
+    h.hpM = h.hp = 0.8 * CB_HC[u.y] * a[1] + L;
+    h.gm = 1 + 200 / Math.sqrt(600 * a[3]);
+    var mx = (wi / 5500) * Math.log10(wi * 0.1);
+    h.rs = [];
+    for (var s = 0; s < 25; s++) h.rs.push(((mx - rnd() * 0.65) / 100) * B);
+    h.lg = Math.log10(Math.max(1.1, wi * 0.1));
+    h.ruS = rnd() * 100 < Math.pow(6.5 / Math.log10(wi * 0.1 + 1), 2) ? (1 + Math.floor(rnd() * 8)) * P.sec : -1;
+    h.dl = rnd() * 0.1;
+    h.q = [];
+    u.K.forEach(function (k) {
+      if (k.a !== 0 && rnd() > pr) return;
+      if (k.st) { h.dl *= k.st; h.aN++; return; }
+      h.q.push({ k: k, pre: k.alts.map(function (z) { return !z.pre; }), at: k.alts.map(function (z) {
+        if (!z.rnd) return -1;
+        var c = z.z[Math.floor(rnd() * z.z.length)]; /* nhiều đoạn: chọn đoạn trước, rồi chọn điểm trong đoạn */
+        return c[0] + rnd() * (c[1] - c[0]);
+      }) });
+    });
+  });
+  R.ord = H.slice().sort(function (a, b) { return a.gate - b.gate; });
+  var left = n, step = 0, tr = trace ? [] : null, up = G.sl;
+
+  function need(h, x, v, late) {
+    var d = L - x - 60;
+    return d <= 0 ? 0 : (d / v) * 20 * Math.pow(v - B + 12, 2) / 144 * P.gh * (late ? h.gm : 1);
+  }
+  /* tốc độ nước rút: đủ HP thì chạy hết sức ngay, thiếu thì xét từng tốc độ thấp hơn / xuất phát muộn hơn, Wit cao chọn được phương án nhanh hơn */
+  function spurt(h) {
+    var x = h.x, v2 = h.tg[2], full = need(h, x, h.vm, 1);
+    if (h.hp >= full) { h.sp = h.vm; h.spX = x; h.lsd = x; return; }
+    var c = [], d = L - x;
+    if (h.hp < need(h, x, v2, 1)) { h.sp = v2; h.spX = x; h.lsd = -1; return; }
+    var r2 = (20 * Math.pow(v2 - B + 12, 2)) / 144 * P.gh * h.gm / v2;
+    for (var v = h.vm; v > v2; v -= 0.1) {
+      var r = (20 * Math.pow(v - B + 12, 2)) / 144 * P.gh * h.gm / v, m = Math.min(d, (h.hp - r2 * (d - 60)) / (r - r2) + 60);
+      if (m > 0) c.push([(d - m) / v2 + m / v, v, L - m]);
+    }
+    c.sort(function (a, b) { return a[0] - b[0]; });
+    var i = 0, p = (15 + 0.05 * h.w) / 100;
+    while (i < c.length - 1 && rnd() > p) i++;
+    h.sp = c[i] ? c[i][1] : v2; h.spX = c[i] ? c[i][2] : x; h.lsd = h.spX;
+  }
+  function fire(h, k, ph) {
+    h.used[k.id] = 1; h.aN++; h.aP[ph]++; h.aF = 2;
+    if (h.x > L / 2) h.aL++;
+    if (trace) tr.push([R.t, h.i, k.id, h.x]);
+    var hp = k.hp, rk;
+    if (k.risk) { rk = rnd(); hp -= rk < 0.6 ? 0 : rk < 0.9 ? 0.02 : 0.04; } /* Risky Business: 60 % không mất, 30 % mất 2 %, 10 % mất 4 % (đo trên 128 lượt kích thật) */
+    if (hp) { h.hp = Math.max(0, Math.min(h.hpM, h.hp + h.hpM * hp)); if (hp > 0) h.aH++; if (hp > 0 && ph == 2 && h.sp && h.sp < h.vm) spurt(h); }
+    if (k.dur && (k.ts || k.cs || k.ac)) h.act.push({ e: R.t + k.dur, ts: k.ts, cs: k.cs, ac: k.ac });
+    k.deb.forEach(function (d) {
+      var L = R.ord.filter(function (q) {
+        if (q === h || q.fin) return false;
+        return d.to == 9 ? q.o < h.o : d.to == 10 ? q.o > h.o : d.to == 18 ? q.d.y == d.n : d.to == 19 ? q.ru > 0 && q.o > h.o : d.to == 20 ? q.ru > 0 && q.o < h.o : d.to == 4 || d.to == 7;
+      });
+      if (d.to != 18 && L.length > d.n) L = L.sort(function (a, b) { return Math.abs(a.x - h.x) - Math.abs(b.x - h.x); }).slice(0, d.n);
+      L.forEach(function (q) {
+        if (d.k == 'hp') q.hp = Math.max(0, q.hp + q.hpM * d.v);
+        else if (d.k && k.dur) q.act.push({ e: R.t + k.dur, ts: d.k == 'ts' ? d.v : 0, cs: 0, ac: d.k == 'ac' ? d.v : 0 });
+      });
+    });
+  }
+
+  while (left && R.t < 400) {
+    var O = R.ord, i, j, h, q;
+    for (i = 1; i < n; i++) { h = O[i]; for (j = i - 1; j >= 0 && O[j].x < h.x; j--) O[j + 1] = O[j]; O[j + 1] = h; }
+    R.top = O[0]; R.lastU = O[n - 1];
+    /* người dẫn nhịp: Uma đầu tiên thuộc chiến thuật đứng trước nhất */
+    var ys = R.sty[1] ? 1 : R.sty[2] ? 2 : R.sty[3] ? 3 : 4, pm = null;
+    if (R.top.x < pkE + 60) for (i = 0; i < n && !pm; i++) if (O[i].d.y == ys) pm = O[i];
+    var sec1 = step % 15 == 0, sec2 = step % 30 == 0;
+    for (i = 0; i < n; i++) {
+      h = O[i];
+      var no = i + 1;
+      h.dO = 0;
+      if (no != h.o && R.t > 1) {
+        h.dO = no - h.o;
+        if (no < h.o) { h.upT = 0; if (h.x >= ph2) h.upE += h.o - no; else if (h.x >= ph1) h.upM += h.o - no; if (G.fc && h.x >= G.fc.a) h.upF += h.o - no; }
+      }
+      h.o = no; h.upT += dt;
+      if (R.t < 5) { h.wo = h.bo = no; } else { if (no > h.wo) h.wo = no; if (no < h.bo) h.bo = no; }
+      if (h.aF) h.aF--;
+      /* quanh mình: bị chặn trước, kẹp bên, có Uma để vượt */
+      h.bl = null; h.sL = h.sR = 0;
+      var tg = 0, nr = 0, bh = 0;
+      for (j = i - 1; j < n; j = j < i ? (j ? j - 1 : i + 1) : j + 1) { /* O đang xếp theo quãng đường: đi từ mình ra hai phía, quá xa thì thôi */
+        if (j < 0) { j = i; continue; }
+        q = O[j];
+        var dx = q.x - h.x, dy = q.y - h.y, ay = Math.abs(dy);
+        if (dx > 20) { j = i; continue; }
+        if (dx < -3) break;
+        if (dx > 0 && dx < 2 && ay < (0.75 - 0.225 * dx) * MP_HL && (!h.bl || dx < h.bl.x - h.x)) h.bl = q;
+        if (Math.abs(dx) < 1.05 && ay < 2 * MP_HL) { if (dy > 0) h.sR = 1; else h.sL = 1; }
+        if (dx >= 1 && (q.v < h.v - 0.02 || h.bl === q) && dx < 15 * Math.max(0.05, h.v - q.v)) tg = 1;
+        if (dx > 0 && dx < 2.5 && ay < 0.75 * MP_HL) nr = 1;
+        if (dx < 0 && dx > -2.5 && ay < 0.75 * MP_HL) bh = 1;
+      }
+      h.tgT = tg || h.bl ? h.tgT + dt : 0;
+      h.blT = h.bl ? h.blT + dt : 0;
+      h.sdT = h.sL || h.sR ? h.sdT + dt : 0;
+      h.inT = nr ? h.inT + dt : 0;
+      h.beT = bh ? h.beT + dt : 0;
+    }
+    /* tranh đầu (Front) và đấu tay đôi ở đoạn thẳng cuối */
+    if (R.sty[1] > 1 && !R.ss && R.top.x > 150 && R.top.x < P.sec * 6) {
+      for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+        h = O[i]; q = O[j];
+        if (h.d.y == 1 && q.d.y == 1 && h.x - q.x < 3.75 && Math.abs(h.y - q.y) < 0.165) h.ss = q.ss = R.ss = 1;
+      }
+      if (R.ss) for (i = 0; i < n; i++) if ((h = O[i]).ss) { h.cp *= 0.95; h.ssT = R.t + Math.sqrt(700 * h.a[3]) * 0.012; h.ssV = Math.pow(500 * h.a[3], 0.6) * 0.0001; }
+    }
+    if (R.top.x > G.ls) for (i = 0; i < n; i++) {
+      h = O[i];
+      if (h.fin || h.x < G.ls) continue;
+      if (h.du) { if (h.hp < h.hpM * 0.05) h.du = 0; continue; }
+      var nb = null;
+      if (h.o <= Math.ceil(n / 2) && h.hp >= h.hpM * 0.15) for (j = 0; j < n; j++) { q = O[j]; if (q !== h && !q.fin && Math.abs(q.x - h.x) < 3 && Math.abs(q.y - h.y) < 0.25 && Math.abs(q.v - h.v) < 0.6) nb = q; }
+      h.duC = nb ? h.duC + dt : 0;
+      if (h.duC >= 2) { h.du = 1; h.duN++; }
+    }
+    for (i = 0; i < n; i++) {
+      h = O[i];
+      if (h.fin) { h.x += h.v * dt; continue; }
+      if (R.t < h.dl) continue;
+      var u = h.d, x = h.x, ph = x < ph1 ? 0 : x < ph2 ? 1 : 2, a;
+      /* skill */
+      for (j = h.q.length - 1; j >= 0; j--) {
+        var s = h.q[j], hit = false;
+        for (a = 0; a < s.at.length && !hit; a++) {
+          var z = s.k.alts[a];
+          if (!s.pre[a]) { if (mpZ(z.pre.z, x) && mpAll(z.pre.f, h, R)) s.pre[a] = true; else continue; }
+          if (s.at[a] >= 0 ? x >= s.at[a] && x <= s.at[a] + 10 : mpZ(z.z, x)) hit = mpAll(z.f, h, R);
+        }
+        if (hit) { h.q.splice(j, 1); fire(h, s.k, ph); }
+      }
+      var ts = 0, cs = 0, ac = 0, boost = false;
+      for (j = h.act.length - 1; j >= 0; j--) {
+        a = h.act[j];
+        if (R.t >= a.e) { h.act.splice(j, 1); continue; }
+        ts += a.ts; cs += a.cs; ac += a.ac;
+        if (a.ts + a.cs > 0) boost = true;
+      }
+      /* mất bình tĩnh */
+      if (h.ruS >= 0 && x >= h.ruS && !h.ru) { h.ru = R.t; h.ruS = -1; h.ruN++; h.cp *= 0.8; var r = rnd(); h.ruY = u.y <= 2 ? 1 : u.y == 3 ? (r < 0.75 ? 1 : 2) : r < 0.7 ? 1 : r < 0.9 ? 2 : 3; h.ruC = 3; }
+      if (h.ru > 0 && R.t - h.ru >= h.ruC) { if (h.ruC >= 12 || rnd() < 0.55) h.ru = 0; else h.ruC += 3; }
+      /* giữ vị trí: 0 thường, 1 tăng tốc / bám lên, 2 vượt, 3 hãm lại */
+      if (x < pkE && pm) {
+        var ey = h.ru > 0 ? h.ruY : u.y, gp = pm.x - x, f1 = O[0] === h ? O[1] : O[0], mn = [0, 0, 3, 6.5, 7.5][ey] * (ey > 1 ? cf : 1), mxd = [0, 0, 5, 7, 8][ey] * cf;
+        if (h.pk) {
+          if (x - h.pkX > P.sec || (h.pk == 1 && (ey == 1 ? h.o == 1 && x - O[1].x > 4.5 : gp < h.pkG)) || (h.pk == 2 && h.o == 1 && x - O[1].x > 10) || (h.pk == 3 && (gp > h.pkG || boost))) { h.pk = 0; h.pkC = R.t + 1; }
+        } else if (R.t >= h.pkC && (sec2 || (ey > 1 && h !== pm && gp < mn))) {
+          if (ey == 1 || h === pm) {
+            if (h.o == 1 && x - f1.x < 4.5) { if (rnd() * 100 < 20 * h.lg) h.pk = 1; } else if (h.o > 1 && ey == 1 && rnd() * 100 < 20 * h.lg) h.pk = 2;
+          } else if (gp > mxd) { if (rnd() * 100 < 15 * h.lg) h.pk = 1; } else if (gp < mn && !boost && !(h.ru > 0)) h.pk = 3;
+          h.pkX = x; h.pkG = mn + rnd() * (mxd - mn);
+        }
+      } else h.pk = 0;
+      /* dồn sức cho nước rút (Power trên 1.200) */
+      if (h.a[2] > 1200 && x < pkE) {
+        if (h.pk == 1 || h.pk == 2 || h.ru > 0 || R.t < h.ssT) h.cpC = R.t + 1.5;
+        else if (R.t > h.cpC) h.cp += dt * (h.pk == 3 ? 6.7 : 4.2) * [0, 1, 0.75, 1, 0.7][u.y];
+      }
+      /* tốc độ mục tiêu */
+      if (ph == 2 && !h.sp) {
+        spurt(h);
+        if (h.a[2] > 1200 && h.cp > 0) { h.cpA = Math.sqrt((h.a[2] - 1200) * 130) * 0.001 * MP_CP[u.y][dti] * (h.ss ? 0.98 : 1) * (h.ruN ? 0.8 : 1); h.cpT = R.t + 3 * MP_CD[dti]; }
+      }
+      var g, hill = 0, dn = 0, hm = 1;
+      if (ph < 2) g = h.tg[ph] + h.rs[Math.floor(x / P.sec)]; else g = x >= h.spX ? h.sp : h.tg[2];
+      if (h.pk == 1) g *= 1.04; else if (h.pk == 2) g *= 1.05; else if (h.pk == 3) { g *= ph == 1 ? 0.945 : 0.915; hm = 0.6; }
+      if (R.t < h.ssT) { g += h.ssV; hm = h.ru > 0 ? 3.6 : 1.4; } else if (h.ru > 0) hm = 1.6;
+      if (h.du) g += Math.pow(200 * h.a[3], 0.708) * 0.0001;
+      for (j = 0; j < up.length; j++) if (x >= up[j].a && x < up[j].b) { if (up[j].g > 0) hill = up[j].g; else dn = -up[j].g; }
+      if (hill) g -= (hill * 200) / h.a[2];
+      if (dn) {
+        if (sec1) h.dhl = h.dhl ? (rnd() < 0.2 ? 0 : 1) : rnd() < h.w * 0.0004 ? 1 : 0;
+        if (h.dhl) { g += 0.3 + dn / 10; hm *= 0.4; }
+      } else h.dhl = 0;
+      g += ts;
+      var out = h.hp <= 0;
+      if (out) g = h.mn;
+      if (h.bl) g = Math.min(g, (0.988 + 0.012 * ((h.bl.x - x) / 2)) * h.bl.v);
+      if (h.v < g) {
+        ac += (hill ? 0.0004 : 0.0006) * h.ak * MP_AC[u.y][ph];
+        if (R.t < h.cpT) ac += h.cpA;
+        if (h.du) ac += Math.pow(160 * h.a[3], 0.59) * 0.0001;
+        if (!h.dash) { if (h.v < 0.85 * B) ac += 24; else h.dash = 1; }
+        h.v = Math.min(g, h.v + ac * dt);
+      } else h.v = Math.max(g, h.v - dt * (out ? 1.2 : h.pk == 3 ? 0.5 : ph == 0 ? 1.2 : ph == 1 ? 0.8 : 1));
+      if (h.dash && h.v < h.mn) h.v = h.mn;
+      /* đổi làn */
+      var ty = h.y;
+      if (h.bl || ((h.tgT > 0 || ph == 2) && nearAhead(h))) ty = h.lt == null ? pickLane(h) : h.lt;
+      else { h.lt = null; if (ph < 2 && (u.y != 1 || x > L * 0.05)) ty = Math.max(0, h.y - 0.05); }
+      var dl = ty - h.y, lv = 0.02 * (0.3 + 0.001 * h.a[2]) * (ph == 2 ? 1 + h.o * 0.05 : 1);
+      if (Math.abs(dl) < 0.003) { h.vy = 0; if (h.bl) h.lt = null; }
+      else {
+        h.vy = dl > 0 ? Math.min(lv, Math.max(0, h.vy) + 0.03 * dt) : -Math.min(lv, Math.max(0, -h.vy) + 0.03 * dt);
+        if (!(dl > 0 ? h.sR : h.sL)) h.y += Math.sign(dl) * Math.min(Math.abs(dl), Math.abs(h.vy) * dt);
+      }
+      var v = h.v + cs, nx = x + v * dt;
+      if (h.hp > 0) h.hp -= dt * ((20 * Math.pow(h.v - B + 12, 2)) / 144) * hm * P.gh * (ph == 2 ? h.gm : 1);
+      if (nx >= L) { h.fin = R.t + (L - x) / v; left--; if (h.hp <= 0) h.dry = 1; }
+      else if (h.hp <= 0 && !h.dry) h.dry = Math.round(L - nx);
+      h.x = nx;
+    }
+    R.t += dt; step++;
+  }
+  function nearAhead(h) {
+    for (var i = h.o - 2; i >= 0; i--) { var d = R.ord[i].x - h.x; if (d > (h.x > L / 2 ? 20 : 10)) return false; if (d > 0 && Math.abs(R.ord[i].y - h.y) < 0.8 * MP_HL) return true; }
+    return false;
+  }
+  /* làn trống gần nhất để vượt; ưu tiên phía trong một chút */
+  function pickLane(h) {
+    var best = h.y, bc = 1e9;
+    for (var k = -3; k <= 8; k++) {
+      var y = h.y + k * MP_HL, c = Math.abs(k) + (k > 0 ? 0.3 : 0);
+      if (y < 0) continue;
+      for (var i = 0; i < n; i++) { var q = R.ord[i], d = q.x - h.x; if (q !== h && d > -1 && d < (h.x > L / 2 ? 20 : 10) && Math.abs(q.y - y) < (h.x > ph2 ? 1.6 : 0.95) * MP_HL) c += 6; }
+      if (c < bc) { bc = c; best = y; }
+    }
+    return (h.lt = best);
+  }
+  var F = H.slice().sort(function (a, b) { return (a.fin || 999) - (b.fin || 999); });
+  return { ord: F.map(function (h) { return h.i; }), t: H.map(function (h) { return h.fin; }), H: H, sk: tr };
+}
+
+/* ---------- đối thủ mẫu ---------- */
+/* chỉ số Speed, Power, Guts, Wit; HP so với mức cần; tỉ lệ cự ly S; số skill. Mức giữa chỉnh theo đối thủ Room match / CM trong replay 8–12/2026:
+   đội của người dùng gặp đối thủ mẫu mức này thắng xấp xỉ như khi gặp đúng đối thủ thật (tools/mo_phong/doi_chieu.mjs) */
+var MP_LV = [
+  { n: ['Easy', 'Dễ'], s: [1430, 1120, 630, 1130], hp: 1.04, S: 0.5, k: 18 },
+  { n: ['Typical', 'Thường gặp'], s: [1550, 1200, 690, 1190], hp: 1.08, S: 0.6, k: 20 },
+  { n: ['Strong', 'Mạnh'], s: [1650, 1290, 730, 1240], hp: 1.1, S: 0.7, k: 22 },
+];
+/* skill nuôi được: có Uma / Support dạy (tính cả bản ◎ của nó), bản inherit, hoặc skill của kịch bản (2100xx–2102xx).
+   Phần còn lại là skill sự kiện (Dashing Hero, Friendly Hero…), không có ở CM */
+function mpGet(id) {
+  var S = trc().sk, has = function (s) { return s && ((s.su && s.su.length) || (s.ss && s.ss.length)); }, s = S[id];
+  return !!(has(s) || s.gp || /^210[0-2]\d\d$/.test(id) || (s.vs || []).some(function (v) { return has(S[v]); }));
+}
+/* skill chung nên có ở kỳ C theo chiến thuật, đáng nhiều thân trước (mỗi dòng 1 skill) */
+function mpPool(C, y) {
+  var S = trc().sk, G = {};
+  Object.keys(S).forEach(function (id) {
+    var s = S[id], g = cbGrp(id), v;
+    if (!/^[gn]$/.test(s.r) || s.so || !mpGet(id) || !/^(acc|spd|hea|pas)$/.test(s.k) || !cbEval(id, C, y).ok) return;
+    v = s.k == 'hea' ? 0.8 : s.k == 'pas' ? (dnSure(s) && s.e[0][1] > 0 ? 0.8 : 0) : aceGain(id, C, y);
+    if (v > 0.2 && (!G[g] || v > G[g].v)) G[g] = { id: +id, v: v };
+  });
+  return Object.keys(G).map(function (g) { return G[g]; }).sort(function (a, b) { return b.v - a.v || a.id - b.id; }).slice(0, 90);
+}
+/* 30 Uma đối thủ: thẻ có điểm ace cao nhất ở kỳ đó, chỉ số quanh mức lv, skill của thẻ + skill chung hay gặp */
+function mpFoes(C, lv, rnd) {
+  var D = trc(), T = MP_LV[lv], all = [], P = {}, g = function (m, s) { return Math.round(m + (rnd() + rnd() + rnd() - 1.5) * s); };
+  Object.keys(D.uma).forEach(function (id) { if (!D.uma[id].so && aceUma(id, C).length) all.push([id, aceUma(id, C)[0]]); });
+  all.sort(function (a, b) { return b[1].p - a[1].p || a[0] - b[0]; });
+  return all.slice(0, 30).map(function (x) {
+    var m = D.uma[x[0]], y = x[1].y, di = rnd() < T.S ? 8 : 7, s = [g(T.s[0], 180), 0, g(T.s[1], 160), g(T.s[2], 200), g(T.s[3], 160)], k = 0.8 * CB_HC[y];
+    var need = cbNeed(C.G.L, y, s[0], s[3], di, 1) * (T.hp + (rnd() - 0.5) * 0.1);
+    var sk = (m.u || []).concat(m.i || [], m.p || []), has = {};
+    sk.forEach(function (id) { has[cbGrp(id)] = 1; });
+    (P[y] || (P[y] = mpPool(C, y))).map(function (z) { return [z.id, Math.sqrt(z.v) * rnd()]; }).sort(function (a, b) { return b[1] - a[1]; }).forEach(function (z) {
+      if (sk.length < T.k && !has[cbGrp(z[0])]) sk.push(z[0]);
+    });
+    var up = sk.reduce(function (q, id) { return q + ((D.sk[id] && cbEval(id, C, y).ok && D.sk[id].e) || []).reduce(function (a, e) { return a + (e[0] == 9 && e[1] > 0 ? e[1] / 10000 : 0); }, 0); }, 0);
+    s[1] = Math.max(300, Math.min(1200, Math.round((need / (1 + 0.8 * up) - C.G.L) / k)));
+    return { s: s, y: y, di: di, sf: 7, st: 7, sk: sk, ch: m.ch || Math.floor(x[0] / 100), card: +x[0] };
+  });
+}
+/* 6 Uma máy ở LoH: yếu hơn hẳn */
+function mpNpc(F, rnd) {
+  var f = F[Math.floor(rnd() * F.length)];
+  return Object.assign({}, f, { s: [1050, 800, 900, 700, 800].map(function (v) { return Math.round(v + (rnd() - 0.5) * 200); }), di: 7, sk: f.sk.slice(0, 6) });
+}
+/* 1 trận: đội T, đối thủ rút từ F; tâm trạng ngẫu nhiên như CM thật, thời tiết / mặt đất ngẫu nhiên nếu kỳ đó không cố định */
+function mpRace(C, T, F, loh, rnd) {
+  var E = Object.assign({}, C.env), r = rnd(), used = {}, U = T.slice(), team = 1;
+  if (!E.weather) E.weather = r < 0.5 ? 1 : r < 0.8 ? 2 : E.season == 4 && r > 0.95 ? 4 : 3;
+  if (!E.ground_condition) { r = rnd(); E.ground_condition = E.weather < 3 ? (r < 0.75 ? 1 : 2) : r < 0.3 ? 2 : r < 0.75 ? 3 : 4; }
+  while (U.length < T.length + (loh ? 3 : 6)) {
+    if ((U.length - T.length) % 3 == 0) { used = {}; team++; }
+    var f = F[Math.floor(rnd() * F.length)];
+    if (used[f.ch]) continue;
+    used[f.ch] = 1;
+    U.push(Object.assign({}, f, { team: team }));
+  }
+  if (loh) for (var i = 0; i < 6; i++) U.push(Object.assign(mpNpc(F, rnd), { team: 9 + i }));
+  U = U.map(function (u) { return Object.assign({}, u, { m: 2 + Math.floor(rnd() * 4) }); });
+  U.slice().sort(function (a, b) { return b.s[0] + b.s[2] + b.s[4] - a.s[0] - a.s[2] - a.s[4]; }).forEach(function (u, i) { u.pop = i + 1; });
+  return mpRun(mpPrep({ G: C.G, env: E, sf: C.sf, di: C.di, tc: C.tc, mk: C.mk }, U), rnd);
+}
+
+/* ---------- hiển thị (trong khung Chuẩn bị đội) ---------- */
+var MP_N = 200, MP = { lv: 1, key: '', job: 0, i: 0, res: {} };
+function mpKey(C, T) {
+  return [C.id, C.row['Bắt đầu (Global)'], MP.lv].concat(T.map(function (o) { return [o.v.id, o.y].join('.'); })).join('|');
+}
+function mpGo(cup, C, T) {
+  var key = mpKey(C, T), job = ++MP.job, seed = 0, i, loh = String(C.id)[0] == 'L';
+  for (i = 0; i < key.length; i++) seed = (Math.imul(seed, 31) + key.charCodeAt(i)) | 0;
+  MP.key = key; MP.i = 0;
+  mpShow();
+  setTimeout(function () {
+    var rnd = mpRng(seed), c = trc().crs[rsCid(cup.cc)] || {}, X1 = Object.assign({}, C, { tc: c.tc, mk: {} }), F = mpFoes(X1, MP.lv, rnd);
+    var U = T.map(function (o) { var s = o.v.stats; return { s: [s.speed, s.stamina, s.power, s.guts, s.wiz], y: o.y, di: o.di, sf: o.sf, st: o.st, sk: o.sk, team: 1 }; });
+    var W = { n: 0, win: 0, u: T.map(function () { return { w: 0, t: 0, r: 0, d: 0 }; }) };
+    (function go() {
+      if (job != MP.job) return; /* đã đổi đội / kỳ / mức đối thủ */
+      var t = performance.now();
+      while (W.n < MP_N && performance.now() - t < 40) {
+        var o = mpRace(X1, U, F, loh, rnd);
+        W.n++;
+        if (o.ord[0] < T.length) W.win++;
+        o.ord.forEach(function (j, k) {
+          if (j >= T.length) return;
+          var q = W.u[j];
+          q.r += k + 1; q.w += k == 0; q.t += k < 3; q.d += mpLow(o.H[j], X1.G.L);
+        });
+      }
+      MP.i = W.n;
+      if (W.n < MP_N) { mpBar(); return setTimeout(go, 0); }
+      MP.res[key] = W; MP.key = '';
+      mpShow();
+    })();
+  }, 30);
+}
+/* thiếu HP: cạn trước đích, hoặc phải nước rút muộn / chậm hơn mức tối đa để đủ HP */
+function mpLow(h, L) {
+  return h.dry >= RS_OUT || h.sp < h.vm - 0.05 || h.spX > (L * 2) / 3 + 60;
+}
+function mpPc(a, n) {
+  return Math.round((a / n) * 100) + '%';
+}
+function mpBar() {
+  var b = document.querySelector('#mpBox .mpb i');
+  if (b) b.style.width = (MP.i / MP_N) * 100 + '%';
+}
+function mpHtml(C, T) {
+  var key = mpKey(C, T), W = MP.res[key], run = MP.key == key;
+  if (MP.key && !run) { MP.job++; MP.key = ''; }
+  var h = '<h3>' + X('Race simulation', 'Mô phỏng đua') + '</h3><div class="tabs" role="group" aria-label="' + X('Opponents', 'Đối thủ') + '"><span class="mpl">' + X('Opponents', 'Đối thủ') + '</span>' + MP_LV.map(function (l, i) {
+    return '<button type="button" data-mpl="' + i + '"' + (i == MP.lv ? ' class="on"' : '') + '>' + X(l.n[0], l.n[1]) + '</button>';
+  }).join('') + '</div>';
+  if (run) return h + '<div class="mpb" role="progressbar" aria-label="' + X('Running races', 'Đang chạy') + '"><i style="width:' + (MP.i / MP_N) * 100 + '%"></i></div>';
+  if (!W) return h + '<div class="rpq"><button type="button" data-mpgo="1">' + X('Run ', 'Chạy ') + MP_N + X(' races', ' trận') + '</button></div>';
+  return h + '<div class="mpr"><p class="mpw"><b class="num">' + mpPc(W.win, W.n) + '</b><small>' + X('chance to win', 'cơ hội thắng') + '</small></p><div class="mpu">' + T.map(function (o, i) {
+    var q = W.u[i], c = function (v, l) { return '<span class="mpc"><b class="num">' + v + '</b><small>' + l + '</small></span>'; };
+    return '<div>' + cbImg(o.v.card_id, 'cbi s') + '<b class="mpn">' + esc(vtName(o.v.card_id).c) + '</b>' + c(mpPc(q.w, W.n), X('1st', 'Về nhất')) + c(mpPc(q.t, W.n), 'Top 3') + c(mpPc(q.d, W.n), X('Low HP', 'Thiếu HP')) + '</div>';
+  }).join('') + '</div></div>';
+}
+/* đội đủ 3 Uma đã biết skill mới chạy được */
+function mpBox(C, T) {
+  return T.length == 3 && T.every(function (o) { return o && o.sk && o.v.stats && o.di && o.sf && o.st; }) ? '<div id="mpBox">' + mpHtml(C, T) + '</div>' : '';
+}
+function mpNow() {
+  var on = $('cb') && $('cb').querySelector('[data-cbc].on'), cup = on && cbCups().filter(function (c) { return c.id == on.dataset.cbc; })[0];
+  if (!cup) return null;
+  var C = cbCup(cup), L = cbList(C);
+  return { cup: cup, C: C, T: cbTeam(C, L).ids.map(function (id) { return L.filter(function (o) { return o.v.id == id; })[0]; }) };
+}
+function mpShow() {
+  var n = $('mpBox') && mpNow();
+  if (n) $('mpBox').innerHTML = mpHtml(n.C, n.T);
+}
+if (typeof document != 'undefined') document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-mpl],[data-mpgo]'), n = t && mpNow();
+  if (!n) return;
+  if (t.dataset.mpl) { MP.lv = +t.dataset.mpl; if (MP.res[mpKey(n.C, n.T)]) return mpShow(); }
+  mpGo(n.cup, n.C, n.T);
+});
 
 ;
