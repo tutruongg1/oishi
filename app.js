@@ -362,6 +362,7 @@ var WN_EN = {
   'v14.9.1': 'Pull advice no longer ranks the same card twice, Home fits narrow PC windows, no more false "could not read your Log" warning',
   'v14.9': 'Plan has Pulls by style: a separate plan for Front, Pace, Late and End that fits your carats and ignores skills you already loop through your parents',
   'v14.8': 'Support details now compare the card with yours: stats gained or lost at each LB in the same deck. Look up every Uma and every SR / SSR Support already out in Japan, even those 2–3 years away from Global; conditional Unique effects on Support cards are now spelled out',
+  'v14.9.2': '3D race: past the finish each Uma stops at her own spot instead of overlapping, and the starting gate is gone before a second lap',
   'v14.7': 'Deep analysis of every CM final: how much of the gap came from position, stats, Aptitude, skills or HP, what each skill was worth, your chance before the race and what to improve',
   'v14.6': 'CM / LoH and pull suggestions now come with real numbers: how often an Uma finished 1st in CM 16–23, the strongest Uma in the same cup in Japan, and how many Class 6 decks use a Support',
   'v14.4': 'Team results are split by CM and LoH, cups on the same course are no longer mixed',
@@ -3685,6 +3686,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v14.9.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Gợi ý pull không xếp cùng một thẻ hai lần; Home vừa khít cửa sổ PC hẹp; hết báo nhầm chưa đọc được Log.' },
   { 'Phiên bản': 'v14.9', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Plan có mục Pull theo style: kế hoạch riêng cho Front, Pace, Late, End vừa số carat, bỏ qua những skill bạn đã loop qua Parent.' },
   { 'Phiên bản': 'v14.8', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Chi tiết Support so luôn với thẻ của bạn: mỗi mức LB hơn hay kém bao nhiêu chỉ số trong cùng một deck. Tra cứu đủ mọi thẻ Uma và Support SR / SSR đã ra ở bản Nhật, kể cả thẻ còn 2–3 năm nữa mới đến Global; Unique effect có điều kiện của Support giờ hiện thành câu.' },
+  { 'Phiên bản': 'v14.9.2', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Đua 3D: qua đích mỗi Uma dừng ở một chỗ riêng, không chồng vào nhau; cổng xuất phát được kéo đi ở sân chạy hơn 1 vòng' },
   { 'Phiên bản': 'v14.7', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Phân tích sâu từng trận chung kết: khoảng cách đến từ vị trí, chỉ số, Aptitude, skill hay HP, skill nào đáng mấy thân, cơ hội thắng trước trận và nên thêm gì.' },
   { 'Phiên bản': 'v14.6', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Gợi ý CM / LoH và pull có số liệu thật đi kèm: tỉ lệ về nhất của Uma ở CM 16–23, Uma mạnh cùng kỳ ở Nhật, Support có trong bao nhiêu bộ bài Class 6.' },
   { 'Phiên bản': 'v14.4', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Thắng thua theo đội chia theo từng kỳ CM / LoH, không còn gộp các kỳ cùng sân.' },
@@ -5524,7 +5526,7 @@ function rpMoment(c) {
       }).join('') + '</div>';
     };
   /* 9.0: thanh tua có mốc (nước rút, spurt của bạn, lúc vượt lên dẫn), đồng hồ chung với bảng, tốc độ 1× · 3× · 6× */
-  var T1 = R.fr[R.fr.length - 1][0],
+  var T1 = rpT1(R),
     marks = typeof rp3Marks == 'function' ? rp3Marks(R) : [];
   return (
     '<div class="moment m7"><div class="mh"><span class="mt">' +
@@ -5851,10 +5853,14 @@ function rpOrd(R, t) {
   });
   return H;
 }
+/* replay chạy thêm chừng này giây sau khi Uma cuối về đích, đủ để cả đoàn chậm lại rồi dừng */
+var RP_RUN = 2.4;
+function rpT1(R) { return R.fr[R.fr.length - 1][0] + RP_RUN; }
 function rpDraw(box, t) {
   var R = RACES[box.dataset.cm];
   if (!R) return;
-  var T1 = R.fr[R.fr.length - 1][0],
+  var T1 = rpT1(R),
+    TE = T1 - RP_RUN,
     D = R.dist;
   t = Math.max(0, Math.min(T1, t));
   var win = R.horses.filter(function (q) { return q.fo == 0; })[0],
@@ -5862,7 +5868,7 @@ function rpDraw(box, t) {
     H = rpOrd(R, t);
   var lead = H[0].d,
     lv = H[0].v,
-    end = t >= T1 - 0.05,
+    end = t >= TE - 0.05,
     fly = RPLAY.playing && !RM,
     tr = '',
     ov = box.querySelector('.ov8'),
@@ -5901,10 +5907,10 @@ function rpDraw(box, t) {
     }).join('');
   }
   /* 9.0: sân WebGL dùng quãng thật (x.v), không giãn khoảng cách như sơ đồ 2D */
-  if (gl) rp3Draw(box, t, H, { playing: RPLAY.playing, T1: T1 });
+  if (gl) rp3Draw(box, t, H, { playing: RPLAY.playing, T1: TE });
   RPLAY.lead = lead;
   var ck = box.querySelector('.rpc8');
-  if (ck && typeof rp3Clock == 'function') ck.textContent = rp3Clock(t * rp3Scale(R));
+  if (ck && typeof rp3Clock == 'function') ck.textContent = rp3Clock(Math.min(t, TE) * rp3Scale(R));
   var mt = box.querySelector('.mt8'), rip = box.querySelector('.rip8'), pt = RPLAY.pt;
   if (mt) {
     if (tr) mt.setAttribute('d', tr); /* tắt thì giữ đường cũ để vệt mờ dần */
@@ -6014,7 +6020,7 @@ function rpInit() {
   cancelAnimationFrame(RPLAY.raf);
   RPLAY.playing = false;
   var R = RACES[box.dataset.cm],
-    T1 = R.fr[R.fr.length - 1][0],
+    T1 = rpT1(R),
     K = typeof rp3Scale == 'function' ? rp3Scale(R) : 1,
     cur = T1;
   var ov = box.querySelector('.ov8');
@@ -7115,6 +7121,7 @@ function renderCmAn() {
 var RP3 = { ok: null, S: null, img: {}, mode: 'auto' };
 try { RP3.mode = localStorage.getItem('oishi-rp3cam') || 'auto'; RP3.fq = Math.min(1, +localStorage.getItem('oishi-rp3q')) || 1; } catch (e) {}
 var RP3_EXY = 3.5, RP3_W = 12;
+var RP3_GATE = 400; /* người cuối đi xa cổng chừng này mét (camera đã quay đi từ lâu) thì cổng được kéo đi */
 /* chữ trên canvas: tên skill có ký tự Nhật và ký hiệu (ﾟ ∀ ☆ ◎) nên phải kèm phông ký hiệu (data/font.js) */
 var RP3_FT = 'Outfit, "Oishi Sym", system-ui, sans-serif';
 
@@ -7463,7 +7470,7 @@ function rp3Build(R) {
   });
   var g0 = pos(0, 0), gA = v3s(pos(2, 0), g0), gN;
   gA[1] = 0; gA = v3n(gA); gN = [-gA[2], 0, gA[0]];
-  var gc = hex3('#2f7d4a');
+  var gc = hex3('#2f7d4a'), gq = [SO.f.length / 5]; /* gq = khoảng đỉnh của cổng, để kéo cổng đi khi đoàn sắp chạy lại qua đây */
   box(g0, gA, gN, -2.4, 0.3, -W - 0.6, -W + 0.4, 0, 3.6, C.roof);
   box(g0, gA, gN, -2.4, 0.3, W - 0.4, W + 0.6, 0, 3.6, C.roof);
   box(g0, gA, gN, -2.6, 0.5, -W - 0.6, W + 0.6, 3.1, 3.7, gc);
@@ -7473,6 +7480,7 @@ function rp3Build(R) {
     box(g0, gA, gN, 0.1, 0.24, sl - 0.07, sl + 0.07, 0, 3.1, C.roof);
     box(g0, gA, gN, -2.4, -2.26, sl - 0.07, sl + 0.07, 0, 3.1, C.roof);
   }
+  gq.push(SO.f.length / 5);
   /* khán đài ngoài đoạn thẳng về đích: khu đứng sát rào, khán đài dưới 14 hàng, dải LED hồng + tầng kính, khán đài trên 14 hàng, mái thép */
   var so = pos(D - 170, W + 9), sy = so[1];
   so = [so[0], gy, so[2]];
@@ -7527,7 +7535,7 @@ function rp3Build(R) {
     for (k = 1; k < sec / 2; k += 2.4) crowd(pos(d + k, W + 2.2), pos(d + k, W + 8.6), hash(d * 3 + k), 1); /* tấm ngang để nhìn dọc sân vẫn thấy người */
   }
   /* Turf Vision ở sân trong, quay về khán đài */
-  var tv = pos(D - 30, -(W + 36));
+  var tv = v3a(v3a(f0, fA, 32), fN, -(W + 36)); /* ngang chỗ Uma dừng sau đích, để cảnh cuối đứng gần mà vẫn thấy bảng */
   tv = [tv[0], Math.max(0, tv[1]), tv[2]];
   box(tv, fA, fN, -17.2, 17.2, -1.6, 0, 3.8, 19.2, C.dark);
   box(tv, fA, fN, -17.6, 17.6, -1.8, -0.2, 19.2, 19.7, C.steel);
@@ -7628,7 +7636,7 @@ function rp3Build(R) {
   var OM = [2 / (lx1 - lx0), 0, 0, 0, 0, 2 / (ly1 - ly0), 0, 0, 0, 0, -2 / 2400, 0, -(lx1 + lx0) / (lx1 - lx0), -(ly1 + ly0) / (ly1 - ly0), -1, 1];
   return {
     so: rp3Pack(SO), lf: rp3Pack(LF), gr: rp3Pack(GR), cr: rp3Pack(CR), lm: lm, lmn: n, lb: [lb[0], lb[1], 1 / lb[2], 1 / lb[3]], SM: m4Mul(OM, VM),
-    E: E, pos: pos, fA: fA, fN: fN, scr: scr, st: { o: so, h: sy + 39.2 }, tv: v3a(tv, [0, 11.5, 0]), poles: poles, lights: lights, G: G,
+    E: E, pos: pos, fA: fA, fN: fN, scr: scr, st: { o: so, h: sy + 39.2 }, tv: v3a(tv, [0, 11.5, 0]), poles: poles, lights: lights, G: G, gq: gq,
   };
 }
 
@@ -7822,9 +7830,20 @@ function rp3Mk(g, src, w, h, o) {
   g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, o.rt ? g.REPEAT : g.CLAMP_TO_EDGE);
   return t;
 }
-/* vẽ bóng nắng của cảnh tĩnh vào texture 2048 (1 lần khi mở trận) */
+/* vẽ khối đặc của cảnh tĩnh; cổng đã kéo đi (S.gone) thì bỏ qua phần cổng */
+function rp3Solid(S) {
+  var g = S.g, n = S.B.so.n, q = S.B.gq;
+  if (!S.gone) return g.drawArrays(g.TRIANGLES, 0, n);
+  g.drawArrays(g.TRIANGLES, 0, q[0]);
+  g.drawArrays(g.TRIANGLES, q[1], n - q[1]);
+}
+/* cổng xuất phát được kéo khỏi sân khi cả đoàn đã đi xa, nếu lát nữa đoàn chạy lại qua đó (sân đi hết 1 vòng). Chỉ tính từ quãng của người cuối nên tua và quay phim đều đúng */
+function rp3Gone(G, tail) { return !!G.lp && tail > RP3_GATE; }
+/* vẽ bóng nắng của cảnh tĩnh vào texture 2048 (khi mở trận và khi cổng được kéo đi / tua lại) */
 function rp3Shadow(S) {
   var g = S.g, B = S.B, n = 2048;
+  g.activeTexture(g.TEXTURE0);
+  if (S.ts) g.deleteTexture(S.ts);
   S.ts = rp3Mk(g, B.E.sh ? null : new Uint8Array([255, 255, 255, 255]), B.E.sh ? n : 1, B.E.sh ? n : 1, { near: 1 });
   if (!B.E.sh) return;
   var fb = g.createFramebuffer(), rb = g.createRenderbuffer(), ok, pr = S.dp;
@@ -7844,10 +7863,11 @@ function rp3Shadow(S) {
     g.activeTexture(g.TEXTURE0);
     g.bindTexture(g.TEXTURE_2D, S.tl);
     g.uniform1i(pr.u.T, 0);
-    [[S.bso, B.so.n, 0], [S.blf, B.lf.n, 1]].forEach(function (q) {
+    [[S.bso, 0, 0], [S.blf, B.lf.n, 1]].forEach(function (q) {
       g.uniform1f(pr.u.C, q[2]);
       rp3Attr(g, pr, q[0], 28, RP3_AT);
-      g.drawArrays(g.TRIANGLES, 0, q[1]);
+      if (q[1]) g.drawArrays(g.TRIANGLES, 0, q[1]);
+      else rp3Solid(S);
     });
   } else B.E.sh = 0;
   g.bindFramebuffer(g.FRAMEBUFFER, null);
@@ -7878,7 +7898,7 @@ function rp3Scene(S, M, cam, asp, t) {
   g.uniform1i(pr.u.TN, 0);
   g.bindTexture(g.TEXTURE_2D, S.tn);
   rp3Attr(g, pr, S.bso, 28, RP3_AT);
-  g.drawArrays(g.TRIANGLES, 0, B.so.n);
+  rp3Solid(S);
   pr = S.cp;
   g.useProgram(pr.p);
   rp3Lights(S, pr, cam.e);
@@ -8023,8 +8043,22 @@ function rp3Grad(B, d, lane, h) {
   return [h[0] * k, h[2] * k];
 }
 function rp3Lane(h, n, d) {
-  var W = RP3_W, s0 = -W + 1.2 + ((h.post || 1) - 1) * ((2 * W - 2.4) / Math.max(1, n - 1)), s1 = -W + 2.2 + (((h.post || 1) - 1) % 5) * 2.6, k = Math.max(0, Math.min(1, d / 300));
+  /* 5 làn sát rào trong; Uma thứ 6 trở đi chạy lệch nửa làn để không ai trùng làn ai */
+  var W = RP3_W, i = (h.post || 1) - 1, j = Math.floor(i / 5), s0 = -W + 1.2 + i * ((2 * W - 2.4) / Math.max(1, n - 1)), s1 = -W + 2 + (i % 5) * 2.6 + (j % 2) * 1.3 + (j >> 1) * 0.65, k = Math.max(0, Math.min(1, d / 300));
   return s0 + (s1 - s0) * k;
+}
+/* sau vạch đích: chậm dần rồi dừng, về trước dừng xa hơn, và dạt ra mỗi Uma 1 chỗ theo bề ngang sân (giữ nguyên thứ tự làn nên không ai
+   cắt qua ai). Ghi x.v = quãng để vẽ, x.ln = làn, x.go = còn chạy nhanh bao nhiêu phần (1 = đang đua, 0 = đứng) */
+function rp3Out(H, D) {
+  var n = H.length, by = H.slice().sort(function (a, b) { return rp3Lane(a.h, n, D) - rp3Lane(b.h, n, D); });
+  by.forEach(function (x, i) {
+    var L = 46 - (30 * (x.h.fo || 0)) / Math.max(1, n - 1), e = Math.max(0, x.v - D), s = L * (1 - Math.exp(-e / L)), k = Math.max(0, Math.min(1, s / 22));
+    k = k * k * (3 - 2 * k);
+    x.go = Math.exp(-e / L);
+    x.v = Math.min(x.v, D) + s;
+    x.ln = rp3Lane(x.h, n, x.d);
+    x.ln += ((n > 1 ? -RP3_W + 1.8 + (i * (2 * RP3_W - 3.6)) / (n - 1) : x.ln) - x.ln) * k;
+  });
 }
 /* camera theo chặng (kiểu game). lv = quãng ảo của người dẫn (đã qua đích vẫn chạy tiếp), để khung luôn bám đoàn
    chạy kể cả khi người dẫn đã qua vạch mà người sau chưa. Trả [mắt, điểm nhìn, tên cảnh, fov] */
@@ -8041,7 +8075,7 @@ function rp3Shot(S, lv, lead, tail, myd, end) {
   else if (mode == 'auto' && lead >= 150 + (R.end - 150) * 0.38 && lead < R.end) sh = [up(P(lead + 13, -(W + 4)), 3), up(P(lead - 7, -W * 0.3), 1.3), 'pack', 38];
   else if (mode == 'wide' || (mode == 'auto' && lead < R.end && lead >= 150)) sh = heli(1).concat([mode == 'wide' ? 'wide' : 'heli', 42]);
   /* về đích xong: từ phía khán đài nhìn vào sân trong, thấy Uma chạy chậm lại và bảng kết quả trên Turf Vision */
-  else if (end) sh = [up(P(D - 95, W + 6), 9), v3l(up(P(D + 30, 0), 1), B.tv, 0.5), 'end', 44];
+  else if (end) sh = [up(P(D - 48, W + 4), 13), v3l(up(P(D + 24, 0), 1), B.tv, 0.46), 'end', 44];
   else if (lead < 150) sh = [up(P(lead + 46, W + 22), 12), up(P(lead - 6, 0), 1), 'gate', 42];
   else if (lead >= D - 200) sh = [up(P(f + 7, -(W + 7)), 2.9), up(P(f - 6, -1), 1.4), 'f200', 39];
   else if (lead >= R.last) sh = [up(P(lead + 12, -(W + 4)), 2.9), up(P(lead - 6, -W * 0.3), 1.4), 'last', 39];
@@ -8081,6 +8115,7 @@ function rp3Draw(box, t, H, opt) {
   var g = S.g, B = S.B, E = B.E, R = S.R, D = R.dist, now = performance.now(), dt = Math.min(0.1, (now - (S.last || now)) / 1000);
   S.last = now;
   rp3Pace(S, dt, opt.playing);
+  rp3Out(H, D);
   var lead = H[0].d, tail = H[H.length - 1].d, end = t >= opt.T1 - 0.05 || H[H.length - 1].d >= D;
   var me = S.ace && H.filter(function (x) { return x.h.i == S.ace.i; })[0];
   var sh = rp3Shot(S, H[0].v, lead, Math.max(tail, lead - 220), me ? me.d : null, end && lead >= D);
@@ -8109,6 +8144,7 @@ function rp3Draw(box, t, H, opt) {
   S.t = t;
   S.pq = [sh[0].slice(), sh[1].slice()];
   var cam = S.cam, asp = S.w / Math.max(1, S.h), M = m4Mul(m4Per(2 * Math.atan(Math.tan((cam.f * Math.PI) / 360) * Math.max(1, 1.15 / asp)), asp, 1.5, 7000), m4Look(cam.e, cam.c, [0, 1, 0]));
+  if (rp3Gone(B.G, tail) != !!S.gone) { S.gone = !S.gone; rp3Shadow(S); }
   g.viewport(0, 0, S.cv.width, S.cv.height);
   g.clearColor(0, 0, 0, 1);
   g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT | g.STENCIL_BUFFER_BIT);
@@ -8449,14 +8485,14 @@ function um2Tex(S, card, k) {
 function um2Place(S, H, cam, rm) {
   var B = S.B, R = S.R, D = R.dist, n = H.length, up = function (a, b, v) { v = Math.max(0, Math.min(1, (v - a) / (b - a))); return v * v * (3 - 2 * v); };
   H.forEach(function (x) {
-    var v = Math.min(x.v, D + 40), lane = rp3Lane(x.h, n, x.d), p = B.pos(v, lane), q = B.pos(v + 1.5, rp3Lane(x.h, n, x.d + 1.5)), h = v3n([q[0] - p[0], 0, q[2] - p[2]]);
-    var run = up(0, 12, x.d) * (1 - up(D + 14, D + 40, v)), sp = up(0, 40, x.d - (x.h.lsd || R.last)) * (1 - up(D, D + 12, v));
+    var v = x.v, lane = x.ln, p = B.pos(v, lane), q = B.pos(v + 1.5, lane + (x.d < D ? rp3Lane(x.h, n, x.d + 1.5) - rp3Lane(x.h, n, x.d) : 0)), h = v3n([q[0] - p[0], 0, q[2] - p[2]]);
+    var run = up(0, 12, x.d) * up(0.3, 0.75, x.go), sp = up(0, 40, x.d - (x.h.lsd || R.last)) * (1 - up(D, D + 12, v));
     x.pt = p;
     x.hd = h;
     x.run = run;
     x.gr = rp3Grad(B, v, lane, h);
-    x.fs = Math.max(1.3, Math.min(3.4, Math.hypot(p[0] - cam.e[0], p[1] - cam.e[1], p[2] - cam.e[2]) / 50));
-    x.sp = sp;
+    x.fs = Math.max(1.3, Math.min(1.9 + 1.5 * x.go, Math.hypot(p[0] - cam.e[0], p[1] - cam.e[1], p[2] - cam.e[2]) / 50));
+    x.sp = sp; /* đã dừng: không phóng to quá bề rộng 1 chỗ đứng */
     /* pha bước chạy theo quãng đường, đứng yên thì theo giờ; giảm chuyển động: giữ 1 dáng */
     x.ph = rm ? x.h.i * 0.9 : (v / 5.2) * Math.PI * 2 + x.h.i * 1.7 + S.t * 2 * (1 - run);
   });
@@ -8543,7 +8579,7 @@ function um2Bits(S, H, eye) {
   H.forEach(function (x) {
     if (x.run < 0.5 || x.v > S.R.dist + 25) return;
     for (var k = Math.floor(x.v / ST); k * ST > x.v - LEN && k > 0; k--) {
-      var c = B.pos(k * ST, rp3Lane(x.h, n, x.d) + (k % 2 ? 0.12 : -0.12) * x.fs), u = (x.v - k * ST) / LEN;
+      var c = B.pos(k * ST, x.ln + (k % 2 ? 0.12 : -0.12) * x.fs), u = (x.v - k * ST) / LEN;
       var rx = c[2] - eye[2], rz = eye[0] - c[0], rl = Math.hypot(rx, rz) || 1;
       rx /= rl; rz /= rl;
       for (var j = 0; j < 7; j++) {
@@ -8636,13 +8672,13 @@ function fx3Geo(S, H, eye, t, q) {
     for (var k = 0; k < nb; k++) {
       var st = 9 / nb, m = Math.floor(x.v / st) - k, u = (x.v - m * st) / 9;
       if (m < 1 || u > 1) continue;
-      var c = B.pos(m * st, rp3Lane(x.h, n, x.d) + (fx3Rnd(m, i) - 0.5) * 0.5 * f);
+      var c = B.pos(m * st, x.ln + (fx3Rnd(m, i) - 0.5) * 0.5 * f);
       bill([c[0], c[1] + (0.12 + u * 0.45) * f, c[2]], (0.18 + u * 0.6) * f, 2, 0, dust, (age > 0 ? 0.3 : 0.17) * (1 - u) * Math.min(1, u * 6) * x.run);
     }
     if (age < 0) return;
     /* vào nước rút: sóng đất và tia bật ra sau */
     if (age < 0.9) {
-      var g = age / 0.9, w = B.pos(D ? Math.min(x.v, (x.h.lsd || R.last)) : x.v, rp3Lane(x.h, n, x.d));
+      var g = age / 0.9, w = B.pos(D ? Math.min(x.v, (x.h.lsd || R.last)) : x.v, x.ln);
       flat(w, (0.7 + (x.h.mine ? 3 : 1.6) * Math.sqrt(g)) * f, 4, 0.35, col, (x.h.mine ? 0.95 : 0.22) * (1 - g), x.gr);
       for (k = 0; k < 7 * q; k++) {
         var a = (fx3Rnd(k, i) - 0.5) * 2.2, l = (0.6 + 3 * fx3Rnd(k, i + 9)) * g * f, pp = v3a(v3a(x.pt, x.hd, -Math.cos(a) * l), side, Math.sin(a) * l);
@@ -8658,7 +8694,7 @@ function fx3Geo(S, H, eye, t, q) {
       if (!x.h.mine && z > 2 && q < 2) return;
       var pr = null;
       for (var j = 0; j <= N; j++) {
-        var vv = Math.max(0, x.v - 0.25 * f - (j / N) * Ln), b = B.pos(vv, rp3Lane(x.h, n, x.d));
+        var vv = Math.max(0, x.v - 0.25 * f - (j / N) * Ln), b = B.pos(vv, x.ln);
         b = v3a(b, side, r[0] * f);
         b[1] += (r[1] + 0.03 * Math.sin(vv * 1.3 + z * 2)) * f;
         var up = r[2] * f, A = [b[0], b[1] - up, b[2]], C = [b[0], b[1] + up, b[2]];
@@ -18162,7 +18198,7 @@ function fmOk(id) {
 /* các cảnh: { k: 'in' | 'run' | 'out', d: giây phim } ; 'run' chạy replay từ a đến b (giây mô phỏng).
    Xuất phát 5 giây, rồi từ 600 m cuối đến 2 giây sau khi Uma của bạn (tối đa hạng 4) qua đích; trận ngắn thì chạy liền */
 function fmScenes(R) {
-  var K = rp3Scale(R), T1 = R.fr[R.fr.length - 1][0], tc = rpCross(R), H = R.horses.slice().sort(function (a, b) { return a.fo - b.fo; });
+  var K = rp3Scale(R), T1 = rpT1(R), tc = rpCross(R), H = R.horses.slice().sort(function (a, b) { return a.fo - b.fo; });
   var me = H.filter(function (h) { return h.mine; })[0], last = H[Math.min(3, H.length - 1, Math.max(0, me ? me.fo : 0))], a = 0;
   R.fr.some(function (f) { if (Math.max.apply(null, f[1]) >= R.dist - 600) return true; a = f[0]; });
   var b = Math.min(T1, (tc[last.i] == null ? T1 : tc[last.i]) + 2 / K), s = 5 / K, out = [{ k: 'in', d: 2.6 }];
