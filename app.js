@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v14.8': 'Support details now compare the card with yours: stats gained or lost at each LB in the same deck. Look up every Uma and every SR / SSR Support already out in Japan, even those 2–3 years away from Global; conditional Unique effects on Support cards are now spelled out',
   'v14.7': 'Deep analysis of every CM final: how much of the gap came from position, stats, Aptitude, skills or HP, what each skill was worth, your chance before the race and what to improve',
   'v14.6': 'CM / LoH and pull suggestions now come with real numbers: how often an Uma finished 1st in CM 16–23, the strongest Uma in the same cup in Japan, and how many Class 6 decks use a Support',
   'v14.4': 'Team results are split by CM and LoH, cups on the same course are no longer mixed',
@@ -3679,6 +3680,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v14.8', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Chi tiết Support so luôn với thẻ của bạn: mỗi mức LB hơn hay kém bao nhiêu chỉ số trong cùng một deck. Tra cứu đủ mọi thẻ Uma và Support SR / SSR đã ra ở bản Nhật, kể cả thẻ còn 2–3 năm nữa mới đến Global; Unique effect có điều kiện của Support giờ hiện thành câu.' },
   { 'Phiên bản': 'v14.7', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Phân tích sâu từng trận chung kết: khoảng cách đến từ vị trí, chỉ số, Aptitude, skill hay HP, skill nào đáng mấy thân, cơ hội thắng trước trận và nên thêm gì.' },
   { 'Phiên bản': 'v14.6', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Gợi ý CM / LoH và pull có số liệu thật đi kèm: tỉ lệ về nhất của Uma ở CM 16–23, Uma mạnh cùng kỳ ở Nhật, Support có trong bao nhiêu bộ bài Class 6.' },
   { 'Phiên bản': 'v14.4', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Thắng thua theo đội chia theo từng kỳ CM / LoH, không còn gộp các kỳ cùng sân.' },
@@ -16531,6 +16533,7 @@ document.addEventListener('input', function (e) {
 /* v10: trang chi tiết thẻ (gọn hơn GameTora). PC = khung nổi giữa màn hình, điện thoại = tấm kéo từ dưới lên.
    Uma: Aptitude, Growth, skill (Unique / có sẵn / Potential / Evo / từ event), Secret event, Fast Learner, phần của bạn.
    Support: chỉ số theo LB0–MLB (mặc định LB của bạn), Unique effect, Gold / Hint / event skill.
+   Thẻ Nhật còn xa Global cũng tra được (D.uma / D.sp có xa = 1, v14.8); Unique effect có điều kiện: cdUx.
    Mở: phần tử có data-card="u<id>" hoặc "s<id>" ở bất kỳ trang nào. Dữ liệu: data/tra_cuu.js (tải lười). */
 'use strict';
 
@@ -16646,7 +16649,7 @@ function cdBn(id) {
   if (!show.length) return '';
   return '<div class="cxbn">' + show.map(function (b) {
     var live = b.s <= TODAY && b.e >= TODAY;
-    return '<a href="#/banners/bn-' + b.s + '"' + (up.length ? ' class="on"' : '') + '><small>' + (live ? X('On banner', 'Đang có banner') : up.length ? 'Banner' : X('Last banner', 'Banner gần nhất')) + '</small>' + (dd(b.e).getUTCFullYear() == dd(TODAY).getUTCFullYear() || b.e >= TODAY ? dm(b.s) + ' – ' + dm(b.e) : fdy(b.s)) + '</a>';
+    return '<a href="#/banners/bn-' + b.s + '"' + (up.length ? ' class="on"' : '') + '><small>' + (live ? X('On banner', 'Đang có banner') : up.length ? 'Banner' : X('Last banner', 'Banner gần nhất')) + '</small>' + (dd(b.e).getUTCFullYear() == dd(TODAY).getUTCFullYear() || b.e >= TODAY ? dm(b.s) + ' – ' + dm(b.e) + (b.e > TODAY + 300 ? ' ' + dd(b.e).getUTCFullYear() : '') : fdy(b.s)) + '</a>';
   }).join('') + '</div>';
 }
 /* 1 skill gọn: icon + tên (viền theo độ hiếm), bấm mở popup chi tiết skill (skPop, 21_skills.js) */
@@ -16709,6 +16712,30 @@ function cdUma(D, id) {
   h += evtCard('u', id);
   return h;
 }
+/* hiệu ứng Unique có điều kiện (loại từ 101, D.sp[id].un.x = [loại, giá trị, giá trị 1…4]) thành 1 câu; loại chưa rõ nghĩa thì bỏ qua */
+var CD_UXS = { 1: ['speed', 'tốc độ'], 2: ['acceleration', 'gia tốc'], 3: ['recovery', 'hồi sức'] };
+function cdUx(D, e) {
+  var t = e[0], a = e[1], b = e[2], c = e[3], d = e[4], f = e[5];
+  var ef = function (k, v) { return esc(D.efn[k] || '') + (k == 28 ? ' ' : ' +') + v + ((D.efp || []).indexOf(k) >= 0 ? '%' : ''); }, TE = function (v) { return ef(8, v); };
+  if (t == 101 && D.efn[b]) return X('Bond ', 'Bond từ ') + a + X('+: ', ': ') + ef(b, c) + (d && D.efn[d] ? ', ' + ef(d, f) : '');
+  if (t == 102) return X('Bond ', 'Bond từ ') + a + X('+, outside its own training type: ', ', khi không ở đúng loại bài tập của thẻ: ') + TE(b);
+  if (t == 103) return X('Deck has ' + a + '+ Support types: ', 'Deck có từ ' + a + ' loại Support: ') + TE(b);
+  if (t == 104) return X('Every ' + N(a) + ' fans: ', 'Mỗi ' + N(a) + ' fan: ') + TE(1) + X(', up to ', ', tối đa ') + b + '%';
+  if (t == 105) return X('Each Support in the deck: starting stat of its type +', 'Mỗi Support trong deck: chỉ số đầu của loại thẻ đó +') + a;
+  if (t == 106) return X('After each Friendship Training: ', 'Sau mỗi lần Friendship Training: ') + ef(b, c) + X(', up to ' + a + ' times', ', tối đa ' + a + ' lần');
+  if (t == 107) return X('Less energy, more Friendship Bonus', 'Càng ít thể lực, Friendship Bonus càng cao');
+  if (t == 108) return X('Higher max energy: ', 'Thể lực tối đa càng cao: ') + TE(f).replace('+', X('up to +', 'tới +'));
+  if (t == 109) return X('Higher bond across the deck: ', 'Bond cả deck càng cao: ') + TE(20).replace('+', X('up to +', 'tới +'));
+  if (t == 110) return X('Each other Support in the same training: ', 'Mỗi Support khác cùng bài tập: ') + TE(b);
+  if (t == 111) return X('Each level of the training: ', 'Mỗi cấp của bài tập: ') + TE(b);
+  if (t == 112) return a + '%' + X(' chance the training cannot fail', ' cơ hội bài tập không thể thất bại');
+  if (t == 113 && D.efn[a]) return 'Friendship Training: ' + ef(a, b);
+  if (t == 114) return X('More energy left: ', 'Còn nhiều thể lực: ') + TE(c).replace('+', X('up to +', 'tới +'));
+  if (t == 115) return X('Whole deck: ', 'Cả deck: ') + ef(a, b);
+  if (t == 116 && CD_UXS[a] && D.efn[b]) return X('Each ' + CD_UXS[a][0] + ' skill learned: ', 'Mỗi skill ' + CD_UXS[a][1] + ' đã học: ') + ef(b, c) + X(', up to ' + d + ' skills', ', tối đa ' + d + ' skill');
+  if (t == 117) return X('Higher training levels: ', 'Tổng cấp các bài tập càng cao: ') + TE(c).replace('+', X('up to +', 'tới +'));
+  return '';
+}
 function cdSup(D, id) {
   var m = D.sp[id];
   if (!m) return cdHead('s', id, null) + '<p class="mut cxw">' + X('No details for this card yet.', 'Chưa có thông tin cho thẻ này.') + '</p>';
@@ -16716,21 +16743,23 @@ function cdSup(D, id) {
   var pct = {};
   (D.efp || []).forEach(function (k) { pct[k] = 1; });
   var h = cdHead('s', id, m);
-  h += '<div class="cxlb" role="group" aria-label="Limit break">' + ['LB0', 'LB1', 'LB2', 'LB3', 'MLB'].map(function (t, i) {
+  h += stBox(D, id, lb) || '<div class="cxlb" role="group" aria-label="Limit break">' + ['LB0', 'LB1', 'LB2', 'LB3', 'MLB'].map(function (t, i) {
       return '<button type="button" data-cdlb="' + i + '"' + (i == lb ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + t + (my && my.own && (my.lb || 0) == i ? '<i aria-hidden="true"></i>' : '') + '</button>';
     }).join('') + '<small>Lv ' + lv[lb] + '</small></div>';
   h += cdSec(X('Effects', 'Hiệu ứng'), '<div class="cxef">' + m.ef.map(function (e) {
       var v = e[1][lb], diff = e[1].some(function (x) { return x != e[1][0]; });
       return '<span class="' + (v ? '' : 'off') + '"><small>' + esc(D.efn[e[0]] || e[0]) + '</small><b class="num' + (diff ? ' lb' : '') + '">' + v + (pct[e[0]] ? '%' : '') + '</b></span>';
     }).join('') + '</div>');
-  if (m.un) {
+  var ux = ((m.un || {}).x || []).map(function (e) { return cdUx(D, e); }).filter(Boolean);
+  if (m.un && (m.un.e.length || ux.length)) {
     var lock = lv[lb] < (m.un.lv || 0);
-    h += cdSec('Unique effect <small>Lv ' + (m.un.lv || '') + '</small>', '<div class="cxef' + (lock ? ' lock' : '') + '">' + m.un.e.map(function (e) {
+    h += cdSec('Unique effect' + (m.un.lv ? ' <small>Lv ' + m.un.lv + '</small>' : ''), '<div class="cxef' + (lock ? ' lock' : '') + '">' + m.un.e.map(function (e) {
         return '<span><small>' + esc(D.efn[e[0]] || e[0]) + '</small><b class="num">' + e[1] + (pct[e[0]] ? '%' : '') + '</b></span>';
-      }).join('') + '</div>');
+      }).join('') + ux.map(function (s) { return '<p class="cxux">' + s + '</p>'; }).join('') + '</div>');
   }
   h += cdSec('Gold skill', m.g.map(function (s) { return cdSk(D, s); }).join(''));
-  h += cdSec(X('Hint skills', 'Skill gợi ý'), '<div class="cxsks">' + m.h.filter(function (s) { return m.g.indexOf(s) < 0; }).map(function (s) { return cdSk(D, s, null, 'h'); }).join('') + '</div>');
+  var hs = m.h.filter(function (s) { return m.g.indexOf(s) < 0; });
+  if (hs.length) h += cdSec(X('Hint skills', 'Skill gợi ý'), '<div class="cxsks">' + hs.map(function (s) { return cdSk(D, s, null, 'h'); }).join('') + '</div>');
   h += cdSec(X('From events', 'Từ event'), '<div class="cxsks">' + m.ev.filter(function (s) { return m.g.indexOf(s) < 0; }).map(function (s) { return cdSk(D, s, null, 'e'); }).join('') + '</div>');
   h += evtCard('s', id);
   return h;
@@ -17728,7 +17757,7 @@ function gyReady() {
 function* gySteps() {
   gySync();
   gyCups({ s: TODAY });
-  var B = M.B.filter(function (b) { return b.e >= TODAY; }), U = Object.keys(trc().uma);
+  var B = M.B.filter(function (b) { return b.e >= TODAY; }), U = Object.keys(trc().uma).filter(function (u) { return !trc().uma[u].xa; }); /* thẻ còn xa chỉ để tra cứu */
   for (var C of cbCups().map(cbCup).concat(GY.cups)) {
     for (var v of VETS || []) { cbUma(v, C); yield; }
     for (var u of U) { aceStys(trc().uma[u], C).forEach(function (y) { aceKit(u, C, y); }); yield; }
@@ -21046,6 +21075,283 @@ if (typeof document != 'undefined' && document.getElementById('cman')) {
     faWant();
   });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { FA_IN = es[es.length - 1].isIntersecting; faWant(); }, { threshold: [0, 0.02, 0.1] }).observe($('sec-an'));
+}
+
+;
+/* js/42_so_the.js */
+/* So thẻ (v14.8, người dùng chọn 23/12/2026): Support này ở từng mức LB hơn hay kém thẻ bạn đang dùng bao nhiêu chỉ số, trong cùng một deck.
+   stDeck: deck mạnh nhất từ thẻ đang có theo khung uma.guide (2 Speed, 2 Wit, thẻ của kịch bản, 1 thẻ cùng loại với thẻ đang xét).
+   stRun: nuôi thử 62 lượt tập theo công thức chỉ số của game; hai deck dùng chung các lượt ngẫu nhiên nên chỉ còn khác nhau ở thẻ.
+   Không giả lập event, cơ chế riêng và skill của kịch bản: skill và đánh giá cộng đồng hiện riêng (stBox, trong trang chi tiết thẻ).
+   KỊCH BẢN MỚI trên Global: thêm 1 mục vào ST_KB, rồi chạy tools/so_the/doi_chieu.mjs xem thứ hạng còn khớp Game8 không.
+   Kết quả nhớ ở localStorage oishi-so-the; đổi cách tính thì tăng số đầu trong stSig. */
+'use strict';
+
+/* mức tăng nền cấp 1–5 của 5 bài tập: [Speed, Stamina, Power, Guts, Wit, Skill Pts, thể lực]. link = Support của kịch bản, up = số lần tập để lên 1 cấp,
+   rb = hệ số Friendship Training từ cơ chế kịch bản (ước lượng), run = lợi từ các cuộc đua khi chưa có Race Bonus [mỗi chỉ số, Skill Pts] (ước lượng) */
+var ST_KB = [
+  { n: 'Grandmasters', src: 'uma.guide/guides/grand-masters', link: 30137, up: 4, rb: 1.25, run: [18, 300], b: [
+    [[10, 0, 3, 0, 0, 5, -19], [11, 0, 3, 0, 0, 5, -20], [12, 0, 3, 0, 0, 5, -21], [13, 0, 4, 0, 0, 5, -23], [14, 0, 5, 0, 0, 5, -25]],
+    [[0, 8, 0, 6, 0, 5, -20], [0, 9, 0, 6, 0, 5, -21], [0, 10, 0, 6, 0, 5, -22], [0, 11, 0, 7, 0, 5, -24], [0, 12, 0, 8, 0, 5, -26]],
+    [[0, 4, 9, 0, 0, 5, -20], [0, 4, 10, 0, 0, 5, -21], [0, 4, 11, 0, 0, 5, -22], [0, 5, 12, 0, 0, 5, -24], [0, 6, 13, 0, 0, 5, -26]],
+    [[2, 0, 3, 9, 0, 5, -20], [2, 0, 3, 10, 0, 5, -21], [2, 0, 3, 11, 0, 5, -22], [3, 0, 3, 12, 0, 5, -24], [3, 0, 4, 13, 0, 5, -26]],
+    [[2, 0, 0, 0, 8, 5, 5], [2, 0, 0, 0, 9, 5, 5], [2, 0, 0, 0, 10, 5, 5], [3, 0, 0, 0, 11, 5, 5], [4, 0, 0, 0, 12, 5, 5]]] },
+];
+var ST_TY = { speed: 0, stamina: 1, power: 2, guts: 3, intelligence: 4, friend: 5, group: 6 };
+var ST_W = [1, 0.8, 1, 0.6, 0.9, 0.4]; /* 1 điểm mỗi loại đáng bao nhiêu khi chọn bài tập và chọn thẻ */
+var ST_T = 62, ST_N = 300, ST_ND = 60; /* lượt tập mỗi lần nuôi; số lần nuôi khi so thẻ, khi tìm deck */
+var ST_KEY = 'oishi-so-the', ST = { k: '', d: {}, r: {} }, ST_JOB = null;
+
+function stKb() { return ST_KB[ST_KB.length - 1]; }
+/* số ngẫu nhiên 0–1 cố định theo hạt s */
+function stRnd(s) {
+  var t = (s + 0x6D2B79F5) | 0;
+  t = Math.imul(t ^ (t >>> 15), 1 | t);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+/* thẻ ở mức LB → số liệu để chạy */
+function stCard(id, lb) {
+  var m = trc().sp[id], E = {}, fb = 1, sp = 1, lv = { 3: 30, 2: 25, 1: 20 }[m.r] + 5 * lb;
+  m.ef.forEach(function (e) { if (e[0] == 1) fb = 1 + e[1][lb] / 100; else E[e[0]] = e[1][lb]; });
+  var on = m.un && lv >= (m.un.lv || 0);
+  if (on) m.un.e.forEach(function (e) {
+    if (e[0] == 1) fb *= 1 + e[1] / 100; /* Unique nhân với hiệu ứng thường, không cộng */
+    else if (e[0] == 19) sp = 1 + e[1] / 100;
+    else E[e[0]] = (E[e[0]] || 0) + e[1];
+  });
+  var g = function (k) { return E[k] || 0; }, es = m.es || [0, 0, 0, 0, 0, 0, 0, 0];
+  return { id: +id, ch: m.ch, lb: lb, t: ST_TY[m.ty], fb: fb, te: g(8), mo: g(2), rb: g(15), sr: (100 + g(19)) * sp, ib: g(14), ec: g(28), wr: g(31),
+    bs: [g(3), g(4), g(5), g(6), g(7), g(30)], st: [9, 10, 11, 12, 13].map(g), es: es, ee: 1 + g(26) / 100, ux: on && m.un.x ? m.un.x : [] };
+}
+function stAdd(a, k, v) {
+  if (k == 1) a.f *= 1 + v / 100;
+  else if (k == 2) a.mo += v;
+  else if (k == 8) a.te += v;
+  else if (k >= 3 && k <= 7) a.bs[k - 3] += v;
+  else if (k == 30) a.bs[5] += v;
+}
+/* Unique có điều kiện (loại từ 101, cùng cách đọc với cdUx ở 22_cards.js). c: { i thẻ thứ mấy, r đang Friendship Training, n số thẻ cùng bài tập, t bài tập, T lượt, lv cấp } */
+function stUx(e, a, c, G) {
+  var k = e[0], v = e[1], x = e[2], y = e[3], late = Math.min(1, c.T / 40);
+  if (k == 101) { if (G.bond[c.i] >= v) { stAdd(a, x, y); if (e[4]) stAdd(a, e[4], e[5]); } }
+  else if (k == 102) { if (G.bond[c.i] >= v && c.t != c.own) a.te += x; }
+  else if (k == 103) { if (G.types >= v) a.te += x; }
+  else if (k == 104) a.te += x * Math.min(1, c.T / 45);
+  else if (k == 106) { if (c.r) a.f *= 1 + (Math.min(v, G.fr[c.i]) * y) / 100; }
+  else if (k == 107) a.f *= 1 + Math.max(0, Math.min(15, (100 - G.en) / 5)) / 100;
+  else if (k == 108) a.te += 8;
+  else if (k == 109) a.te += (20 * G.bond.reduce(function (p, q) { return p + Math.min(100, q); }, 0)) / (G.bond.length * 100);
+  else if (k == 110) a.te += x * (c.n - 1);
+  else if (k == 111) a.te += x * (c.lv + 1);
+  else if (k == 113) { if (c.r) stAdd(a, v, x); }
+  else if (k == 114) a.te += Math.min(y, G.en / 5);
+  else if (k == 116) stAdd(a, x, y * e[4] * late);
+  else if (k == 117) a.te += y * late;
+}
+/* nuôi thử deck L lần thứ n → [5 chỉ số, Skill Pts] */
+function stRun(L, n, K) {
+  var st = [0, 0, 0, 0, 0, 0], use = [0, 0, 0, 0, 0], ty = {}, rb = 0, eE = 0, k;
+  var G = { en: 100, fr: L.map(function () { return 0; }), bond: L.map(function (c) { return c.ib + c.es[7] / 2; }) };
+  L.forEach(function (c) { ty[c.t] = 1; rb += c.rb; eE += c.es[6] / ST_T; for (k = 0; k < 6; k++) st[k] += (k < 5 ? c.st[k] : 0) + c.es[k] * c.ee; });
+  L.forEach(function (c) {
+    c.ux.forEach(function (e) {
+      if (e[0] == 105) L.forEach(function (d) { if (d.t < 5) st[d.t] += e[1]; else for (k = 0; k < 5; k++) st[k] += e[2]; });
+      if (e[0] == 115) G.bond = G.bond.map(function (b) { return b + e[2]; });
+    });
+  });
+  G.types = Object.keys(ty).length;
+  for (var T = 0; T < ST_T; T++) {
+    G.en = Math.min(100, G.en + eE);
+    var hot = (T >= 28 && T < 32) || (T >= 46 && T < 50), at = [[], [], [], [], []], bv = -1e9, B = null;
+    L.forEach(function (c, i) {
+      /* mỗi thẻ: đúng loại nặng 100 + Specialty Priority, 4 bài khác mỗi bài 100, vắng mặt 50 */
+      var x = stRnd(n * 7919 + T * 131 + i * 17 + 1), p;
+      if (c.t > 4) p = Math.floor(x * 6);
+      else if ((x *= c.sr + 450) < c.sr) p = c.t;
+      else if ((x -= c.sr) < 50) p = 5;
+      else { p = Math.min(3, Math.floor((x - 50) / 100)); if (p >= c.t) p++; }
+      if (p < 5) at[p].push(i);
+    });
+    for (var t = 0; t < 5; t++) {
+      var lv = hot ? 4 : Math.min(4, Math.floor(use[t] / K.up)), b = K.b[t][lv], P = at[t], te = 0, mo = 0, f = 1, R = 0, bs = [0, 0, 0, 0, 0, 0], v = 0, g = [0, 0, 0, 0, 0, 0];
+      P.forEach(function (i) {
+        var c = L[i], r = c.t == t && G.bond[i] >= 80, a = { f: c.fb, te: c.te, mo: c.mo, bs: c.bs.slice() };
+        c.ux.forEach(function (e) { stUx(e, a, { i: i, r: r, n: P.length, t: t, own: c.t, T: T, lv: lv }, G); });
+        te += a.te; mo += a.mo;
+        for (var j = 0; j < 6; j++) bs[j] += a.bs[j];
+        if (r) { f *= a.f; R++; }
+      });
+      var m = (1 + 0.2 * (1 + mo / 100)) * (1 + te / 100) * (1 + 0.05 * P.length) * f * (R ? K.rb : 1);
+      for (k = 0; k < 6; k++) if (b[k]) {
+        g[k] = Math.min(100, (b[k] + bs[k]) * m * (k < 5 ? 1.06 : 1)); /* 1.06: Growth trung bình */
+        v += g[k] * ST_W[k] * (k < 5 && st[k] > 1200 ? 0.5 : 1);
+      }
+      P.forEach(function (i) { if (G.bond[i] < 80) v += 8 * Math.min(1, (80 - G.bond[i]) / 7) * Math.max(0, 1 - T / 45); });
+      v += b[6] * 0.35;
+      if (b[6] < 0 && G.en + b[6] < 20) v -= (20 - G.en - b[6]) * 2.2; /* sắp hết thể lực: dễ thất bại */
+      if (v > bv) { bv = v; B = { t: t, g: g, P: P, e: b[6] }; }
+    }
+    if (G.en < 38 && bv < 38) { G.en = Math.min(100, G.en + 48); continue; } /* nghỉ */
+    if (!hot) use[B.t]++;
+    for (k = 0; k < 6; k++) st[k] += B.g[k];
+    var ec = 1;
+    B.P.forEach(function (i) {
+      var c = L[i];
+      ec *= 1 - c.ec / 100;
+      if (c.t == B.t && G.bond[i] >= 80) { G.fr[i]++; if (B.t == 4) G.en += c.wr; }
+      G.bond[i] += 7;
+    });
+    G.en = Math.max(0, Math.min(100, G.en + (B.e < 0 ? B.e * ec : B.e)));
+  }
+  for (k = 0; k < 6; k++) {
+    st[k] += K.run[k < 5 ? 0 : 1] * (1 + rb / 100);
+    if (k < 5 && st[k] > 1200) st[k] = 1200 + (st[k] - 1200) / 2; /* phần trên 1200 chỉ tính nửa */
+  }
+  return st;
+}
+function stVal(st) { return st.reduce(function (a, x, k) { return a + x * ST_W[k]; }, 0); }
+/* deck là [[thẻ, LB]…]; trả về N lần nuôi. Bản * nghỉ giữa chừng để màn hình không đứng */
+function* stManyG(d, N) {
+  var L = d.map(function (x) { return stCard(x[0], x[1]); }), K = stKb(), o = [];
+  for (var n = 0; n < N; n++) { o.push(stRun(L, n, K)); if (n % 30 == 29) yield; }
+  return o;
+}
+function stMany(d, N) {
+  var it = stManyG(d, N), r;
+  do r = it.next(); while (!r.done);
+  return r.value;
+}
+function stMean(R) { return R.reduce(function (a, st) { return a + stVal(st); }, 0) / R.length; }
+/* thay thẻ: chênh trung bình { v điểm quy đổi, s tổng 5 chỉ số, p Skill Pts, e sai số của s } */
+function stDiff(A, B) {
+  var n = A.length, S = 0, Q = 0, v = 0, p = 0;
+  A.forEach(function (a, i) {
+    var x = 0;
+    for (var k = 0; k < 5; k++) x += a[k] - B[i][k];
+    S += x; Q += x * x; p += a[5] - B[i][5]; v += stVal(a) - stVal(B[i]);
+  });
+  return { v: v / n, s: S / n, p: p / n, e: Math.sqrt(Math.max(0, Q / n - (S / n) * (S / n)) / n) };
+}
+
+/* ---------- deck của bạn ---------- */
+function stOwn() {
+  var S = trc().sp;
+  return ((M && M.SP) || []).filter(function (x) { return x.own && S[x.id] && S[x.id].r >= 2; }).map(function (x) { return [+x.id, x.lb || 0]; });
+}
+/* đổi khi thẻ hoặc LB đổi; đổi cách tính ở file này thì tăng số đầu */
+function stSig() {
+  return '1:' + stKb().n + ':' + stOwn().sort(function (a, b) { return a[0] - b[0]; }).join(';');
+}
+function stSync() {
+  var k = stSig();
+  if (ST.k == k) return;
+  ST = { k: k, d: {}, r: {} };
+  try { var o = JSON.parse(localStorage.getItem(ST_KEY) || 'null'); if (o && o.k == k) ST = o; } catch (e) {}
+}
+/* 6 ô của deck khi xét thẻ loại t */
+function stSlots(t, own) {
+  var hasL = own.some(function (x) { return x[0] == stKb().link; });
+  return [0, 0, 4, 4, hasL ? -1 : 0, t];
+}
+/* tìm deck mạnh nhất từ thẻ đang có: điền lần lượt rồi thử đổi từng ô 1 vòng. Không đủ thẻ cho khung → null */
+function* stDeck(t) {
+  var own = stOwn(), S = trc().sp, slot = stSlots(t, own), d = [];
+  var free = function (x, i) { return !d.some(function (y, j) { return j != i && y && S[y[0]].ch == S[x[0]].ch; }); };
+  for (var pass = 0; pass < 2; pass++) for (var i = 0; i < 6; i++) {
+    if (slot[i] < 0) { d[i] = own.filter(function (x) { return x[0] == stKb().link; })[0]; continue; }
+    var best = null;
+    for (var x of own) {
+      if (ST_TY[S[x[0]].ty] != slot[i] || !free(x, i)) continue;
+      var e = d.slice();
+      e[i] = x;
+      var v = stMean(yield* stManyG(e.filter(Boolean), ST_ND));
+      if (!best || v > best.v) best = { v: v, x: x };
+    }
+    if (!best) return null;
+    d[i] = best.x;
+  }
+  return d;
+}
+/* deck để so thẻ loại t. Speed và Wit: deck mạnh hơn trong hai kiểu 3 Speed 2 Wit / 2 Speed 3 Wit; loại khác: deck có 1 thẻ loại đó */
+function* stBase(t) {
+  var k = t == 4 ? 0 : t;
+  if (ST.d[k] !== undefined) return ST.d[k];
+  var d = yield* stDeck(k), e = k ? null : yield* stDeck(4);
+  if (e && (!d || stMean(yield* stManyG(e, ST_N)) > stMean(yield* stManyG(d, ST_N)))) d = e;
+  return (ST.d[k] = d);
+}
+/* thẻ id ở 5 mức LB so với deck của bạn → { d: deck, L: [{ lb, j ô bị thay, v, s, p, e }] } */
+function* stCmp(id) {
+  var S = trc().sp, t = ST_TY[S[id].ty], d = yield* stBase(t), L = [];
+  if (!d) return (ST.r[id] = { d: null, L: [] });
+  var put = function (j, lb) { var e = d.slice(); e[j] = [+id, lb]; return e; };
+  /* ô thay được: cùng loại, và sau khi thay không có 2 thẻ cùng nhân vật; nhiều ô thì chọn ô lợi nhất khi MLB */
+  var J = [0, 1, 2, 3, 4, 5].filter(function (j) {
+    return ST_TY[S[d[j][0]].ty] == t && !d.some(function (y, i) { return i != j && S[y[0]].ch == S[id].ch; });
+  }), best = null;
+  for (var j of J) {
+    var v = J.length > 1 ? stMean(yield* stManyG(put(j, 4), ST_ND)) : 0;
+    if (!best || v > best.v) best = { v: v, j: j };
+  }
+  if (!best) return (ST.r[id] = { d: d, L: [] });
+  var B = yield* stManyG(d, ST_N);
+  for (var lb = 0; lb < 5; lb++) L.push(Object.assign({ lb: lb, j: best.j }, stDiff(yield* stManyG(put(best.j, lb), ST_N), B)));
+  return (ST.r[id] = { d: d, L: L });
+}
+/* so được khi là SR / SSR của 5 loại bài tập; Pal và Group phụ thuộc kịch bản nên không chấm */
+function stCan(id) {
+  var m = trc() && trc().sp[id];
+  return !!(m && m.r >= 2 && ST_TY[m.ty] < 5 && M && (M.SP || []).some(function (x) { return x.own; }));
+}
+/* chạy từng đợt 30 ms; mở thẻ khác thì bỏ việc đang dở */
+function stWant(id, done) {
+  stSync();
+  if (ST.r[id]) return ST.r[id];
+  if (ST_JOB && ST_JOB.id == id) return null;
+  var J = (ST_JOB = { id: id }), k = ST.k, it = stCmp(id);
+  (function step() {
+    if (ST_JOB !== J || ST.k != k) return;
+    var t0 = performance.now(), r;
+    try { do r = it.next(); while (!r.done && performance.now() - t0 < 30); }
+    catch (e) { console.error(e); ST_JOB = null; return; }
+    if (!r.done) return void setTimeout(step, 0);
+    ST_JOB = null;
+    try { localStorage.setItem(ST_KEY, JSON.stringify(ST)); } catch (e) {}
+    done();
+  })();
+  return null;
+}
+
+/* ---------- hiện trong trang chi tiết Support ---------- */
+function stNum(x, e) {
+  var n = Math.round(x);
+  return e != null && Math.abs(x) < 2 * e ? '–' : (n > 0 ? '+' : n < 0 ? '−' : '') + N(Math.abs(n));
+}
+function stBox(D, id, lb) {
+  if (!stCan(id)) return '';
+  var r = stWant(id, function () { if (CD.k == 's' && CD.id == String(id)) cdDraw(); }), h = '', T = X('Compared with your cards', 'So với thẻ của bạn');
+  if (r && !r.L.length) return '';
+  var I = myIdx(), my = I.s[id];
+  /* 5 ô này thay luôn cho hàng nút LB của trang chi tiết; chấm = LB bạn đang có */
+  h += '<div class="stlb" role="group" aria-label="Limit break">' + [0, 1, 2, 3, 4].map(function (l) {
+    var s = r ? stNum(r.L[l].s, r.L[l].e) : '…';
+    return '<button type="button" data-cdlb="' + l + '" aria-pressed="' + (l == lb) + '" class="' + (l == lb ? 'on' : '') + (s[0] == '+' ? ' up' : '') + '"><small>' + (l == 4 ? 'MLB' : 'LB' + l) +
+      (my && my.own && (my.lb || 0) == l ? '<i aria-hidden="true"></i>' : '') + '</small><b class="num">' + s + '</b></button>';
+  }).join('') + '</div>';
+  if (!r) return cdSec(T, h + '<p class="stt">' + X('Calculating…', 'Đang tính…') + '</p>');
+  var c = r.L[lb], o = r.d[c.j], self = o[0] == id;
+  h += '<p class="stt">' + X('Total stats at the end of a career', 'Tổng chỉ số cuối lượt nuôi') + ' · Skill Pts <b class="num">' + (stNum(c.p) || 0) + '</b></p>';
+  h += '<div class="std">' + r.d.map(function (x, i) {
+    return (i == c.j ? '<span class="out">' : '<span>') + skAva({ u: 0, id: x[0], m: D.sp[x[0]] }, I.s[x[0]]) + '</span>';
+  }).join('') + '<small>' + (self ? X('Your ', 'Thẻ ') + (o[1] == 4 ? 'MLB' : 'LB' + o[1]) + X(' copy is in this deck', ' của bạn đang ở trong deck này')
+    : X('Replaces ', 'Thay ') + esc(D.sp[o[0]].n) + ' ' + (o[1] == 4 ? 'MLB' : 'LB' + o[1])) + ' · ' + stKb().n + '</small></div>';
+  /* skill đáng săn ở các CM / LoH sau ngày mở banner gần nhất (gySup, 25_goi_y.js); thẻ còn xa thì chưa có kỳ nào để so */
+  var bn = cardBanners(+id).filter(function (b) { return b.e >= TODAY; })[0], sk = bn && !D.sp[id].xa ? gySup(id, gyCups({ s: bn.s })).slice(0, 2) : [];
+  if (sk.length) h += '<div class="stk">' + sk.map(function (x) { return cdSk(D, x.id, '+' + aceN(x.v) + ' ' + X('lengths', 'thân')); }).join('') + '</div>';
+  var cc = typeof CC_SUP != 'undefined' ? CC_SUP[id] : 0;
+  if (cc) h += '<p class="stt">uma.guide: <b>' + (cc == 3 ? X('must pull', 'nên pull') : X('good, not required', 'tốt, không bắt buộc')) + '</b></p>';
+  return cdSec(T, h);
 }
 
 ;

@@ -6173,6 +6173,23 @@ button.cbr:hover { background: rgba(255, 255, 255, 0.04); }
 .cxef b.lb { color: var(--pink); }
 .cxef span.off { opacity: 0.4; }
 .cxef.lock { opacity: 0.4; }
+.stlb { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.stlb button { all: unset; box-sizing: border-box; cursor: pointer; padding: 8px 4px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); text-align: center; }
+.stlb button.on { background: rgba(255, 255, 255, 0.12); }
+.stlb button:focus-visible { outline: 2px solid var(--pink); }
+.stlb small { display: block; font-size: 12px; color: var(--t2); }
+.stlb b { font-size: 17px; font-weight: 600; }
+.stlb .up b { color: var(--pink); }
+.stt { margin: 8px 0 0; font-size: 13px; color: var(--t2); }
+.stt b { color: var(--t1); font-weight: 600; }
+.std { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.std .kla { display: block; }
+.std .kla.on { box-shadow: none; }
+.std .out .kla.on { box-shadow: 0 0 0 1.5px var(--pink); }
+.std small { font-size: 13px; color: var(--t2); }
+.stlb i { display: inline-block; width: 5px; height: 5px; margin-left: 4px; border-radius: 50%; background: var(--pink); vertical-align: middle; }
+.stk { margin-top: 10px; }
+.cxux { grid-column: 1 / -1; margin: 0; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); font-size: 13px; line-height: 1.5; }
 body.cxopen { overflow: hidden; }
 @media (max-width: 700px) {
   .cxp {
