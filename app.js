@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v14.7': 'Deep analysis of every CM final: how much of the gap came from position, stats, Aptitude, skills or HP, what each skill was worth, your chance before the race and what to improve',
   'v14.6': 'CM / LoH and pull suggestions now come with real numbers: how often an Uma finished 1st in CM 16–23, the strongest Uma in the same cup in Japan, and how many Class 6 decks use a Support',
   'v14.4': 'Team results are split by CM and LoH, cups on the same course are no longer mixed',
   'v14.3': 'Training plan now runs on race simulation: your Uma ranked by chance to finish 1st, target stats, and how many lengths each skill and each 100 stat points are worth',
@@ -3678,6 +3679,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v14.7', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Phân tích sâu từng trận chung kết: khoảng cách đến từ vị trí, chỉ số, Aptitude, skill hay HP, skill nào đáng mấy thân, cơ hội thắng trước trận và nên thêm gì.' },
   { 'Phiên bản': 'v14.6', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Gợi ý CM / LoH và pull có số liệu thật đi kèm: tỉ lệ về nhất của Uma ở CM 16–23, Uma mạnh cùng kỳ ở Nhật, Support có trong bao nhiêu bộ bài Class 6.' },
   { 'Phiên bản': 'v14.4', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Thắng thua theo đội chia theo từng kỳ CM / LoH, không còn gộp các kỳ cùng sân.' },
   { 'Phiên bản': 'v14.3', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Đơn nuôi dựa trên mô phỏng đua: xếp Uma đang có theo cơ hội về nhất, chỉ số cần đạt, mỗi skill và mỗi 100 điểm chỉ số đáng bao nhiêu thân.' },
@@ -5164,14 +5166,16 @@ function rpSim(v) {
     fc = i32(),
     fs = i32();
   o += p1;
-  var fr = [];
+  var fr = [],
+    bk = []; /* bk: mỗi khung hình, Uma nào đang bị chặn phía trước (1 / 0) */
   for (var f = 0; f < fc; f++) {
     var st = o,
       t = v.getFloat32(o, true),
       ds = [];
     var sp = [],
       hp = [],
-      tm = [];
+      tm = [],
+      bf = [];
     for (var h = 0; h < hn; h++) {
       var q = st + 4 + h * hfs;
       ds.push(Math.round(v.getFloat32(q, true) * 10) / 10);
@@ -5179,9 +5183,11 @@ function rpSim(v) {
         sp.push(v.getUint16(q + 6, true) / 100);
         hp.push(v.getUint16(q + 8, true));
         tm.push(v.getInt8(q + 10));
+        bf.push(v.getInt8(q + 11) >= 0 ? 1 : 0);
       }
     }
     fr.push([Math.round(t * 100) / 100, ds, sp, hp, tm]);
+    bk.push(bf);
     o = st + fs;
   }
   var p2 = i32();
@@ -5189,7 +5195,7 @@ function rpSim(v) {
   var res = [];
   for (var h2 = 0; h2 < hn; h2++) {
     var s2 = o;
-    res.push({ fo: v.getInt32(s2, true), lsd: v.getFloat32(s2 + 18, true), rs: v.getUint8(s2 + 22) });
+    res.push({ fo: v.getInt32(s2, true), dl: v.getFloat32(s2 + 12, true), lsd: v.getFloat32(s2 + 18, true), rs: v.getUint8(s2 + 22) });
     o = s2 + hrs;
   }
   var p3 = i32();
@@ -5212,7 +5218,21 @@ function rpSim(v) {
     else if (ty == 4 || ty == 5) ev2.push([Math.round(t2 * 100) / 100, ty, ps[0]]);
     o = s3 + sz;
   }
-  return { fr: fr, res: res, ev: ev, ev0: ev0, ev2: ev2, v2: hfs >= 12 };
+  return { fr: fr, res: res, ev: ev, ev0: ev0, ev2: ev2, bk: bk, v2: hfs >= 12 };
+}
+/* số giây bị Uma khác chặn ngay phía trước: [cả trận, từ mét last tới đích] */
+function rpBlocked(sim, i, dist, last) {
+  var o = [0, 0];
+  for (var k = 1; k < sim.fr.length; k++) {
+    var x = sim.fr[k][1][i],
+      dt = sim.fr[k][0] - sim.fr[k - 1][0];
+    if (!sim.bk[k][i] || x >= dist) continue;
+    o[0] += dt;
+    if (x >= last) o[1] += dt;
+  }
+  return o.map(function (v) {
+    return Math.round(v * 10) / 10;
+  });
 }
 async function rpParse(name, text) {
   var m = name.match(/CM\s*(\d+)/i);
@@ -5225,8 +5245,11 @@ async function rpParse(name, text) {
   (d.playerTeamMemberArray || []).forEach(function (h) {
     mine[h.horseIndex] = 1;
   });
+  var last = (d.phaseCalculator || {}).phaseLastStartDistance || (cs.distance * 2) / 3;
   var horses = d.raceHorse.map(function (h) {
-    var rh = h.responseHorseData || {};
+    var rh = h.responseHorseData || {},
+      st = rh.running_style || 1,
+      di = distType(cs.distance || 0);
     return {
       i: h.horseIndex,
       card: rh.card_id || rh.cardId || 0,
@@ -5238,11 +5261,28 @@ async function rpParse(name, text) {
       post: h.postNumber,
       lsd: (sim.res[h.horseIndex] || {}).lsd,
       rs: rh.running_style || 0,
+      /* v14.7, cho 41_chung_ket.js: giờ chạy thật, chỉ số, Aptitude [cự ly, mặt sân, chiến thuật], tâm trạng, đội, độ yêu thích, skill đã học, xuất phát chậm (giây), bị chặn [cả trận, chặng cuối] (giây) */
+      tr: h.finishTimeRaw,
+      s: [rh.speed, rh.stamina, rh.pow, rh.guts, rh.wiz],
+      ap: [
+        [rh.proper_distance_short, rh.proper_distance_mile, rh.proper_distance_middle, rh.proper_distance_long][di - 1],
+        cs.ground == 2 ? rh.proper_ground_dirt : rh.proper_ground_turf,
+        [rh.proper_running_style_nige, rh.proper_running_style_senko, rh.proper_running_style_sashi, rh.proper_running_style_oikomi][st - 1],
+      ],
+      m: rh.motivation,
+      tm: rh.team_id,
+      pop: rh.popularity,
+      sk: (rh.skill_array || []).map(function (s) {
+        return s.skill_id;
+      }),
+      dl: Math.round(((sim.res[h.horseIndex] || {}).dl || 0) * 1000) / 1000,
+      bl: rpBlocked(sim, h.horseIndex, cs.distance, last),
     };
   });
   var pc = d.phaseCalculator || {};
   return {
     cm: +m[1],
+    cid: cs.id,
     dist: cs.distance,
     ground: cs.ground,
     weather: d.weather,
@@ -5507,6 +5547,7 @@ function rpMoment(c) {
     '<ol class="rp8l"></ol></div>' +
     '<ul class="mom">' + mom.map(function (m) { return '<li class="i-' + m[0] + '">' + m[1] + '</li>'; }).join('') + '</ul>' +
     rpChartHtml(R, c.id) +
+    (my ? '<button type="button" class="phmore" data-facm="' + c.id + '">' + X('Analyse this final', 'Phân tích trận này') + '</button>' : '') +
     (nSk ? '<details class="rpres"><summary>' + X('Skills used', 'Kỹ năng đã dùng') + ' · ' + nSk + '</summary><div class="rpsk" data-cm="' + c.id + '"></div></details>' : '') +
     '<details class="rpres"><summary>' + RT('Bảng kết quả đầy đủ') + '</summary><table class="tb"><tbody>' + rows + '</tbody></table></details></div>'
   );
@@ -7051,7 +7092,8 @@ function renderCmAn() {
       })
       .join('') +
     '</tbody></table></div></details>';
-  el.innerHTML = strip + riv + chart + st + ut + per;
+  el.innerHTML = faBox(ids) + '<div id="faAll">' + faSum(ids) + '</div>' + strip + riv + chart + st + ut + per;
+  faWant();
 }
 
 ;
@@ -11205,6 +11247,7 @@ function raceOut() {
   Object.keys(RACES).forEach(function (k) {
     var R = RACES[k], cc = R.cc || (typeof ovCC == 'function' ? ovCC(R.cm) : null);
     o[k] = cc ? Object.assign({}, R, { cc: cc }) : R;
+    if (faOf(+k)) o[k] = Object.assign({}, o[k], { fa: faOf(+k) }); /* kết quả mô phỏng trận chung kết (41_chung_ket.js) */
   });
   return o;
 }
@@ -20618,6 +20661,392 @@ function dmBarHtml(k) {
   if (typeof document == 'undefined' || !$('sec-dn') || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (es) { DM_IN = es[es.length - 1].isIntersecting; dmWant(); }, { threshold: [0, 0.05, 0.2] }).observe($('sec-dn'));
 })();
+
+;
+/* js/41_chung_ket.js */
+/* Phân tích trận chung kết CM (v14.7, PvP › Chung kết).
+   Phần tính chắc (faDec): khoảng cách với đối thủ về trước nhất, tách thành Vị trí, Chỉ số, Aptitude, Skill, còn lại là HP / diễn biến.
+     Lấy giờ thật ở cửa chặng cuối và ở đích trong replay, chạy lại chặng cuối bằng công thức tốc độ / gia tốc của game (aceRun) với chỉ số
+     và skill đã kích thật, lần lượt đổi từng thứ sang của đối thủ. Các phần cộng lại luôn đúng bằng khoảng cách thật.
+   Phần ước tính (faSteps): cho đúng 9 Uma đó đua lại nhiều lần bằng máy của 34_mo_phong.js → cơ hội trước trận, 100 điểm chỉ số đáng mấy thân.
+     Chạy nền khi khung đang hiện, nhớ ở localStorage oishi-final; điện thoại nhận trong races.json (R.fa).
+   Replay đọc từ bản cũ chưa có chỉ số (h.s) thì chỉ hiện biểu đồ khoảng cách. */
+'use strict';
+
+var FA_KEY = 'oishi-final', FA_R = {}, FA_J = null, FA_IN = false, FA_N = 400, FA_S = 900; /* số trận: cơ hội thắng, đo chỉ số */
+var FA = { cm: null, i: null, C: {}, D: {} };
+try { FA_R = JSON.parse(localStorage.getItem(FA_KEY) || '{}') || {}; } catch (e) {}
+var FA_ENV = { g: { Good: 1, Soft: 2, Hard: 3, Bad: 4 }, s: { Spring: 1, Summer: 2, Fall: 3, Winter: 4, CherryBlossom: 5 }, w: { Sunny: 1, Cloudy: 2, Rainy: 3, Snow: 4 } };
+var FA_ST = ['Speed', 'Stamina', 'Power', 'Guts', 'Wit'];
+
+/* ---------- dữ liệu của 1 trận ---------- */
+function faHas(R) {
+  return !!(R && R.v2 && R.horses.length && R.horses.every(function (h) { return h.s && h.sk && h.ap && h.tr; }));
+}
+/* đổi cách tính thì tăng số đầu */
+function faSig(R) {
+  return '1:' + Math.round(R.horses.reduce(function (a, h) { return a + (h.tr || 0); }, 0) * 1000);
+}
+function faOf(id) {
+  var R = RACES[id], r = FA_R[id];
+  if (!faHas(R)) return null;
+  if (r && r.k == faSig(R)) return r;
+  return R.fa && R.fa.k == faSig(R) ? R.fa : null;
+}
+function faCup(R) {
+  var o = FA.C[R.cm], cc = (trc().crs || {})[R.cid] || R.cc || ovCC(R.cm);
+  if (o && o.R === R) return o;
+  if (!cc) return null;
+  return (FA.C[R.cm] = { R: R, id: 'F' + R.cm, G: crsGeo(cc), sf: R.ground == 2 ? 'dirt' : 'turf', di: distType(R.dist), tc: cc.tc, mk: {},
+    env: { ground_condition: FA_ENV.g[R.cond], season: FA_ENV.s[R.season], weather: FA_ENV.w[R.weather] } });
+}
+function faSort(R) {
+  return R.horses.slice().sort(function (a, b) { return a.fo - b.fo; });
+}
+function faMine(R) {
+  return faSort(R).filter(function (h) { return h.mine; });
+}
+/* đối thủ để so: Uma không phải của mình về trước nhất */
+function faRef(R) {
+  return faSort(R).filter(function (h) { return !h.mine; })[0];
+}
+/* giờ (giây) Uma i tới mét d; ở đích lấy giờ thật */
+function faAt(R, h, d) {
+  return d >= R.dist && h.tr ? h.tr : rp3TimeAt(R, h.i, d);
+}
+/* Uma không đủ HP: cạn trước đích từ 10 m, hoặc phải nước rút muộn / không nước rút được */
+function faHp(R, h) {
+  var x = rpRunStats(R, h).oos, out = x == null ? 0 : Math.round(R.dist - x), late = h.lsd < 0 ? -1 : Math.max(0, Math.round(h.lsd - R.last));
+  return { out: out >= RS_OUT ? out : 0, late: late < 0 || late > 15 ? late : 0, low: out >= RS_OUT || late < 0 || late > 15 };
+}
+
+/* ---------- tách khoảng cách ---------- */
+/* chặng cuối của 1 Uma: chỉ số lúc đua (tâm trạng, skill xanh đã kích), tốc độ vào chặng, skill còn tác dụng */
+function faLeg(R, h) {
+  var S = trc().sk, x0 = R.last, md = MP_MD[h.m || 3], st = { speed: h.s[0] * md, power: h.s[2] * md, guts: h.s[3] * md, di: h.ap[0], sf: h.ap[1] }, A = [];
+  var t0 = faAt(R, h, x0), k = 0;
+  while (k < R.fr.length - 1 && R.fr[k][1][h.i] < x0) k++;
+  R.ev0.concat(R.ev).forEach(function (e) {
+    var s = S[e[2]];
+    if (e[1] != h.i || !s) return;
+    var o = { id: +e[2], at: x0, dur: (s.t / 10000) * (R.dist / 1000), ts: 0, cs: 0, ac: 0 };
+    (s.e || []).forEach(function (q) {
+      var v = q[1] / 10000, n = ['speed', '', 'power', 'guts'][q[0] - 1];
+      if (q[2] && q[2] != 11) return;
+      if (n && s.k == 'pas') st[n] = Math.max(1, st[n] + v);
+      if (q[0] == 27) o.ts += v;
+      if (q[0] == 21 || q[0] == 22) o.cs += v;
+      if (q[0] == 31) o.ac += v;
+    });
+    if ((!o.ts && !o.cs && !o.ac) || !(o.dur > 0)) return;
+    if (e[0] < t0) { o.dur -= t0 - e[0]; if (o.dur <= 0.05) return; } else o.at = rpDistAt(R, h.i, e[0]);
+    if (o.at < R.dist) A.push(o);
+  });
+  return { st: st, y: h.rs || 1, v: R.fr[k][2][h.i], t0: t0, t: h.tr - t0, A: A };
+}
+function faRun(C, st, y, v, A) {
+  var x0 = C.R.last;
+  return aceRun(C.G, y, st, [{ at: x0, dur: 0, ts: 0, cs: 0, ac: 0 }].concat(A), { t: 0, tr: [[x0, v, 0]] }).t;
+}
+/* h so với w, tính bằng thân, dương = h chậm hơn → { tot, pos, stat, apt, sk, etc, hp, L: skill chặng cuối của h, W: của w } */
+function faDec(R, h, w) {
+  var key = R.cm + ':' + h.i + ':' + w.i, old = FA.D[key], C = trc() && faHas(R) ? faCup(R) : null;
+  if (old && old.R === R) return old;
+  if (!C) return null;
+  var a = faLeg(R, h), b = faLeg(R, w), as = Object.assign({}, a.st, { di: b.st.di, sf: b.st.sf });
+  var ha = faRun(C, a.st, a.y, a.v, a.A), h0 = faRun(C, a.st, a.y, a.v, []), h1 = faRun(C, a.st, b.y, b.v, []), h2 = faRun(C, as, b.y, b.v, []);
+  var w0 = faRun(C, b.st, b.y, b.v, []), wa = faRun(C, b.st, b.y, b.v, b.A), n = aceLen;
+  /* mỗi skill: phần của riêng nó, chia lại để tổng khớp với cả bộ (nhiều skill cùng lúc lợi ít hơn cộng lẻ) */
+  var one = function (l, t0, all) {
+    var L = l.A.map(function (o) { return { id: o.id, at: o.at, v: Math.max(0, t0 - faRun(C, l.st, l.y, l.v, [o])) }; }), s = L.reduce(function (q, o) { return q + o.v; }, 0);
+    L.forEach(function (o) { o.v = s > 0 ? n((o.v / s) * (t0 - all)) : 0; });
+    return L.filter(function (o) { return o.v >= 0.05; }).sort(function (p, q) { return q.v - p.v; });
+  };
+  var d = { R: R, tot: n(h.tr - w.tr), pos: n(a.t0 - b.t0 + h0 - h1), stat: n(h2 - w0), apt: n(h1 - h2), sk: n(ha - h0 - (wa - w0)), hp: faHp(R, h).low || faHp(R, w).low, ent: n(a.t0 - b.t0) };
+  d.etc = d.tot - d.pos - d.stat - d.apt - d.sk;
+  d.L = one(a, h0, ha);
+  d.W = one(b, w0, wa);
+  return (FA.D[key] = d);
+}
+/* skill đối thủ mang mà Uma h chưa có (hoặc mới có bản yếu hơn), kích được ở trận này → [{ id, v: thân, n: mấy đối thủ có }] */
+function faMiss(R, h) {
+  var C = faCup(R), S = trc().sk, own = {}, G = {}, y = h.rs || 1;
+  h.sk.forEach(function (id) { var g = S[id] && cbGrp(id); if (g) own[g] = Math.max(own[g] || 0, aceGain(id, C, y)); });
+  R.horses.forEach(function (q) {
+    var seen = {};
+    if (q.mine) return;
+    q.sk.forEach(function (id) {
+      var s = S[id], g = s && cbGrp(id);
+      if (!s || seen[g] || !/^[gn]$/.test(s.r) || !/^(acc|spd)$/.test(s.k) || !mpGet(id) || !cbEval(id, C, y).ok) return;
+      var v = aceGain(id, C, y) - (own[g] || 0);
+      if (v < 0.3) return;
+      seen[g] = 1;
+      var x = (G[g] = G[g] || { id: id, v: 0, n: 0 });
+      x.n++;
+      if (v > x.v) { x.v = v; x.id = id; }
+    });
+  });
+  return Object.keys(G).map(function (g) { return G[g]; }).sort(function (a, b) { return b.v - a.v || b.n - a.n; });
+}
+/* skill h đã học, đáng từ 0,3 thân ở sân này nhưng không kích trong trận */
+function faDud(R, h) {
+  var C = faCup(R), S = trc().sk, on = {};
+  R.ev0.concat(R.ev).forEach(function (e) { if (e[1] == h.i) on[e[2]] = 1; });
+  return h.sk.filter(function (id) { return !on[id] && S[id] && /^(acc|spd)$/.test(S[id].k); })
+    .map(function (id) { return { id: id, v: aceGain(id, C, h.rs || 1) }; }).filter(function (x) { return x.v >= 0.3; }).sort(function (a, b) { return b.v - a.v; });
+}
+
+/* ---------- mô phỏng ---------- */
+function faU(h) {
+  return { s: h.s, m: h.m || 3, y: h.rs || 1, team: h.tm, pop: h.pop, gate: h.i + 1, sk: h.sk, di: h.ap[0], sf: h.ap[1], st: h.ap[2] };
+}
+/* mỗi yield là phần đã xong (0–1); trả { k, n, w: [số trận về nhất của từng Uma], u: Uma của mình được đo, st: [thân mỗi +100 chỉ số] } */
+function* faSteps(R) {
+  var C = faCup(R), rnd = mpRng(R.cm * 7919 + 13), U = R.horses.map(faU), P = mpPrep(C, U), all = FA_N + FA_S, done = 0, i, k;
+  var w = U.map(function () { return 0; }), me = R.horses.indexOf(faMine(R)[0]);
+  for (i = 0; i < FA_N; i++) { w[mpRun(P, rnd).ord[0]]++; yield ++done / all; }
+  var S = [0, 1, 2, 3, 4].map(function () { return [[0, 0, 0], [0, 0, 0]]; }); /* [bớt 100, thêm 100] × [số trận, tổng, tổng bình phương] */
+  for (i = 0; i < FA_S; i++) {
+    var b = S.map(function () { return rnd() < 0.5 ? 1 : 0; }), V = U.slice();
+    V[me] = Object.assign({}, U[me], { s: U[me].s.map(function (v, k) { return Math.max(1, v + (b[k] ? 100 : -100)); }) });
+    var t = mpRun(mpPrep(C, V), rnd).t, d = Math.max(-3, Math.min(3, t.reduce(function (a, x, j) { return j == me ? a : a + x; }, 0) / (t.length - 1) - t[me]));
+    for (k = 0; k < 5; k++) { var q = S[k][b[k]]; q[0]++; q[1] += d; q[2] += d * d; }
+    yield ++done / all;
+  }
+  return { k: faSig(R), n: FA_N, w: w, u: R.horses[me].i, st: S.map(function (x) {
+    var a = x[0], b = x[1], m = b[1] / b[0] - a[1] / a[0], e = Math.sqrt((a[2] / a[0] - Math.pow(a[1] / a[0], 2)) / a[0] + (b[2] / b[0] - Math.pow(b[1] / b[0], 2)) / b[0]);
+    return m > 2 * e ? Math.round((aceLen(m) / 2) * 10) / 10 : 0; /* dưới 2 lần sai số: chưa thấy lợi */
+  }) };
+}
+/* cơ hội trước trận → { my: % đội mình, u: { chỉ số Uma: % }, tm: [[đội, %, của mình]] cao trước } */
+function faOdds(R, r) {
+  if (!r) return null;
+  var o = { my: 0, u: {}, tm: [] }, T = {};
+  R.horses.forEach(function (h, k) {
+    var p = (r.w[k] / r.n) * 100, t = (T[h.tm] = T[h.tm] || [h.tm, 0, 0]);
+    o.u[h.i] = p;
+    t[1] += p;
+    if (h.mine) { o.my += p; t[2] = 1; }
+  });
+  o.tm = Object.keys(T).map(function (k) { return T[k]; }).sort(function (a, b) { return b[1] - a[1]; });
+  return o;
+}
+/* PC: khung hiện ra thì chạy trận đang xem trước, rồi tới các trận còn lại. Điện thoại dùng kết quả PC gửi, chưa có thì bấm nút */
+function faWant(go) {
+  var ids = Object.keys(RACES).map(Number).filter(function (id) { return faHas(RACES[id]) && faMine(RACES[id]).length && !faOf(id); }).sort(function (a, b) { return b - a; });
+  if (FA_J || !trc() || !M || PAGE != 'cm' || !ids.length || (typeof NH_SHARE != 'undefined' && NH_SHARE)) return;
+  if (!go && (REMOTE || !FA_IN || $('sec-an').matches('.shut, .pcoff'))) return;
+  if (go && ids.indexOf(FA.cm) < 0) return;
+  var id = ids.indexOf(FA.cm) >= 0 ? FA.cm : ids[0];
+  if (!faCup(RACES[id])) return;
+  var J = (FA_J = { id: id, p: 0, it: faSteps(RACES[id]) });
+  faBar();
+  (function run() {
+    if (MP.key || MPT_J || DM_J || document.hidden) return setTimeout(run, 400); /* nhường các lượt mô phỏng khác */
+    if (PAGE != 'cm') { FA_J = null; return; }
+    var t = performance.now(), x;
+    try { do x = J.it.next(); while (!x.done && performance.now() - t < 24); }
+    catch (e) { console.error('v5', e); return; } /* giữ FA_J: không chạy lại lỗi cũ */
+    if (!x.done) { J.p = x.value; faBar(); return setTimeout(run, 12); }
+    FA_J = null;
+    FA_R[id] = x.value;
+    try { localStorage.setItem(FA_KEY, JSON.stringify(FA_R)); } catch (e) {}
+    if (id == FA.cm) faDraw();
+    if ($('faAll')) $('faAll').innerHTML = faSum(Object.keys(RACES).map(Number));
+    if (!REMOTE && ids.length == 1 && typeof phoneSyncSoon == 'function') phoneSyncSoon(4000);
+    faWant();
+  })();
+}
+function faBar() {
+  var b = document.querySelector('#fa .mpb'), g = document.querySelector('#fa [data-fago]'), on = FA_J && FA_J.id == FA.cm;
+  if (!b) return;
+  b.hidden = !on;
+  if (g) g.parentElement.hidden = !!on;
+  b.firstChild.style.width = (on ? FA_J.p * 100 : 0) + '%';
+}
+
+/* ---------- hiển thị ---------- */
+function faV(v) {
+  return aceN(Math.abs(v)) + X(' lengths', ' thân');
+}
+/* tên Uma; đối thủ trùng tên với Uma khác trong trận thì ghi thêm chiến thuật */
+function faNm(R, h) {
+  return esc(h.name) + (!h.mine && R.horses.filter(function (q) { return q.name == h.name; }).length > 1 ? ' (' + (RS_SHORT[h.rs] || '') + ')' : '');
+}
+var FA_P = [
+  ['pos', 'Position', 'Vị trí'], ['stat', 'Stats', 'Chỉ số'], ['apt', 'Aptitude', 'Aptitude'], ['sk', 'Final-leg skills', 'Skill chặng cuối'], ['etc', 'Race flow', 'Diễn biến'],
+];
+/* 1 phần của khoảng cách → câu giải thích, dùng chung cho lúc thua (lose) và lúc thắng */
+function faWhy(R, h, w, d, k) {
+  var v = '<b>' + faV(d[k]) + '</b>', lose = d[k] > 0, W = faNm(R, w), a = faHp(R, h), b = faHp(R, w);
+  if (k == 'pos') return lose ? X('Position cost ' + v, 'Vị trí làm mất ' + v) + (d.ent > 0.5 ? X(': entered the final leg ' + faV(d.ent) + ' behind', ': vào chặng cuối đã sau ' + faV(d.ent)) : '') : X('Position gained ' + v + ' going into the final leg', 'Vị trí vào chặng cuối giúp hơn ' + v);
+  if (k == 'stat') {
+    var L = [0, 2, 3].map(function (i) { return [FA_ST[i], h.s[i] - w.s[i]]; }).filter(function (x) { return lose ? x[1] <= -30 : x[1] >= 30; }).sort(function (x, y) { return Math.abs(y[1]) - Math.abs(x[1]); }).slice(0, 2);
+    var t = L.length ? ': ' + L.map(function (x) { return x[0] + ' ' + (x[1] > 0 ? '+' : '−') + Math.abs(x[1]); }).join(', ') : '';
+    return (lose ? X('Lower stats cost ', 'Chỉ số thấp hơn làm mất ') : X('Higher stats gained ', 'Chỉ số cao hơn giúp hơn ')) + v + t;
+  }
+  if (k == 'apt') return (lose ? X('Aptitude cost ', 'Aptitude làm mất ') : X('Aptitude gained ', 'Aptitude giúp hơn ')) + v + ': ' + [0, 1].filter(function (i) { return h.ap[i] != w.ap[i]; }).map(function (i) { return [X('distance ', 'cự ly '), X('surface ', 'mặt sân ')][i] + cbG(h.ap[i]) + X(' against ', ' so với ') + cbG(w.ap[i]); }).join(', ');
+  if (k == 'sk') return (lose ? X('Final-leg skills cost ', 'Skill chặng cuối kém ') : X('Final-leg skills gained ', 'Skill chặng cuối hơn ')) + v + ': ' + X(d.L.length + ' useful against ' + d.W.length + ' of ' + W, d.L.length + ' skill có ích so với ' + d.W.length + ' của ' + W);
+  if (lose && a.low) return X('Running out of HP cost ', 'Thiếu HP làm mất ') + v + (a.out ? X(': empty ' + a.out + ' m before the finish', ': cạn khi còn ' + a.out + ' m') : X(': the last spurt came late', ': nước rút muộn'));
+  if (!lose && b.low) return X(W + ' ran short of HP, worth ' + v, W + ' thiếu HP, giúp hơn ' + v);
+  return (lose ? X('Race flow cost ', 'Diễn biến trận làm mất ') : X('Race flow gained ', 'Diễn biến trận giúp hơn ')) + v + (lose && h.bl && h.bl[1] >= 1 ? X(' (blocked for ' + h.bl[1].toFixed(1) + ' s)', ' (bị chặn ' + h.bl[1].toFixed(1) + ' giây)') : '');
+}
+function faGapT(R, h, w) {
+  return faV(aceLen(h.tr - w.tr)) + ' (' + Math.abs(h.t - w.t).toFixed(2) + X(' s)', ' giây)');
+}
+/* kết luận của cả trận: kết quả, 2 lý do lớn nhất, cơ hội trước trận, Uma không có cơ hội */
+function faSay(R, O) {
+  var h = faMine(R)[0], w = faRef(R), d = faDec(R, h, w), won = h.tr < w.tr, W = faNm(R, w), out = [];
+  out.push('<b>' + faNm(R, h) + '</b> ' + (won ? X('won by ' + faGapT(R, h, w) + ' over ' + W, 'về nhất, hơn ' + W + ' ' + faGapT(R, h, w)) : X('finished ' + ordn(h.fo + 1) + ', ' + faGapT(R, h, w) + ' behind ' + W, 'về thứ ' + (h.fo + 1) + ', sau ' + W + ' ' + faGapT(R, h, w))));
+  if (d) FA_P.map(function (p) { return p[0]; }).filter(function (k) { return won ? d[k] <= -0.5 : d[k] >= 0.5; }).sort(function (a, b) { return Math.abs(d[b]) - Math.abs(d[a]); }).slice(0, 2).forEach(function (k) { out.push(faWhy(R, h, w, d, k)); });
+  if (O) {
+    var at = O.tm.findIndex(function (t) { return t[2]; }) + 1, p = Math.round(O.my), weak = faMine(R).filter(function (q) { return O.u[q.i] < 3; });
+    out.push(X('Simulated chance to win before the race: <b>' + p + '%</b>, ' + ordn(at) + ' of ' + O.tm.length + ' teams', 'Cơ hội thắng trước trận theo mô phỏng: <b>' + p + '%</b>, thứ ' + at + '/' + O.tm.length + ' đội'));
+    if (weak.length) out.push(X('Almost no chance (under 3%): ', 'Gần như không có cơ hội (dưới 3%): ') + '<b>' + weak.map(function (q) { return faNm(R, q); }).join(', ') + '</b>');
+  }
+  return out;
+}
+/* biểu đồ: 3 Uma của mình cách đối thủ mấy thân ở từng mét; trên vạch 0 là đang dẫn trước đối thủ đó */
+function faChart(R, h, w) {
+  var nar = innerWidth <= 700, W0 = nar ? 330 : 620, H0 = nar ? 220 : 270, L = 34, B = 22, T = 10, D = R.dist, st = 20, me = faMine(R), S = {}, x;
+  me.forEach(function (q) {
+    S[q.i] = [];
+    for (x = st; x <= D; x += st) { var a = faAt(R, q, x), b = faAt(R, w, x); if (a != null && b != null) S[q.i].push([x, aceLen(a - b)]); }
+  });
+  var v = S[h.i].map(function (p) { return p[1]; }), hi = Math.max(3, Math.max.apply(null, v) * 1.15), lo = Math.min(-3, Math.min.apply(null, v) * 1.15);
+  var xs = function (d) { return L + (d / D) * (W0 - L - 6); }, ys = function (g) { return T + ((g - lo) / (hi - lo)) * (H0 - T - B); };
+  var step = [1, 2, 5, 10, 20, 50, 100].filter(function (s) { return (hi - lo) / s <= 6; })[0] || 200, s = '';
+  [0, D / 6, (D * 2) / 3, (D * 5) / 6, D].forEach(function (d, i, A) {
+    if (i == 4) return;
+    s += '<rect class="ph' + i + '" x="' + xs(d).toFixed(1) + '" y="' + T + '" width="' + (xs(A[i + 1]) - xs(d)).toFixed(1) + '" height="' + (H0 - T - B) + '"/><text class="ax" x="' + ((xs(d) + xs(A[i + 1])) / 2).toFixed(1) + '" y="' + (H0 - 6) + '" text-anchor="middle">' + PHN[i] + '</text>';
+  });
+  for (var g = Math.ceil(lo / step) * step; g <= hi; g += step) s += '<line class="gr' + (g ? '' : ' z') + '" x1="' + L + '" x2="' + (W0 - 6) + '" y1="' + ys(g).toFixed(1) + '" y2="' + ys(g).toFixed(1) + '"/><text class="ax" x="' + (L - 6) + '" y="' + (ys(g) + 4).toFixed(1) + '" text-anchor="end">' + (g ? (g > 0 ? '−' : '+') + Math.abs(g) : 0) + '</text>';
+  me.slice().sort(function (a, b) { return (a === h) - (b === h); }).forEach(function (q) {
+    s += '<path class="ln' + (q === h ? ' on' : '') + '" d="' + S[q.i].map(function (p, i) { return (i ? 'L' : 'M') + xs(p[0]).toFixed(1) + ' ' + ys(p[1]).toFixed(1); }).join('') + '"/>';
+  });
+  return '<svg class="fasvg" data-d="' + D + '" data-l="' + L + '" data-w="' + W0 + '" viewBox="0 0 ' + W0 + ' ' + H0 + '" role="img" aria-label="' + X('Gap over the race', 'Khoảng cách theo quãng đường') + '"><defs><clipPath id="faClip"><rect x="' + L + '" y="' + T + '" width="' + (W0 - L - 6) + '" height="' + (H0 - T - B) + '"/></clipPath></defs>' +
+    s.replace(/<path/g, '<path clip-path="url(#faClip)"') + '<line class="xh" y1="' + T + '" y2="' + (H0 - B) + '" hidden/></svg>';
+}
+/* thanh hai phía: trái (hồng) = hơn đối thủ, phải = kém */
+function faBars(R, h, w, d) {
+  var mx = Math.max.apply(null, [1].concat(FA_P.map(function (p) { return Math.abs(d[p[0]]); })));
+  return '<div class="fabs">' + FA_P.filter(function (p) { return p[0] != 'apt' || Math.abs(d.apt) >= 0.05; }).map(function (p) {
+    var v = d[p[0]], n = p[0] == 'etc' && d.hp ? X('HP and race flow', 'HP và diễn biến') : X(p[1], p[2]);
+    return '<p><span>' + n + '</span><i><u class="' + (v > 0 ? 'l' : 'w') + '" style="' + (v > 0 ? 'left' : 'right') + ':50%;width:' + ((Math.abs(v) / mx) * 50).toFixed(1) + '%"></u></i><b class="num">' + aceN(-v, 1) + '</b></p>';
+  }).join('') + '<p class="t"><span>' + X('Total', 'Tổng') + '</span><i></i><b class="num">' + aceN(-d.tot, 1) + '</b></p></div>';
+}
+function faLine(id, v, tail) {
+  return trc().sk[id] ? cbLine(id, v, tail ? '<small class="fan">' + tail + '</small>' : '') : '';
+}
+function faFacts(R, h) {
+  var p = faHp(R, h), all = h.sk.length, on = {}, last = R.fr[R.fr.length - 1], end = 0;
+  R.ev0.concat(R.ev).forEach(function (e) { if (e[1] == h.i && h.sk.indexOf(e[2]) >= 0) on[e[2]] = 1; });
+  for (var k = 0; k < R.fr.length; k++) if (R.fr[k][1][h.i] >= R.dist || R.fr[k] === last) { end = R.fr[k][3][h.i]; break; }
+  var F = [
+    [X('Skills triggered', 'Skill đã kích'), Object.keys(on).length + '/' + all],
+    [X('Blocked', 'Bị chặn'), h.bl[0].toFixed(1) + X(' s', ' giây'), h.bl[1] >= 1],
+    [X('Start delay', 'Xuất phát chậm'), h.dl.toFixed(2) + X(' s', ' giây'), h.dl >= 0.08],
+    p.out ? [X('Out of HP', 'Cạn HP'), X(p.out + ' m left', 'còn ' + p.out + ' m'), 1] : [X('HP at the finish', 'HP về đích'), N(end), end < 1],
+  ];
+  if (rpRunStats(R, h).rush) F.push([X('Rushed', 'Mất bình tĩnh'), rpRunStats(R, h).rush + X('×', ' lần'), 1]);
+  return '<div class="faf">' + F.map(function (f) { return '<p><small>' + f[0] + '</small><b class="num' + (f[2] ? ' w' : '') + '">' + f[1] + '</b></p>'; }).join('') + '</div>';
+}
+/* 9 Uma của trận: chỉ số cao nhất mỗi cột in đậm */
+function faTable(R, O) {
+  var mx = FA_ST.map(function (s, i) { return Math.max.apply(null, R.horses.map(function (h) { return h.s[i]; })); });
+  return '<div class="tw"><table class="ant fat"><thead><tr><th class="r">#</th><th>Uma</th>' + (O ? '<th class="r">' + X('Chance', 'Cơ hội') + '</th>' : '') + FA_ST.map(function (s, i) { return '<th class="r' + (i > 2 ? ' hm' : '') + '">' + (innerWidth <= 700 ? s.slice(0, 3) : s) + '</th>'; }).join('') +
+    '<th class="r hm">' + X('Distance', 'Cự ly') + '</th><th class="r hm">Skill</th></tr></thead><tbody>' + faSort(R).map(function (h) {
+      return '<tr' + (h.mine ? ' class="me"' : '') + '><td class="r num">' + (h.fo + 1) + '</td><td><span class="fau">' + cbImg(h.card, 'cbi') + '<span>' + esc(h.name) + '<small>' + (RS_SHORT[h.rs] || '') + '</small></span></span></td>' + (O ? '<td class="r num">' + Math.round(O.u[h.i]) + '%</td>' : '') +
+        h.s.map(function (v, i) { return '<td class="r num' + (v == mx[i] ? ' mx' : '') + (i > 2 ? ' hm' : '') + '">' + v + '</td>'; }).join('') + '<td class="r hm">' + cbG(h.ap[0]) + '</td><td class="r num hm">' + h.sk.length + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+/* khung phân tích 1 trận */
+function faHtml(ids) {
+  var L = ids.filter(function (id) { return RACES[id] && faMine(RACES[id]).length && faRef(RACES[id]); }).sort(function (a, b) { return b - a; });
+  if (!L.length) return '';
+  if (L.indexOf(FA.cm) < 0) FA.cm = L[0];
+  var R = RACES[FA.cm], me = faMine(R), w = faRef(R), h = me.filter(function (q) { return q.i === FA.i; })[0] || me[0], full = trc() && faHas(R) && faCup(R), r = faOf(FA.cm), O = full ? faOdds(R, r) : null;
+  var d = full ? faDec(R, h, w) : null, sec = function (t, b, c) { return '<section' + (c ? ' class="' + c + '"' : '') + '><h3>' + t + '</h3>' + b + '</section>'; };
+  var out = '<div class="kmrow"><select id="faCm" aria-label="CM">' + L.map(function (id) { return '<option value="' + id + '"' + (id == FA.cm ? ' selected' : '') + '>' + esc(rsName('CM-' + id)) + '</option>'; }).join('') + '</select></div>';
+  if (full) out += '<ul class="fas">' + faSay(R, O).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><div class="mpb" role="progressbar" aria-label="' + X('Simulating this final', 'Đang mô phỏng trận này') + '" hidden><i></i></div>' + (r || !REMOTE ? '' : '<div class="rpq"><button type="button" data-fago="1">' + X('Simulate this final', 'Mô phỏng trận này') + '</button></div>');
+  out += '<div class="tabs faut" role="group" aria-label="' + X('Your Uma', 'Uma của bạn') + '">' + me.map(function (q) { return '<button type="button" data-fau="' + q.i + '"' + (q === h ? ' class="on"' : '') + '>' + cbImg(q.card, 'cbi') + '<span>' + esc(q.name) + '</span><small>' + ordn(q.fo + 1) + '</small></button>'; }).join('') + '</div>';
+  if (!R.v2 && !full) return out;
+  var c = sec(X('Lengths to ', 'Số thân so với ') + faNm(R, w), '<p class="far num"></p>' + faChart(R, h, w));
+  if (!full) return out + '<div class="fag">' + c + '</div>' + (!REMOTE && !faHas(R) ? '<p class="mut">' + X('Read the replays again to see the full analysis.', 'Đọc lại replay để xem phân tích đầy đủ.') + '</p>' : '');
+  var miss = faMiss(R, h).slice(0, 6), dud = faDud(R, h).slice(0, 4), none = X('None', 'Không có');
+  out += '<div class="fag">' + c + sec(X('Where the gap came from', 'Khoảng cách đến từ đâu'), faBars(R, h, w, d) + faFacts(R, h)) +
+    sec(X('Final-leg skills, in lengths', 'Skill chặng cuối, tính bằng thân'), '<div class="cb2">' + [[h, d.L], [w, d.W]].map(function (z) {
+      return cbCol(faNm(R, z[0]) + ' <small class="num">' + aceN(z[1].reduce(function (a, o) { return a + o.v; }, 0), 1) + '</small>', z[1].map(function (o) { return faLine(o.id, o.v); }), none);
+    }).join('') + '</div>') +
+    sec(X('Worth improving', 'Đáng cải thiện'), '<div class="cb2"><div><h4>' + X('Skills rivals had', 'Skill đối thủ có, bạn thiếu') + '</h4>' + (miss.map(function (x) { return faLine(x.id, x.v, x.n + '/' + R.horses.filter(function (q) { return !q.mine; }).length); }).join('') || '<p class="mut">' + none + '</p>') + '</div><div>' +
+      (r && r.u == h.i ? '<h4>' + X('Each +100 stat points', 'Mỗi 100 điểm chỉ số') + '</h4><div class="fap">' + FA_ST.map(function (s, i) { return '<p><span>' + s + '</span><b class="num">' + (r.st[i] ? aceN(r.st[i], 1) : '–') + '</b></p>'; }).join('') + '</div>' : '') +
+      (dud.length ? '<h4>' + X('Learned but did not trigger', 'Đã học nhưng không kích') + '</h4>' + dud.map(function (x) { return faLine(x.id, x.v); }).join('') : '') + '</div></div>') + '</div>';
+  return out + sec(X('The field', 'Cả 9 Uma'), faTable(R, O), 'faw');
+}
+function faBox(ids) {
+  if (!trc() && ids.some(function (id) { return faHas(RACES[id]); })) trcLoad().then(function () { if ($('fa')) { faDraw(); faAllDraw(); faWant(); } }, function () {});
+  return '<div id="fa">' + faHtml(ids) + '</div>';
+}
+function faDraw() {
+  if (!$('fa')) return;
+  $('fa').innerHTML = faHtml(Object.keys(RACES).map(Number));
+  faBar();
+}
+function faAllDraw() {
+  if ($('faAll')) $('faAll').innerHTML = faSum(Object.keys(RACES).map(Number));
+}
+/* gộp mọi trận: kỳ vọng thắng so với thật, các trận thua mất thân vào đâu, bao nhiêu suất gần như không có cơ hội */
+function faSum(ids) {
+  var h = '<h3 class="fah">' + X('All finals', 'Mọi trận chung kết') + '</h3>', L = !trc() ? [] : ids.filter(function (id) { return faHas(RACES[id]) && faMine(RACES[id]).length && faRef(RACES[id]) && faCup(RACES[id]); });
+  if (L.length < 2) return h;
+  var A = {}, n = 0, exp = 0, won = 0, sim = 0, weak = 0, seat = 0;
+  L.forEach(function (id) {
+    var R = RACES[id], m = faMine(R), d = faDec(R, m[0], faRef(R)), O = faOdds(R, faOf(id));
+    if (d.tot > 0) { n++; FA_P.forEach(function (p) { A[p[0]] = (A[p[0]] || 0) + d[p[0]]; }); A.tot = (A.tot || 0) + d.tot; }
+    if (O) { sim++; exp += O.my / 100; won += d.tot < 0; m.forEach(function (q) { seat++; weak += O.u[q.i] < 3; }); }
+  });
+  Object.keys(A).forEach(function (k) { A[k] /= n; });
+  A.hp = 1;
+  return h + '<div class="fag">' + (n ? '<section><h3>' + X('Average of ' + n + ' lost finals, in lengths', 'Trung bình ' + n + ' trận thua, tính bằng thân') + '</h3>' + faBars(null, null, null, A) + '</section>' : '') +
+    (sim == L.length ? '<section><h3>' + X('Before the race, by simulation', 'Trước trận, theo mô phỏng') + '</h3><div class="faf"><p><small>' + X('Expected wins', 'Số trận đáng thắng') + '</small><b class="num">' + exp.toFixed(1) + '</b></p><p><small>' + X('Actual wins', 'Thắng thật') + '</small><b class="num">' + won + '</b></p><p><small>' +
+      X('Uma with almost no chance', 'Uma gần như không có cơ hội') + '</small><b class="num' + (weak ? ' w' : '') + '">' + weak + '/' + seat + '</b></p></div></section>' : '') + '</div>';
+}
+
+if (typeof document != 'undefined' && document.getElementById('cman')) {
+  $('cman').addEventListener('change', function (e) {
+    if (e.target.id != 'faCm') return;
+    FA.cm = +e.target.value; FA.i = null;
+    faDraw(); faWant();
+  });
+  $('cman').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fau],[data-fago]');
+    if (!b) return;
+    if (b.dataset.fago) return faWant(1);
+    FA.i = +b.dataset.fau;
+    faDraw();
+  });
+  /* rê hoặc chạm trên biểu đồ: đang cách mấy thân ở mét đó */
+  $('cman').addEventListener('pointermove', function (e) {
+    var s = e.target.closest('.fasvg'), R = RACES[FA.cm];
+    if (!s) return;
+    var b = s.getBoundingClientRect(), W0 = +s.dataset.w, L = +s.dataset.l, px = ((e.clientX - b.left) / b.width) * W0, d = Math.max(1, Math.min(R.dist, ((px - L) / (W0 - L - 6)) * R.dist));
+    var h = faMine(R).filter(function (q) { return q.i === FA.i; })[0] || faMine(R)[0], t = faAt(R, h, d), u = faAt(R, faRef(R), d), x = s.querySelector('.xh'), g = aceLen(t - u);
+    if (t == null || u == null) return;
+    x.removeAttribute('hidden');
+    ['x1', 'x2'].forEach(function (k) { x.setAttribute(k, L + (d / R.dist) * (W0 - L - 6)); });
+    s.parentElement.querySelector('.far').textContent = Math.round(d) + ' m · ' + faV(g) + (g > 0 ? X(' behind', ' phía sau') : X(' ahead', ' phía trước'));
+  });
+  $('hof').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-facm]');
+    if (!b) return;
+    FA.cm = +b.dataset.facm; FA.i = null;
+    faDraw();
+    mucOpen($('sec-an'));
+    if (pcOn()) location.hash = '#/cm/sec-an'; else settle(function () { window.scrollTo({ top: $('sec-an').getBoundingClientRect().top + scrollY - mucTop() - 10, behavior: RM ? 'auto' : 'smooth' }); });
+    faWant();
+  });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { FA_IN = es[es.length - 1].isIntersecting; faWant(); }, { threshold: [0, 0.02, 0.1] }).observe($('sec-an'));
+}
 
 ;
 /* js/37_pc.js */

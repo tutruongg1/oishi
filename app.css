@@ -4829,6 +4829,73 @@ button.cbr:hover { background: rgba(255, 255, 255, 0.04); }
 .ant.per td:first-child {
   white-space: normal;
 }
+/* v14.7: phân tích 1 trận chung kết (41_chung_ket.js) */
+#fa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+#fa .kmrow { margin: 0; }
+#faCm { width: 100%; height: 44px; padding: 0 14px; border: 0; border-radius: 14px; background: rgba(255, 255, 255, 0.06); color: #fff; font-size: 15px; }
+#faCm option { background: #15131a; }
+#fa .cb2 h4 { margin-top: 0; }
+#fa .cb2 .fap + h4 { margin-top: 18px; }
+.fap p { display: flex; justify-content: space-between; align-items: center; min-height: 36px; margin: 0; font-size: 14px; color: var(--t2); }
+.fap p + p { border-top: 1px solid var(--ln); }
+.fap b { color: var(--tx); font-weight: 600; }
+#fa .mpb { margin: 0; }
+.fas { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.5; color: var(--t2); }
+.fas b { color: var(--tx); font-weight: 600; }
+.fas li:first-child { font-size: 17px; color: var(--tx); }
+.faut { display: flex; flex-wrap: wrap; gap: 8px; }
+.faut button { display: inline-flex; align-items: center; gap: 8px; }
+.faut .cbi { width: 24px; height: 24px; }
+.faut small { font-size: 12px; opacity: 0.75; }
+.fag { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; }
+:is(.fag, #fa) > section { min-width: 0; }
+:is(.fag, #fa) > section > h3, .fah { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+.fah { margin: 28px 0 14px; font-size: 17px; }
+#faAll { margin-bottom: 16px; }
+.far { min-height: 18px; margin: 0 0 4px; font-size: 12px; color: var(--t2); }
+.fasvg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.fasvg rect[class^="ph"] { fill: rgba(255, 255, 255, 0.02); }
+.fasvg :is(.ph1, .ph3) { fill: rgba(255, 255, 255, 0.05); }
+.fasvg .gr { stroke: rgba(255, 255, 255, 0.07); }
+.fasvg .gr.z { stroke: rgba(255, 255, 255, 0.5); }
+.fasvg .ax { font-size: 11px; fill: var(--t3); }
+.fasvg .ln { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.5; stroke-linejoin: round; }
+.fasvg .ln.on { stroke: var(--pink); stroke-width: 2.5; }
+.fasvg .xh { stroke: rgba(255, 255, 255, 0.4); pointer-events: none; }
+.fabs p { display: grid; grid-template-columns: 124px minmax(0, 1fr) 48px; align-items: center; gap: 12px; min-height: 36px; margin: 0; font-size: 14px; }
+.fabs p + p { border-top: 1px solid var(--ln); }
+.fabs span { color: var(--t2); }
+.fabs i { position: relative; height: 10px; background: linear-gradient(var(--t3), var(--t3)) 50% 0 / 1px 100% no-repeat; }
+.fabs p.t i { background: none; }
+.fabs u { position: absolute; top: 0; bottom: 0; background: rgba(255, 255, 255, 0.45); }
+.fabs u.l { border-radius: 0 4px 4px 0; }
+.fabs u.w { border-radius: 4px 0 0 4px; background: var(--pink); }
+.fabs b { text-align: right; font-weight: 600; }
+.faf { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 14px; }
+.faf p { margin: 0; }
+.faf small { display: block; font-size: 12px; color: var(--t2); }
+.faf b { font-size: 17px; font-weight: 600; }
+.faf .w { color: var(--warn); }
+.fan { flex: none; font-size: 12px; color: var(--t3); }
+.fau { display: flex; align-items: center; gap: 10px; }
+.fau .cbi { flex: none; width: 30px; height: 30px; }
+.fau small { display: block; color: var(--t3); }
+.fat .me td { background: rgba(255, 106, 169, 0.08); }
+.ant.fat td.num { font-weight: 400; color: var(--t2); }
+.ant.fat td.mx, .ant.fat td.num:first-child { font-weight: 700; color: var(--tx); }
+@media (max-width: 700px) {
+  .fag { grid-template-columns: minmax(0, 1fr); }
+  .fabs p { grid-template-columns: 112px minmax(0, 1fr) 44px; gap: 8px; }
+  .fat :is(th, td) { padding-inline: 5px; }
+  .fat td:nth-child(2) { white-space: normal; }
+  .faut { flex-wrap: nowrap; }
+  #fa .faut button { flex: 1 1 0; min-width: 0; justify-content: center; padding-inline: 8px; }
+  .faut small { white-space: nowrap; }
+  .faut button:not(.on) span { display: none; }
+  #fa .faut button.on { flex-grow: 2.4; }
+  #fa .cb2 { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  #fa .cbq small { display: block; }
+}
 .anu {
   display: inline-flex;
   align-items: center;
