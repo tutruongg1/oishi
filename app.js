@@ -19742,7 +19742,7 @@ function mpHtml(C, T) {
   if (MP.key && !run) { MP.job++; MP.key = ''; }
   var h = '<h3>' + X('Race simulation', 'Mô phỏng đua') + '</h3><div class="tabs" role="group" aria-label="' + X('Opponents', 'Đối thủ') + '"><span class="mpl">' + X('Opponents', 'Đối thủ') + '</span>' + MP_LV.map(function (l, i) {
     return '<button type="button" data-mpl="' + i + '"' + (i == MP.lv ? ' class="on"' : '') + '>' + X(l.n[0], l.n[1]) + '</button>';
-  }).join('') + '</div><p class="mpq">' + X('Enemy debuffers', 'Debuffer của đối thủ') + '</p><div class="tabs" role="group" aria-label="' + X('Enemy debuffers', 'Debuffer đối thủ') + '">' + [null, 0, 1, 2, 3].map(function (n) {
+  }).join('') + '</div><p class="mpq">' + (String(C.id)[0] == 'L' ? X('Debuffers among the 3 rivals', 'Debuffer trong 3 Uma đối thủ') : X('Debuffers among the 6 rivals', 'Debuffer trong 6 Uma đối thủ')) + '</p><div class="tabs" role="group" aria-label="' + X('Enemy debuffers', 'Debuffer đối thủ') + '">' + [null, 0, 1, 2, 3].map(function (n) {
     return '<button type="button" data-mpd="' + (n == null ? '' : n) + '"' + (n === MP.db ? ' class="on"' : '') + '>' + (n == null ? X('Random', 'Ngẫu nhiên') : n) + '</button>';
   }).join('') + '</div>';
   if (run) return h + '<div class="mpb" role="progressbar" aria-label="' + X('Running races', 'Đang chạy') + '"><i style="width:' + (MP.i / MP_N) * 100 + '%"></i></div>';
@@ -19768,118 +19768,6 @@ function mpShow() {
   if (n) $('mpBox').innerHTML = mpHtml(n.C, n.T);
 }
 
-/* ---------- đội tự chọn theo mô phỏng (v13.9) ----------
-   Vòng 1: Uma hợp sân đua lẫn nhau để lấy 8 Uma tốt nhất. Vòng 2: ghép đội 3 từ 8 Uma đó, loại dần theo cơ hội thắng.
-   Đội theo công thức (cbPick) luôn đua tới cuối; hai đội cuối chênh dưới 4 điểm % coi như ngang nhau thì lấy đội ít thiếu HP hơn. Đối thủ mức Thường gặp.
-   Chạy từng đợt ngắn khi khung Chuẩn bị đội đang hiện; kết quả nhớ ở localStorage oishi-doi-mp, PC gửi điện thoại qua vetskill.json */
-var MPT_KEY = 'oishi-doi-mp', MPT = {}, MPT_J = null, MPT_IN = false; /* MPT: { mã kỳ: { s: ngày bắt đầu, k: dấu của dữ liệu, ids: [3 mã Veteran], hp: { mã Veteran: % số trận thiếu HP } } } */
-try { MPT = JSON.parse(localStorage.getItem(MPT_KEY) || '{}') || {}; } catch (e) {}
-function mptOf(C) {
-  var r = MPT[C.id];
-  return r && r.s == num(C.row['Bắt đầu (Global)']) ? r : null;
-}
-/* đổi khi có Uma mới hoặc skill mới đọc được; đổi máy chạy trận thì tăng số đầu */
-function mptSig() {
-  var h = 0;
-  VETS.map(function (v) { return v.id + (VSK && VSK.u[v.id] ? '+' : '-'); }).sort().join().split('').forEach(function (c) { h = (Math.imul(h, 31) + c.charCodeAt(0)) | 0; });
-  return '2:' + h;
-}
-function mptIn(t) {
-  Object.keys(t || {}).forEach(function (k) { if (t[k] && Array.isArray(t[k].ids)) MPT[k] = t[k]; });
-  try { localStorage.setItem(MPT_KEY, JSON.stringify(MPT)); } catch (e) {}
-}
-/* chạy từng trận: mỗi lần yield là phần đã xong (0–1), cuối cùng trả { ids, hp } */
-function* mptSteps(X1, L, T0, loh) {
-  var rnd = mpRng(11), F = mpFoes(X1, 1, mpRng(7)), ch = function (o) { return Math.floor(o.v.card_id / 100); }, done = 0, all = 830, i, j, k;
-  var fit = L.filter(function (o) { return o.fit && o.sk && o.v.stats; }), top = fit.slice(0, 14);
-  /* thêm 4 Uma xếp sau vì công thức, nhưng đủ sức bền */
-  var ex = function (o) { return o.ace.v + Math.min(0, o.hp.r - 1.1) * 40; };
-  top = top.concat(fit.slice(14).filter(function (o) { return o.ace && o.hp; }).sort(function (a, b) { return ex(b) - ex(a); }).slice(0, 4));
-  T0.forEach(function (o) { if (top.indexOf(o) < 0) top.push(o); });
-  var S = top.map(function (o) { return { o: o, u: mpMine(o), n: 0, w: 0, t: 0, r: 0, d: 0 }; });
-  var sc = function (s) { return (s.w + 0.2 * s.t + 0.02 * (9 * s.n - s.r)) / s.n; }, by = function (a, b) { return sc(b) - sc(a) || b.o.v.id - a.o.v.id; };
-  var race = function (T, g) {
-    var o = mpRace(X1, T.map(function (s) { return s.u; }), F, loh, g), r = { w: o.ord[0] < 3 ? 1 : 0, t: 0 };
-    o.ord.forEach(function (x, p) {
-      if (x > 2) return;
-      var q = T[x];
-      q.n++; q.w += p == 0; q.t += p < 3; q.r += p + 1; q.d += mpLow(o.H[x], X1.G.L);
-      r.t += p < 3;
-    });
-    done++;
-    return r;
-  };
-  for (var turn = 0, A = S; turn < 37; turn++) {
-    if (turn == 12) A = S.slice().sort(by).slice(0, 9);
-    var B = A.slice();
-    for (i = B.length - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); k = B[i]; B[i] = B[j]; B[j] = k; }
-    for (k = 0; B.length % 3; k++) B.push(B[k]);
-    for (i = 0; i < B.length; i += 3) { race(B.slice(i, i + 3), rnd); yield Math.min(0.99, done / all); }
-  }
-  /* ghép đội: mỗi nhân vật 1 con */
-  var G = S.slice().sort(by).slice(0, 8), Q = [], key = function (T) { return T.map(function (s) { return s.o.v.id; }).sort().join(); };
-  for (i = 0; i < G.length; i++) for (j = i + 1; j < G.length; j++) for (k = j + 1; k < G.length; k++) {
-    var a = ch(G[i].o), b = ch(G[j].o), c = ch(G[k].o);
-    if (a != b && a != c && b != c) Q.push({ T: [G[i], G[j], G[k]], p: sc(G[i]) + sc(G[j]) + sc(G[k]) });
-  }
-  Q = Q.sort(function (x, y) { return y.p - x.p; }).slice(0, 12);
-  var T1 = T0.map(function (o) { return S[top.indexOf(o)]; }), base = Q.filter(function (q) { return key(q.T) == key(T1); })[0];
-  if (!base) Q.push((base = { T: T1 }));
-  Q.forEach(function (q) { q.n = q.v = 0; });
-  var R = [[20, 4], [40, 1], [100, 1]], val = function (q) { return q.v / q.n; };
-  for (var z = 0; z < R.length; z++) {
-    for (i = 0; i < Q.length; i++) {
-      var g = mpRng(1000 + z); /* mọi đội gặp cùng dãy ngẫu nhiên */
-      for (j = 0; j < R[z][0]; j++) { var o = race(Q[i].T, g); Q[i].n++; Q[i].v += o.w + 0.1 * o.t; yield Math.min(0.99, done / all); }
-    }
-    Q.sort(function (x, y) { return val(y) - val(x) || (y === base) - (x === base); });
-    Q = Q.slice(0, R[z][1]);
-    if (Q.indexOf(base) < 0) Q.push(base);
-  }
-  var low = function (q) { return q.T.reduce(function (a, s) { return a + s.d / s.n; }, 0); };
-  if (Q[1] && val(Q[0]) - val(Q[1]) < 0.04 && low(Q[1]) < low(Q[0])) Q.reverse();
-  var hp = {};
-  S.forEach(function (s) { hp[s.o.v.id] = Math.round((s.d / s.n) * 100); });
-  return { ids: Q[0].T.slice().sort(by).map(function (s) { return s.o.v.id; }), hp: hp };
-}
-/* gọi mỗi lần vẽ khung hoặc khung vừa hiện ra: chưa có kết quả đúng với dữ liệu hiện tại thì chạy */
-function mptWant() {
-  if (MPT_J || !MPT_IN || PAGE != 'cm' || !VSK || !VETS || !trc() || NH_SHARE || $('sec-cb').matches('.shut, .pcoff')) return;
-  var on = $('cb').querySelector('[data-cbc].on'), cup = on && cbCups().filter(function (c) { return c.id == on.dataset.cbc; })[0];
-  if (!cup || cbMy(cup.id).some(cbCh)) return;
-  var C = cbCup(cup), sig = mptSig(), r = mptOf(C);
-  if (r && (REMOTE || r.k == sig)) return; /* điện thoại: dùng kết quả PC gửi */
-  var L = cbList(C), T0 = cbPick(L).map(function (id) { return L.filter(function (o) { return o.v.id == id; })[0]; });
-  if (T0.length < 3 || !T0.every(function (o) { return o.fit && o.sk && o.v.stats; })) return;
-  var J = (MPT_J = { id: cup.id, p: 0, it: mptSteps(mpCup(cup, C), L, T0, cup.id[0] == 'L') });
-  (function go() {
-    if (MP.key || document.hidden) return setTimeout(go, 400); /* nhường cho lượt mô phỏng người dùng bấm */
-    var t = performance.now(), x;
-    try { do x = J.it.next(); while (!x.done && performance.now() - t < 24); }
-    catch (e) { console.error('v5', e); return; } /* giữ MPT_J: không chạy lại lỗi cũ */
-    if (!x.done) { J.p = x.value; mptBar(); return setTimeout(go, 12); }
-    MPT_J = null;
-    var o = {};
-    o[cup.id] = { s: num(cup.row['Bắt đầu (Global)']), k: sig, ids: x.value.ids, hp: x.value.hp };
-    mptIn(o);
-    GY = { m: null, x: {} }; /* gợi ý pull xét skill đội còn thiếu */
-    renderScn();
-    renderHomeGy();
-    cbShow();
-    if (typeof phoneSyncSoon == 'function') phoneSyncSoon(4000);
-  })();
-}
-function mptTxt(id) {
-  return MPT_J && MPT_J.id == id ? X('Comparing teams ', 'Đang so các đội ') + Math.round(MPT_J.p * 100) + '%' : '';
-}
-function mptBar() {
-  var e = $('mptP'), on = $('cb') && $('cb').querySelector('[data-cbc].on');
-  if (e && on) e.textContent = mptTxt(on.dataset.cbc);
-}
-(function () {
-  if (typeof document == 'undefined' || !$('sec-cb') || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (es) { MPT_IN = es[es.length - 1].isIntersecting; mptWant(); }, { threshold: [0, 0.05, 0.2] }).observe($('sec-cb'));
-})();
 if (typeof document != 'undefined') document.addEventListener('click', function (e) {
   var t = e.target.closest && e.target.closest('[data-mpl],[data-mpd],[data-mpgo]'), n = t && mpNow();
   if (!n) return;
