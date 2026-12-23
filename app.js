@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v15.1.1': 'Uma art, Support art and skill icons show again instead of a ? or an empty spot (broken since v15.0)',
   'v15.1': 'Courses & skills replaces Team prep and Training plan: how many accel, late velo and mid velo skills are enough next to the top winners at real CMs, a Stamina calculator, and race simulation for the 3 Uma you pick, beside the skill map',
   'v15.0': 'New CM and LoH results screen: tap the Uma that won after each race, see the road from Round 1 to the Final, wins for each Uma and the LoH ladder up to Platinum',
   'v14.9.1': 'Pull advice no longer ranks the same card twice, Home fits narrow PC windows, no more false "could not read your Log" warning',
@@ -3692,6 +3693,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v15.1.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Ảnh Uma, Support và biểu tượng skill hiện lại đúng, không còn dấu ? hay ô trống (lỗi từ v15.0).' },
   { 'Phiên bản': 'v15.1', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Sân & skill thay Chuẩn bị đội và Đơn nuôi: cần bao nhiêu Accel, Late velo, Mid velo so với Uma thắng nhiều ở CM thật, tính Stamina, tự chọn 3 Uma rồi mô phỏng đua ngay cạnh bản đồ skill.' },
   { 'Phiên bản': 'v15.0', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Màn ghi kết quả CM và LoH mới: chạm Uma đã thắng sau mỗi trận, đường Round 1 tới Final, số trận thắng của từng Uma, thang điểm LoH tới Platinum.' },
   { 'Phiên bản': 'v14.9.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Gợi ý pull không xếp cùng một thẻ hai lần; Home vừa khít cửa sổ PC hẹp; hết báo nhầm chưa đọc được Log.' },
@@ -21082,7 +21084,7 @@ function stBox(D, id, lb) {
 'use strict';
 
 /* đang mở: k kỳ, r vòng đang xem (0, 1, 2 = Final), cur ô đang chọn [vé, trận], pad ô thứ hạng LoH [Uma, trận], run lượt LoH đang mở */
-var GT = null, GT_PC = window.matchMedia('(min-width: 1101px)');
+var GTM = null, GT_PC = window.matchMedia('(min-width: 1101px)');
 var GT_MAX = 8; /* 4 vé một ngày, 2 ngày một vòng */
 
 /* ---------- tính (có test trong tests/tests.js) ---------- */
@@ -21166,7 +21168,7 @@ function gtSave(S) {
   if (old || rec.rank || rec.me || rec.opp || rec.n != null || rec.w != null || rec.lr) NH.pvp = NH.pvp.filter(function (r) { return r.k != S.k; }).concat([rec]);
   var sl = S.team.filter(function (u) { return u.n; }).map(function (u) { return [u.n, u.y]; });
   if (JSON.stringify(sl) != JSON.stringify(nhTeamOf(S.k).slots)) NH.team = NH.team.filter(function (r) { return r.k != S.k; }).concat([{ k: S.k, slots: sl, at: at }]);
-  GT.ch = true;
+  GTM.ch = true;
   nhQueue(true);
 }
 
@@ -21204,7 +21206,7 @@ function gtBox() {
 function gtOpen(k) {
   if (NH_SHARE || !k || !D) return;
   var S = gtLoad(k), now = nowVN(), w = gtBox();
-  GT = { k: k, r: !S.cm ? 0 : !S.sc || now >= S.sc[4][1] ? 2 : now < S.sc[2][1] ? 0 : 1, cur: null, pad: null, run: null, edit: !S.team.some(function (u) { return u.id; }), ch: false };
+  GTM = { k: k, r: !S.cm ? 0 : !S.sc || now >= S.sc[4][1] ? 2 : now < S.sc[2][1] ? 0 : 1, cur: null, pad: null, run: null, edit: !S.team.some(function (u) { return u.id; }), ch: false };
   /* kỳ cũ chỉ có tổng thắng / trận thì mở thẳng Final */
   w.setAttribute('aria-label', S.cm ? 'CM ' + S.n : 'LoH ' + S.n);
   w.hidden = false;
@@ -21215,15 +21217,15 @@ function gtOpen(k) {
 function gtClose() {
   var w = $('gt');
   if (!w || w.hidden) return;
-  var ch = GT && GT.ch;
-  GT = null;
+  var ch = GTM && GTM.ch;
+  GTM = null;
   w.hidden = true;
   w.innerHTML = '';
   if (ch) nhRefresh();
 }
 /* số liệu đổi ở nơi khác (đồng bộ, replay): vẽ lại, trừ khi đang gõ */
 function gtAgain() {
-  if (!window.GT || $('gt').hidden) return;
+  if (!window.GTM || $('gt').hidden) return;
   var a = document.activeElement;
   if (a && $('gt').contains(a) && /INPUT|SELECT/.test(a.tagName)) return;
   gtDraw();
@@ -21243,7 +21245,7 @@ function gtNm(id) {
 function gtDot(S, r, i, j, sel) {
   var v = S.t[r][i] ? S.t[r][i][j] : null, id = v ? S.x[r][i][j] : 0, on = sel && sel[0] == i && sel[1] == j;
   var lab = X('Ticket ', 'Vé ') + (i + 1) + ', ' + X('race ', 'trận ') + (j + 1) + ': ' + (v == null ? X('empty', 'trống') : v ? X('won', 'thắng') + (id ? ' · ' + gtNm(id) : '') : X('lost', 'thua'));
-  return '<button type="button" class="gtd ' + (v == null ? 'e' : v ? 'w' : 'l') + (on ? ' on' : '') + (GT.pop == r + '.' + i + '.' + j ? ' pop' : '') + '" data-gt="dot" data-r="' + r + '" data-i="' + i + '" data-j="' + j + '" aria-label="' + esc(lab) + '">' +
+  return '<button type="button" class="gtd ' + (v == null ? 'e' : v ? 'w' : 'l') + (on ? ' on' : '') + (GTM.pop == r + '.' + i + '.' + j ? ' pop' : '') + '" data-gt="dot" data-r="' + r + '" data-i="' + i + '" data-j="' + j + '" aria-label="' + esc(lab) + '">' +
     (v ? gtFace(id) || '<span>✓</span>' : '') + '</button>';
 }
 function gtDots(S, r, i, sel) {
@@ -21263,7 +21265,7 @@ function gtSum(S, r) {
 }
 function gtInfo(S) {
   var now = nowVN(), G = gtGroups(S.t, S.sc ? [now >= S.sc[2][1], now >= S.sc[4][1]] : [true, true]), g = v51Grp(S.rank);
-  var fin = GT.grp != null ? GT.grp : g ? g[0] : { A: 0, B: 1 }[G[1]]; /* 0 A, 1 B, 2 Open, -1 không vào, undefined chưa biết */
+  var fin = GTM.grp != null ? GTM.grp : g ? g[0] : { A: 0, B: 1 }[G[1]]; /* 0 A, 1 B, 2 Open, -1 không vào, undefined chưa biết */
   return { g1: G[0] || (fin === 0 ? 'A' : ''), fin: fin, place: g && g[0] >= 0 ? g[1] : -1, fn: fin == null ? '' : ['Final A', 'Final B', 'Open'][fin] || X('No finals', 'Không vào') };
 }
 function gtOrd(i) {
@@ -21275,14 +21277,14 @@ function gtResult(I) {
 function gtRoad(S, I) {
   var day = function (i) { return S.sc ? dm(Math.floor(S.sc[i][1] + 1e-9)) : ''; };
   return '<div class="gtrd" role="group">' + [['Round 1', I.g1 && 'Group ' + I.g1, day(1)], ['Round 2', I.fn, day(2)], ['Final', gtResult(I), day(4)]].map(function (x, i) {
-    return '<button type="button" data-gt="tab" data-i="' + i + '" class="' + (x[1] ? 'ok' : '') + (GT.r == i ? ' on' : '') + '" aria-pressed="' + (GT.r == i) + '"><b>' + x[0] + '</b><span>' + (x[1] || x[2] || '&nbsp;') + '</span></button>';
+    return '<button type="button" data-gt="tab" data-i="' + i + '" class="' + (x[1] ? 'ok' : '') + (GTM.r == i ? ' on' : '') + '" aria-pressed="' + (GTM.r == i) + '"><b>' + x[0] + '</b><span>' + (x[1] || x[2] || '&nbsp;') + '</span></button>';
   }).join('') + '</div>';
 }
 function gtTop(S) {
   var md = S.cm && typeof CM_MED != 'undefined' ? CM_MED[cupKey(S.cup)] : '', T = v51Tally(S.t), w = T.n ? T.w : S.w, n = T.n ? T.n : S.n0;
   return '<div class="gtt">' + (md ? '<img alt="" src="' + md + '">' : '') + '<div><b>' + (S.cm ? 'CM ' : 'LoH ') + S.n + (S.cup ? ' · ' + esc(S.cup) : '') + '</b><small>' + (S.cc ? esc(crsName(S.cc)) : '') + '</small></div>' +
     (S.cm && n ? '<div class="gts"><b>' + w + ' / ' + n + '</b><em>' + Math.round((w / n) * 100) + '%</em></div>' : '') +
-    '<button type="button" class="gtx" data-gt="team" aria-pressed="' + GT.edit + '" aria-label="' + X('Edit team', 'Sửa đội') + '">' + v5svg('pen') + '</button>' +
+    '<button type="button" class="gtx" data-gt="team" aria-pressed="' + GTM.edit + '" aria-label="' + X('Edit team', 'Sửa đội') + '">' + v5svg('pen') + '</button>' +
     '<button type="button" class="gtx" data-gt="x" aria-label="' + X('Close', 'Đóng') + '">×</button></div>';
 }
 function gtTeam(S) {
@@ -21314,7 +21316,7 @@ function gtShelf(S) {
 }
 function gtFinal(S, I) {
   var id = I.place >= 0 ? gtId(S.me) : 0, res = gtResult(I), T = S.team.filter(function (u) { return u.id; });
-  var h = '<div class="gthr' + (id ? '' : ' m') + (GT.pop == 'fin' ? ' pop' : '') + '">' + (id ? gtBig(id) : CM_MED[cupKey(S.cup)] ? '<img class="md" alt="" src="' + CM_MED[cupKey(S.cup)] + '">' : '') +
+  var h = '<div class="gthr' + (id ? '' : ' m') + (GTM.pop == 'fin' ? ' pop' : '') + '">' + (id ? gtBig(id) : CM_MED[cupKey(S.cup)] ? '<img class="md" alt="" src="' + CM_MED[cupKey(S.cup)] + '">' : '') +
     '<div><b>' + (res || I.fn || 'Final') + '</b><small>' + (id ? esc(gtNm(id)) : res ? I.fn : S.sc && !GT_PC.matches ? dmhm(S.sc[4][1]) : '') + '</small></div></div>';
   h += '<div class="gtg"><select data-gtg aria-label="' + X('Final group', 'Bảng chung kết') + '">' + (I.fin == null ? '<option value="">' + X('Group', 'Bảng') + '</option>' : '') +
     [['0', 'Final A'], ['1', 'Final B'], ['2', 'Open'], ['-1', X('No finals', 'Không vào')]].map(function (o) { return '<option value="' + o[0] + '"' + (String(I.fin) == o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
@@ -21334,7 +21336,7 @@ function gtNote(S) {
 /* ---------- LoH ---------- */
 function gtLoh(S) {
   var done = S.lr.filter(function (r) { return r.s != null; }), last = done[done.length - 1], s = last ? last.s : null;
-  var i = GT.run != null && S.lr[GT.run] ? GT.run : S.lr.length && S.lr[S.lr.length - 1].s == null ? S.lr.length - 1 : S.lr.length, run = S.lr[i] || { s: null, p: [] };
+  var i = GTM.run != null && S.lr[GTM.run] ? GTM.run : S.lr.length && S.lr[S.lr.length - 1].s == null ? S.lr.length - 1 : S.lr.length, run = S.lr[i] || { s: null, p: [] };
   var max = s > 20000 ? 30000 : 20000, T = S.team.filter(function (u) { return u.id; }), rk = S.rank || gtLohRank(s);
   var h = '<div class="gtl"><div class="a"><div class="gtls"><b>' + (s == null ? '0' : N(s)) + '</b>' +
     (s >= 20000 ? '<select data-gtlr aria-label="' + X('Rank', 'Hạng') + '">' + ((D.rankList || {}).LoH || []).filter(function (x) { return /^Platinum/.test(x); }).sort().map(function (x) { return '<option' + (x == rk ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>' : '<span>' + esc(rk || 'Bronze') + '</span>') + '</div>';
@@ -21343,14 +21345,14 @@ function gtLoh(S) {
     h += '<div class="gth"><b>' + X('Placings', 'Thứ hạng') + '</b><span>' + X('Run ', 'Lượt ') + (i + 1) + '</span></div>' + S.team.map(function (u, q) {
       return u.id ? '<div class="gtpl"><i class="gtd w">' + gtFace(u.id) + '</i>' + [0, 1, 2, 3, 4].map(function (j) {
         var v = (run.p[q] || [])[j];
-        return '<button type="button" data-gt="pad" data-q="' + q + '" data-j="' + j + '" class="' + (v == 1 ? 'w' : v ? '' : 'e') + (GT.pad && GT.pad[0] == q && GT.pad[1] == j ? ' on' : '') + '" aria-label="' + esc(gtNm(u.id)) + ', ' + X('race ', 'trận ') + (j + 1) + '">' + (v || '') + '</button>';
+        return '<button type="button" data-gt="pad" data-q="' + q + '" data-j="' + j + '" class="' + (v == 1 ? 'w' : v ? '' : 'e') + (GTM.pad && GTM.pad[0] == q && GTM.pad[1] == j ? ' on' : '') + '" aria-label="' + esc(gtNm(u.id)) + ', ' + X('race ', 'trận ') + (j + 1) + '">' + (v || '') + '</button>';
       }).join('') + '</div>' : '';
     }).join('');
-    if (GT.pad) h += '<div class="gtpd">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (v) { return '<button type="button" data-gt="num" data-v="' + v + '">' + v + '</button>'; }).join('') + '</div>';
+    if (GTM.pad) h += '<div class="gtpd">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (v) { return '<button type="button" data-gt="num" data-v="' + v + '">' + v + '</button>'; }).join('') + '</div>';
   }
   h += '<label class="gtsc"><span>' + X('League score', 'Điểm League') + '</span><input type="number" min="0" step="1" inputmode="numeric" data-gtscore value="' + (run.s == null ? '' : run.s) + '"></label><button type="button" class="gtgo" data-gt="run" data-i="' + i + '">' + X('Save run ', 'Lưu lượt ') + (i + 1) + '</button>';
   var runs = !done.length ? '' : '<div class="gth"><b>' + X('Runs', 'Các lượt') + '</b></div>' + S.lr.map(function (r, j) {
-    return r.s == null ? '' : '<div class="gtrn"><button type="button" data-gt="ropen" data-i="' + j + '"><span>' + (r.d ? dm(dn0(r.d)) + ' · ' : '') + X('Run ', 'Lượt ') + (j + 1) + '</span><b>' + N(r.s) + '</b></button>' + (GT.run == j ? '<button type="button" class="d" data-gt="rdel" data-i="' + j + '">' + X('Delete', 'Xoá') + '</button>' : '') + '</div>';
+    return r.s == null ? '' : '<div class="gtrn"><button type="button" data-gt="ropen" data-i="' + j + '"><span>' + (r.d ? dm(dn0(r.d)) + ' · ' : '') + X('Run ', 'Lượt ') + (j + 1) + '</span><b>' + N(r.s) + '</b></button>' + (GTM.run == j ? '<button type="button" class="d" data-gt="rdel" data-i="' + j + '">' + X('Delete', 'Xoá') + '</button>' : '') + '</div>';
   }).reverse().join('');
   /* PC: các lượt nằm dưới thang hạng bên trái */
   if (GT_PC.matches) h = h.replace('</div><div class="b">', runs + '</div><div class="b">'); else h += runs;
@@ -21379,74 +21381,74 @@ function gtLohSum(S) {
 
 /* ---------- vẽ ---------- */
 function gtCur(S) {
-  return GT.cur || gtNext(S.t[GT.r]);
+  return GTM.cur || gtNext(S.t[GTM.r]);
 }
 function gtDraw() {
-  var w = $('gt'), S = gtLoad(GT.k), pc = GT_PC.matches, y = w.scrollTop, h = gtTop(S);
+  var w = $('gt'), S = gtLoad(GTM.k), pc = GT_PC.matches, y = w.scrollTop, h = gtTop(S);
   w.className = 'gt' + (pc ? ' pc' : '') + (S.cm ? '' : ' loh');
-  if (GT.edit) h += gtTeam(S);
+  if (GTM.edit) h += gtTeam(S);
   else if (!S.cm) h += gtLoh(S);
   else {
-    var I = gtInfo(S), cur = GT.r < 2 ? gtCur(S) : null;
-    var five = cur ? '<div class="gt5">' + gtDots(S, GT.r, cur[0], cur) + '</div>' : '';
+    var I = gtInfo(S), cur = GTM.r < 2 ? gtCur(S) : null;
+    var five = cur ? '<div class="gt5">' + gtDots(S, GTM.r, cur[0], cur) + '</div>' : '';
     if (pc)
       h += '<div class="gtb">' + [0, 1].map(function (r) {
-        var on = GT.r == r;
+        var on = GTM.r == r;
         return '<section class="' + (on ? 'on' : '') + '"><button type="button" class="hd" data-gt="tab" data-i="' + r + '" aria-pressed="' + on + '"><b>Round ' + (r + 1) + '</b><i>' + (r ? I.fn : I.g1 && 'Group ' + I.g1) + '</i><span>' + (gtSum(S, r) || (S.sc ? dmhm(S.sc[r + 1][1]) : '')) + '</span></button>' +
           (on ? five + gtPick(S, r, cur) + gtList(S, r, cur ? cur[0] : -1, true) : gtList(S, r, -1)) + '</section>';
-      }).join('') + '<section class="fin' + (GT.r == 2 ? ' on' : '') + '"><button type="button" class="hd" data-gt="tab" data-i="2" aria-pressed="' + (GT.r == 2) + '"><b>Final</b><i></i><span>' + (S.sc ? dmhm(S.sc[4][1]) : '') + '</span></button>' + gtFinal(S, I) + '<div class="gtbt">' + gtShelf(S) + '</div></section></div>';
+      }).join('') + '<section class="fin' + (GTM.r == 2 ? ' on' : '') + '"><button type="button" class="hd" data-gt="tab" data-i="2" aria-pressed="' + (GTM.r == 2) + '"><b>Final</b><i></i><span>' + (S.sc ? dmhm(S.sc[4][1]) : '') + '</span></button>' + gtFinal(S, I) + '<div class="gtbt">' + gtShelf(S) + '</div></section></div>';
     else {
       h += gtRoad(S, I);
-      if (GT.r == 2) h += gtFinal(S, I) + gtShelf(S);
+      if (GTM.r == 2) h += gtFinal(S, I) + gtShelf(S);
       else
-        h += '<div class="gtst">' + gtPick(S, GT.r, cur).replace('<div class="gta">', '<div class="gtno">' + (cur ? X('Ticket ', 'Vé ') + (cur[0] + 1) : '') + '</div>' + five + '<div class="gta">') + '</div>' +
-          (S.t[GT.r].length ? '<div class="gth"><b>Round ' + (GT.r + 1) + '</b><span>' + gtSum(S, GT.r) + '</span></div>' + gtList(S, GT.r, -1, true) : '');
+        h += '<div class="gtst">' + gtPick(S, GTM.r, cur).replace('<div class="gta">', '<div class="gtno">' + (cur ? X('Ticket ', 'Vé ') + (cur[0] + 1) : '') + '</div>' + five + '<div class="gta">') + '</div>' +
+          (S.t[GTM.r].length ? '<div class="gth"><b>Round ' + (GTM.r + 1) + '</b><span>' + gtSum(S, GTM.r) + '</span></div>' + gtList(S, GTM.r, -1, true) : '');
     }
   }
   w.innerHTML = h;
   w.scrollTop = y;
-  GT.pop = null;
+  GTM.pop = null;
 }
 
 /* ---------- thao tác ---------- */
 function gtPut(S, v, id) {
-  var c = gtCur(S), R = S.t[GT.r], Z = S.x[GT.r];
+  var c = gtCur(S), R = S.t[GTM.r], Z = S.x[GTM.r];
   if (!c) return;
   while (R.length <= c[0]) { R.push([null, null, null, null, null]); Z.push([0, 0, 0, 0, 0]); }
   R[c[0]][c[1]] = v;
   Z[c[0]][c[1]] = v ? id : 0;
   /* xoá ở giữa vé thì giữ nguyên ô đó để ghi lại */
-  GT.pop = GT.r + '.' + c[0] + '.' + c[1];
-  GT.cur = v == null ? c : null;
+  GTM.pop = GTM.r + '.' + c[0] + '.' + c[1];
+  GTM.cur = v == null ? c : null;
   /* vừa đầy vé: vẫn hiện vé đó cho tới lần chạm sau */
   gtSave(S);
 }
 function gtClick(e) {
   var b = e.target.closest('[data-gt]');
-  if (!b || !GT) return;
-  var a = b.dataset.gt, S = gtLoad(GT.k), i = +b.dataset.i;
+  if (!b || !GTM) return;
+  var a = b.dataset.gt, S = gtLoad(GTM.k), i = +b.dataset.i;
   if (a == 'x') return gtClose();
-  if (a == 'team') GT.edit = !GT.edit;
-  else if (a == 'tab') { GT.r = i; GT.cur = null; }
-  else if (a == 'dot') { GT.r = +b.dataset.r; GT.cur = [i, +b.dataset.j]; if (!GT_PC.matches) $('gt').scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); }
+  if (a == 'team') GTM.edit = !GTM.edit;
+  else if (a == 'tab') { GTM.r = i; GTM.cur = null; }
+  else if (a == 'dot') { GTM.r = +b.dataset.r; GTM.cur = [i, +b.dataset.j]; if (!GT_PC.matches) $('gt').scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); }
   else if (a == 'win') gtPut(S, 1, +b.dataset.id);
   else if (a == 'lose') gtPut(S, 0, 0);
   else if (a == 'clr') gtPut(S, null, 0);
   else if (a == 'plc') {
     var I = gtInfo(S);
     S.rank = I.place == i ? '' : V51_GRP[I.fin][1][i];
-    GT.grp = I.fin;
-    GT.r = 2;
-    if (S.rank) GT.pop = 'fin';
+    GTM.grp = I.fin;
+    GTM.r = 2;
+    if (S.rank) GTM.pop = 'fin';
     gtSave(S);
   } else if (a == 'me') { S.me = S.me == b.dataset.n ? '' : b.dataset.n; gtSave(S); }
-  else if (a == 'pad') GT.pad = GT.pad && GT.pad[0] == +b.dataset.q && GT.pad[1] == +b.dataset.j ? null : [+b.dataset.q, +b.dataset.j];
+  else if (a == 'pad') GTM.pad = GTM.pad && GTM.pad[0] == +b.dataset.q && GTM.pad[1] == +b.dataset.j ? null : [+b.dataset.q, +b.dataset.j];
   else if (a == 'num') {
-    var R = gtRun(S), q = GT.pad[0], j = GT.pad[1], v = +b.dataset.v;
+    var R = gtRun(S), q = GTM.pad[0], j = GTM.pad[1], v = +b.dataset.v;
     R.p[q][j] = R.p[q][j] == v ? 0 : v;
     /* sang Uma kế trong cùng trận, rồi trận kế */
     do { q++; if (q > 2) { q = 0; j++; } } while (j < 5 && !S.team[q].id);
-    GT.pad = j < 5 ? [q, j] : null;
+    GTM.pad = j < 5 ? [q, j] : null;
     gtLohSum(S);
     gtSave(S);
   } else if (a == 'run') {
@@ -21454,22 +21456,22 @@ function gtClick(e) {
     if (s == null || !(s >= 0) || s % 1 || s > 1e6) { t.classList.add('bad'); return t.focus(); }
     gtRun(S).s = s;
     gtLohSum(S);
-    GT.run = GT.pad = null;
+    GTM.run = GTM.pad = null;
     gtSave(S);
-  } else if (a == 'ropen') { GT.run = GT.run == i ? null : i; GT.pad = null; }
-  else if (a == 'rdel') { S.lr.splice(i, 1); GT.run = null; gtLohSum(S); gtSave(S); }
+  } else if (a == 'ropen') { GTM.run = GTM.run == i ? null : i; GTM.pad = null; }
+  else if (a == 'rdel') { S.lr.splice(i, 1); GTM.run = null; gtLohSum(S); gtSave(S); }
   gtDraw();
 }
 /* lượt LoH đang ghi: lượt đang mở, hoặc lượt cuối chưa có điểm, hoặc lượt mới */
 function gtRun(S) {
-  var L = S.lr, r = GT.run != null ? L[GT.run] : L.length && L[L.length - 1].s == null ? L[L.length - 1] : null;
+  var L = S.lr, r = GTM.run != null ? L[GTM.run] : L.length && L[L.length - 1].s == null ? L[L.length - 1] : null;
   if (!r) { r = { d: nhIso(TODAY), s: null, p: [] }; L.push(r); }
   while (r.p.length < 3) r.p.push([]);
   r.p = r.p.map(function (p) { p = p.slice(0, 5); while (p.length < 5) p.push(0); return p; });
   return r;
 }
 function gtField(e) {
-  var t = e.target, S = gtLoad(GT.k), d = t.dataset, v = t.value.trim();
+  var t = e.target, S = gtLoad(GTM.k), d = t.dataset, v = t.value.trim();
   if ('gtscore' in d) return t.classList.remove('bad');
   if ('gtu' in d || d.gtf == 'opp') {
     v = v51UmaOk(t); /* chỉ nhận tên có trong danh sách: nhap.json công khai */
@@ -21489,17 +21491,17 @@ function gtField(e) {
   }
   if ('gtg' in d && e.type == 'change') {
     var I = gtInfo(S);
-    GT.grp = +v;
+    GTM.grp = +v;
     S.rank = +v < 0 ? 'Không tham gia' : I.place >= 0 ? V51_GRP[+v][1][I.place] : '';
     gtSave(S);
     return gtDraw();
   }
   if ('gtlr' in d && e.type == 'change') { S.rank = v; gtSave(S); }
 }
-GT_PC.addEventListener('change', function () { if (GT) gtDraw(); });
+GT_PC.addEventListener('change', function () { if (GTM) gtDraw(); });
 window.addEventListener('hashchange', gtClose);
 document.addEventListener('keydown', function (e) {
-  if (e.key == 'Escape' && GT && typeof lopTop == 'function' && lopTop() == 'gt' && !($('umaPick') && !$('umaPick').hidden)) gtClose();
+  if (e.key == 'Escape' && GTM && typeof lopTop == 'function' && lopTop() == 'gt' && !($('umaPick') && !$('umaPick').hidden)) gtClose();
 });
 /* nút ghi kết quả ở nơi khác: data-ghi="CM-23" */
 document.addEventListener('click', function (e) {
