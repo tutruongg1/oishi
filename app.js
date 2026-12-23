@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v15.2': 'Cinematic Journey: one full-screen scene for each CM, with the finish rebuilt from your replay in slow motion. Pick a CM from the strip on PC, swipe up on the phone. Timeline and almanac are still there',
   'v15.1.1': 'Uma art, Support art and skill icons show again instead of a ? or an empty spot (broken since v15.0)',
   'v15.1': 'Courses & skills replaces Team prep and Training plan: how many accel, late velo and mid velo skills are enough next to the top winners at real CMs, a Stamina calculator, and race simulation for the 3 Uma you pick, beside the skill map',
   'v15.0': 'New CM and LoH results screen: tap the Uma that won after each race, see the road from Round 1 to the Final, wins for each Uma and the LoH ladder up to Platinum',
@@ -3693,6 +3694,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v15.2', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Journey kiểu điện ảnh: mỗi kỳ CM một cảnh toàn màn hình, đoạn về đích dựng lại từ replay chạy chậm. PC chọn kỳ ở dải cảnh, điện thoại vuốt lên. Dòng thời gian và Niên giám vẫn còn.' },
   { 'Phiên bản': 'v15.1.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Ảnh Uma, Support và biểu tượng skill hiện lại đúng, không còn dấu ? hay ô trống (lỗi từ v15.0).' },
   { 'Phiên bản': 'v15.1', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Sân & skill thay Chuẩn bị đội và Đơn nuôi: cần bao nhiêu Accel, Late velo, Mid velo so với Uma thắng nhiều ở CM thật, tính Stamina, tự chọn 3 Uma rồi mô phỏng đua ngay cạnh bản đồ skill.' },
   { 'Phiên bản': 'v15.0', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Màn ghi kết quả CM và LoH mới: chạm Uma đã thắng sau mỗi trận, đường Round 1 tới Final, số trận thắng của từng Uma, thang điểm LoH tới Platinum.' },
@@ -5377,6 +5379,7 @@ async function rpConnect(pick) {
   rpBar();
   if (typeof M != 'undefined' && M) {
     renderHof();
+    renderCanh();
     renderJourney();
     renderRecap();
   }
@@ -8133,7 +8136,8 @@ function rp3Draw(box, t, H, opt) {
   rp3Out(H, D);
   var lead = H[0].d, tail = H[H.length - 1].d, end = t >= opt.T1 - 0.05 || H[H.length - 1].d >= D;
   var me = S.ace && H.filter(function (x) { return x.h.i == S.ace.i; })[0];
-  var sh = rp3Shot(S, H[0].v, lead, Math.max(tail, lead - 220), me ? me.d : null, end && lead >= D);
+  /* opt.shot: góc máy riêng của cảnh Journey (45_canh.js) */
+  var sh = opt.shot ? opt.shot(H) : rp3Shot(S, H[0].v, lead, Math.max(tail, lead - 220), me ? me.d : null, end && lead >= D);
   /* đổi cảnh = cắt như truyền hình; vào nước rút thì kéo mượt xuống thấp (tắt khi giảm chuyển động hoặc đang tua) */
   var rm = typeof RM != 'undefined' && RM, smooth = opt.playing && !rm;
   /* 9.1: đổi cảnh cũng lướt mượt (~1 giây) thay vì cắt; tua / dừng / giảm chuyển động thì đặt thẳng */
@@ -8256,7 +8260,9 @@ function rp3Hud(S, M, H, pts, pulses, t, lead, opt, dt, fin, glow) {
       c.fillStyle = gr;
       c.fillRect(p[0] - r, p[1] - r, 2 * r, 2 * r);
     });
-  B.poles.forEach(function (q) {
+  /* cảnh Journey: chỉ Uma và thời tiết, không nhãn */
+  var canh = !!opt.shot;
+  if (!canh) B.poles.forEach(function (q) {
     var p = rp3Proj(S, M, q[1]);
     if (!p || p[2] > 260 || q[0] > R.dist - lead + 60) return;
     c.fillStyle = 'rgba(255,255,255,0.9)';
@@ -8295,7 +8301,7 @@ function rp3Hud(S, M, H, pts, pulses, t, lead, opt, dt, fin, glow) {
       c.stroke();
       c.font = '600 11px ' + RP3_FT;
       x.sy = cy - rr - 2;
-    } else if (x.h.mine) {
+    } else if (x.h.mine && !canh) {
       /* tam giác hồng trên đầu Uma của bạn, như trong game */
       c.fillStyle = '#ff6aa9';
       c.beginPath(); c.moveTo(p[0] - 6, x.sy - 12); c.lineTo(p[0] + 6, x.sy - 12); c.lineTo(p[0], x.sy - 2); c.closePath(); c.fill();
@@ -8309,7 +8315,7 @@ function rp3Hud(S, M, H, pts, pulses, t, lead, opt, dt, fin, glow) {
   });
   /* bóng tên skill trên Uma của bạn; màu theo độ hiếm: thường trắng, vàng = gold, unique = cầu vồng */
   var N = SKN || {};
-  pulses.slice(-2).forEach(function (q, k) {
+  if (!canh) pulses.slice(-2).forEach(function (q, k) {
     var x = H[q[0]], p = rp3Proj(S, M, pts[q[0]]);
     if (!p) return;
     var id = q[1][2], nm = N[id], inh = 0;
@@ -13278,7 +13284,7 @@ var JS_FILES = { api: 'calculator-data.json', gtc: 'gametora_character-cards.jso
 function renderAll() {
   $('today').textContent = dmy(TODAY);
   [renderPullCard, renderSoon, renderOtd, renderBanners, renderCM, renderHof, renderScn, renderChecks, renderColl, renderVets,
-    renderJourney, renderRecap, staleWarn, whatsNew, renderWeekly, renderFvr, nhRender, reveal].forEach(rTry);
+    renderCanh, renderJourney, renderRecap, staleWarn, whatsNew, renderWeekly, renderFvr, nhRender, reveal].forEach(rTry);
   countUp(document.querySelector('.hero .v'), M.today.bal);
   if (PAGE == 'plan') rTry(balChart);
 }
@@ -13423,6 +13429,7 @@ function route(ev) {
   /* PC: mỗi mục một màn hình (37_pc.js). Lần route() lúc nạp file thì 36_ve.js và 37_pc.js chưa chạy: hỏi biến của chúng,
      không hỏi typeof hàm, vì trong app.js gộp của điện thoại hàm của file sau đã có sẵn còn biến thì chưa */
   if ((ch || ev) && window.PC) pcRoute(p, h[1]);
+  if (window.JF) jfSync(); /* cảnh ở Journey: bật / tắt trước khi nhảy tới mục (45_canh.js) */
   var vua = !!window.VE_Q && veFlush(); /* trang chưa vẽ hoặc có dữ liệu mới (36_ve.js) */
   if (M && p == 'plan') balChart();
   reveal();
@@ -13683,6 +13690,7 @@ try {
       }
       if (M) {
         renderHof();
+        renderCanh();
         renderJourney();
         renderRecap();
       }
@@ -21411,7 +21419,7 @@ var PC_SEC = {
   cm: [['sec-cm'], ['sec-sk'], ['sec-doi'], ['sec-hof'], ['sec-an']],
   plan: [['sec-bal', ['sec-scn'], ['Pull plan', 'Kế hoạch pull']], ['sec-loop'], ['sec-mon'], ['sec-led']],
   collection: [['sec-alb', ['svStats', 'compBar']], ['vtBox'], ['sec-par']],
-  journey: [['sec-tl', ['jStats']], ['sec-rc']],
+  journey: [['sec-jf', [], ['Season', 'Mùa giải']], ['sec-tl', ['jStats']], ['sec-rc']],
 };
 var PC = { s: {} }; /* trang → mục đang chọn; không có thì mục đầu */
 
@@ -21481,6 +21489,7 @@ function pcDraw() {
   var c = cur && $(cur[0]).querySelector('.cbh');
   h = !on ? '' : cur && L.length > 1 ? esc(pcLbl(pg, cur)) + (c ? '<small>' + c.innerHTML + '</small>' : '') : esc(v5Lbl(pg));
   if (t.__h != h) t.innerHTML = t.__h = h;
+  if (window.JF) jfSync(); /* cảnh Journey chỉ chạy khi đang xem (45_canh.js) */
 }
 /* ô tìm: PC nằm ngay dưới logo, màn hình nhỏ nằm trong cụm công cụ */
 function pcTim() {
@@ -21513,6 +21522,372 @@ PC_Q.addEventListener('change', function () {
 })();
 
 ;
+/* js/45_canh.js */
+/* ===== v15.2: Journey điện ảnh, mỗi kỳ CM một cảnh =====
+   Mỗi cảnh chiếm trọn màn hình: đoạn về đích của Uma hạng cao nhất của bạn, dựng lại từ replay bằng sân 3D (20_race3d.js), chạy chậm rồi dừng.
+   Kỳ không có replay: nét đường đua thật (ov9Geo) với chấm hồng ở vạch đích.
+   PC: dải cảnh ở đáy, phím mũi tên, con lăn. Dưới 1101px: vuốt lên. Dòng thời gian và Niên giám là 2 mục riêng (#/journey/sec-tl, #/journey/sec-rc).
+   Cả app chỉ có một bộ dựng 3D (RP3.S): rời trang thì trả lại cho replay ở PvP. */
+'use strict';
+
+var JF = { y: null, i: 0, L: [], S: null, raf: 0, tm: 0, on: false, th: {} };
+try { JF.th = JSON.parse(localStorage.getItem('oishi-canh') || '{}') || {}; } catch (e) {}
+var JF_PLAY = '<svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M2 1.2v11.6L12.6 7z" fill="currentColor"/></svg>';
+
+/* ---------- dữ liệu ---------- */
+/* Uma hạng cao nhất của bạn trong trận */
+function jfMe(R) {
+  return R.horses.filter(function (h) { return h.mine; }).sort(function (a, b) { return a.fo - b.fo; })[0];
+}
+function jfSec(v) {
+  var t = v.toFixed(3);
+  return LANG == 'vi' ? t.replace('.', ',') + ' giây' : t + 's';
+}
+/* hạng của Uma i lúc vào chặng cuối (cùng mốc R.end với jItems) */
+function jfFrom(R, i) {
+  var f = R.fr.filter(function (q) { return q[1][i] >= R.end; })[0];
+  return f ? 1 + f[1].filter(function (d) { return d > f[1][i]; }).length : 0;
+}
+/* một câu cho mỗi kỳ, lấy điều đáng nhớ nhất. H = { a: kỳ A Finals đầu tiên, d: kỳ đầu có Agnes Digital, p: số cúp Platinum tính tới kỳ này } */
+function jfHead(c, R, H) {
+  var me = R && jfMe(R), win = c.g == 'A' && c.r == 1, N9 = ['đầu tiên', 'thứ hai', 'thứ ba', 'thứ tư', 'thứ năm'], E9 = ['First', 'Second', 'Third', 'Fourth', 'Fifth'];
+  if (H.a == c.id) return win ? X('First A Finals, first trophy', 'Lần đầu A Finals, có cúp ngay') : X('First time in A Finals', 'Lần đầu vào A Finals');
+  if (me) {
+    var o = R.horses.filter(function (h) { return me.fo ? h.fo == 0 : h.fo == 1; })[0], g = o ? Math.abs(o.t - me.t) : 9;
+    if (g <= 0.05 && me.fo < 2) return me.fo ? X('Lost by ', 'Thua ') + jfSec(g) : X('Won by ', 'Thắng ') + jfSec(g);
+  }
+  if (win) return H.p < 6 ? X(E9[H.p - 1] + ' trophy', 'Chiếc cúp ' + N9[H.p - 1]) : X('Trophy #' + H.p, 'Chiếc cúp thứ ' + H.p);
+  var p0 = me && me.fo < 3 ? jfFrom(R, me.i) : 0;
+  if (p0 >= 6) return p0 + ' <i>→</i> ' + (me.fo + 1);
+  /* tên Uma đã đứng ngay dưới câu */
+  if (H.d == c.id && me && /Agnes Digital/.test(me.name)) return X('First final', 'Final đầu tiên');
+  if (c.g == 'Open') return 'Open League ' + c.r;
+  var r = c.r == 1 ? X('1st', 'Hạng nhất') : c.r == 2 ? X('Runner-up', 'Á quân') : c.r == 3 ? X('3rd place', 'Hạng ba') : ordn(c.r);
+  return c.g == 'A' ? r : r + X(', Group ', ', bảng ') + esc(c.g);
+}
+/* các năm có kết quả CM → các kỳ của năm đó */
+function jfYears() {
+  var o = {}, H = { p: 0 };
+  M.CMS.filter(function (c) { return c.r && rcDay(c) != null; }).sort(function (a, b) { return a.id - b.id; }).forEach(function (c) {
+    var R = RACES && RACES[c.id], y = dd(rcDay(c)).getUTCFullYear(), nm = c.o1 == 'Me' ? c.w1 : c.o2 == 'Me' ? c.w2 : '';
+    if (R && !jfMe(R)) R = null;
+    if (c.g == 'A') {
+      if (!H.a) H.a = c.id;
+      if (c.r == 1) H.p++;
+    }
+    if (!H.d && (R ? R.horses.some(function (h) { return h.mine && /Agnes Digital/.test(h.name); }) : /Agnes Digital/.test(nm || ''))) H.d = c.id;
+    (o[y] = o[y] || []).push({ c: c, R: R, h: jfHead(c, R, H), u: R ? jfMe(R).name : cupNmRc(nm), win: c.g == 'A' && c.r == 1 });
+  });
+  return o;
+}
+/* cảnh của năm y: mở đầu, rồi từng kỳ. Màn hình nhỏ gộp các kỳ không có replay đứng liền nhau vào một cảnh (tối đa 4 kỳ) */
+function jfScenes(C) {
+  var L = [{ k: 'open', bg: C.filter(function (x) { return x.R; }).sort(function (a, b) { return jfGap(a.R) - jfGap(b.R); })[0] }];
+  C.forEach(function (x) {
+    var z = L[L.length - 1];
+    if (!pcOn() && !x.R && z.k == 'g' && z.x.length < 4) return z.x.push(x);
+    L.push(x.R || pcOn() ? { k: 'cm', x: x, bg: x.R ? x : null } : { k: 'g', x: [x] });
+  });
+  return L.map(function (s) { return s.k == 'g' && s.x.length == 1 ? { k: 'cm', x: s.x[0], bg: null } : s; });
+}
+/* cách biệt giữa hai Uma về đầu */
+function jfGap(R) {
+  var H = R.horses.slice().sort(function (a, b) { return a.fo - b.fo; });
+  return H[1] ? H[1].t - H[0].t : 9;
+}
+
+/* ---------- vẽ khung ---------- */
+/* nét đường đua, xoay ngang, vừa khung w × h */
+function jfLine(id, w, h) {
+  var cc = ovCC(id), G = cc && ov9Geo({ cm: id, dist: cc.L, last: (cc.L * 5) / 6 });
+  if (!G) return '';
+  var P = G.P.filter(function (q, i) { return i % 6 == 0 || i == G.n; }), a = P.map(function (q) { return q[0]; }), b = P.map(function (q) { return q[1]; });
+  var x0 = Math.min.apply(null, a), y0 = Math.min.apply(null, b), W = Math.max.apply(null, a) - x0, H = Math.max.apply(null, b) - y0, k = Math.min(w / H, h / W);
+  var z = P.map(function (q) { return [((q[1] - y0) * k + (w - H * k) / 2).toFixed(1), ((W - q[0] + x0) * k + (h - W * k) / 2).toFixed(1)]; }), e = z[z.length - 1], s = w > 300 ? 3 : w > 90 ? 2.4 : 1.4;
+  return '<svg class="jfl" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true"><polyline points="' + z.join(' ') + '" fill="none" stroke="currentColor" stroke-width="' + s + '" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + e[0] + '" cy="' + e[1] + '" r="' + s * 2 + '" fill="#ff6aa9"/></svg>';
+}
+function jfSub(c) {
+  return esc(['CM ' + c.id, c.tr, dm(num(c.e) || num(c.s))].filter(Boolean).join(' · '));
+}
+function jfHtml(s, C) {
+  if (s.k == 'open') {
+    var A = C.filter(function (x) { return x.c.g == 'A'; }).length, P = C.filter(function (x) { return x.win; }).length;
+    return '<div class="jfcp"><h3 class="big">' + X('Season ', 'Mùa giải ') + JF.y + '</h3><p class="mut">' + [C.length + ' CM', A ? A + ' A Finals' : '', P ? P + ' Platinum' : ''].filter(Boolean).join(' · ') +
+      '</p><div class="jfb"><a class="jfbt" href="#/journey/sec-rc">' + X('Almanac', 'Niên giám') + '</a><a class="jfbt sm" href="#/journey/sec-tl">' + X('List', 'Danh sách') + '</a></div></div>';
+  }
+  if (s.k == 'g')
+    return '<div class="jfg">' + s.x.map(function (x) { return '<div>' + jfLine(x.c.id, 120, 74) + '<span><small>' + jfSub(x.c) + '</small><b>' + x.h + '</b></span></div>'; }).join('') +
+      '</div><div class="jfcp"><h3>CM ' + s.x[0].c.id + '–' + s.x[s.x.length - 1].c.id + '</h3></div>';
+  var x = s.x, md = x.win && CM_MED[cupKey(x.c.cup)];
+  return (x.R ? '' : '<div class="jfw">' + jfLine(x.c.id, 520, 300) + '</div>') + '<div class="jfcp"><small>' + jfSub(x.c) + '</small><h3>' + x.h + '</h3>' + (x.u ? '<p>' + esc(x.u) + '</p>' : '') +
+    (x.c.m ? '<q>' + esc(x.c.m) + '</q>' : '') + '<div class="jfb">' + (x.R ? '<button type="button" class="jfbt w" data-jfcm="' + x.c.id + '">' + JF_PLAY + X('Replay', 'Xem lại') + '</button>' : '') +
+    (md ? '<img alt="Platinum" src="' + md + '">' : '') + '</div></div>';
+}
+function renderCanh() {
+  var el = $('sec-jf');
+  if (!el || !window.JF || !M) return;
+  var Y = jfYears(), ys = Object.keys(Y).map(Number).sort();
+  el.hidden = !ys.length;
+  if (!ys.length) { JF.L = []; return jfSync(); }
+  if (ys.indexOf(JF.y) < 0) { JF.y = ys[ys.length - 1]; JF.i = 0; }
+  var C = Y[JF.y], L = jfScenes(C), pc = pcOn();
+  var h = '<div class="jfs">' + L.map(function (s, i) { return '<article class="jfc' + (s.bg ? '' : ' nt') + '" data-jfi="' + i + '">' + (s.bg ? '<div class="jf3"></div>' : '') + '<i class="jfv"></i>' + jfHtml(s, C) + '</article>'; }).join('') + '</div>' +
+    '<div class="jft">' + (ys.length > 1 ? '<div class="tabs">' + ys.map(function (y) { return '<button type="button" data-jfy="' + y + '"' + (y == JF.y ? ' class="on"' : '') + '>' + y + '</button>'; }).join('') + '</div>' : '') +
+    '<a class="jfbt pc" href="#/journey/sec-tl">' + X('List', 'Danh sách') + '</a></div>' +
+    (pc ? '<div class="jfd">' + L.map(function (s, i) {
+      return s.k == 'open' ? '' : '<button type="button" data-jfi="' + i + '" aria-label="CM ' + s.x.c.id + '"><span>' + jfLine(s.x.c.id, 44, 28) + '</span>' + s.x.c.id + '</button>';
+    }).join('') + '</div>' : '<div class="jfn" aria-hidden="true">' + L.map(function () { return '<i></i>'; }).join('') + '</div>');
+  if (el.__h == h) return jfSync(); /* dữ liệu mới về mà không đổi gì: giữ cảnh đang chạy */
+  jfStop();
+  el.innerHTML = el.__h = h;
+  JF.L = L;
+  L.forEach(function (s) { if (pc && s.k == 'cm' && s.bg) jfPut(s.bg); });
+  JF.i = Math.min(JF.i, L.length - 1);
+  JF.on = false;
+  if (!pc) el.firstChild.addEventListener('scroll', jfScroll, { passive: true });
+  jfSync();
+}
+
+/* ---------- chuyển cảnh ---------- */
+function jfArt(i) {
+  return document.querySelector('#sec-jf .jfc[data-jfi="' + i + '"]');
+}
+/* đang xem các cảnh (không phải Dòng thời gian / Niên giám) */
+function jfIs() {
+  var el = $('sec-jf');
+  if (PAGE != 'journey' || !el || el.hidden) return false;
+  return pcOn() ? !el.classList.contains('pcoff') : /^(sec-jf)?$/.test(location.hash.split('/')[2] || '');
+}
+/* gọi mỗi khi đổi trang, đổi mục hoặc vẽ lại */
+function jfSync() {
+  var on = jfIs() && JF.L.length > 0;
+  document.body.classList.toggle('jfon', on);
+  if (on == JF.on) return;
+  JF.on = on;
+  if (!on) return jfStop();
+  if (!pcOn()) { var s = $('sec-jf').firstChild; s.scrollTo({ top: JF.i * s.clientHeight, behavior: 'instant' }); }
+  jfMark();
+  jfShow();
+}
+function jfMark() {
+  [].forEach.call(document.querySelectorAll('#sec-jf .jfc, #sec-jf .jfd button'), function (e) { e.classList.toggle('on', +e.dataset.jfi == JF.i); });
+  [].forEach.call(document.querySelectorAll('#sec-jf .jfn i'), function (e, i) { e.classList.toggle('on', i == JF.i); });
+}
+function jfGo(i) {
+  i = Math.max(0, Math.min(JF.L.length - 1, i));
+  if (i == JF.i) return;
+  JF.i = i;
+  jfMark();
+  jfShow();
+}
+function jfScroll() {
+  var s = $('sec-jf').firstChild;
+  if (JF.on && s.clientHeight) jfGo(Math.round(s.scrollTop / s.clientHeight));
+}
+function jfStop() {
+  clearTimeout(JF.tm);
+  cancelAnimationFrame(JF.raf);
+  var S = JF.S;
+  JF.S = null;
+  if (!S) return;
+  if (RP3.S == S) rp3Free();
+  S.ov.parentNode.classList.remove('in');
+  S.ov.remove();
+  /* replay ở PvP đã mất khung 3D: dựng lại (trang đang ẩn thì chờ tới lúc mở) */
+  if (!JF.on && document.querySelector('#hof .rp')) renderHof();
+}
+/* dựng sân 3D vào khung box; trả null nếu máy không có WebGL hoặc đang quay phim */
+function jfMake(box, R) {
+  box.innerHTML = '<div class="ov8 gl"><canvas class="rp3gl"></canvas><canvas class="rp3hud"></canvas></div>';
+  if (rp3Init(box, R)) return RP3.S;
+  box.innerHTML = '';
+  return null;
+}
+/* mở cảnh JF.i: chờ dừng tay một nhịp rồi mới dựng, lướt nhanh qua nhiều cảnh thì không dựng cảnh ở giữa */
+function jfShow() {
+  clearTimeout(JF.tm);
+  cancelAnimationFrame(JF.raf);
+  JF.tm = setTimeout(function () {
+    var i = JF.i, s = JF.L[i], bg = s && s.bg, box = bg && jfArt(i).querySelector('.jf3');
+    jfStop();
+    if (!bg) return jfIdle();
+    um2Load(bg.R).then(function () {
+      if (!JF.on || JF.i != i || !box.isConnected || (JF.S && JF.S.R == bg.R)) return;
+      var S = jfMake(box, bg.R);
+      if (!S) return;
+      JF.S = S;
+      jfPlay(S);
+    });
+  }, 160);
+}
+
+/* ---------- máy quay ---------- */
+/* camera đứng trước Uma của bạn, thấp, chếch sang một bên. sd = bên (-1…1, nhân 2,6 m), ea = cách mấy mét, u = tiến độ 0…1 (tiến gần thêm) */
+function jfShot(S, q, sd, ea, u) {
+  var P = S.B.pos, a = S.w / Math.max(1, S.h), up = function (p, y) { return [p[0], p[1] + y, p[2]]; }, por = a < 1;
+  var e = up(P(q.v + ea * (1 - 0.12 * u), q.ln + sd * 2.6), 1.35), c = up(P(q.v, q.ln), 1.75);
+  /* PC: Uma lệch phải để chừa chỗ cho chữ; dọc: Uma ở giữa, nửa trên màn hình */
+  var dx = c[0] - e[0], dz = c[2] - e[2], sx = por ? 0 : 0.13, sy = por ? 0.09 : 0.02, L = Math.hypot(dx, dz);
+  c = [c[0] + dz * sx, c[1] - L * sy, c[2] - dx * sx];
+  return [e, c, 'canh', (Math.atan(Math.tan(((por ? 41 : 34) * Math.PI) / 360) / Math.max(1, 1.15 / a)) * 360) / Math.PI];
+}
+/* chọn bên và khoảng cách để không Uma nào che Uma của bạn, camera không lọt ra ngoài rào trong */
+function jfCam(S, me, t0, t1) {
+  var best = [1e9];
+  [[-1, 12], [1, 12], [-0.35, 12], [0.35, 12], [-1, 8.5], [1, 8.5]].forEach(function (k) {
+    var bad = (12 - k[1]) * 0.2 + (Math.abs(k[0]) < 1 ? 0.6 : 0);
+    for (var j = 0; j <= 4; j++) {
+      var H = rpOrd(S.R, t0 + ((t1 - t0) * j) / 4);
+      rp3Out(H, S.R.dist);
+      var q = H.filter(function (x) { return x.h.i == me.i; })[0];
+      if (q.ln + k[0] * 2.6 < 0.4 - RP3_W) bad += 1.5;
+      H.forEach(function (x) {
+        var f = (x.v - q.v) / k[1];
+        if (x == q || f < 0.04 || f > 1.02) return;
+        var w = Math.abs(x.ln - (q.ln + k[0] * 2.6 * f)); /* lệch bao xa so với đường từ camera tới Uma của bạn */
+        if (w < 1.7) bad += (1 + f) * (1.7 - w);
+      });
+    }
+    if (bad < best[0] - 0.01) best = [bad, k[0], k[1]];
+  });
+  return best;
+}
+/* đoạn chạy: từ 26 m trước vạch của Uma của bạn tới ngay sau vạch; thắng thì thêm vài mét cho kịp vẫy tay */
+function jfSpan(R, me) {
+  var T = rpT1(R), tc = rpCross(R)[me.i], a = rp3TimeAt(R, me.i, R.dist - 26);
+  if (tc == null) tc = R.fr[R.fr.length - 1][0];
+  var v = 26 / Math.max(0.3, tc - (a == null ? tc - 1.3 : a));
+  return [Math.max(0, tc - 26 / v), Math.min(T, tc + (me.fo ? 1 : 8) / v)];
+}
+function jfFrame(S, u) {
+  var Z = S.canh, R = S.R, t = Z.t0 + (Z.t1 - Z.t0) * u;
+  S.cam = null;
+  rp3Draw(S.ov.parentNode, t, rpOrd(R, t), {
+    playing: true, T1: rpT1(R),
+    shot: function (H) {
+      var q = H.filter(function (x) { return x.h.i == Z.me.i; })[0];
+      return jfShot(S, q, Z.sd, Z.ea, u);
+    },
+  });
+}
+function jfSet(S) {
+  var me = jfMe(S.R), T = jfSpan(S.R, me), k = jfCam(S, me, T[0], T[1]);
+  S.canh = { me: me, t0: T[0], t1: T[1], sd: k[1], ea: k[2] };
+}
+/* chạy chậm dần tới vạch đích rồi dừng hẳn (hết tốn máy); giảm chuyển động thì đứng yên ở khung cuối */
+function jfPlay(S) {
+  jfSet(S);
+  cancelAnimationFrame(JF.raf);
+  var at = 0, D = 5200, step = function (now) {
+    if (JF.S != S || RP3.S != S) return;
+    if (!at) at = now;
+    var p = RM ? 1 : Math.min(1, (now - at) / D);
+    jfFrame(S, 1 - Math.pow(1 - p, 1.7));
+    if (now - at < 60) S.ov.parentNode.classList.add('in');
+    if (p < 1) JF.raf = requestAnimationFrame(step);
+    else jfIdle();
+  };
+  JF.raf = requestAnimationFrame(step);
+}
+
+/* ---------- ảnh nhỏ ở dải cảnh (PC) ---------- */
+function jfKey(x) {
+  return x.R.fr.length + '_' + jfMe(x.R).t.toFixed(3);
+}
+function jfTh(x) {
+  var o = JF.th[x.c.id];
+  return o && o[0] == jfKey(x) ? o[1] : '';
+}
+/* lúc cảnh đã dừng: dựng lần lượt ảnh còn thiếu, nhớ ở localStorage */
+function jfIdle() {
+  clearTimeout(JF.tm);
+  if (!JF.on || !pcOn()) return;
+  var s = JF.L.filter(function (q) { return q.k == 'cm' && q.bg && !jfTh(q.bg) && !q.no; })[0];
+  if (!s) return;
+  JF.tm = setTimeout(function () {
+    var i = JF.i;
+    um2Load(s.bg.R).then(function () {
+      if (!JF.on || JF.i != i || document.hidden || (RP3.S && RP3.S != JF.S)) return;
+      s.no = !jfShoot(s.bg);
+      jfIdle();
+    });
+  }, 260);
+}
+function jfShoot(x) {
+  var keep = RP3.S, box = document.createElement('div'), d = '';
+  box.className = 'jf3 tam';
+  document.body.appendChild(box);
+  RP3.S = null;
+  try {
+    var S = jfMake(box, x.R);
+    if (S) {
+      jfSet(S);
+      jfFrame(S, 1);
+      var c = document.createElement('canvas');
+      c.width = 220; c.height = 140;
+      c.getContext('2d').drawImage(S.cv, 0, 0, 220, 140);
+      d = c.toDataURL('image/jpeg', 0.75);
+      rp3Free();
+    }
+  } catch (e) { d = ''; }
+  RP3.S = keep;
+  box.remove();
+  if (!d) return false;
+  JF.th[x.c.id] = [jfKey(x), d];
+  try { localStorage.setItem('oishi-canh', JSON.stringify(JF.th)); } catch (e) {}
+  jfPut(x);
+  return true;
+}
+function jfPut(x) {
+  var b = document.querySelector('#sec-jf .jfd [aria-label="CM ' + x.c.id + '"] span'), d = jfTh(x);
+  if (b && d) b.innerHTML = '<img alt="" src="' + d + '">';
+}
+
+/* ---------- bấm, phím, con lăn ---------- */
+(function () {
+  var el = $('sec-jf'), wh = 0;
+  if (!el) return;
+  el.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-jfcm], [data-jfy], .jfd [data-jfi]');
+    if (!b) {
+      /* chạm vào cảnh: chạy lại */
+      if (!e.target.closest('a, button') && JF.S && RP3.S == JF.S) jfPlay(JF.S);
+      return;
+    }
+    if (b.dataset.jfcm) {
+      hofSel = +b.dataset.jfcm;
+      renderHof();
+      location.hash = '#/cm/hofDet';
+    } else if (b.dataset.jfy) {
+      JF.y = +b.dataset.jfy;
+      JF.i = 0;
+      renderCanh();
+    } else jfGo(+b.dataset.jfi);
+  });
+  el.addEventListener('wheel', function (e) {
+    if (!pcOn()) return;
+    e.preventDefault();
+    var n = performance.now(), d = e.deltaY || e.deltaX;
+    if (Math.abs(d) < 8 || n - wh < 420) return;
+    wh = n;
+    jfGo(JF.i + (d > 0 ? 1 : -1));
+  }, { passive: false });
+  document.addEventListener('keydown', function (e) {
+    var k = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key];
+    if (!k || !JF.on || !pcOn() || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || document.body.classList.contains('lopon') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    e.preventDefault();
+    jfGo(JF.i + k);
+  });
+  PC_Q.addEventListener('change', function () { if (M) { JF.i = 0; renderCanh(); } });
+  /* xoay máy, đổi cỡ cửa sổ khi cảnh đã dừng: vẽ lại cho vừa khung */
+  window.addEventListener('resize', function () {
+    if (!JF.on) return;
+    if (!pcOn()) { var s = el.firstChild; s.scrollTo({ top: JF.i * s.clientHeight, behavior: 'instant' }); }
+    if (JF.S && RP3.S == JF.S && JF.S.canh) requestAnimationFrame(function () { if (JF.S && RP3.S == JF.S) jfFrame(JF.S, 1); });
+  });
+})();
+
+;
 /* js/36_ve.js */
 /* ===== v14.1: chỉ vẽ trang đang xem =====
    Mỗi hàm vẽ thuộc một trang (VE). Gọi khi trang đó đang ẩn thì chỉ ghi vào hàng chờ, mở trang mới vẽ (veFlush, gọi trong route()).
@@ -21526,7 +21901,7 @@ var VE = {
   cm: ['renderCM', 'renderSan', 'renderHof'],
   plan: ['renderScn', 'renderChecks', 'renderWeekly', 'renderFvr'],
   collection: ['renderColl', 'renderVets'],
-  journey: ['renderJourney', 'renderRecap'],
+  journey: ['renderCanh', 'renderJourney', 'renderRecap'],
 };
 var VE_Q = {}, VE_F = {}, VE_1 = {}; /* hàng chờ theo trang · hàm gốc · trang đã vẽ ít nhất một lần */
 

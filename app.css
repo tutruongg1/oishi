@@ -6895,6 +6895,85 @@ body.cxopen { overflow: hidden; }
   .ji .bx { gap: 12px; padding: 12px 0 12px 4px; }
   .ji .im.cm { width: 78px; height: 44px; border-radius: 10px; }
 }
+/* ===== v15.2: Journey điện ảnh, mỗi kỳ CM một cảnh (js/45_canh.js) ===== */
+.jf { display: none; }
+body.jfon .page[data-page="journey"] > :not(.jf) { display: none; }
+body.jfon .page[data-page="journey"] { animation: none; transform: none; }
+body.jfon footer, body.jfon .v5now { display: none; }
+body.jfon .jf { display: block; position: fixed; inset: 0; z-index: 1; overflow: hidden; background: #0b0a0f; color: #fff; }
+.jfs { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+.jfs::-webkit-scrollbar { display: none; }
+.jfc { position: relative; height: 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; background: linear-gradient(#2a2836, #15131c 60%, #0b0a0f); }
+.jfc.nt { background: radial-gradient(90% 70% at 50% 85%, #211a30, #0b0a0f); }
+.jf3 { position: absolute; inset: 0; opacity: 0; }
+.jf3.in { opacity: 1; transition: opacity 0.6s ease; }
+.jf3.tam { position: fixed; inset: auto; left: -999px; top: 0; width: 440px; height: 280px; }
+.jf3 .ov8 { width: 100%; height: 100%; aspect-ratio: auto; margin: 0; border-radius: 0; }
+.jf3 canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jfv { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, #0b0a0f 0, rgba(11, 10, 15, 0.86) 24%, rgba(11, 10, 15, 0.35) 42%, rgba(11, 10, 15, 0) 56%), linear-gradient(180deg, rgba(11, 10, 15, 0.6), rgba(11, 10, 15, 0) 18%); }
+.jfc.nt .jfv { display: none; }
+.jfcp { position: absolute; left: 22px; right: 40px; bottom: calc(112px + env(safe-area-inset-bottom)); }
+.jfcp small, .jfg small { display: block; font: 500 13px/1.3 var(--f5); color: rgba(255, 255, 255, 0.75); }
+.jfcp h3 { margin: 8px 0; font: 700 38px/1.08 var(--f5); letter-spacing: -0.025em; color: #fff; text-wrap: balance; }
+.jfcp h3 i { font-style: normal; color: var(--pink); }
+.jfcp p { margin: 0; font: 500 17px/1.3 var(--f5); }
+.jfcp p.mut { color: rgba(255, 255, 255, 0.75); }
+.jfcp q { display: -webkit-box; margin-top: 8px; max-width: 560px; font: 400 15px/1.45 var(--f5); color: rgba(255, 255, 255, 0.8); overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.jfb { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+.jfb:empty { display: none; }
+.jfb img { width: 34px; height: 34px; }
+.jfbt { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px; border: 0; border-radius: 99px; font: 600 15px var(--f5); color: #fff; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(14px); cursor: pointer; text-decoration: none; }
+.jfbt.w { color: #0b0a0f; background: #fff; }
+.jfl { color: rgba(255, 255, 255, 0.8); overflow: visible; }
+.jfg { position: absolute; left: 22px; right: 40px; top: 110px; display: grid; gap: 26px; }
+.jfg > div { display: flex; align-items: center; gap: 22px; }
+.jfg .jfl { flex: none; width: 120px; height: 74px; }
+.jfg b { display: block; margin-top: 3px; font: 600 17px/1.25 var(--f5); }
+.jfw { position: absolute; left: 12%; right: 12%; top: 24%; display: grid; place-items: center; }
+.jfw .jfl { width: 100%; max-width: 520px; height: auto; }
+.jft { position: absolute; left: 22px; right: 22px; top: 76px; display: flex; pointer-events: none; }
+.jft > * { pointer-events: auto; }
+.jft .tabs { margin: 0; }
+.jft .jfbt { display: none; }
+.jfn { position: absolute; right: 12px; top: 45%; transform: translateY(-50%); display: grid; gap: 7px; justify-items: center; }
+.jfn i { width: 4px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.55); }
+.jfn i.on { height: 20px; background: var(--pink); }
+@media (min-width: 1101px) {
+  body.jfon .jf { left: 224px; }
+  body.v5 .jf.pcoff { display: none; }
+  .jfs { overflow: hidden; }
+  .jfc { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+  .jfc.on { opacity: 1; visibility: visible; }
+  .jfv { background: linear-gradient(0deg, rgba(11, 10, 15, 0.97) 0, rgba(11, 10, 15, 0.78) 20%, rgba(11, 10, 15, 0.3) 42%, rgba(11, 10, 15, 0) 60%), linear-gradient(180deg, rgba(11, 10, 15, 0.5), rgba(11, 10, 15, 0) 18%); }
+  .jfcp { left: 40px; right: 40px; bottom: 142px; }
+  .jfcp small { font-size: 15px; }
+  .jfcp h3 { font-size: 60px; }
+  .jfcp h3.big { font-size: clamp(64px, 7.4vw, 120px); }
+  .jfcp p { font-size: 20px; }
+  .jfc:not(:first-child) .jfb { position: absolute; right: 0; bottom: 0; flex-direction: row-reverse; margin: 0; }
+  .jfbt { transition: background 0.2s; }
+  .jfbt:not(.w):hover { background: rgba(255, 255, 255, 0.26); }
+  .jfbt.sm { display: none; }
+  .jfw { left: 40%; right: 10%; top: 20%; }
+  .jft { left: 40px; right: 40px; top: 30px; }
+  .jft .jfbt { display: inline-flex; margin-left: auto; height: 36px; padding: 0 16px; font-size: 14px; }
+  .jfd { position: absolute; left: 40px; right: 40px; bottom: 28px; display: flex; align-items: flex-end; gap: 6px; }
+  .jfd button { flex: 1; min-width: 0; max-width: 110px; padding: 0; border: 0; background: none; font: 600 12px var(--f5); color: rgba(255, 255, 255, 0.6); cursor: pointer; transition: flex 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .jfd span { display: grid; place-items: center; height: 48px; margin-bottom: 7px; border-radius: 9px; overflow: hidden; background: #17131f; opacity: 0.72; transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s; }
+  .jfd button:hover span { opacity: 1; }
+  .jfd button.on { flex: 1.7; max-width: 170px; color: #fff; }
+  .jfd button.on span { height: 64px; opacity: 1; outline: 2px solid var(--pink); outline-offset: 2px; }
+  .jfd img { width: 100%; height: 100%; object-fit: cover; }
+  .jfd .jfl { width: 44px; height: 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jfc.on .jfcp > * { animation: page66 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .jfc.on .jfcp > :nth-child(2) { animation-delay: 0.06s; }
+  .jfc.on .jfcp > :nth-child(n + 3) { animation-delay: 0.12s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jf3.in, .jfd button, .jfd span { transition: none; }
+}
 
 /* css/11_nhap.css */
 /* Ô nhập nhanh (nút Log ở header) và nút Pull trên thẻ banner. */
