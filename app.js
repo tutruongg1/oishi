@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v13.8.1': 'Plan: trying a banner and the Short label now use your pity, tickets and pay day, the same numbers you get after saving',
   'v1.0': 'First Oishi database',
   'v1.1': 'Banner warnings for short carats',
   'v1.2': 'PvP log, teams and PvP stats',
@@ -987,7 +988,7 @@ var OE = (function () {
   function gopPull(nhPull, log) {
     var N = distinctBy((nhPull || []).filter(function (r) { return !blank(r['Banner Key']); }).map(function (r) { return Object.assign({}, r, { 'Banner Key': String(r['Banner Key']) }); }), 'Banner Key');
     var planOf = function (p) { return p === 'Pull' ? 'Pull' : p === 'Không' || p === 'Skip' ? 'Skip' : null; };
-    var W = distinctBy(((log && log.pull) || []).map(function (x) { return { 'Banner Key': String(x.id) + '-' + String(x.loai), wPlan: planOf(nv(x.p)), wActual: nv(x.n), wPaid: x.pp === undefined ? null : nv(x.pp), wPity: x.po === undefined ? null : nv(x.po) }; }), 'Banner Key');
+    var W = distinctBy(((log && log.pull) || []).map(function (x) { return { 'Banner Key': String(x.id) + '-' + String(x.loai), wPlan: planOf(nv(x.p)), wActual: nv(x.n), wPaid: x.pp === undefined ? null : nv(x.pp), wPity: x.po === undefined ? null : nv(x.po), wDay: x.nt ? fromISO(x.nt) : null }; }), 'Banner Key');
     return mergeKeyed(N, W, 'Banner Key').map(function (m) {
       var n = m.n || {}, w = m.w;
       return {
@@ -995,7 +996,7 @@ var OE = (function () {
         Plan: w && w.wPlan != null ? w.wPlan : nv(n.Plan),
         'Pity Override': w && w.wPity != null ? w.wPity : nv(n['Pity Override']),
         'Actual Pulls': w ? nv(w.wActual) : nv(n['Actual Pulls']),
-        'Pay Date Override': dnum(n['Pay Date Override']), 'Pay Date 2': dnum(n['Pay Date 2']),
+        'Pay Date Override': w && w.wDay != null ? w.wDay : dnum(n['Pay Date Override']), 'Pay Date 2': dnum(n['Pay Date 2']),
         'Day 2 Pulls Override': nv(n['Day 2 Pulls Override']),
         'Paid Carat Pulls': w && w.wPaid != null ? w.wPaid : nv(n['Paid Carat Pulls']),
         From: w ? 'Log' : 'Excel',
@@ -1436,6 +1437,14 @@ var OE = (function () {
     R.rpCups = rpCups(S, R.tinhCup, R.tinhPayout);
     return R;
   }
+  /* v13.8.1: thử kế hoạch pull (trang Plan, gợi ý pull): chỉ tính lại banner và sổ ngày, phần còn lại lấy từ R = kết quả run(I) → hàm (log) → { ban, day } */
+  function thu(I, R) {
+    I = applyCfg(I);
+    return function (log) {
+      var ban = tinhBanner(R.cfg, I.dmBanner, gopPull(I.nhPull, log), R.tinhBannerCard, I.dmCampaign, I.dmScenario);
+      return { ban: ban, day: tinhDay(R.cfg, R.gopBalance, I.dmReward, I.dmEvent, R.tinhPayout, ban, R.tinhSelector, I.dmEventPay) };
+    };
+  }
   /* Lấy lại danh mục đã bỏ tải ra sheet (v3.1) từ các bảng tinh tương ứng */
   function catalogFromTinh(T) {
     var pick = function (rows, cols) { return rows.map(function (r) { var o = {}; cols.forEach(function (c) { o[c] = r[c] === undefined ? null : r[c]; }); return o; }); };
@@ -1466,7 +1475,7 @@ var OE = (function () {
     });
     return o;
   }
-  return { run: run, cfg: cfg, applyCfg: applyCfg, catalogFromTinh: catalogFromTinh, pack: pack, unpack: unpack, util: { serial: serial, fromISO: fromISO, toISO: toISO, dnum: dnum } };
+  return { run: run, thu: thu, cfg: cfg, applyCfg: applyCfg, catalogFromTinh: catalogFromTinh, pack: pack, unpack: unpack, util: { serial: serial, fromISO: fromISO, toISO: toISO, dnum: dnum } };
 })();
 if (typeof module !== 'undefined') module.exports = OE;
 
@@ -2450,14 +2459,14 @@ function extractJson(F, old) {
 }
 /* Tính lại toàn bộ bằng bộ tính web với Log + ghi chú riêng hiện tại */
 function v3Compute(eng) {
-  var R = OE.run(
-    Object.assign({}, eng, {
-      today: TODAY,
-      log: typeof NH != 'undefined' ? NH : null,
-      priv: typeof NR != 'undefined' ? NR : null,
-    }),
-  );
+  var I = Object.assign({}, eng, {
+    today: TODAY,
+    log: typeof NH != 'undefined' ? NH : null,
+    priv: typeof NR != 'undefined' ? NR : null,
+  });
+  var R = OE.run(I);
   var out = mapV3(Object.assign({}, eng, R));
+  out.thu = OE.thu(I, R);
   out.engOn = true;
   return out;
 }
@@ -3654,6 +3663,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v13.8.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Plan: thử thêm / bỏ banner và nhãn Thiếu carat tính đúng số pity, ticket và ngày trừ, khớp với số sau khi lưu.' },
   { 'Phiên bản': 'v13.5', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Chuẩn bị đội và Đơn nuôi chia hai cột: chọn Uma bên trái, xem ngay skill đã có và skill còn thiếu kèm thẻ dạy được ở bên phải.' },
   { 'Phiên bản': 'v13.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Banners: thanh tháng gọn lại thành tháng đang xem với nút trước / sau, chạm vào để chọn tháng theo năm.' },
   { 'Phiên bản': 'v13.0', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Tìm mọi thứ ở một chỗ (nút kính lúp, phím /). Nút Back đóng tấm đang mở. App điện thoại mở nhanh hơn và xem được khi mất mạng, có ảnh.' },
@@ -8643,8 +8653,53 @@ function scnEst(b) {
 function scnOn() {
   return Object.keys(SCN.off).length + Object.keys(SCN.add).length > 0;
 }
+/* số dư thật của một kế hoạch thử: chạy lại bộ tính (pity, ticket, lượt giảm giá, ngày trừ như khi lưu). off / add: { scnKey: 1 }.
+   → { bal: { ngày: số dư }, x: { mã banner: { d, cost, before, after } } }; bản không có bộ tính (test) thì null và dùng ước tính cũ */
+function khSim(off, add) {
+  if (typeof D == 'undefined' || !D || !D.thu) return null;
+  if (KH.sm !== M) { KH.sm = M; KH.sim = {}; }
+  var key = JSON.stringify([Object.keys(off).sort(), Object.keys(add).sort()]);
+  if (KH.sim[key]) return KH.sim[key];
+  var ch = {}, id = function (b) { return b.id + '|' + (b.t == 'U' ? 'Uma' : 'Support'); };
+  M.B.forEach(function (b) {
+    var w = nhPullOf(b), k = scnKey(b);
+    if (b.pull ? off[k] : add[k]) ch[id(b)] = Object.assign({}, w, { id: b.id, loai: b.t == 'U' ? 'Uma' : 'Support', p: b.pull ? 'Không' : 'Pull', n: b.pull ? null : nhActual(b) }, b.pull ? {} : { nt: khPay(b) });
+  });
+  var R = D.thu({ pull: NH.pull.filter(function (r) { return !ch[r.id + '|' + r.loai]; }).concat(Object.keys(ch).map(function (k) { return ch[k]; })) });
+  var o = { bal: {}, x: {} }, day = {}, tot = {}, L = [];
+  R.day.forEach(function (r) { o.bal[r.Date] = r.Balance; day[r.Date] = r; });
+  R.ban.forEach(function (b) {
+    if (b.Plan != 'Pull') return;
+    [[b['Pay Date'], b['Day 1 Pulls']], [b['Pay Date 2'], b['Day 2 Pulls']]].forEach(function (e, i) {
+      if (e[0] == null || e[0] < TODAY || !day[e[0]] || (i && !(e[1] > 0))) return;
+      L.push({ k: b['Banner ID'] + b['Card Type'][0], d: e[0], w: e[1] });
+      tot[e[0]] = (tot[e[0]] || 0) + e[1];
+    });
+  });
+  L.sort(function (a, b) { return a.d - b.d; }).forEach(function (e) {
+    var r = day[e.d], x = o.x[e.k] || (o.x[e.k] = { cost: 0, before: r.Balance + r.Spend });
+    x.d = e.d;
+    x.after = r.Balance;
+    x.cost += tot[e.d] ? (r.Spend * e.w) / tot[e.d] : 0;
+  });
+  return (KH.sim[key] = o);
+}
+/* banner đang mở mà ngày trừ đã qua: trừ vào ngày gần nhất sổ còn tính (sau lần ghi số dư cuối) → 'yyyy-mm-dd', không cần thì null */
+function khPay(b) {
+  var a = M.real ? num(M.real['Ngày']) : TODAY, d = Math.max(TODAY, a + 1);
+  return b.nt != null && b.nt < d ? OE.util.toISO(d) : null;
+}
+function khPlus(b) {
+  var a = Object.assign({}, SCN.add);
+  a[scnKey(b)] = 1;
+  return khSim(SCN.off, a);
+}
 function scnDelta(d) {
-  var x = 0;
+  var x = 0, m = scnOn() && khSim(SCN.off, SCN.add);
+  if (m) {
+    if (KH.b0 !== M) { KH.b0 = M; KH.bal = {}; M.S.forEach(function (r) { KH.bal[r.d] = r.bal; }); }
+    return m.bal[d] == null || KH.bal[d] == null ? 0 : m.bal[d] - KH.bal[d];
+  }
   M.pulls.forEach(function (p) {
     if (!SCN.off[scnKey(p)]) return;
     var ev = M.pev.filter(function (e) {
@@ -8700,7 +8755,8 @@ function khLast(p) {
 }
 /* 1 banner → { b, pl: đã định, on: đang tính vào số dư, d: ngày trừ, cost, before, after } theo kịch bản đang thử */
 function khItem(b) {
-  var p = M.pulls.filter(function (x) { return x.k == b.k; })[0], k = scnKey(b);
+  var p = M.pulls.filter(function (x) { return x.k == b.k; })[0], k = scnKey(b), m = p ? scnOn() && khSim(SCN.off, SCN.add) : khPlus(b), q = m && m.x[b.k];
+  if (q && !(p && SCN.off[k])) return { b: p || b, k: k, pl: !!p, on: !!p || !!SCN.add[k], est: !p, d: q.d, cost: Math.round(q.cost), before: q.before, after: q.after };
   if (p) {
     var on = !SCN.off[k], c = Math.round(p.cost || 0), l = khLast(p), f = p.ev && p.ev.length ? Math.min.apply(null, p.ev) : l;
     var bf = p.before == null ? null : p.before + scnDelta(f - 1), af = p.after == null ? null : p.after + scnDelta(l);
@@ -8716,7 +8772,17 @@ function khPlanned() {
 /* pull banner chưa định này thì thiếu bao nhiêu: { v: số carat thiếu, p: banner đã định bị thiếu (null = thiếu ngay lúc pull) } */
 function khShort(it) {
   if (it.after != null && it.after < 0) return { v: -it.after, p: null };
-  var back = it.on ? it.cost : 0, out = null;
+  var back = it.on ? it.cost : 0, out = null, m = !it.pl && khPlus(it.b);
+  if (m) {
+    var a = Object.assign({}, SCN.add), z;
+    delete a[it.k];
+    z = khSim(SCN.off, a);
+    M.pulls.forEach(function (p) {
+      var x = m.x[p.k], y = z.x[p.k];
+      if (x && y && x.d <= TODAY + KH_D && x.after < 0 && y.after >= 0 && (!out || x.d < khLast(out.p))) out = { v: -x.after, p: p };
+    });
+    return out;
+  }
   M.pulls.forEach(function (p) {
     if (p.k == it.b.k || p.after == null || SCN.off[scnKey(p)] || khLast(p) < it.d) return;
     var v = p.after + scnDelta(khLast(p)) + back; /* số dư khi chưa pull banner này */
@@ -8850,7 +8916,7 @@ function khSave() {
   var L = M.pulls.filter(function (p) { return SCN.off[scnKey(p)]; }).map(function (p) { return [p, 'Không']; })
     .concat(M.B.filter(function (b) { return !b.pull && SCN.add[scnKey(b)]; }).map(function (b) { return [b, 'Pull']; }));
   SCN = { off: {}, add: {} };
-  L.forEach(function (x) { nhSetPull(x[0], x[1]); });
+  L.forEach(function (x) { nhSetPull(x[0], x[1], x[1] == 'Pull' ? khPay(x[0]) : null); });
 }
 (function () {
   var pg = document.querySelector('.page[data-page="plan"]');
@@ -11334,7 +11400,7 @@ function nhSig() {
    Thêm trường mới cho nhap.json thì phải thêm vào đây và DATA.md. */
 var NH_PUB = {
   sodu: ['d', 'c', 'tu', 'ts', 'pc', 'fc'],
-  pull: ['id', 'loai', 'p', 'n', 'pp', 'po'],
+  pull: ['id', 'loai', 'p', 'n', 'pp', 'po', 'nt'],
   sel: ['k', 'buy', 'card'],
   pvp: ['k', 'rank', 'me', 'opp', 'w', 'n', 't'],
   team: ['k', 'slots'],
@@ -11589,12 +11655,14 @@ function nhSayApply() {
 }
 
 /* ---------- thao tác ---------- */
-function nhSetPull(b, p) {
+/* nt: ngày trừ carat, chỉ ghi khi định pull một banner đang mở (ngày bắt đầu đã qua nên sổ sẽ không trừ) */
+function nhSetPull(b, p, nt) {
   var w = nhPullOf(b),
     loai = b.t == 'U' ? 'Uma' : 'Support';
   var r = { id: b.id, loai: loai, p: p, n: w ? w.n : nhActual(b), at: new Date().toISOString() };
   if (w && w.pp != null) r.pp = w.pp;
   if (w && w.po != null) r.po = w.po;
+  if (nt || (w && w.nt)) r.nt = nt || w.nt;
   if (p == 'Không') {
     r.n = null;
     delete r.pp;
@@ -11626,6 +11694,7 @@ function nhSetPaid(b, pp) {
   var r = { id: b.id, loai: loai, p: 'Pull', n: w ? w.n : nhActual(b), at: new Date().toISOString() };
   if (pp != null) r.pp = pp;
   if (w && w.po != null) r.po = w.po;
+  if (w && w.nt) r.nt = w.nt;
   NH.pull = NH.pull
     .filter(function (x) {
       return !(x.id == b.id && x.loai == loai);
@@ -11640,6 +11709,7 @@ function nhSetPity(b, po) {
     loai = b.t == 'U' ? 'Uma' : 'Support';
   var r = { id: b.id, loai: loai, p: 'Pull', n: w ? w.n : nhActual(b), at: new Date().toISOString() };
   if (w && w.pp != null) r.pp = w.pp;
+  if (w && w.nt) r.nt = w.nt;
   if (po != null) r.po = po;
   NH.pull = NH.pull
     .filter(function (x) {
@@ -17384,6 +17454,12 @@ function gyUma(id, cups) {
 function gyBal(b) {
   var p = M.pulls.filter(function (x) { return x.k == b.k; })[0];
   if (p) return { af: p.after, cost: Math.round(p.cost || 0), lo: null, pl: 1 };
+  var ad = {}, m, z;
+  ad[scnKey(b)] = 1;
+  if ((m = khSim({}, ad)) && m.x[b.k]) {
+    z = khSim({}, {});
+    return { af: m.x[b.k].after, cost: Math.round(m.x[b.k].cost), lo: M.pulls.filter(function (x) { var q = m.x[x.k], y = z.x[x.k]; return q && y && q.d <= TODAY + KH_D && y.after >= 0 && q.after < 0; })[0] || null };
+  }
   var d = Math.max(b.s, TODAY), r = M.S.filter(function (x) { return x.d == d; })[0], c = scnEst(b);
   if (!r || r.bal == null) return { af: null, cost: c, lo: null };
   var lo = M.pulls.filter(function (x) { return x.after != null && x.after >= 0 && Math.max.apply(null, x.ev.length ? x.ev : [x.ntx]) >= d && x.after - c < 0; })[0];
@@ -17394,7 +17470,7 @@ function gyOf(b) {
   if (!trc() || !M) return null;
   if (GY.m !== M || GY.vsk !== VSK || GY.vets !== VETS) GY = { m: M, vsk: VSK, vets: VETS, x: {} };
   if (GY.x[b.k]) return GY.x[b.k];
-  var I = myIdx(), cups = gyCups(b), T = gyCards(b), bal = gyBal(b), o = { v: 'skip', why: [], bal: bal, k: b.k };
+  var I = myIdx(), cups = gyCups(b), T = gyCards(b), bal = M.pulls.some(function (x) { return x.k == b.k; }) ? gyBal(b) : { af: null, lo: null }, o = { v: 'skip', why: [], bal: bal, k: b.k };
   var done = T.length && T.every(function (c) { var y = b.t == 'S' ? I.s[c.id] : I.u[c.id]; return y && y.own && (b.t == 'U' || y.lb == 4); }), pr = 0;
   if (!T.length) return (GY.x[b.k] = null);
   T.forEach(function (c) {
@@ -17417,6 +17493,7 @@ function gyOf(b) {
   o.pr = pr; /* độ đáng: Uma = tổng điểm ace hơn Uma đang có ở các kỳ; Support = mức cộng đồng khuyên ×2 + skill quyết định */
   o.need = pr > 0 && b.s <= TODAY + 183 ? 1 : 0; /* xa hơn thì chưa có CM / LoH nào để so */
   o.done = !!done;
+  if (o.need && !bal.pl) o.bal = bal = gyBal(b); /* chạy lại sổ carat, chỉ làm khi banner đáng xem */
   if (!done && (o.need || bal.pl)) {
     var again = cardBanners(T[0].id).filter(function (x) { return x.k != b.k && x.s > Math.max(b.s, TODAY); })[0];
     if (bal.af != null && bal.af < 0) o.v = 'wait';
