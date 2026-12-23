@@ -427,6 +427,7 @@ var WN_EN = {
   'v12.8': '3D replay: full anime Uma models in their own colours with running motion, effects for skills, last spurt, speed and the finish, closer cameras and a full-screen mode at the highest quality',
   'v13.3': '3D replay: Umas are the in-game chibi art in their own outfits, bouncing along at real speed, and the winner waves after the line. The old 3D models are gone, so it opens faster',
   'v13.5': 'Team prep and Training plan in two columns: pick an Uma on the left, see the skills it has and lacks, with cards that teach them, on the right',
+  'v14.9.4': 'Race simulation now covers debuffers, rushed, late starts, pace up and pace down, blocking and Runaway, and shows how often each happens and how many places it costs',
   'v12.7': 'Jump bar on every long page, and sections and banner months that fold away with one tap',
   'v12.6': 'Ace score: team prep, training plan and pull advice now rate Uma the way top players pick an ace, measured in lengths, and pull advice is ranked',
   'v12.5': 'A richer 3D replay: clouds, textured turf and dirt, real sun shadows, leafy trees and a crowd in the stands',
@@ -3720,6 +3721,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v13.6', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Chuẩn bị đội: Mô phỏng đua, chạy 200 trận với đối thủ mẫu để ước tính cơ hội thắng của đội ở CM / LoH.' },
   { 'Phiên bản': 'v8.2', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'Replay CM: sa bàn 3D có độ dốc thật, Uma dạng ghim đứng, nút chuyển 3D / 2D.' },
   { 'Phiên bản': 'v8.0', Ngày: 46374, Loại: 'Thêm', 'Nội dung': 'CM: bấm chip danh hiệu để lọc tủ cúp, kỳ không có replay hiện ảnh Uma của bạn, bục Top 3 có chiến thuật chạy. Tìm banner ở Pull plan và tab Banner của Log. Bỏ nút lưu ảnh Veteran.' },
+  { 'Phiên bản': 'v14.9.4', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Mô phỏng đua tính đủ tình huống trong trận: debuffer, rushed, xuất phát trễ, pace up / pace down, bị chặn, Runaway… và cho biết mỗi tình huống hay gặp tới đâu, làm tụt mấy hạng.' },
   { 'Phiên bản': 'v8.7', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Collection: mọi Uma đã có đều lật được; mặt sau gồm CM · LoH, kỷ lục cá nhân, Unique và Growth, sinh nhật (chấm hồng khi trùng hôm nay). Hồ sơ Uma tải từ GameTora mỗi ngày.' },
   { 'Phiên bản': 'v8.8', Ngày: 46375, Loại: 'Thêm', 'Nội dung': 'Journey: Year in review thành Niên giám mùa giải (bìa có Uma đồng hành nhiều nhất, nhịp 12 tháng, 3 con số, khoảnh khắc của năm, huy chương), Bản Đêm / Bản Ấn Phẩm, lưu PNG; tab 2025 là trang Bắt đầu hành trình CM.' },
   { 'Phiên bản': 'v12.6', Ngày: 46378, Loại: 'Thêm', 'Nội dung': 'Điểm ace: Chuẩn bị đội, Đơn nuôi và Gợi ý pull chấm theo cách CC chọn ace (tăng tốc ở cửa Spurt, Aptitude S, skill Target speed), đổi ra số thân lợi được. Gợi ý pull xếp thứ tự ưu tiên.' },
@@ -19505,7 +19507,9 @@ new MutationObserver(lopWatch).observe(document.body, { childList: true });
    Phần máy (mp*): không đụng DOM, chạy được trong node để đối chiếu với replay thật (tools/mo_phong/doi_chieu.mjs).
    Có: tốc độ / gia tốc / HP theo pha, ngẫu nhiên theo Wit từng đoạn, giữ vị trí, mất bình tĩnh, tranh đầu, dồn sức (Power trên 1.200), đấu tay đôi,
    dốc, chọn tốc độ nước rút khi thiếu HP, bị chặn, đổi làn, skill kích theo diễn biến trận.
-   Đơn giản hoá: đổi làn chỉ né Uma ngay phía trước; bỏ skill tầm nhìn và cấp của Unique. */
+   v14.9.4: debuff trừ đồng đội và chỉ trúng Uma trong tầm nhìn, Runaway, skill kéo dài rushed, skill đổi làn, skill tầm nhìn, debuffer ở đối thủ mẫu.
+   Đơn giản hoá: đổi làn chỉ né Uma ngay phía trước; bỏ cấp của Unique, skill kích lại skill khác (564 Escapades).
+   Không có vì replay Global chưa thấy: tranh vị trí giữa trận, giữ khoảng dẫn, giữ sức, Stamina trên 1.200 (cơ chế bản Nhật), Pace Up Ex. */
 'use strict';
 
 var MP_AC = [0, [1, 1, 0.996], [0.985, 1, 0.996], [0.975, 1, 1], [0.945, 1, 0.997]];
@@ -19516,7 +19520,10 @@ var MP_MD = [0, 0.96, 0.98, 1, 1.02, 1.04];
 var MP_CP = [0, [1, 1, 1, 1], [0.7, 0.8, 0.9, 0.9], [0.75, 0.7, 0.875, 1], [0.7, 0.75, 0.86, 0.9]], MP_CD = [0.45, 1, 0.875, 0.8];
 var MP_GP = [[0, 0, 0, 0, 0], [0, 0, -50, -50, -50], [0, -100, -50, -100, -100]]; /* mặt đất trừ Power: [cỏ, dirt][Firm … Heavy] */
 var MP_GH = [0, [0, 1, 1, 1.02, 1.02], [0, 1, 1, 1.02, 1.02]];
-var MP_HL = 1 / 18, MP_DT = 1 / 15;
+/* Runaway (Front có skill cùng tên): tốc độ, gia tốc theo pha và hệ số HP riêng */
+var MP_RW = { sp: [1.063, 0.962, 0.95], ac: [1.17, 0.94, 0.956], hc: 0.86 };
+var MP_IN = 6, /* mét: Uma phía trong gần hơn chừng này thì chưa chạy vào trong */
+  MP_HL = 1 / 18, MP_DT = 1 / 15;
 /* biến chỉ phụ thuộc sân / kỳ: đã lọc ở mpSkills hoặc trong evalSkillOnCourse */
 var MP_ENV = /^(season|weather|ground_condition)$/;
 
@@ -19584,7 +19591,8 @@ var MP_VAR = {
   base_speed: function (h) { return h.d.s[0]; }, base_stamina: function (h) { return h.d.s[1]; }, base_power: function (h) { return h.d.s[2]; }, base_guts: function (h) { return h.d.s[3]; }, base_wiz: function (h) { return h.d.s[4]; },
   motivation: function (h) { return h.d.m; },
   is_badstart: function (h) { return h.dl >= 0.08 ? 1 : 0; },
-  visiblehorse: function (h, R) { var n = 0; for (var i = 0; i < h.o - 1; i++) if (R.ord[i].x - h.x < 20) n++; return n; },
+  visiblehorse: function (h, R) { var n = 0; for (var i = 0; i < h.o - 1; i++) if (R.ord[i].x - h.x < h.vi) n++; return n; },
+  is_other_character_activate_advantage_skill: function (h, R) { return R.hl && R.hl !== h && R.t - R.hlT < 0.2 ? 9 : 0; },
   same_skill_horse_count: function () { return 1; },
   running_style_temptation_opponent_count_nige: function (h, R) { return mpRush(h, R, 1); }, running_style_temptation_opponent_count_senko: function (h, R) { return mpRush(h, R, 2); }, running_style_temptation_opponent_count_sashi: function (h, R) { return mpRush(h, R, 3); }, running_style_temptation_opponent_count_oikomi: function (h, R) { return mpRush(h, R, 4); },
   is_exist_chara_id: function () { return 0; },
@@ -19636,15 +19644,18 @@ function mpSkill(id, G, env, y) {
   if (!alts.length && MP_THEM[id]) alts.push({ z: [[G.L / 2, G.L]], rnd: true, f: [mpTok(['order_rate', '>', 50])], pre: null });
   if (!alts.length) return null;
   if (alts[0].pas) return { pas: 1, a: s.a, f: alts[0].f, e: s.e };
-  var o = { id: +id, a: s.a, alts: alts, dur: s.t > 0 ? (s.t / 10000) * (G.L / 1000) : 0, ts: 0, cs: 0, ac: 0, hp: 0, st: 0, risk: 0, deb: [] };
+  var o = { id: +id, a: s.a, alts: alts, dur: s.t > 0 ? (s.t / 10000) * (G.L / 1000) : 0, ts: 0, cs: 0, ac: 0, hp: 0, st: 0, risk: 0, ln: 0, lt: 0, vi: 0, deb: [] };
   (s.e || []).forEach(function (e) {
     var v = e[1] / 10000;
-    if (e[2] && e[2] != 11) { o.deb.push({ k: e[0] == 9 ? 'hp' : e[0] == 21 || e[0] == 22 || e[0] == 27 ? 'ts' : e[0] == 31 ? 'ac' : '', v: v, to: e[2], n: e[3] }); return; }
+    if (e[2] && e[2] != 11) { o.deb.push({ k: e[0] == 9 ? 'hp' : e[0] == 21 || e[0] == 22 ? 'cs' : e[0] == 27 ? 'ts' : e[0] == 31 ? 'ac' : e[0] == 13 ? 'ru' : e[0] == 8 ? 'vi' : '', v: v, to: e[2], n: e[3] }); return; }
     if (e[0] == 27) o.ts += v;
     else if (e[0] == 21 || e[0] == 22) o.cs += v;
     else if (e[0] == 31) o.ac += v;
     else if (e[0] == 9) { if (v == -1) o.risk = 1; else o.hp += v; }
     else if (e[0] == 10) o.st = v;
+    else if (e[0] == 28) o.ln += v;
+    else if (e[0] == 35) o.lt = v;
+    else if (e[0] == 8) o.vi += v;
   });
   return o;
 }
@@ -19689,34 +19700,39 @@ function mpRun(P, rnd, trace) {
     if (u.pop == 1) R.pop1 = u.y;
     var g = u.gate || gates[i] + 1;
     return { d: u, i: i, gate: g, x: 0, v: 3, y: (g - 1) * MP_HL, vy: 0, o: g, wo: g, bo: g, lot: Math.floor(rnd() * 100), used: {}, act: [], aP: [0, 0, 0], aN: 0, aL: 0, aH: 0, aF: 0,
-      tgT: 0, upT: 0, dO: 0, upE: 0, upM: 0, upF: 0, bl: null, blT: 0, sdT: 0, inT: 0, beT: 0, ru: 0, ruN: 0, ruM: 0, pk: 0, pkX: 0, pkC: 0, pkG: 0, du: 0, duC: 0, duN: 0, dhl: 0, sp: 0, fin: 0, cp: 0, cpC: 0, cpT: 0, ssT: 0, ss: 0 };
+      tgT: 0, upT: 0, dO: 0, upE: 0, upM: 0, upF: 0, bl: null, blT: 0, sdT: 0, inT: 0, beT: 0, ru: 0, ruN: 0, ruM: 0, pk: 0, pkX: 0, pkC: 0, pkG: 0, du: 0, duC: 0, duN: 0, dhl: 0, sp: 0, fin: 0, cp: 0, cpC: 0, cpT: 0, ssT: 0, ss: 0, rw: 0, vi: 20, vi0: 20, ruE: 0, ruP: 0,
+      nF: 0, nU: 0, nV: 0, nD: 0, nB: 0, nS: 0, nH: 0, db: 0, dbH: 0 }; /* đếm tình huống: skill không kích, pace up, vượt, pace down, giây bị chặn, giây bị vây, giây xuống dốc, lần dính debuff, HP mất vì debuff */
   });
   var H = R.H;
   H.forEach(function (h) {
     var u = h.d, a = u.a.slice(), w = u.wr, pr = Math.max(0.2, 1 - 90 / Math.max(1, w));
     u.ps.forEach(function (p) {
-      if ((p.a !== 0 && rnd() > pr) || !mpAll(p.f, h, R)) return;
+      if (p.a !== 0 && rnd() > pr) { h.nF++; return; }
+      if (!mpAll(p.f, h, R)) return;
       h.aP[0]++; h.aN++;
-      p.e.forEach(function (e) { if (e[0] <= 5) a[e[0] - 1] = Math.max(1, a[e[0] - 1] + e[1] / 10000); });
+      p.e.forEach(function (e) { if (e[0] <= 5) a[e[0] - 1] = Math.max(1, a[e[0] - 1] + e[1] / 10000); else if (e[0] == 6) h.rw = 1; else if (e[0] == 8) h.vi0 += e[1] / 10000; else if (e[0] == 29) h.ruP += e[1] / 10000; });
     });
     var wi = a[4] * MP_WA[u.st];
     h.a = a; h.w = wi;
     h.sq = Math.sqrt(500 * a[0]) * CB_DP[u.di] * 0.002;
-    h.tg = [B * CB_SP[u.y][0], B * CB_SP[u.y][1], B * CB_SP[u.y][2] + h.sq];
+    if (u.y != 1) h.rw = 0;
+    var cs = h.rw ? MP_RW.sp : CB_SP[u.y];
+    h.acP = h.rw ? MP_RW.ac : MP_AC[u.y];
+    h.tg = [B * cs[0], B * cs[1], B * cs[2] + h.sq];
     h.vm = (h.tg[2] + 0.01 * B) * 1.05 + h.sq + Math.pow(450 * a[3], 0.597) * 0.0001;
     h.mn = 0.85 * B + Math.sqrt(200 * a[3]) * 0.001;
     h.ak = Math.sqrt(500 * a[2]) * ACE_SF[u.sf] * MP_DA[u.di];
-    h.hpM = h.hp = 0.8 * CB_HC[u.y] * a[1] + L;
+    h.hpM = h.hp = 0.8 * (h.rw ? MP_RW.hc : CB_HC[u.y]) * a[1] + L;
     h.gm = 1 + 200 / Math.sqrt(600 * a[3]);
     var mx = (wi / 5500) * Math.log10(wi * 0.1);
     h.rs = [];
     for (var s = 0; s < 25; s++) h.rs.push(((mx - rnd() * 0.65) / 100) * B);
     h.lg = Math.log10(Math.max(1.1, wi * 0.1));
-    h.ruS = rnd() * 100 < Math.pow(6.5 / Math.log10(wi * 0.1 + 1), 2) ? (1 + Math.floor(rnd() * 8)) * P.sec : -1;
+    h.ruS = rnd() * 100 < Math.pow(6.5 / Math.log10(wi * 0.1 + 1), 2) + h.ruP ? (1 + Math.floor(rnd() * 8)) * P.sec : -1;
     h.dl = rnd() * 0.1;
     h.q = [];
     u.K.forEach(function (k) {
-      if (k.a !== 0 && rnd() > pr) return;
+      if (k.a !== 0 && rnd() > pr) { h.nF++; return; }
       if (k.st) { h.dl *= k.st; h.aN++; return; }
       h.q.push({ k: k, pre: k.alts.map(function (z) { return !z.pre; }), at: k.alts.map(function (z) {
         if (!z.rnd) return -1;
@@ -19754,17 +19770,19 @@ function mpRun(P, rnd, trace) {
     if (trace) tr.push([R.t, h.i, k.id, h.x]);
     var hp = k.hp, rk;
     if (k.risk) { rk = rnd(); hp -= rk < 0.6 ? 0 : rk < 0.9 ? 0.02 : 0.04; } /* Risky Business: 60 % không mất, 30 % mất 2 %, 10 % mất 4 % (đo trên 128 lượt kích thật) */
-    if (hp) { h.hp = Math.max(0, Math.min(h.hpM, h.hp + h.hpM * hp)); if (hp > 0) h.aH++; if (hp > 0 && ph == 2 && h.sp && h.sp < h.vm) spurt(h); }
-    if (k.dur && (k.ts || k.cs || k.ac)) h.act.push({ e: R.t + k.dur, ts: k.ts, cs: k.cs, ac: k.ac });
+    if (hp) { h.hp = Math.max(0, Math.min(h.hpM, h.hp + h.hpM * hp)); if (hp > 0) { h.aH++; R.hl = h; R.hlT = R.t; } if (hp > 0 && ph == 2 && h.sp && h.sp < h.vm) spurt(h); }
+    if (k.dur && (k.ts || k.cs || k.ac || k.ln || k.vi)) h.act.push({ e: R.t + k.dur, ts: k.ts, cs: k.cs, ac: k.ac, ln: k.ln, lt: k.lt, vi: k.vi });
     k.deb.forEach(function (d) {
       var L = R.ord.filter(function (q) {
-        if (q === h || q.fin) return false;
-        return d.to == 9 ? q.o < h.o : d.to == 10 ? q.o > h.o : d.to == 18 ? q.d.y == d.n : d.to == 19 ? q.ru > 0 && q.o > h.o : d.to == 20 ? q.ru > 0 && q.o < h.o : d.to == 4 || d.to == 7;
+        if (q === h || q.fin || q.d.team == h.d.team) return false; /* debuff không trúng đồng đội (0 / 1.900 lượt trong replay) */
+        return d.to == 9 ? q.o < h.o : d.to == 10 ? q.o > h.o : d.to == 18 ? q.d.y == d.n : d.to == 19 ? q.ru > 0 && q.o > h.o : d.to == 20 ? q.ru > 0 && q.o < h.o : d.to == 21 ? q.ru > 0 && q.d.y == d.n : d.to == 23 ? q === R.hl : d.to == 4 || d.to == 7 ? q.x > h.x && q.x - h.x < h.vi : false;
       });
-      if (d.to != 18 && L.length > d.n) L = L.sort(function (a, b) { return Math.abs(a.x - h.x) - Math.abs(b.x - h.x); }).slice(0, d.n);
+      if (d.to != 18 && d.to != 21 && L.length > d.n) L = L.sort(function (a, b) { return Math.abs(a.x - h.x) - Math.abs(b.x - h.x); }).slice(0, d.n);
       L.forEach(function (q) {
-        if (d.k == 'hp') q.hp = Math.max(0, q.hp + q.hpM * d.v);
-        else if (d.k && k.dur) q.act.push({ e: R.t + k.dur, ts: d.k == 'ts' ? d.v : 0, cs: 0, ac: d.k == 'ac' ? d.v : 0 });
+        if (d.v < 0 || d.k == 'ru') q.db++;
+        if (d.k == 'hp') { q.dbH -= Math.min(q.hp, -q.hpM * d.v); q.hp = Math.max(0, q.hp + q.hpM * d.v); }
+        else if (d.k == 'ru') { q.ruC += d.v; q.ruE += d.v; }
+        else if (d.k && k.dur) q.act.push({ e: R.t + k.dur, ts: d.k == 'ts' ? d.v : 0, cs: d.k == 'cs' ? d.v : 0, ac: d.k == 'ac' ? d.v : 0, vi: d.k == 'vi' ? d.v : 0 });
       });
     });
   }
@@ -19808,12 +19826,13 @@ function mpRun(P, rnd, trace) {
       h.sdT = h.sL || h.sR ? h.sdT + dt : 0;
       h.inT = nr ? h.inT + dt : 0;
       h.beT = bh ? h.beT + dt : 0;
+      if (h.bl) { h.nB += dt; if (h.sdT && h.beT) h.nS += dt; }
     }
     /* tranh đầu (Front) và đấu tay đôi ở đoạn thẳng cuối */
     if (R.sty[1] > 1 && !R.ss && R.top.x > 150 && R.top.x < P.sec * 6) {
       for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
         h = O[i]; q = O[j];
-        if (h.d.y == 1 && q.d.y == 1 && h.x - q.x < 3.75 && Math.abs(h.y - q.y) < 0.165) h.ss = q.ss = R.ss = 1;
+        if (h.d.y == 1 && q.d.y == 1 && h.rw == q.rw && h.x - q.x < (h.rw ? 5 : 3.75) && Math.abs(h.y - q.y) < 0.165) h.ss = q.ss = R.ss = 1;
       }
       if (R.ss) for (i = 0; i < n; i++) if ((h = O[i]).ss) { h.cp *= 0.95; h.ssT = R.t + Math.sqrt(700 * h.a[3]) * 0.012; h.ssV = Math.pow(500 * h.a[3], 0.6) * 0.0001; }
     }
@@ -19841,25 +19860,28 @@ function mpRun(P, rnd, trace) {
         }
         if (hit) { h.q.splice(j, 1); fire(h, s.k, ph); }
       }
-      var ts = 0, cs = 0, ac = 0, boost = false;
+      var ts = 0, cs = 0, ac = 0, ln = 0, la = null, boost = false;
+      h.vi = h.vi0;
       for (j = h.act.length - 1; j >= 0; j--) {
         a = h.act[j];
         if (R.t >= a.e) { h.act.splice(j, 1); continue; }
-        ts += a.ts; cs += a.cs; ac += a.ac;
+        ts += a.ts; cs += a.cs; ac += a.ac; ln += a.ln || 0; h.vi += a.vi || 0;
+        if (a.lt) la = a.lt;
         if (a.ts + a.cs > 0) boost = true;
       }
       /* mất bình tĩnh */
       if (h.ruS >= 0 && x >= h.ruS && !h.ru) { h.ru = R.t; h.ruS = -1; h.ruN++; h.cp *= 0.8; var r = rnd(); h.ruY = u.y <= 2 ? 1 : u.y == 3 ? (r < 0.75 ? 1 : 2) : r < 0.7 ? 1 : r < 0.9 ? 2 : 3; h.ruC = 3; }
-      if (h.ru > 0 && R.t - h.ru >= h.ruC) { if (h.ruC >= 12 || rnd() < 0.55) h.ru = 0; else h.ruC += 3; }
+      if (h.ru > 0 && R.t - h.ru >= h.ruC) { if (h.ruC >= 12 + h.ruE || rnd() < 0.55) h.ru = 0; else h.ruC += 3; }
       /* giữ vị trí: 0 thường, 1 tăng tốc / bám lên, 2 vượt, 3 hãm lại */
       if (x < pkE && pm) {
-        var ey = h.ru > 0 ? h.ruY : u.y, gp = pm.x - x, f1 = O[0] === h ? O[1] : O[0], mn = [0, 0, 3, 6.5, 7.5][ey] * (ey > 1 ? cf : 1), mxd = [0, 0, 5, 7, 8][ey] * cf;
+        var ey = h.ru > 0 ? h.ruY : u.y, wt = h.ru > 0 ? 100 : h.lg, g1 = h.rw ? 17.5 : 4.5, gp = pm.x - x, f1 = O[0] === h ? O[1] : O[0], mn = [0, 0, 3, 6.5, 7.5][ey] * (ey > 1 ? cf : 1), mxd = [0, 0, 5, 7, 8][ey] * cf;
         if (h.pk) {
-          if (x - h.pkX > P.sec || (h.pk == 1 && (ey == 1 ? h.o == 1 && x - O[1].x > 4.5 : gp < h.pkG)) || (h.pk == 2 && h.o == 1 && x - O[1].x > 10) || (h.pk == 3 && (gp > h.pkG || boost))) { h.pk = 0; h.pkC = R.t + 1; }
+          if (x - h.pkX > P.sec * (h.rw ? 3 : 1) || (h.pk == 1 && (ey == 1 ? h.o == 1 && x - O[1].x > g1 : gp < h.pkG)) || (h.pk == 2 && h.o == 1 && x - O[1].x > (h.rw ? 27.5 : 10)) || (h.pk == 3 && (gp > h.pkG || boost))) { h.pk = 0; h.pkC = R.t + 1; }
         } else if (R.t >= h.pkC && (sec2 || (ey > 1 && h !== pm && gp < mn))) {
           if (ey == 1 || h === pm) {
-            if (h.o == 1 && x - f1.x < 4.5) { if (rnd() * 100 < 20 * h.lg) h.pk = 1; } else if (h.o > 1 && ey == 1 && rnd() * 100 < 20 * h.lg) h.pk = 2;
-          } else if (gp > mxd) { if (rnd() * 100 < 15 * h.lg) h.pk = 1; } else if (gp < mn && !boost && !(h.ru > 0)) h.pk = 3;
+            if (h.o == 1 && x - f1.x < g1) { if (rnd() * 100 < 20 * wt) h.pk = 1; } else if (h.o > 1 && ey == 1 && rnd() * 100 < 20 * wt) h.pk = 2;
+          } else if (gp > mxd) { if (rnd() * 100 < 15 * wt) h.pk = 1; } else if (gp < mn && !boost && !(h.ru > 0)) h.pk = 3;
+          if (h.pk == 1) h.nU++; else if (h.pk == 2) h.nV++; else if (h.pk == 3) h.nD++;
           h.pkX = x; h.pkG = mn + rnd() * (mxd - mn);
         }
       } else h.pk = 0;
@@ -19876,20 +19898,21 @@ function mpRun(P, rnd, trace) {
       var g, hill = 0, dn = 0, hm = 1;
       if (ph < 2) g = h.tg[ph] + h.rs[Math.floor(x / P.sec)]; else g = x >= h.spX ? h.sp : h.tg[2];
       if (h.pk == 1) g *= 1.04; else if (h.pk == 2) g *= 1.05; else if (h.pk == 3) { g *= ph == 1 ? 0.945 : 0.915; hm = 0.6; }
-      if (R.t < h.ssT) { g += h.ssV; hm = h.ru > 0 ? 3.6 : 1.4; } else if (h.ru > 0) hm = 1.6;
+      if (R.t < h.ssT) { g += h.ssV; hm = h.rw ? (h.ru > 0 ? 7.7 : 3.5) : h.ru > 0 ? 3.6 : 1.4; } else if (h.ru > 0) hm = 1.6;
       if (h.du) g += Math.pow(200 * h.a[3], 0.708) * 0.0001;
       for (j = 0; j < up.length; j++) if (x >= up[j].a && x < up[j].b) { if (up[j].g > 0) hill = up[j].g; else dn = -up[j].g; }
       if (hill) g -= (hill * 200) / h.a[2];
       if (dn) {
         if (sec1) h.dhl = h.dhl ? (rnd() < 0.2 ? 0 : 1) : rnd() < h.w * 0.0004 ? 1 : 0;
-        if (h.dhl) { g += 0.3 + dn / 10; hm *= 0.4; }
+        if (h.dhl) { g += 0.3 + dn / 10; hm *= 0.4; h.nH += dt; }
       } else h.dhl = 0;
       g += ts;
+      if (ln && Math.abs(h.vy) > 0.001) g += Math.sqrt(0.0002 * h.a[2]); /* đang đổi làn bằng skill thì nhanh hơn một chút */
       var out = h.hp <= 0;
       if (out) g = h.mn;
       if (h.bl) g = Math.min(g, (0.988 + 0.012 * ((h.bl.x - x) / 2)) * h.bl.v);
       if (h.v < g) {
-        ac += (hill ? 0.0004 : 0.0006) * h.ak * MP_AC[u.y][ph];
+        ac += (hill ? 0.0004 : 0.0006) * h.ak * h.acP[ph];
         if (R.t < h.cpT) ac += h.cpA;
         if (h.du) ac += Math.pow(160 * h.a[3], 0.59) * 0.0001;
         if (!h.dash) { if (h.v < 0.85 * B) ac += 24; else h.dash = 1; }
@@ -19899,8 +19922,9 @@ function mpRun(P, rnd, trace) {
       /* đổi làn */
       var ty = h.y;
       if (h.bl || ((h.tgT > 0 || ph == 2) && nearAhead(h))) ty = h.lt == null ? pickLane(h) : h.lt;
-      else { h.lt = null; if (ph < 2 && (u.y != 1 || x > L * 0.05)) ty = Math.max(0, h.y - 0.05); }
-      var dl = ty - h.y, lv = 0.02 * (0.3 + 0.001 * h.a[2]) * (ph == 2 ? 1 + h.o * 0.05 : 1);
+      else { h.lt = null; if (ph < 2 && (u.y != 1 || x > L * 0.05) && h.y > 0 && !inBusy(h)) ty = Math.max(0, h.y - 0.05); }
+      if (la) ty = la;
+      var dl = ty - h.y, lv = 0.02 * (0.3 + 0.001 * h.a[2]) * (ph == 2 ? 1 + h.o * 0.05 : 1) + ln;
       if (Math.abs(dl) < 0.003) { h.vy = 0; if (h.bl) h.lt = null; }
       else {
         h.vy = dl > 0 ? Math.min(lv, Math.max(0, h.vy) + 0.03 * dt) : -Math.min(lv, Math.max(0, -h.vy) + 0.03 * dt);
@@ -19916,6 +19940,12 @@ function mpRun(P, rnd, trace) {
   }
   function nearAhead(h) {
     for (var i = h.o - 2; i >= 0; i--) { var d = R.ord[i].x - h.x; if (d > (h.x > L / 2 ? 20 : 10)) return false; if (d > 0 && Math.abs(R.ord[i].y - h.y) < 0.8 * MP_HL) return true; }
+    return false;
+  }
+  /* vào trong thì có bị kẹt sau Uma khác không: đang chạy thoáng thì giữ làn */
+  function inBusy(h) {
+    if (h.x < L / 6) return false;
+    for (var i = h.o - 2; i >= 0; i--) { var q = R.ord[i], d = q.x - h.x; if (d > MP_IN) return false; if (q.y < h.y && h.y - q.y < 1.9 * MP_HL) return true; }
     return false;
   }
   /* làn trống gần nhất để vượt; ưu tiên phía trong một chút */
@@ -19937,10 +19967,22 @@ function mpRun(P, rnd, trace) {
 /* chỉ số Speed, Power, Guts, Wit; HP so với mức cần; tỉ lệ cự ly S; số skill. Mức giữa chỉnh theo đối thủ Room match / CM trong replay 8–12/2026:
    đội của người dùng gặp đối thủ mẫu mức này thắng xấp xỉ như khi gặp đúng đối thủ thật (tools/mo_phong/doi_chieu.mjs) */
 var MP_LV = [
-  { n: ['Easy', 'Dễ'], s: [1430, 1120, 630, 1130], hp: 1.04, S: 0.5, k: 18 },
-  { n: ['Typical', 'Thường gặp'], s: [1550, 1200, 690, 1190], hp: 1.08, S: 0.6, k: 20 },
-  { n: ['Strong', 'Mạnh'], s: [1650, 1290, 730, 1240], hp: 1.1, S: 0.7, k: 22 },
+  { n: ['Easy', 'Dễ'], s: [1490, 1160, 660, 1160], hp: 1.06, S: 0.55, k: 19 },
+  { n: ['Typical', 'Thường gặp'], s: [1600, 1245, 710, 1215], hp: 1.09, S: 0.65, k: 21 },
+  { n: ['Strong', 'Mạnh'], s: [1700, 1335, 750, 1265], hp: 1.11, S: 0.75, k: 23 },
 ];
+/* debuffer: chỉ số trung bình và số lần mỗi skill debuff xuất hiện ở 147 debuffer thật trong replay 2026 */
+var MP_DB = { s: [1055, 0, 790, 580, 1255], k: 19, n: 8, y: [0.13, 0.22, 0.76, 1],
+  sk: { 201151: 118, 200691: 95, 200881: 120, 200911: 115, 200851: 100, 200831: 86, 200941: 85, 200891: 80, 200871: 73, 200861: 60, 200921: 57, 201162: 52, 201082: 48, 200781: 34, 200931: 30, 201152: 28, 201512: 28, 201442: 27, 201161: 22, 200841: 18, 201441: 15, 201302: 15, 202362: 15, 200771: 13, 201012: 11, 200901: 10 } };
+/* số debuffer mỗi đội đối thủ (104 đội CM thật): 70 % không có, 19 % một, 11 % hai. Tâm trạng ở CM: Bad 25 %, Normal 18 %, Good 19 %, Great 38 % */
+function mpDbN(rnd) {
+  var r = rnd();
+  return r < 0.7 ? 0 : r < 0.89 ? 1 : 2;
+}
+function mpMood(rnd) {
+  var r = rnd();
+  return r < 0.25 ? 2 : r < 0.43 ? 3 : r < 0.62 ? 4 : 5;
+}
 /* skill nuôi được: có Uma / Support dạy (tính cả bản ◎ của nó), bản inherit, hoặc skill của kịch bản (2100xx–2102xx).
    Phần còn lại là skill sự kiện (Dashing Hero, Friendly Hero…), không có ở CM */
 function mpGet(id) {
@@ -19963,46 +20005,88 @@ function mpFoes(C, lv, rnd) {
   var D = trc(), T = MP_LV[lv], all = [], P = {}, g = function (m, s) { return Math.round(m + (rnd() + rnd() + rnd() - 1.5) * s); };
   Object.keys(D.uma).forEach(function (id) { if (!D.uma[id].so && aceUma(id, C).length) all.push([id, aceUma(id, C)[0]]); });
   all.sort(function (a, b) { return b[1].p - a[1].p || a[0] - b[0]; });
-  return all.slice(0, 30).map(function (x) {
-    var m = D.uma[x[0]], y = x[1].y, di = rnd() < T.S ? 8 : 7, s = [g(T.s[0], 180), 0, g(T.s[1], 160), g(T.s[2], 200), g(T.s[3], 160)], k = 0.8 * CB_HC[y];
+  var one = function (x, db) {
+    var m = D.uma[x[0]], y = db ? 1 + MP_DB.y.findIndex(function (q) { return db < q; }) : x[1].y, di = rnd() < T.S ? 8 : 7, s = [g(T.s[0], 180), 0, g(T.s[1], 160), g(T.s[2], 200), g(T.s[3], 160)], k = 0.8 * CB_HC[y];
+    if (db) s = MP_DB.s.map(function (v) { return v && g(v, 250); });
     var need = cbNeed(C.G.L, y, s[0], s[3], di, 1) * (T.hp + (rnd() - 0.5) * 0.1);
     var sk = (m.u || []).concat(m.i || [], m.p || []), has = {};
+    if (db) Object.keys(MP_DB.sk).filter(function (id) { return mpSkill(id, C.G, Object.assign({ season: 1, weather: 1, ground_condition: 1 }, C.env), y); })
+      .map(function (id) { return [+id, Math.pow(rnd(), 60 / MP_DB.sk[id])]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, MP_DB.n).forEach(function (z) { sk.push(z[0]); });
+    else if (y == 1 && rnd() < 0.19) sk.push(202051); /* Runaway: 19 % Front thật có */
     sk.forEach(function (id) { has[cbGrp(id)] = 1; });
     (P[y] || (P[y] = mpPool(C, y))).map(function (z) { return [z.id, Math.sqrt(z.v) * rnd()]; }).sort(function (a, b) { return b[1] - a[1]; }).forEach(function (z) {
-      if (sk.length < T.k && !has[cbGrp(z[0])]) sk.push(z[0]);
+      if (sk.length < (db ? MP_DB.k : T.k) && !has[cbGrp(z[0])]) sk.push(z[0]);
     });
     var up = sk.reduce(function (q, id) { return q + ((D.sk[id] && cbEval(id, C, y).ok && D.sk[id].e) || []).reduce(function (a, e) { return a + (e[0] == 9 && e[1] > 0 ? e[1] / 10000 : 0); }, 0); }, 0);
     s[1] = Math.max(300, Math.min(1200, Math.round((need / (1 + 0.8 * up) - C.G.L) / k)));
-    return { s: s, y: y, di: di, sf: 7, st: 7, sk: sk, ch: m.ch || Math.floor(x[0] / 100), card: +x[0] };
-  });
+    return { s: s, y: y, di: di, sf: 7, st: 7, sk: sk, db: db ? 1 : 0, ch: m.ch || Math.floor(x[0] / 100), card: +x[0] };
+  };
+  var F = all.slice(0, 30).map(function (x) { return one(x, 0); });
+  F.db = all.slice(0, 15).map(function (x) { return one(x, 0.001 + rnd() * 0.998); });
+  return F;
 }
 /* 6 Uma máy ở LoH: yếu hơn hẳn */
 function mpNpc(F, rnd) {
   var f = F[Math.floor(rnd() * F.length)];
   return Object.assign({}, f, { s: [1050, 800, 900, 700, 800].map(function (v) { return Math.round(v + (rnd() - 0.5) * 200); }), di: 7, sk: f.sk.slice(0, 6) });
 }
-/* 1 trận: đội T, đối thủ rút từ F; tâm trạng ngẫu nhiên như CM thật, thời tiết / mặt đất ngẫu nhiên nếu kỳ đó không cố định */
-function mpRace(C, T, F, loh, rnd) {
+/* 1 trận: đội T, đối thủ rút từ F; tâm trạng ngẫu nhiên như CM thật, thời tiết / mặt đất ngẫu nhiên nếu kỳ đó không cố định.
+   nd: tổng số debuffer của các đội đối thủ, bỏ trống = ngẫu nhiên như CM thật */
+function mpRace(C, T, F, loh, rnd, nd) {
   var E = Object.assign({}, C.env), r = rnd(), used = {}, U = T.slice(), team = 1;
   if (!E.weather) E.weather = r < 0.5 ? 1 : r < 0.8 ? 2 : E.season == 4 && r > 0.95 ? 4 : 3;
   if (!E.ground_condition) { r = rnd(); E.ground_condition = E.weather < 3 ? (r < 0.75 ? 1 : 2) : r < 0.3 ? 2 : r < 0.75 ? 3 : 4; }
+  var left = 0;
   while (U.length < T.length + (loh ? 3 : 6)) {
-    if ((U.length - T.length) % 3 == 0) { used = {}; team++; }
-    var f = F[Math.floor(rnd() * F.length)];
+    if ((U.length - T.length) % 3 == 0) {
+      used = {}; team++;
+      left = nd == null ? mpDbN(rnd) : loh ? nd : Math.min(nd - (team == 3 ? Math.ceil(nd / 2) : 0), team == 2 ? Math.ceil(nd / 2) : 3);
+    }
+    var P = left > 0 ? F.db : F, f = P[Math.floor(rnd() * P.length)];
     if (used[f.ch]) continue;
-    used[f.ch] = 1;
+    used[f.ch] = 1; left--;
     U.push(Object.assign({}, f, { team: team }));
   }
   if (loh) for (var i = 0; i < 6; i++) U.push(Object.assign(mpNpc(F, rnd), { team: 9 + i }));
-  U = U.map(function (u) { return Object.assign({}, u, { m: 2 + Math.floor(rnd() * 4) }); });
+  U = U.map(function (u) { return Object.assign({}, u, { m: mpMood(rnd) }); });
   U.slice().sort(function (a, b) { return b.s[0] + b.s[2] + b.s[4] - a.s[0] - a.s[2] - a.s[4]; }).forEach(function (u, i) { u.pop = i + 1; });
   return mpRun(mpPrep({ G: C.G, env: E, sf: C.sf, di: C.di, tc: C.tc, mk: C.mk }, U), rnd);
 }
 
 /* ---------- hiển thị (trong khung Chuẩn bị đội) ---------- */
-var MP_N = 200, MP = { lv: 1, key: '', job: 0, i: 0, res: {} };
+var MP_N = 300, MP = { lv: 1, db: null, open: false, key: '', job: 0, i: 0, res: {} };
+/* tình huống trong trận, xếp theo lúc xảy ra: [tên, Uma h có gặp không; null = không tính Uma này (chỉ Front mới có)] */
+var MP_TH = [
+  [['Bad mood', 'Mood xấu'], function (h) { return h.d.m <= 2; }],
+  [['Late start', 'Xuất phát trễ'], function (h) { return h.dl >= 0.08; }],
+  [['Spot struggle', 'Tranh đầu'], function (h) { return h.d.y == 1 ? h.ss : null; }],
+  [['Rushed', 'Rushed'], function (h) { return h.ruN; }],
+  [['Pace up', 'Pace up'], function (h) { return h.nU; }],
+  [['Overtake', 'Vượt lên dẫn'], function (h) { return h.d.y == 1 ? h.nV : null; }],
+  [['Pace down', 'Pace down'], function (h) { return h.nD; }],
+  [['Debuffed', 'Dính debuff'], function (h) { return h.db; }],
+  [['Blocked for long', 'Bị chặn lâu'], function (h) { return h.nB > 2; }],
+  [['Surrounded', 'Bị vây'], function (h) { return h.nS > 1; }],
+  [['Downhill boost', 'Thả dốc'], function (h) { return h.nH; }],
+  [['3+ skills failed', 'Hụt từ 3 skill'], function (h) { return h.nF >= 3; }],
+  [['Weak spurt', 'Nước rút yếu'], function (h, L) { return mpLow(h, L); }],
+  [['Out of HP', 'Cạn HP'], function (h) { return h.dry >= RS_OUT; }],
+  [['Duel', 'Đấu tay đôi'], function (h) { return h.duN; }],
+];
+/* hạng khi gặp so với khi không gặp, tính trong từng Uma và từng số debuffer (nhiều debuffer thì ít Uma để thắng hơn) rồi gộp → [tỉ lệ gặp, số hạng tụt, có rõ không] */
+function mpTh(q) {
+  var n = 0, all = 0, d = 0, w = 0, e = 0;
+  q.forEach(function (u) {
+    var a = u[1], b = u[0];
+    n += a[0]; all += a[0] + b[0];
+    if (a[0] < 5 || b[0] < 5) return;
+    var k = (a[0] * b[0]) / (a[0] + b[0]), va = a[2] / a[0] - Math.pow(a[1] / a[0], 2), vb = b[2] / b[0] - Math.pow(b[1] / b[0], 2);
+    w += k; d += k * (a[1] / a[0] - b[1] / b[0]); e += k * k * (va / a[0] + vb / b[0]);
+  });
+  return [n / all, w ? d / w : 0, w > 0 && Math.abs(d) > 2 * Math.sqrt(e)];
+}
 function mpKey(C, T) {
-  return [C.id, C.row['Bắt đầu (Global)'], MP.lv].concat(T.map(function (o) { return [o.v.id, o.y].join('.'); })).join('|');
+  return [C.id, C.row['Bắt đầu (Global)'], MP.lv, MP.db].concat(T.map(function (o) { return [o.v.id, o.y].join('.'); })).join('|');
 }
 /* kỳ C thêm chỉ số được sân cộng và chỗ nhớ điều kiện skill */
 function mpCup(cup, C) {
@@ -20021,18 +20105,23 @@ function mpGo(cup, C, T) {
   mpShow();
   setTimeout(function () {
     var rnd = mpRng(seed), X1 = mpCup(cup, C), F = mpFoes(X1, MP.lv, rnd), U = T.map(mpMine);
-    var W = { n: 0, win: 0, u: T.map(function () { return { w: 0, t: 0, r: 0, d: 0 }; }) };
+    var W = { n: 0, win: 0, u: T.map(function () { return { w: 0, t: 0, r: 0, d: 0 }; }), th: MP_TH.map(function () { return []; }) };
     (function go() {
       if (job != MP.job) return; /* đã đổi đội / kỳ / mức đối thủ */
       var t = performance.now();
       while (W.n < MP_N && performance.now() - t < 40) {
-        var o = mpRace(X1, U, F, loh, rnd);
+        var o = mpRace(X1, U, F, loh, rnd, MP.db);
+        var nd = o.H.reduce(function (s, h) { return s + (h.d.db || 0); }, 0);
         W.n++;
         if (o.ord[0] < T.length) W.win++;
         o.ord.forEach(function (j, k) {
           if (j >= T.length) return;
           var q = W.u[j];
           q.r += k + 1; q.w += k == 0; q.t += k < 3; q.d += mpLow(o.H[j], X1.G.L);
+          MP_TH.forEach(function (s, i) { var y = s[1](o.H[j], X1.G.L), e = W.th[i], z = j * 10 + nd, c;
+            if (y === null) return;
+            c = (e[z] || (e[z] = [[0, 0, 0], [0, 0, 0]]))[y ? 1 : 0];
+            c[0]++; c[1] += k + 1; c[2] += (k + 1) * (k + 1); });
         });
       }
       MP.i = W.n;
@@ -20058,13 +20147,19 @@ function mpHtml(C, T) {
   if (MP.key && !run) { MP.job++; MP.key = ''; }
   var h = '<h3>' + X('Race simulation', 'Mô phỏng đua') + '</h3><div class="tabs" role="group" aria-label="' + X('Opponents', 'Đối thủ') + '"><span class="mpl">' + X('Opponents', 'Đối thủ') + '</span>' + MP_LV.map(function (l, i) {
     return '<button type="button" data-mpl="' + i + '"' + (i == MP.lv ? ' class="on"' : '') + '>' + X(l.n[0], l.n[1]) + '</button>';
+  }).join('') + '</div><p class="mpq">' + X('Enemy debuffers', 'Debuffer của đối thủ') + '</p><div class="tabs" role="group" aria-label="' + X('Enemy debuffers', 'Debuffer đối thủ') + '">' + [null, 0, 1, 2, 3].map(function (n) {
+    return '<button type="button" data-mpd="' + (n == null ? '' : n) + '"' + (n === MP.db ? ' class="on"' : '') + '>' + (n == null ? X('Random', 'Ngẫu nhiên') : n) + '</button>';
   }).join('') + '</div>';
   if (run) return h + '<div class="mpb" role="progressbar" aria-label="' + X('Running races', 'Đang chạy') + '"><i style="width:' + (MP.i / MP_N) * 100 + '%"></i></div>';
   if (!W) return h + '<div class="rpq"><button type="button" data-mpgo="1">' + X('Run ', 'Chạy ') + MP_N + X(' races', ' trận') + '</button></div>';
   return h + '<div class="mpr"><p class="mpw"><b class="num">' + mpPc(W.win, W.n) + '</b><small>' + X('chance to win', 'cơ hội thắng') + '</small></p><div class="mpu"><p><span>' + X('1st', 'Về nhất') + '</span><span>Top 3</span><span>' + X('Low HP', 'Thiếu HP') + '</span></p>' + T.map(function (o, i) {
     var q = W.u[i], c = function (v, w) { return '<span class="num' + (w ? ' w' : '') + '">' + v + '</span>'; };
     return '<div>' + cbImg(o.v.card_id, 'cbi s') + '<b class="mpn">' + esc(vtName(o.v.card_id).c) + '</b>' + c(mpPc(q.w, W.n)) + c(mpPc(q.t, W.n)) + c(mpPc(q.d, W.n), q.d / W.n >= 0.5) + '</div>';
-  }).join('') + '</div></div>';
+  }).join('') + '</div></div><details class="mpt"' + (MP.open ? ' open' : '') + '><summary>' + X('What happens in the race', 'Tình huống trong trận') + '</summary><div>' + MP_TH.map(function (s, i) {
+    var r = mpTh(W.th[i]), v = Math.abs(r[1]).toFixed(1);
+    if (!(r[0] >= 0.005 && r[0] < 0.995)) return ''; /* không bao giờ hoặc luôn gặp: không có gì để so */
+    return '<p><span>' + X(s[0][0], s[0][1]) + '</span><b class="num">' + mpPc(r[0], 1) + '</b><small>' + (!r[2] || v == '0.0' ? '–' : r[1] > 0 ? X(v + ' places worse', 'tụt ' + v.replace('.', ',') + ' hạng') : X(v + ' places better', 'lên ' + v.replace('.', ',') + ' hạng')) + '</small></p>';
+  }).join('') + '</div></details>';
 }
 /* đội đủ 3 Uma đã biết skill mới chạy được */
 function mpBox(C, T) {
@@ -20095,7 +20190,7 @@ function mptOf(C) {
 function mptSig() {
   var h = 0;
   VETS.map(function (v) { return v.id + (VSK && VSK.u[v.id] ? '+' : '-'); }).sort().join().split('').forEach(function (c) { h = (Math.imul(h, 31) + c.charCodeAt(0)) | 0; });
-  return '1:' + h;
+  return '2:' + h;
 }
 function mptIn(t) {
   Object.keys(t || {}).forEach(function (k) { if (t[k] && Array.isArray(t[k].ids)) MPT[k] = t[k]; });
@@ -20194,11 +20289,16 @@ function mptBar() {
   new IntersectionObserver(function (es) { MPT_IN = es[es.length - 1].isIntersecting; mptWant(); }, { threshold: [0, 0.05, 0.2] }).observe($('sec-cb'));
 })();
 if (typeof document != 'undefined') document.addEventListener('click', function (e) {
-  var t = e.target.closest && e.target.closest('[data-mpl],[data-mpgo]'), n = t && mpNow();
+  var t = e.target.closest && e.target.closest('[data-mpl],[data-mpd],[data-mpgo]'), n = t && mpNow();
   if (!n) return;
-  if (t.dataset.mpl) { MP.lv = +t.dataset.mpl; if (MP.res[mpKey(n.C, n.T)]) return mpShow(); }
+  if (t.dataset.mpl) MP.lv = +t.dataset.mpl;
+  if (t.dataset.mpd != null) MP.db = t.dataset.mpd === '' ? null : +t.dataset.mpd;
+  if (MP.res[mpKey(n.C, n.T)]) return mpShow();
   mpGo(n.cup, n.C, n.T);
 });
+if (typeof document != 'undefined') document.addEventListener('toggle', function (e) {
+  if (e.target.classList && e.target.classList.contains('mpt')) MP.open = e.target.open;
+}, true);
 
 ;
 /* js/38_nuoi_mp.js */
@@ -20729,7 +20829,7 @@ function faHas(R) {
 }
 /* đổi cách tính thì tăng số đầu */
 function faSig(R) {
-  return '1:' + Math.round(R.horses.reduce(function (a, h) { return a + (h.tr || 0); }, 0) * 1000);
+  return '2:' + Math.round(R.horses.reduce(function (a, h) { return a + (h.tr || 0); }, 0) * 1000);
 }
 function faOf(id) {
   var R = RACES[id], r = FA_R[id];
