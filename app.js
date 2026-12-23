@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v15.1': 'Courses & skills replaces Team prep and Training plan: how many accel, late velo and mid velo skills are enough next to the top winners at real CMs, a Stamina calculator, and race simulation for the 3 Uma you pick, beside the skill map',
   'v15.0': 'New CM and LoH results screen: tap the Uma that won after each race, see the road from Round 1 to the Final, wins for each Uma and the LoH ladder up to Platinum',
   'v14.9.1': 'Pull advice no longer ranks the same card twice, Home fits narrow PC windows, no more false "could not read your Log" warning',
   'v14.9': 'Plan has Pulls by style: a separate plan for Front, Pace, Late and End that fits your carats and ignores skills you already loop through your parents',
@@ -925,6 +926,11 @@ var CC_SUP = { 30134: 3, 30160: 3, 30161: 3, 30141: 2, 30147: 2, 30172: 2, 30173
 /* data/thuc_chien.js */
 /* Tự tạo bởi tools/du_lieu/thuc_chien.py (nguồn, cách đọc ghi ở đó). Không sửa tay. */
 var TC = {"cm":"CM 16–23","u":{"100101":{"2":[-0.29,8,2],"3":[0.41,14,2]},"100103":{"2":[-0.36,8,1],"3":[0.11,13,1],"4":[0.64,19,1]},"100201":{"1":[-0.81,6,4]},"100301":{"2":[0.39,13,3]},"100302":{"2":[-0.02,12,1]},"100401":{"1":[-1.37,1,4]},"100402":{"1":[-0.69,7,8]},"100501":{"2":[-0.08,11,3]},"100502":{"2":[-0.12,10,3]},"100601":{"2":[-0.07,10,8],"3":[0.52,14,6],"4":[0.64,16,2]},"100602":{"1":[0.43,15,1],"2":[0.89,18,6],"3":[1.02,21,2],"4":[2.07,29,3]},"100701":{"4":[-0.41,9,4]},"100801":{"3":[-0.27,9,1]},"100901":{"1":[-0.15,9,2],"2":[-0.68,6,3]},"100902":{"1":[0.11,11,2]},"101001":{"1":[-0.35,7,1],"2":[-0.1,9,5]},"101002":{"2":[1.3,19,5]},"101101":{"3":[-0.74,5,5]},"101201":{"4":[-0.05,10,4]},"101301":{"2":[-0.36,8,1]},"101302":{"1":[0.32,16,1]},"101303":{"2":[0.09,13,1]},"101401":{"1":[0.49,16,1],"2":[-0.6,6,7],"3":[-0.3,4,1]},"101402":{"3":[-0.61,4,2]},"101501":{"2":[0.01,9,1]},"101502":{"2":[-0.06,10,3],"3":[0.64,16,2]},"101602":{"2":[0.36,16,1]},"101701":{"2":[-0.56,4,1],"3":[-0.48,5,3],"4":[0.17,10,1]},"101702":{"2":[0.12,14,1]},"101801":{"2":[-0.59,7,2],"3":[0.24,13,2]},"101802":{"2":[-0.36,9,3]},"101901":{"2":[-0.6,4,2],"3":[0.11,11,5],"4":[0.56,15,2]},"101902":{"3":[-0.63,4,1],"4":[-0.22,8,1]},"102001":{"1":[0.1,11,5]},"102002":{"1":[0.52,18,1]},"102101":{"3":[0.3,12,2],"4":[0.36,16,1]},"102102":{"2":[0.3,13,2]},"102201":{"2":[0.17,13,2]},"102202":{"2":[0.5,17,1]},"102401":{"1":[-0.86,2,2],"2":[-0.25,7,2],"3":[0.11,10,1],"4":[-0.19,10,1]},"102402":{"2":[0.25,13,1],"3":[0.58,14,2]},"102501":{"3":[-0.27,10,2]},"102602":{"1":[0.28,12,7]},"102701":{"3":[-0.32,8,3]},"102801":{"2":[-0.53,7,2]},"102901":{"2":[0.08,12,2]},"103001":{"2":[-0.3,10,4]},"103002":{"2":[0.29,14,3]},"103102":{"1":[0.56,14,2]},"103201":{"2":[-0.93,3,4]},"103301":{"4":[0.47,14,5]},"103401":{"3":[0.47,16,1],"4":[0.13,11,2]},"103402":{"4":[0.29,13,3]},"103702":{"3":[-0.23,7,1]},"103801":{"1":[-0.85,2,1],"2":[-0.35,8,2]},"103802":{"2":[0.37,14,2]},"103901":{"3":[-0.27,9,2]},"104001":{"3":[-0.39,7,3]},"104002":{"3":[-0.54,6,3]},"104101":{"1":[-1.18,2,2],"2":[-0.46,8,2]},"104201":{"2":[0.36,14,2],"4":[0.63,18,1]},"104401":{"4":[0.03,11,6]},"104501":{"2":[-0.8,5,2]},"104601":{"1":[-0.44,7,4]},"104602":{"1":[0.03,10,2]},"104701":{"2":[0.04,9,1]},"104801":{"2":[0.09,10,1]},"104901":{"3":[-0.05,10,3]},"105001":{"4":[0.45,14,6]},"105002":{"4":[0.75,17,2]},"105101":{"2":[0.51,15,3]},"105201":{"3":[-0.91,1,2],"4":[-0.54,5,1]},"105202":{"3":[-0.18,9,2],"4":[0.37,14,1]},"105301":{"3":[0.07,12,3],"4":[0.67,18,1]},"105701":{"4":[0.33,12,1]},"105801":{"2":[-0.19,6,1]},"105802":{"2":[0.28,13,4]},"105901":{"3":[-0.19,9,2]},"105902":{"3":[0.36,14,2]},"106001":{"3":[-0.83,2,3]},"106002":{"3":[-0.39,6,3]},"106101":{"2":[-0.56,5,1],"3":[-0.61,6,2],"4":[-0.14,10,1]},"106102":{"3":[-0.21,9,2],"4":[1.25,24,1]},"106201":{"3":[-0.29,9,1]},"106501":{"1":[-0.02,10,1],"2":[-0.02,10,1]},"106701":{"3":[0.25,13,3]},"106801":{"1":[-0.24,9,2]},"106802":{"1":[1.63,24,1]},"106901":{"2":[0.28,12,4]},"107101":{"2":[0.04,11,4]},"107401":{"3":[-0.27,9,1],"4":[-0.25,9,1]},"107801":{"2":[0.17,12,2]},"108701":{"1":[-0.39,9,2],"2":[0.28,14,1]},"109801":{"1":[1.32,21,2],"2":[0.83,17,2],"3":[1.17,26,1]},"109901":{"2":[0.05,11,1]},"110001":{"2":[-0.12,9,1]}},"jp":{"24":{"n":"Aries Cup 04/2023","d":{"106702":11.6,"105701":9.8,"105001":6.8,"106801":5.6,"101602":5.4,"101303":3.7,"107401":3.1,"106001":2.9,"100602":2.5,"107601":2.6,"100701":2.0,"101301":1.9},"h":["Game8",{"105001":"SS","101602":"SS","106702":"SS","105701":"SS","107401":"S","101303":"S","107601":"S","102501":"A","100602":"A","106801":"A","102002":"A","103402":"A","108301":"A","100102":"B","102101":"B","102602":"B"}]},"25":{"n":"Mile 06/2023","h":["Game8",{"105001":"SS","106501":"SS","108501":"SS","101401":"S","106901":"S","101002":"S","104201":"S","100601":"A","105101":"A","106102":"A","102202":"A","105301":"A","107801":"A","105701":"A","100201":"B","101802":"B","100501":"B","102602":"B","103402":"B","103102":"B","108401":"B"}]},"L1":{"n":"LoH 05/2023","h":["GameWith",{"106802":"★5","103102":"★5","102102":"★5","100301":"★5","110501":"★5","100802":"★5","100201":"★4","102602":"★4","103101":"★4","100602":"★4","105002":"★4","100401":"★3","104801":"★3","103901":"★3","101701":"★3","101601":"★3","105901":"★3","105701":"★3"}]}},"sp":{"30137":[99.1,94.2],"30134":[88.8,61.8],"30028":[71.7,68.4],"30101":[47.3,22.2],"30010":[47.1,30.0],"30019":[46.2,0],"30107":[33.7,37.8],"30016":[16.4,57.6],"30097":[9.9,18.0],"30066":[9.8,0],"30078":[8.0,14.4],"20015":[6.4,0],"30054":[6.0,7.8],"20023":[5.8,0],"30130":[5.6,0],"20002":[4.0,0],"30122":[3.3,9.6],"30084":[3.2,0],"20050":[3.0,0],"30111":[2.9,19.2],"30070":[2.8,0],"30007":[2.7,0],"30133":[2.4,0],"30074":[2.2,0],"20012":[2.1,0],"20041":[2.1,0],"30109":[2.1,0],"30118":[0,10.8],"30139":[0,7.8],"30034":[0,6.6]}};
+
+;
+/* data/moc.js */
+/* Tự sinh bởi tools/du_lieu/moc_skill.mjs, 2026-12-23. Nguồn: CM Data của uma.moe (số gộp). Đừng sửa tay. */
+var MOC = {"k":{"16":{"L":1200,"g":"t","at":"2026-07-16","y":{"1":{"n":113,"a":[1,3],"l":[0,1],"m":[4,6],"s":{"200331":75,"200362":28,"200461":41,"200491":8,"200512":9,"200542":72,"200652":43,"200962":28,"200971":27,"201242":50,"201252":52,"201292":6,"201611":45,"202031":9,"202042":39,"210011":64,"210032":44,"210042":8,"210061":4,"210101":4,"900131":3,"900141":6,"900201":95,"910041":10,"910151":3}},"2":{"n":655,"a":[2,4],"l":[1,2],"m":[6,8],"s":{"200331":86,"200362":57,"200461":91,"200491":63,"200512":10,"200581":81,"200652":46,"200961":38,"200971":41,"201312":20,"201321":48,"201611":47,"201902":58,"202031":7,"202042":52,"202372":3,"202472":3,"210011":82,"210032":61,"210042":24,"210061":3,"210101":4,"900051":8,"900061":28,"900511":86}},"3":{"n":111,"a":[3,4],"l":[1,2],"m":[5,7],"s":{"200331":91,"200362":52,"200461":94,"200491":75,"200512":18,"200591":51,"200601":98,"200651":36,"200671":19,"200962":23,"200971":28,"201382":33,"201391":43,"201412":12,"201611":57,"202031":18,"202122":5,"202152":18,"202402":21,"202452":6,"202472":9,"210011":84,"210032":70,"210042":25,"210062":5,"210101":10,"210111":3,"210131":3,"900051":3,"900171":5,"900181":4,"900271":71,"900611":6}},"4":{"n":16,"a":[2,3],"l":[1,2],"m":[6,7],"s":{"200331":100,"200362":38,"200461":88,"200491":63,"200512":19,"200631":13,"200642":31,"200651":63,"200672":19,"200961":38,"200971":44,"201452":69,"201461":44,"201611":75,"202021":88,"202031":19,"210011":69,"210032":81,"210042":6,"210061":13,"210091":6,"210131":6,"900171":6}}}},"17":{"L":2000,"g":"d","at":"2026-08-07","y":{"1":{"n":125,"a":[1,2],"l":[0,1],"m":[5,7],"s":{"200331":65,"200362":18,"200512":5,"200542":46,"200722":29,"201102":24,"201112":73,"201242":60,"201252":51,"201292":4,"201611":28,"201682":15,"201701":10,"202132":7,"202261":72,"202282":30,"202312":11,"210012":3,"210071":10,"900051":3,"900201":95,"910041":10,"910151":18}},"2":{"n":312,"a":[0,1],"l":[2,3],"m":[6,8],"s":{"200331":92,"200362":39,"200462":21,"200512":16,"200581":43,"200722":39,"200732":4,"201101":49,"201111":63,"201312":74,"201321":51,"201611":32,"201682":12,"201701":78,"201902":55,"202132":7,"202262":7,"202282":9,"202312":5,"202371":93,"202432":7,"202472":7,"210012":6,"210032":7,"210071":13,"210101":13,"900011":7,"900051":8,"900061":10,"900591":3,"910151":43}},"3":{"n":135,"a":[2,4],"l":[0,2],"m":[4,6],"s":{"200331":79,"200362":38,"200462":32,"200512":21,"200592":26,"200601":71,"200732":4,"201101":70,"201111":59,"201382":47,"201391":27,"201611":19,"201682":33,"202031":3,"202082":29,"202102":9,"202122":10,"202152":5,"202272":3,"202292":5,"202322":10,"202452":17,"202472":16,"210012":15,"210032":12,"210071":16,"210091":5,"210101":10,"210111":5,"900171":6,"900191":6,"900271":55,"900591":85}},"4":{"n":34,"a":[2,4],"l":[0,1],"m":[5,7],"s":{"200331":85,"200362":32,"200462":21,"200492":65,"200512":35,"200732":3,"201101":65,"201111":74,"201452":50,"201462":26,"201611":44,"201681":44,"202021":91,"202081":24,"202102":6,"202272":12,"202292":3,"202322":6,"202382":9,"210012":3,"210032":6,"210062":3,"210101":3,"210111":3,"900051":3,"900171":3,"900191":3,"900271":56,"900591":88,"910501":3}}}},"18":{"L":1600,"g":"t","at":"2026-08-26","y":{"1":{"n":148,"a":[1,1],"l":[0,1],"m":[5,7],"s":{"200331":70,"200362":22,"200462":11,"200512":3,"200541":95,"201032":45,"201041":53,"201052":49,"201072":15,"201242":78,"201252":58,"201292":18,"201611":56,"202392":6,"202502":15,"210012":3,"210032":5,"210071":12,"210101":20,"900051":17,"900141":31,"900201":59,"910041":32}},"2":{"n":336,"a":[2,3],"l":[1,2],"m":[7,9],"s":{"200331":88,"200362":55,"200462":25,"200512":11,"200581":71,"201032":53,"201041":58,"201052":63,"201072":27,"201312":81,"201321":75,"201341":80,"201611":27,"201902":87,"202371":89,"202412":6,"202472":13,"202502":15,"210012":4,"210032":6,"210071":17,"210101":22,"210111":3,"900011":9,"900051":27,"900061":43,"900511":73,"910151":4}},"3":{"n":170,"a":[3,4],"l":[2,3],"m":[4,7],"s":{"200331":89,"200362":54,"200462":34,"200492":58,"200512":44,"200592":39,"200601":95,"200702":42,"201031":39,"201041":47,"201072":38,"201381":36,"201391":40,"201412":21,"201611":29,"202032":5,"202112":25,"202121":28,"202152":32,"202172":9,"202402":75,"202452":30,"202472":17,"210012":9,"210032":8,"210042":3,"210071":36,"210101":25,"210111":5,"900051":5,"900171":4,"900191":6,"900271":72,"910611":4}},"4":{"n":126,"a":[2,4],"l":[1,2],"m":[6,8],"s":{"200331":95,"200362":71,"200462":27,"200492":26,"200512":42,"200632":20,"200642":65,"200702":26,"201031":33,"201041":50,"201072":28,"201451":51,"201461":34,"201611":42,"202021":90,"202031":4,"202112":20,"202382":25,"202401":80,"210032":9,"210101":20,"900051":10,"900071":5,"900171":10,"900191":6,"900271":73,"910611":7}}}},"19":{"L":2200,"g":"t","at":"2026-09-19","y":{"1":{"n":76,"a":[1,1],"l":[0,2],"m":[5,7],"s":{"200331":84,"200362":22,"200462":14,"200512":9,"200541":88,"200722":36,"200732":4,"201102":36,"201111":55,"201242":66,"201252":64,"201292":8,"201611":54,"201701":14,"202132":16,"210071":13,"210101":11,"900051":9,"900201":70,"910041":22,"910061":20,"910151":25}},"2":{"n":280,"a":[0,1],"l":[2,4],"m":[6,8],"s":{"200331":84,"200362":31,"200462":23,"200512":10,"200581":35,"200722":49,"200732":6,"201102":54,"201111":67,"201312":77,"201321":60,"201611":23,"201701":76,"201902":63,"202132":7,"202371":85,"202412":5,"202431":36,"202472":12,"210012":3,"210032":3,"210071":11,"210101":10,"900011":15,"900051":16,"900061":12,"900591":3,"910061":6,"910151":50}},"3":{"n":124,"a":[3,4],"l":[1,2],"m":[4,6],"s":{"200331":79,"200362":38,"200462":31,"200492":71,"200512":29,"200592":27,"200601":78,"200732":5,"201102":62,"201111":68,"201382":50,"201392":32,"201412":19,"201611":19,"202031":10,"202082":35,"202102":8,"202122":27,"202152":12,"202172":7,"202452":27,"202472":19,"210012":4,"210032":4,"210071":23,"210101":16,"210111":8,"900051":5,"900171":5,"900191":5,"900271":58,"900591":59,"910591":7}},"4":{"n":160,"a":[1,3],"l":[0,1],"m":[6,8],"s":{"200331":89,"200362":61,"200462":28,"200492":57,"200512":38,"200632":5,"200732":6,"201101":60,"201111":69,"201451":49,"201461":34,"201611":42,"202021":94,"202032":3,"202082":17,"202102":16,"202172":4,"202382":10,"210012":6,"210032":6,"210101":16,"210111":5,"900171":6,"900191":3,"900271":48,"900591":74,"910031":3,"910591":12}}}},"20":{"L":2500,"g":"t","at":"2026-10-15","y":{"1":{"n":257,"a":[1,1],"l":[1,3],"m":[4,6],"s":{"200331":91,"200362":35,"200462":11,"200512":10,"200541":90,"200752":14,"201172":54,"201181":52,"201242":59,"201252":61,"201611":31,"202012":26,"210071":11,"210091":3,"210101":8,"900131":8,"900201":82,"900681":89,"910041":6,"910151":19,"910201":14,"920011":12}},"2":{"n":156,"a":[1,2],"l":[2,4],"m":[6,8],"s":{"200331":90,"200362":58,"200462":28,"200512":18,"200582":40,"200751":42,"201172":43,"201181":60,"201212":17,"201312":83,"201321":55,"201611":38,"201902":59,"202012":43,"202371":87,"202412":3,"202471":31,"202482":79,"210071":17,"210101":12,"210111":4,"900011":10,"900061":5,"900131":24,"900211":3,"900231":11,"910151":36,"910231":4,"920011":49}},"3":{"n":160,"a":[2,3],"l":[2,4],"m":[4,6],"s":{"200331":88,"200362":40,"200462":20,"200492":56,"200512":33,"200592":20,"200602":48,"200751":26,"201172":69,"201182":66,"201211":52,"201382":43,"201392":51,"201412":33,"201611":25,"202031":6,"202061":36,"202122":23,"202152":15,"202421":94,"202452":23,"202472":15,"210012":3,"210032":6,"210071":12,"210091":3,"210101":11,"210111":8,"900131":3,"900171":9,"900271":23,"900591":61,"920011":38}},"4":{"n":179,"a":[2,3],"l":[2,4],"m":[5,6],"s":{"200331":92,"200362":47,"200462":26,"200492":73,"200512":41,"200632":13,"200642":96,"200751":32,"201172":47,"201181":54,"201212":42,"201452":58,"201462":35,"201611":57,"202021":92,"202061":18,"202382":13,"210012":5,"210032":3,"210101":11,"210111":4,"900131":3,"900171":7,"900591":66,"920011":49}}}},"21":{"L":1200,"g":"t","at":"2026-11-05","y":{"1":{"n":122,"a":[0,2],"l":[1,2],"m":[6,8],"s":{"200331":79,"200362":23,"200462":8,"200492":3,"200512":9,"200542":57,"200652":54,"200962":78,"200972":78,"201242":60,"201252":57,"201292":37,"201611":14,"202031":7,"202041":86,"202392":29,"210032":6,"210071":11,"210101":20,"900051":8,"900141":95,"900261":16,"900871":13,"910041":8}},"2":{"n":542,"a":[2,3],"l":[1,3],"m":[7,9],"s":{"200331":89,"200362":67,"200462":22,"200492":34,"200512":12,"200581":76,"200652":68,"200961":62,"200971":57,"201311":88,"201321":77,"201611":29,"201902":83,"202031":12,"202042":60,"202371":91,"202411":22,"202472":19,"210012":5,"210032":8,"210071":26,"210101":26,"210111":5,"210131":3,"900011":3,"900051":16,"900061":25,"900421":7,"900511":81,"910051":3}},"3":{"n":93,"a":[2,4],"l":[1,3],"m":[6,8],"s":{"200331":83,"200362":62,"200462":39,"200492":42,"200512":38,"200592":56,"200601":87,"200652":69,"200672":38,"200961":59,"200971":60,"201381":67,"201391":57,"201412":16,"201611":24,"202032":10,"202122":32,"202152":42,"202402":77,"202452":44,"202472":34,"210012":6,"210032":5,"210071":25,"210101":34,"210111":6,"900051":9,"900181":6,"900421":17}},"4":{"n":148,"a":[3,4],"l":[2,3],"m":[5,7],"s":{"200331":96,"200362":64,"200462":24,"200492":32,"200512":68,"200632":28,"200642":89,"200652":67,"200672":51,"200961":56,"200971":57,"201451":57,"201461":49,"201611":45,"202021":95,"202031":11,"202382":41,"202402":75,"202492":46,"210012":10,"210032":6,"210101":32,"210111":3,"210131":5,"900051":3,"900121":3,"900171":3,"900191":3,"900331":8,"900421":9}}}},"22":{"L":1600,"g":"d","at":"2026-11-26","y":{"1":{"n":195,"a":[1,2],"l":[1,2],"m":[5,7],"s":{"200331":62,"200362":19,"200462":3,"200542":46,"201032":50,"201042":39,"201052":33,"201072":8,"201242":62,"201252":59,"201292":3,"201611":38,"201682":23,"202261":70,"202282":18,"202312":13,"202502":8,"210071":4,"210101":9,"900051":3,"900141":90,"900201":97}},"2":{"n":293,"a":[2,3],"l":[1,3],"m":[6,9],"s":{"200331":84,"200362":43,"200462":17,"200492":41,"200512":14,"200581":62,"201032":56,"201042":47,"201052":59,"201072":28,"201312":76,"201322":63,"201611":34,"201682":20,"201901":86,"202261":23,"202282":42,"202312":14,"202371":90,"202411":4,"202472":10,"202502":10,"210032":7,"210071":14,"210101":16,"210111":5,"900011":8,"900051":19,"900061":31,"900511":90}},"3":{"n":82,"a":[3,5],"l":[1,2],"m":[5,7],"s":{"200331":87,"200362":46,"200462":38,"200492":65,"200512":13,"200592":40,"200601":83,"200702":30,"201031":22,"201041":38,"201072":30,"201381":54,"201391":55,"201412":9,"201611":21,"201682":33,"202031":7,"202112":21,"202122":15,"202152":21,"202272":11,"202322":15,"202401":70,"202452":21,"202472":17,"210032":6,"210071":22,"210101":27,"210111":10,"900051":5,"900271":55,"910611":51}},"4":{"n":185,"a":[4,6],"l":[0,1],"m":[5,7],"s":{"200331":91,"200362":48,"200462":24,"200492":51,"200512":37,"200632":9,"200642":74,"200702":19,"201031":27,"201041":51,"201072":32,"201451":44,"201461":31,"201611":49,"201681":58,"202021":90,"202032":4,"202112":19,"202272":16,"202292":5,"202322":16,"202382":25,"202402":77,"202491":57,"210012":3,"210032":6,"210101":21,"210111":6,"900051":3,"900171":6,"900191":5,"900271":47,"910611":78}}}},"23":{"L":2000,"g":"t","at":"2026-12-23","y":{"1":{"n":265,"a":[1,1],"l":[3,4],"m":[6,9],"s":{"200332":35,"200362":64,"200462":21,"200511":31,"200721":62,"201102":83,"201111":71,"201242":72,"201252":69,"201292":5,"201611":55,"201702":26,"202392":15,"202531":89,"202551":97,"210101":32,"210281":5,"900051":7,"900201":97,"910041":7,"910151":28,"910681":17,"106802111":97}},"2":{"n":280,"a":[1,1],"l":[4,6],"m":[7,9],"s":{"200331":57,"200362":59,"200462":25,"200511":36,"200581":32,"200722":57,"201102":84,"201112":79,"201312":79,"201322":71,"201611":34,"201702":63,"201902":89,"202032":3,"202371":89,"202412":4,"202432":41,"202472":11,"202531":82,"202551":83,"210012":3,"210032":4,"210101":20,"210111":5,"210281":6,"900011":33,"900051":5,"900061":15,"900591":3,"910151":21,"910681":81,"920011":3}},"3":{"n":105,"a":[2,3],"l":[3,5],"m":[6,9],"s":{"200331":66,"200362":67,"200462":30,"200511":44,"200592":50,"200601":74,"201102":68,"201112":60,"201382":73,"201392":58,"201412":30,"201611":31,"202032":11,"202082":30,"202102":4,"202122":12,"202152":49,"202172":5,"202452":48,"202472":15,"202531":86,"202551":94,"210012":3,"210101":37,"210111":19,"210281":17,"900171":3,"900271":32,"900591":80,"101701111":28,"103701111":3,"108501111":6}},"4":{"n":72,"a":[2,3],"l":[2,3],"m":[8,9],"s":{"200331":72,"200362":78,"200462":25,"200492":78,"200511":54,"200632":18,"201102":76,"201112":67,"201452":68,"201462":71,"201611":74,"202021":60,"202032":6,"202102":10,"202382":35,"202492":31,"202531":82,"202551":99,"210101":24,"210111":13,"210281":15,"900171":7,"900271":44,"900591":92,"101701111":6,"105002211":29,"105701111":65}}}}}};
 
 ;
 /* data/uma_meta.js */
@@ -3686,6 +3692,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v15.1', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Sân & skill thay Chuẩn bị đội và Đơn nuôi: cần bao nhiêu Accel, Late velo, Mid velo so với Uma thắng nhiều ở CM thật, tính Stamina, tự chọn 3 Uma rồi mô phỏng đua ngay cạnh bản đồ skill.' },
   { 'Phiên bản': 'v15.0', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Màn ghi kết quả CM và LoH mới: chạm Uma đã thắng sau mỗi trận, đường Round 1 tới Final, số trận thắng của từng Uma, thang điểm LoH tới Platinum.' },
   { 'Phiên bản': 'v14.9.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Gợi ý pull không xếp cùng một thẻ hai lần; Home vừa khít cửa sổ PC hẹp; hết báo nhầm chưa đọc được Log.' },
   { 'Phiên bản': 'v14.9', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Plan có mục Pull theo style: kế hoạch riêng cho Front, Pace, Late, End vừa số carat, bỏ qua những skill bạn đã loop qua Parent.' },
@@ -4241,7 +4248,6 @@ function nm(c) {
 function renderCM(gio) {
   if (gio !== 1) {
     if (typeof rsTeams == 'function') setTimeout(function () { rsBar(); rsTeams(); }); /* v10.5: 23_replay_skill.js */
-    if (typeof cbInit == 'function') setTimeout(cbInit); /* v11: chuẩn bị đội (24_chuan_bi.js) */
     if (typeof skMapInit == 'function') setTimeout(skMapInit); /* v10: bản đồ kích skill (21_skills.js) */
   }
   var nc = M.nextCM,
@@ -11533,7 +11539,7 @@ var NH_PUB = {
   pvp: ['k', 'rank', 'me', 'opp', 'w', 'n', 't', 'x', 'lr'],
   team: ['k', 'slots'],
   cfg: ['k', 'v'],
-  doi: ['k', 'u'], /* 12.0: đội tự sửa ở Chuẩn bị đội; del = quay về đội tự động */
+  doi: ['k', 'u'], /* 12.0: đội tự chọn ở Sân & skill; del = bỏ đội */
   cmr: ['k', 'c', 'r', 'd', 'w', 'u', 'f'], /* 9.7: nhật ký từng trận CM từ replay (để sau tính WR) */
 };
 function nhPublic(o) {
@@ -15791,18 +15797,21 @@ window.addEventListener('hashchange', skPopClose);
    Bản đồ được dùng nhiều màu (ngoại lệ của luật 1 màu nhấn, AGENTS.md 20/12/2026): mỗi skill 1 màu, pha / cua / dốc mỗi loại 1 màu. */
 var SKC = ['#ff6aa9', '#5fb0e8', '#ffc14d', '#6ad49b', '#b48cff', '#ff8a5c', '#4fd1c5', '#e6e66a'];
 var PHN = ['Early', 'Mid', 'Late', 'Last'];
-var SKM = { mode: 'all', src: null, id: null, view: 'both', sel: [], k: 'all', sty: 0, q: '', n: 40, cache: {}, dist: 0, surf: 'all', every: 0, ven: '', race: '', raceN: '' };
+var SKM = { mode: 'all', src: null, id: null, view: 'strip', sel: [], k: 'all', sty: 0, q: '', n: 40, cache: {}, dist: 0, surf: 'all', every: 0, ven: '', race: '', raceN: '' };
 try {
   var _skm = JSON.parse(localStorage.getItem('oishi-skmap') || 'null');
+  /* v15.1: mở vào Một sân (Sân & skill), chuyển 1 lần từ bản cũ */
+  if (!_skm || !_skm.v) { SKM.mode = 'one'; SKM.first = !(_skm && (_skm.sel || []).length); }
+  if (_skm && !_skm.v) _skm = { sel: _skm.sel, dist: _skm.dist, surf: _skm.surf, mode: 'one' };
   if (_skm) {
-    SKM.view = _skm.view || 'both'; SKM.sel = _skm.sel || []; SKM.sty = _skm.sty || 0;
+    SKM.view = _skm.view || 'strip'; SKM.sel = _skm.sel || []; SKM.sty = _skm.sty || 0;
     SKM.mode = _skm.mode || 'all'; SKM.dist = _skm.dist || 0; SKM.surf = _skm.surf || 'all'; SKM.ven = _skm.ven || ''; SKM.race = _skm.race || ''; SKM.raceN = _skm.raceN || '';
     if (_skm.src) { SKM.src = _skm.src; SKM.id = _skm.id; }
   }
 } catch (e) {}
 function skmSave() {
   try {
-    localStorage.setItem('oishi-skmap', JSON.stringify({ view: SKM.view, sel: SKM.sel, sty: SKM.sty, mode: SKM.mode, dist: SKM.dist, surf: SKM.surf, ven: SKM.ven, race: SKM.race, raceN: SKM.raceN, src: SKM.src, id: SKM.id }));
+    localStorage.setItem('oishi-skmap', JSON.stringify({ v: 2, view: SKM.view, sel: SKM.sel, sty: SKM.sty, mode: SKM.mode, dist: SKM.dist, surf: SKM.surf, ven: SKM.ven, race: SKM.race, raceN: SKM.raceN, src: SKM.src, id: SKM.id }));
   } catch (e) {}
 }
 function skCol(id) {
@@ -15820,9 +15829,9 @@ function skmCC() {
 function skmDefault() {
   if (SKM.id && skmCC()) return;
   if (SKM.src == 'crs' && !trc()) return; /* chờ dữ liệu */
-  var nc = M && M.nextCM ? String(M.nextCM['CM']) : null, cs = typeof CM_SAN != 'undefined' ? CM_SAN : {};
-  SKM.src = 'cm';
-  SKM.id = nc && cs[nc] ? nc : Object.keys(cs).sort(function (a, b) { return b - a; })[0] || null;
+  var c = D && D.tblCM ? cbDef(cbCups()) : null, cs = typeof CM_SAN != 'undefined' ? CM_SAN : {};
+  SKM.src = c && c.id[0] == 'L' ? 'loh' : 'cm';
+  SKM.id = c ? c.id.replace('L', '') : Object.keys(cs).sort(function (a, b) { return b - a; })[0] || null;
 }
 function crsName(cc) {
   return cc.n + ' ' + cc.L + 'm' + (cc.g == 'd' ? ' Dirt' : '') + (cc.v ? ' · ' + cc.v.replace('_', '→') : '');
@@ -16214,7 +16223,7 @@ function renderSkMap() {
     if (!TRC_P || !D) trcLoad().then(function (d) { if (d) renderSkMap(); });
     return;
   }
-  var modes = '<div class="tabs kmmode">' + [['all', X('All courses', 'Tất cả sân')], ['one', 'CM · LoH']].map(function (m) {
+  var modes = '<div class="tabs kmmode">' + [['all', X('All courses', 'Tất cả sân')], ['one', X('One course', 'Một sân')]].map(function (m) {
     return '<button type="button" data-kmmode="' + m[0] + '"' + (SKM.mode == m[0] ? ' class="on"' : '') + '>' + m[1] + '</button>';
   }).join('') + '</div>';
   if (SKM.mode == 'all') {
@@ -16236,20 +16245,22 @@ function renderSkMap() {
       return '<option value="' + src + ':' + k + '"' + (SKM.src == src && SKM.id == k ? ' selected' : '') + '>' + esc(skmName(src, k)) + '</option>';
     }).join('');
   };
-  var vis = SKM.view;
-  host.innerHTML = '<div class="kmtop">' + modes + '<div class="kmrow"><select id="kmCourse" aria-label="' + X('Course', 'Sân') + '"><optgroup label="Champions Meeting">' + opt('cm', CM_SAN) + '</optgroup>' +
+  var top = '<div class="kmtop">' + modes + '<div class="kmrow"><select id="kmCourse" aria-label="' + X('Course', 'Sân') + '"><optgroup label="Champions Meeting">' + opt('cm', CM_SAN) + '</optgroup>' +
     (typeof LOH_SAN != 'undefined' && Object.keys(LOH_SAN).length ? '<optgroup label="League of Heroes">' + opt('loh', LOH_SAN) + '</optgroup>' : '') +
-    (D && D.crs ? '<optgroup label="' + X('All courses', 'Mọi sân') + '">' + opt('crs', D.crs) + '</optgroup>' : '') + '</select></div>' +
-    '<div class="tabs kmv">' + [['strip', 'Strip'], ['track', 'Track'], ['both', 'Both']].map(function (v) {
+    (D && D.crs ? '<optgroup label="' + X('All courses', 'Mọi sân') + '">' + opt('crs', D.crs) + '</optgroup>' : '') + '</select></div>' + (D && sanNow().C.row['Mùa'] ? '<p class="cbh">' + cbEnvTxt(sanNow().C.row) + '</p>' : '') + '</div>';
+  var map = function () {
+    var vis = SKM.view;
+    return '<div class="kmqv">' + skmQuick(G) + '<div class="tabs kmv">' + [['strip', 'Strip'], ['track', 'Track']].map(function (v) {
       return '<button type="button" data-kmv="' + v[0] + '"' + (vis == v[0] ? ' class="on"' : '') + '>' + v[1] + '</button>';
-    }).join('') + '</div></div>' + skmQuick(G) +
-    '<div class="kmvis ' + vis + '">' + (vis != 'strip' ? skmTrack(G, R) : '') + (vis != 'track' ? skmStrip(G, R) : '') + (D ? skmLegend(G, R) : '') + '</div>' +
-    '<div class="kmpick"><h3>' + X('Skills on this course', 'Skill trên sân này') + '</h3>' +
-    (D ? skmPick(G, R) : '<p class="mut">' + (TRC_P ? X('Loading skills…', 'Đang tải danh mục skill…') : X('Skill data needs internet the first time.', 'Lần đầu cần có mạng để tải danh mục skill.')) + '</p>') + '</div>';
+    }).join('') + '</div></div><div class="kmvis ' + vis + '">' + (vis == 'track' ? skmTrack(G, R) : skmStrip(G, R)) + (D ? skmLegend(G, R) : '') + '</div>';
+  };
+  host.innerHTML = top + (D ? sanHtml(map, function () { return skmPick(G, R); })
+    : map() + '<p class="mut">' + (TRC_P ? X('Loading skills…', 'Đang tải danh mục skill…') : X('Skill data needs internet the first time.', 'Lần đầu cần có mạng để tải danh mục skill.')) + '</p>');
   if (!D && !TRC_P) trcLoad().then(function (d) { if (d) renderSkMap(); });
   /* điện thoại: dải Strip cuộn ngang, đặt sẵn vạch Spurt ở giữa */
   var sw = host.querySelector('.kmstrip');
   if (sw && sw.scrollWidth > sw.clientWidth + 4) sw.scrollLeft = (120 + (G.sp / G.L) * 864) / 1000 * sw.scrollWidth - sw.clientWidth / 2;
+  pcDraw(); /* tiêu đề trang PC kèm mùa, thời tiết của kỳ */
 }
 /* vẽ lại mà giữ chỗ cuộn và ô tìm */
 function skmKeep(fn) {
@@ -16274,6 +16285,7 @@ function skMapInit() {
 }
 /* mở bản đồ: có sân (CM / LoH) → Một sân; chỉ có skill → Mọi sân */
 function skMapGo(src, id, sk) {
+  if (sk) SKM.first = 0;
   if (src && id) { SKM.src = src; SKM.id = String(id); SKM.mode = 'one'; }
   else if (sk) SKM.mode = 'all';
   if (sk && SKM.sel.indexOf(String(sk)) < 0) { SKM.sel.unshift(String(sk)); if (SKM.sel.length > 8) SKM.sel.pop(); }
@@ -16313,6 +16325,7 @@ document.addEventListener('click', function (e) {
   if (d.kmsty != null) { SKM.sty = +d.kmsty; SKM.n = 40; }
   if (d.kmmore) SKM.n += 60;
   if (d.kmsel) {
+    SKM.first = 0;
     var i = SKM.sel.indexOf(d.kmsel);
     if (i >= 0) SKM.sel.splice(i, 1);
     else SKM.sel.push(d.kmsel);
@@ -16891,7 +16904,7 @@ function rsIn(j) {
 function rsShow() {
   rsBar();
   rsTeams();
-  if ($('cb') && $('cb').innerHTML) cbShow();
+  renderStage();
   if ($('skMap') && $('skMap').innerHTML && trc()) skmKeep(renderSkMap);
 }
 function rsBar() {
@@ -17024,15 +17037,15 @@ document.addEventListener('visibilitychange', function () {
 
 ;
 /* js/24_chuan_bi.js */
-/* Chuẩn bị đội (v11.0 CM, v11.1 LoH; hai cột từ v13.5): chọn kỳ CM / LoH → Uma nào của mình hợp sân, skill đã học nào kích được ở sân đó, đội còn thiếu skill gì.
+/* Dữ liệu và phép tính cho đội CM / LoH (v11.0): kỳ sắp tới, skill đã học nào kích được ở sân đó, sức bền theo công thức HP của game, đội người dùng chọn.
+   Từ v15.1 chỉ còn phần tính: trang Sân & skill (44_san.js) hiển thị, Gợi ý pull (25) và Home (26) dùng chung.
    Skill đã học: Saved races\veterans.json (PC đọc, giữ ở idb 'vetSkill', chỉ mã skill + chiến thuật); điện thoại nhận bản vetskill.json (vskOut). Aptitude: VETS (Companion).
-   Vị trí kích: evalSkillOnCourse (21_skills.js). Tỉ lệ kích thật: rsSkill (23_replay_skill.js).
-   Đội: Oishi tự chọn (cbTeam) bằng mô phỏng đua (mptWant, 34_mo_phong.js, v13.9); chưa mô phỏng thì theo Aptitude, sức bền và điểm ace (aceVet, 29_ace.js). Người dùng sửa được. */
+   Vị trí kích: evalSkillOnCourse (21_skills.js). Tỉ lệ kích thật: rsSkill (23_replay_skill.js). */
 'use strict';
 
 var VSK = null; /* { ms, u: { trained_chara_id: { s: [mã skill], y: chiến thuật 1–4 } } } */
-var CB = { cm: null, mem: {}, k: 'all', n: 12, all: 0, u: null, cache: {} };
-try { CB.mem = JSON.parse(localStorage.getItem('oishi-cb-mem') || '{}') || {}; } catch (e) {} /* thẻ + chiến thuật của Uma đã chọn, cho trang chủ */
+var CB = { mem: {}, cache: {} };
+try { CB.mem = JSON.parse(localStorage.getItem('oishi-doi-mem') || '{}') || {}; } catch (e) {} /* thẻ + chiến thuật của Uma đã chọn, cho trang chủ */
 
 /* ---------- đọc veterans.json ---------- */
 function vskParse(j) {
@@ -17055,19 +17068,12 @@ async function vskLoad(dir) {
   } catch (e) {} /* thư mục con, hoặc file đang ghi dở: giữ bản cũ */
 }
 
-/* bản công khai cho điện thoại: chỉ mã Veteran, mã skill, chiến thuật, đội tự chọn theo mô phỏng (MPT, 34_mo_phong.js), kết quả của Đơn nuôi (DM, 38_nuoi_mp.js); không có giờ của file */
+/* bản công khai cho điện thoại: chỉ mã Veteran, mã skill, chiến thuật; không có giờ của file */
 function vskOut() {
-  var o = { v: 1, u: VSK.u };
-  if (Object.keys(MPT).length) o.t = MPT;
-  if (Object.keys(DM).length) o.n = DM;
-  return o;
+  return { v: 1, u: VSK.u };
 }
 function vskIn(j) {
-  if (j && j.v == 1 && j.u && Object.keys(j.u).length) {
-    VSK = { u: j.u };
-    mptIn(j.t);
-    dmIn(j.n);
-  }
+  if (j && j.v == 1 && j.u && Object.keys(j.u).length) VSK = { u: j.u };
 }
 
 /* ---------- tính ---------- */
@@ -17138,6 +17144,10 @@ function cbNeed(L, y, spd, guts, dp, gm) {
     return s + ((L * f) / v[i]) * ((20 * Math.pow(v[i] - b + 12, 2)) / 144) * (i == 2 ? 1 + 200 / Math.sqrt(600 * g) : 1);
   }, 0) * (gm || 1);
 }
+/* mặt đất ướt tốn thêm HP */
+function cbWet(C, wet) {
+  return wet >= 3 ? (C.sf == 'dirt' && wet == 3 ? 1.01 : 1.02) : 1;
+}
 /* sức bền của 1 Uma ở sân C → { hp: HP có (cả hồi thể), need, r: tỉ lệ, heal, st: Stamina còn thiếu } */
 function cbHp(o, C) {
   var s = o.v.stats;
@@ -17149,16 +17159,8 @@ function cbHp(o, C) {
     var rs = rsSkill(id); /* hồi thể không chắc kích: nhân tỉ lệ kích thật, chưa đủ 20 lần thì lấy 80 % */
     heal += ((hp0 * up) / 10000) * (rs && rs.n >= 20 ? rs.k / rs.n : 0.8);
   });
-  var need = cbNeed(L, o.y, s.speed, s.guts, o.di, wet >= 3 ? (C.sf == 'dirt' && wet == 3 ? 1.01 : 1.02) : 1), r = (hp0 + heal) / need;
+  var need = cbNeed(L, o.y, s.speed, s.guts, o.di, cbWet(C, wet)), r = (hp0 + heal) / need;
   return { hp: Math.round(hp0 + heal), need: Math.round(need), heal: Math.round(heal), r: r, st: r < 1.1 ? Math.ceil((1.1 * need - hp0 - heal) / k / 10) * 10 : 0 };
-}
-function cbHpTxt(p) {
-  return p.r >= 1.1 ? X('Enough', 'Đủ') : p.r >= 1 ? X('Tight', 'Sát') : X('Short', 'Thiếu');
-}
-/* sức bền để hiển thị: Uma đã mô phỏng thì theo số trận thiếu HP, chưa thì theo công thức */
-function cbHpSay(o, C) {
-  var r = mptOf(C), p = r && r.hp ? r.hp[o.v.id] : null;
-  return p == null ? cbHpTxt(o.hp) : cbHpTxt({ r: p >= 50 ? 0 : p >= 15 ? 1 : 2 });
 }
 function cbUma(v, C) {
   var a = v.aptitudes || {}, y = cbSty(v), sk = VSK && VSK.u[v.id] ? VSK.u[v.id].s : null;
@@ -17214,12 +17216,9 @@ function cbPick(L) {
     return Object.keys(ch).length < 3 && !ch[c] && (ch[c] = 1);
   }).map(function (o) { return o.v.id; });
 }
-/* đội của kỳ C → { ids, auto, sim }: đội người dùng tự sửa thì giữ nguyên, chưa sửa thì đội đua tốt nhất khi mô phỏng (mptWant), chưa mô phỏng thì cbPick */
-function cbTeam(C, L) {
-  var my = cbMy(C.id).filter(cbCh), r = mptOf(C);
-  if (my.length) return { ids: my, auto: false };
-  if (r && r.ids.every(cbCh)) return { auto: true, sim: true, ids: r.ids };
-  return { auto: true, ids: cbPick(L || cbList(C)) };
+/* đội người dùng chọn cho kỳ C (v15.1: Oishi không tự chọn đội nữa), bỏ Uma không còn */
+function cbTeam(C) {
+  return cbMy(C.id).filter(cbCh);
 }
 /* nhóm skill: Gold / ◎ / ○ cùng dòng là một; Evo tính theo skill gốc */
 function cbGrp(id) {
@@ -17252,16 +17251,7 @@ function cbImg(id, cls) {
 function cbG(l) {
   return (CB_G[l] || '–').trim();
 }
-function cbRate(id) {
-  var r = rsSkill(id);
-  return r && r.n >= 20 ? '<em title="' + r.k + '/' + r.n + '">' + X('Real ', 'Kích thật ') + Math.round((r.k / r.n) * 100) + '%</em>' : '';
-}
-function cbSk(id, t) {
-  var s = trc().sk[id];
-  return '<button type="button" class="klr r' + s.r + '" data-skd="' + id + '" aria-haspopup="dialog">' + skIcon(s) + '<span class="klt"><b>' + esc(s.n) + '</b><small>' +
-    [skCat(s), t].filter(Boolean).join(' · ') + '</small></span>' + (s.k == 'pas' ? '' : cbRate(id)) + '</button>';
-}
-/* hai cột (v13.5, dùng chung với Đơn nuôi): danh sách bên trái, skill của Uma đang chọn bên phải */
+/* 1 dòng skill và 1 cột skill, dùng ở Pull theo style (39) và Phân tích chung kết (41) */
 function cbLine(id, v, ow) {
   var s = trc().sk[id];
   return '<div class="cbq r' + s.r + '"><button type="button" data-skd="' + id + '" aria-haspopup="dialog">' + skIcon(s) + '<b>' + esc(s.n) + '</b>' + (v > 0.05 ? '<small class="num" title="' + aceT(v) + '">' + aceN(v, 1) + '</small>' : '') + '</button>' + (ow || '') + '</div>';
@@ -17269,160 +17259,9 @@ function cbLine(id, v, ow) {
 function cbCol(t, L, no) {
   return '<div><h4>' + t + '</h4>' + (L.join('') || '<p class="mut">' + no + '</p>') + '</div>';
 }
-/* lọc loại skill, dùng cho cả hai cột; at: thuộc tính data của nút */
-function cbKinds(at, k, L) {
-  return '<div class="tabs">' + ['all'].concat(L).map(function (x) {
-    return '<button type="button" data-' + at + '="' + x + '"' + (k == x ? ' class="on"' : '') + '>' + (x == 'all' ? X('All types', 'Mọi loại') : X(SK_CAT[x][0], SK_CAT[x][1])) + '</button>';
-  }).join('') + '</div>';
-}
-/* điện thoại: danh sách nằm trên, chọn Uma ở dòng cuối thì đưa phần skill vào màn hình */
-function cbSee(q) {
-  var el = document.querySelector(q), t = el && el.getBoundingClientRect().top;
-  if (el && innerWidth <= 700 && t > innerHeight * 0.6) window.scrollBy({ top: t - mucTop() - 14, behavior: RM ? 'auto' : 'smooth' });
-}
-/* v14.2: mỗi Uma một dòng. PC là bảng chỉ số, điện thoại chỉ còn tên, chiến thuật và cự ly */
-var CB_ST = ['speed', 'stamina', 'power', 'guts', 'wiz'];
-function cbHead(C) {
-  return '<div class="cbr cbrh" aria-hidden="true"><span>Uma</span><i></i>' + [X('Style', 'Kiểu chạy'), C.sf == 'dirt' ? 'Dirt' : 'Turf', CB_DN[C.di]].concat(STAT_N).map(function (n) { return '<span>' + n + '</span>'; }).join('') + '</div>';
-}
-function cbItem(o, C, T, sel) {
-  var inT = T.indexOf(o.v.id) >= 0, nm = vtName(o.v.card_id), s = o.v.stats, low = o.hp && cbHpSay(o, C) == cbHpTxt({ r: 0 });
-  var g = function (l) { return '<span class="cbc' + (l == 8 ? ' s' : '') + '">' + cbG(l) + '</span>'; };
-  return '<button type="button" class="cbr' + (inT ? ' on' : '') + '" data-cbo="' + o.v.id + '" aria-pressed="' + sel + '"><span class="cbn">' + cbImg(o.v.card_id, 'cbi') + '<span><b>' + esc(nm.c) + '</b><small>' + esc(nm.o) + '</small><small class="cbm">' + STY_N[o.y] + ' · ' + CB_DN[C.di] + ' ' + cbG(o.di) + '</small></span></span>' +
-    '<i' + (inT ? ' title="' + X('In the team', 'Trong đội') + '">✓' : '>') + '</i><span class="cbc">' + STY_N[o.y] + '</span>' + g(o.sf) + g(o.di) +
-    CB_ST.map(function (k) { return '<span class="cbc num' + (k == 'stamina' && low ? ' w" title="' + X('Short on stamina here', 'Thiếu sức bền ở sân này') : '') + '">' + (s && s[k] ? N(s[k]) : '–') + '</span>'; }).join('') + '</button>';
-}
-function cbAdd(o, T) {
-  var inT = T.indexOf(o.v.id) >= 0;
-  return '<button type="button" class="cbadd" data-cbt="' + o.v.id + '" aria-pressed="' + inT + '" aria-label="' + (inT ? X('Remove from team', 'Bỏ khỏi đội') : X('Add to team', 'Thêm vào đội')) + '">' + (inT ? X('Remove', 'Bỏ khỏi đội') : X('Add', 'Thêm vào đội')) + '</button>';
-}
-/* skill của 1 Uma, lọc loại K → [đã có, còn thiếu kèm thẻ của bạn dạy được]; chưa đọc được skill thì null */
-function cbSkills(o, C, K) {
-  if (!o.sk) return null;
-  var on = [], rnd = [], off = [], gn = {};
-  o.sk.forEach(function (id) {
-    var e = trc().sk[id] && (K == 'all' || skKind(trc().sk[id]) == K) && cbEval(id, C, o.y);
-    if (e) (e.ok ? on : e.rnd ? rnd : off).push(id);
-  });
-  if (o.ace) o.ace.L.forEach(function (x) { gn[x.id] = x.g; });
-  on.sort(function (a, b) { return (gn[b] || 0) - (gn[a] || 0) || cbEval(b, C, o.y).g - cbEval(a, C, o.y).g; });
-  var W = cbMiss(C, [o]).filter(function (x) { return K == 'all' || skKind(x.s) == K; }), line = function (id) { return cbLine(id, gn[id]); };
-  var more = function (t, L) { return L.length ? '<h4>' + t + '</h4>' + L.map(line).join('') : ''; };
-  return ['<div><h4>' + X('Skills it has', 'Skill đã có') + '</h4>' + (on.map(line).join('') || '<p class="mut">' + X('None trigger here.', 'Không có skill nào kích được.') + '</p>') +
-    more(X('Depends on weather or ground', 'Tuỳ thời tiết, mặt đất'), rnd) + more(X('Does not trigger here', 'Không kích ở sân này'), off) + '</div>',
-  cbCol(X('Lacks', 'Còn thiếu'), W.slice(0, CB.n).map(function (x) {
-    return cbLine(x.id, x.v, x.own.slice().sort(function (a, b) { return !!a.u - !!b.u; }).slice(0, 2).map(function (y) { return skAva(y, y.u ? myIdx().u[y.id] : myIdx().s[y.id]); }).join(''));
-  }).concat(W.length > CB.n ? ['<button type="button" class="phmore" data-cbn="1">' + X('Show more', 'Xem thêm') + ' <small>' + (W.length - CB.n) + '</small></button>'] : []), X('Nothing missing.', 'Không thiếu skill nào.'))];
-}
-function cbSta(o) {
-  var p = o.hp, r = function (t, v) { return '<p><span>' + t + '</span><b class="num">' + v + '</b></p>'; };
-  return p ? '<div class="cbs">' + r('HP', N(p.hp)) + r(X('Needed', 'Cần'), N(p.need)) + (p.heal ? r(X('From heals', 'Nhờ hồi thể'), '+' + N(p.heal)) : '') + (p.st ? r(X('Safe with', 'An toàn khi thêm'), '+' + p.st + ' Stamina') : '') + '</div>' : '';
-}
-function cbName(o, top) {
-  var nm = vtName(o.v.card_id);
-  return '<span><h3>' + esc(nm.c) + '</h3><small>' + [esc(nm.o), N(o.v.rank_score), o.ace && top != null ? aceGap(o.ace.v, top).join(' ').trim() : ''].filter(Boolean).join(' · ') + '</small></span>';
-}
-/* PC, máy tính bảng: Uma đang chọn nằm dưới bảng */
-function cbPanel(o, C, T, top) {
-  var A = o.ace, S = cbSkills(o, C, CB.k);
-  return '<div class="cbp" id="cbP"><div class="cbph">' + cbName(o, top) + cbAdd(o, T) + '</div>' +
-    (A ? '<p class="cbhp">' + [[X('Stats over 1,200', 'Chỉ số so với 1,200'), A.st], [CB_DN[C.di] + ' ' + cbG(o.di), A.di], [(C.sf == 'dirt' ? 'Dirt ' : 'Turf ') + cbG(o.sf), A.sf], ['Skill', A.sk]].filter(function (x) { return Math.abs(x[1]) >= 0.05; }).map(function (x) { return '<span>' + x[0] + ' <b>' + aceT(x[1]) + '</b></span>'; }).join('') + '</p>' : '') +
-    tcLine(o.v.card_id, C, o.y) + (S ? cbKinds('cbk', CB.k, ['acc', 'tsp', 'csp', 'hea']) + '<div class="cb2">' + S.join('') + '</div>' : '') + '</div>';
-}
-/* điện thoại: chạm một Uma thì tấm chi tiết trượt lên từ dưới (dùng khung .cxs của 22_cards.js) */
-function cbSheet(open, dn) {
-  var w = $('cbs');
-  CB.dn = !!(open && dn); /* tấm trượt dùng chung với Đơn nuôi (dnSheet) */
-  if (!open) {
-    if (w && !w.hidden) { w.classList.remove('on'); w.hidden = true; }
-    return;
-  }
-  if (!w) {
-    w = document.createElement('div');
-    w.id = 'cbs';
-    w.className = 'cxs';
-    w.innerHTML = '<div class="cxbg"></div><div class="cxp" role="dialog" aria-modal="true" tabindex="-1"></div>';
-    w.hidden = true;
-    document.body.appendChild(w);
-    w.querySelector('.cxbg').onclick = function () { cbSheet(false); };
-    cdDrag(w.querySelector('.cxp'), function () { cbSheet(false); });
-    document.addEventListener('keydown', function (e) { if (e.key == 'Escape' && lopTop() == 'cbs') cbSheet(false); });
-  }
-  CB.tab = 'l';
-  w.hidden = false;
-  cbSheetDraw();
-  var p = w.querySelector('.cxp');
-  p.scrollTop = 0;
-  requestAnimationFrame(function () { w.classList.add('on'); p.focus({ preventScroll: true }); });
-}
-function cbSheetDraw() {
-  var w = $('cbs'), n = w && !w.hidden && (CB.dn ? DN.now : CB.now);
-  if (!n) return;
-  if (CB.dn) {
-    var q = w.querySelector('.cxp'), at = q.scrollTop;
-    q.innerHTML = '<i class="cxgrab"></i>' + dnSheet();
-    q.scrollTop = at;
-    return dmBar();
-  }
-  var S = cbSkills(n.o, n.C, 'all'), t = S ? CB.tab : 's', p = w.querySelector('.cxp'), y = p.scrollTop;
-  p.innerHTML = '<i class="cxgrab"></i><div class="cbph cxh">' + cbName(n.o, n.top) + cbAdd(n.o, n.T) + '</div>' + tcLine(n.o.v.card_id, n.C, n.o.y) + '<div class="tabs cbseg">' +
-    [S && ['h', X('Has', 'Đã có')], S && ['l', X('Lacks', 'Còn thiếu')], n.o.hp && ['s', X('Stamina', 'Sức bền')]].filter(Boolean).map(function (x) { return '<button type="button" data-cbv="' + x[0] + '"' + (x[0] == t ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>' +
-    (t == 's' ? cbSta(n.o) : S[t == 'h' ? 0 : 1]);
-  p.scrollTop = y;
-}
-window.addEventListener('hashchange', function () { cbSheet(false); });
-PH_Q.addEventListener('change', function () { cbSheet(false); if (M) renderCb(); });
 function cbEnvTxt(r) {
   var w = r['Thời tiết'], g = r['Mặt đất'], v = function (x) { return x && esc(V(x)); };
   return (w == 'Random' && g == 'Random' ? [v(r['Mùa']), X('Random weather and ground', 'Thời tiết, mặt đất ngẫu nhiên')] : [v(r['Mùa']), v(w), v(g)]).filter(Boolean).join(' · ');
-}
-function renderCb() {
-  var el = $('cb');
-  if (!el || !M) return;
-  renderDn();
-  var cups = cbCups();
-  $('sec-cb').hidden = !(VETS && VETS.length && cups.length);
-  if ($('sec-cb').hidden) return;
-  if (!trc()) {
-    el.innerHTML = '<p class="mut">' + (TRC_P ? X('Loading skills…', 'Đang tải danh mục skill…') : X('Skill data needs internet the first time.', 'Lần đầu cần có mạng để tải danh mục skill.')) + '</p>';
-    return;
-  }
-  var cup = cups.filter(function (c) { return c.id == CB.cm; })[0] || cbDef(cups);
-  var C = cbCup(cup), r = C.row, L = cbList(C), ids = L.map(function (o) { return o.v.id; });
-  var tm = cbTeam(C, L), T = tm.ids, TO = T.map(function (id) { return L[ids.indexOf(id)]; });
-  var tv = TO.filter(function (o) { return o && o.ace; }).map(function (o) { return o.ace.v; }), top = tv.length ? Math.max.apply(null, tv) : null;
-  var fit = L.filter(function (o) { return o.fit; }), RW = TO.concat((CB.all ? L : fit.length ? fit : L).filter(function (o) { return T.indexOf(o.v.id) < 0; }));
-  if (!CB.all) RW = RW.slice(0, 8);
-  var cur = RW.filter(function (o) { return o.v.id == CB.u; })[0] || RW[0];
-  var h = '<div class="tabs">' + cups.map(function (c) { return '<button type="button" data-cbc="' + c.id + '"' + (c.id == C.id ? ' class="on"' : '') + '>' + c.n + '</button>'; }).join('') + '</div>' +
-    '<p class="cbh"><b>' + esc(crsName(cup.cc)) + '</b><span>' + cbEnvTxt(r) + '</span></p>';
-  h += '<p class="cbau">' + (!tm.auto ? '<button type="button" data-cbz="' + C.id + '">' + X('Pick automatically', 'Tự động chọn lại') + '</button>'
-    : TO.length == 3 && TO.every(function (o) { return o.fit; }) ? (tm.sim ? X('Picked automatically: does best in race simulation', 'Tự động chọn: đua tốt nhất khi mô phỏng') : X('Picked automatically: A or better here, fastest on this course', 'Tự động chọn: hợp sân từ A trở lên, nhanh nhất ở sân này')) + (TO.some(function (o) { return o.hp && cbHpSay(o, C) == cbHpTxt({ r: 0 }); }) ? X('. Some are short on stamina', '. Có Uma thiếu sức bền') : '')
-      : X('Picked automatically: not enough Uma with A or better here', 'Tự động chọn: chưa đủ 3 Uma hợp sân từ A trở lên')) + '<span id="mptP">' + mptTxt(C.id) + '</span><span id="cbSync">' + cbSyncTxt() + '</span></p>';
-  if (!VSK && !(REMOTE && REMOTE.share)) h += '<p class="mut">' + X('Learned skills are read on the PC from the Saved races folder.', 'Skill đã học được đọc trên PC, từ thư mục Saved races.') + '</p>' +
-    (!REMOTE && 'showDirectoryPicker' in window && (rsSub(RS_DIR) || RS_ST.need) ? '<div class="rpq"><button type="button" data-rspick="1">' + X('Choose the Saved races folder', 'Chọn thư mục Saved races') + '</button></div>' : '');
-  h += '<div class="cbpc"><div class="cbt">' + cbHead(C) + RW.map(function (o) { return cbItem(o, C, T, o == cur); }).join('') +
-    (L.length > 8 ? '<button type="button" class="phmore" data-cba="1" aria-expanded="' + !!CB.all + '">' + (CB.all ? X('Show less', 'Thu gọn') : X('Show all', 'Xem tất cả') + ' <small>' + L.length + '</small>') + '</button>' : '') + '</div>' +
-    '<aside>' + mpBox(C, TO) + (cur.hp && !PH_Q.matches ? '<div class="cbsb"><h3>' + X('Stamina', 'Sức bền') + '<small>' + esc(vtName(cur.v.card_id).c) + '</small></h3>' + cbSta(cur) + '</div>' : '') + '</aside>' +
-    (PH_Q.matches ? '' : cbPanel(cur, C, T, top)) + '</div>';
-  el.innerHTML = h;
-  CB.now = { o: cur, C: C, T: T, top: top };
-  cbSheetDraw();
-  pcDraw();
-  mptWant();
-}
-/* chỉ báo khi lần sửa đội chưa lên được GitHub: máy kia chưa thấy */
-function cbSyncTxt() {
-  return NH.dirty && /^(notoken|badtoken|err)$/.test(NH_st) ? X('Saved on this device only', 'Mới lưu trên máy này') : '';
-}
-function cbSync() {
-  if ($('cbSync')) $('cbSync').textContent = cbSyncTxt();
-}
-function cbShow() {
-  var y = window.scrollY;
-  renderCb();
-  renderStage();
-  window.scrollTo(0, y);
 }
 /* thêm / bỏ 1 Uma: tối đa 3 (đủ 3 thì thay Uma cuối), mỗi nhân vật 1 con như luật CM */
 function cbToggle(L, id, chOf) {
@@ -17430,41 +17269,6 @@ function cbToggle(L, id, chOf) {
   var N1 = L.filter(function (x) { return chOf(x) != chOf(id); });
   return N1.slice(0, 2).concat(id);
 }
-/* chỉ tải danh mục skill khi khung này hiện ra (như bản đồ skill) */
-var CB_IO = null;
-function cbInit() {
-  if (!$('cb')) return;
-  renderCb();
-  if (trc() || CB_IO || $('sec-cb').hidden) return;
-  var go = function () { trcLoad().then(renderCb); };
-  if (!('IntersectionObserver' in window)) return go();
-  CB_IO = new IntersectionObserver(function (es) {
-    if (!es.some(function (e) { return e.isIntersecting; })) return;
-    CB_IO.disconnect();
-    go();
-  }, { rootMargin: '200px' });
-  CB_IO.observe($('sec-cb'));
-}
-document.addEventListener('click', function (e) {
-  var t = e.target.closest && e.target.closest('[data-cbc],[data-cbo],[data-cbt],[data-cbk],[data-cbn],[data-cba],[data-cbz],[data-cbv]');
-  if (!t) return;
-  var d = t.dataset;
-  if (d.cbv) { CB.tab = d.cbv; $('cbs').querySelector('.cxp').scrollTop = 0; return cbSheetDraw(); }
-  if (d.cbc) { CB.cm = d.cbc; CB.u = null; CB.n = 12; }
-  if (d.cbo) { CB.u = +d.cbo; CB.n = 12; }
-  if (d.cbk) { CB.k = d.cbk; CB.n = 12; }
-  if (d.cbn) CB.n += 16;
-  if (d.cba) CB.all = CB.all ? 0 : 1;
-  if (d.cbt) CB.u = +d.cbt;
-  if (d.cbt || d.cbz) {
-    var cm = $('cb').querySelector('[data-cbc].on').dataset.cbc, C = cbCup(cbCups().filter(function (c) { return c.id == cm; })[0]);
-    cbSave(cm, d.cbz ? [] : cbToggle(cbTeam(C).ids, +d.cbt, cbCh));
-    GY = { m: null, x: {} }; /* gợi ý pull xét skill đội còn thiếu: đội đổi thì tính lại */
-    if (trc()) { renderScn(); renderHomeGy(); }
-  }
-  cbShow();
-  if (d.cbo && PH_Q.matches) cbSheet(true);
-});
 
 ;
 /* js/25_goi_y.js */
@@ -17486,11 +17290,11 @@ function gyCups(b) {
   if (!GY.cups) GY.cups = cbCups(12).filter(function (c) { return num(c.row['Bắt đầu (Global)']) <= TODAY + 183; }).map(function (c) { var C = cbCup(c); C.n = c.n; C.s = num(c.row['Bắt đầu (Global)']); return C; });
   return GY.cups.filter(function (C) { return C.s > Math.max(b.s, TODAY); });
 }
-/* skill đội ở Chuẩn bị đội (tự động hoặc tự sửa) còn thiếu cho kỳ C */
+/* skill đội còn thiếu cho kỳ C: đội người dùng chọn, chưa chọn thì tạm lấy 3 Uma hợp sân nhất */
 function gyTeam(C) {
   GY.team = GY.team || {};
   if (GY.team[C.id]) return GY.team[C.id];
-  var ids = VSK ? cbTeam(C).ids : [], T = VSK ? (VETS || []).filter(function (v) { return ids.indexOf(v.id) >= 0; }).map(function (v) { return cbUma(v, C); }) : [], h = {};
+  var ids = !VSK ? [] : cbTeam(C).length ? cbTeam(C) : cbPick(cbList(C)), T = VSK ? (VETS || []).filter(function (v) { return ids.indexOf(v.id) >= 0; }).map(function (v) { return cbUma(v, C); }) : [], h = {};
   if (T.length) cbMiss(C, T).forEach(function (x) { h[cbGrp(x.id)] = 1; });
   return (GY.team[C.id] = h);
 }
@@ -17693,7 +17497,7 @@ function gyInit() {
 
 ;
 /* js/26_home.js */
-/* Trang chủ 2.0 (v12.0): sân khấu của kỳ CM / LoH kế tiếp với đội ở Chuẩn bị đội (24_chuan_bi.js), và hàng Gợi ý pull (25_goi_y.js).
+/* Trang chủ 2.0 (v12.0): sân khấu của kỳ CM / LoH kế tiếp với đội người dùng chọn ở Sân & skill (44_san.js), và hàng Gợi ý pull (25_goi_y.js).
    Ngày, ô carat, Pull kế tiếp: v5Date / v5Hero / v5Next trong 17_v5.js. */
 'use strict';
 
@@ -17701,14 +17505,13 @@ var HM_AGNES = 101901;
 var HM = { io: null };
 /* đội của kỳ này (cbTeam) → [{ c: mã thẻ, y: chiến thuật }]. Nhớ lại trong CB.mem để vẽ được ngay khi VETS chưa tải */
 function homeTeam(cup) {
-  if (!VETS || !VETS.length) return CB.mem[cup.id] || [];
-  /* chưa có danh mục skill hoặc gyWarm chưa tính xong: giữ đội đã nhớ, xong thì vẽ lại */
-  if (!gyReady() && CB.mem[cup.id] && !cbMy(cup.id).length) return CB.mem[cup.id];
+  /* nhap.json chưa về thì giữ đội đã nhớ */
+  if (!VETS || !VETS.length || !(NH.doi || []).some(function (x) { return x.k == cup.id; })) return CB.mem[cup.id] || [];
   var by = {}, old = JSON.stringify(CB.mem);
   VETS.forEach(function (v) { by[v.id] = v; });
   CB.mem = {};
-  CB.mem[cup.id] = cbTeam(cbCup(cup)).ids.map(function (id) { return { c: by[id].card_id, y: cbSty(by[id]) }; });
-  if (JSON.stringify(CB.mem) != old) try { localStorage.setItem('oishi-cb-mem', JSON.stringify(CB.mem)); } catch (e) {}
+  CB.mem[cup.id] = cbTeam(cup).map(function (id) { return { c: by[id].card_id, y: cbSty(by[id]) }; });
+  if (JSON.stringify(CB.mem) != old) try { localStorage.setItem('oishi-doi-mem', JSON.stringify(CB.mem)); } catch (e) {}
   return CB.mem[cup.id];
 }
 function renderStage() {
@@ -17726,8 +17529,8 @@ function renderStage() {
   var im = function (id) { return '<img src="' + V5_RENDER + id + '.png" alt="" onerror="this.remove()">'; };
   t.className = 'stm n' + (T.length || 'o');
   t.innerHTML = T.length
-    ? T.map(function (o) { return '<a href="#/cm/sec-cb" data-hmc="' + cup.id + '">' + im(o.c) + '<span><b>' + esc(vtName(o.c).c) + '</b><small>' + STY_N[o.y] + '</small></span></a>'; }).join('')
-    : '<div>' + im(HM_AGNES) + '</div>' + (NH_SHARE ? '' : '<a class="stgo" href="#/cm/sec-cb" data-hmc="' + cup.id + '">' + X('Pick a team', 'Chọn đội') + '</a>');
+    ? T.map(function (o) { return '<a href="#/cm/sec-sk" data-hmc="' + cup.id + '">' + im(o.c) + '<span><b>' + esc(vtName(o.c).c) + '</b><small>' + STY_N[o.y] + '</small></span></a>'; }).join('')
+    : '<div>' + im(HM_AGNES) + '</div>' + (NH_SHARE ? '' : '<a class="stgo" href="#/cm/sec-sk" data-hmc="' + cup.id + '">' + X('Pick a team', 'Chọn đội') + '</a>');
 }
 /* PC: đường carat 12 tháng tới dưới số carat hôm nay */
 function homeSpark() {
@@ -17767,200 +17570,8 @@ document.addEventListener('click', function (e) {
   var t = e.target.closest && e.target.closest('[data-hmc],[data-hgy],[data-hlog]');
   if (!t) return;
   if (t.dataset.hlog) return v51Open('bal', document.querySelector('#hero .v.big'));
-  if (t.dataset.hmc) { CB.cm = t.dataset.hmc; cbShow(); }
+  if (t.dataset.hmc) { SKM.src = t.dataset.hmc[0] == 'L' ? 'loh' : 'cm'; SKM.id = t.dataset.hmc.replace('L', ''); SKM.mode = 'one'; skmSave(); renderSkMap(); }
   else v51Open('pull', t, t.dataset.hgy);
-});
-
-;
-/* js/27_don_nuoi.js */
-/* Đơn nuôi (v12.3): chọn kỳ CM / LoH sắp tới → nên nuôi Uma nào trong thẻ đang có, chỉ số cần đạt, skill cần học và Support của bạn dạy được. Có kết quả mô phỏng (38_nuoi_mp.js, v14.3) thì xếp Uma và skill theo đua thử.
-   Chỉ dùng dữ kiện: Aptitude gốc của thẻ, sân của kỳ đó (cbEval), công thức HP của game (cbNeed, 24_chuan_bi.js), skill thẻ Support dạy, Uma đã nuôi.
-   Uma xếp theo điểm ace ở kỳ đó, skill xếp theo số thân lợi được (29_ace.js, v12.6). Không chấm hiệu quả huấn luyện của Support. */
-'use strict';
-
-var DN = { cm: null, u: null, y: null, all: 0, k: 'all', n: 12, tab: 'b', now: null };
-var DN_ST = ['speed', 'stamina', 'power', 'guts', 'wiz'], DN_SN = ['Speed', 'Stamina', 'Power', 'Guts', 'Wit'];
-
-/* Uma đang có chạy được sân này (Aptitude gốc từ A, hoặc kế thừa kéo lên được: aceApt), mỗi thẻ 1 dòng, điểm ace cao trước */
-function dnCards(C) {
-  var D = trc(), I = myIdx(), V = {};
-  cbList(C).forEach(function (o) { if (o.fit) (V[o.v.card_id] = V[o.v.card_id] || []).push(o); });
-  return Object.keys(D.uma).filter(function (id) { return I.u[id] && I.u[id].own; }).map(function (id) {
-    var A = aceUma(id, C), m = D.uma[id];
-    if (!A.length) return null;
-    var best = (V[id] || [])[0], r = best && best.hp ? best.hp.r : 9;
-    return { id: +id, m: m, A: A, ys: A.map(function (a) { return a.y; }), best: best, g: !best ? 0 : r < 1 ? 1 : r < 1.1 ? 2 : 3 };
-  }).filter(Boolean).sort(function (a, b) {
-    return b.A[0].p - a.A[0].p || a.g - b.g || a.id - b.id;
-  });
-}
-/* skill của chính Uma (có sẵn, tiềm năng) không cần Support */
-function dnOwn(m) {
-  var h = {};
-  (m.i || []).concat(m.p || []).forEach(function (id) { h[cbGrp(id)] = 1; });
-  return h;
-}
-/* skill xanh chỉ xét sân, mùa, thời tiết, mặt đất, chiến thuật: đã đúng kỳ này thì chắc chắn kích */
-function dnSure(s) {
-  return (s.c || []).join('') != 'always==1' && (s.c || []).every(function (g) {
-    return String(g).split('@').every(function (a) { return skTok(a).every(function (t) { return /^(rotation|track_id|is_basis_distance|ground_condition|ground_type|season|weather|distance_type|running_style|is_tight_track)$/.test(t[0]); }); });
-  });
-}
-/* skill nên học ở sân này mà Support đang có dạy được, mỗi dòng skill 1 lần, ưu tiên bản Gold, lợi nhiều thân trước: tốc độ / tăng tốc kích trong Spurt hoặc đáng từ 0,5 thân, hồi thể kích được, skill xanh chắc chắn trúng sân */
-function dnSkills(c, y, C) {
-  var S = trc().sk, I = myIdx(), G = {}, has = dnOwn(c.m);
-  Object.keys(S).forEach(function (id) {
-    var s = S[id], g = cbGrp(id);
-    if (has[g] || !/^[gn]$/.test(s.r) || s.gp || s.so || !/^(acc|spd|hea|pas)$/.test(s.k)) return;
-    var e = cbEval(id, C, y);
-    var v = aceGain(id, C, y);
-    if (!e.ok || !(e.g || v >= 0.5 || s.k == 'hea' || (s.k == 'pas' && dnSure(s)))) return;
-    var own = (s.ss || []).filter(function (x) { return I.s[x] && I.s[x].own && trc().sp[x] && trc().sp[x].ch != c.m.ch; });
-    if (!own.length) return;
-    var x = G[g] || (G[g] = { id: id, s: s, e: e, v: v, own: [] });
-    if (s.r == 'g' && x.s.r != 'g') { x.id = id; x.s = s; x.e = e; x.v = v; }
-    own.forEach(function (o) { if (x.own.indexOf(o) < 0) x.own.push(o); });
-  });
-  return Object.keys(G).map(function (g) { return G[g]; }).sort(function (a, b) { return b.v - a.v || (b.s.r == 'g') - (a.s.r == 'g') || b.own.length - a.own.length || (a.s.n < b.s.n ? -1 : 1); });
-}
-/* Support nên mang: lần lượt lấy thẻ dạy thêm được nhiều thân nhất (hồi thể và skill xanh tính 0,5), tối đa 5 thẻ (thẻ thứ 6 là thẻ mượn), mỗi nhân vật 1 thẻ như luật game */
-function dnDeck(W) {
-  var I = myIdx(), sp = trc().sp, left = W.slice(), out = [], ch = {};
-  while (out.length < 5) {
-    var n = {}, w = {};
-    left.forEach(function (x) { x.own.forEach(function (o) { if (!ch[sp[o].ch]) { n[o] = (n[o] || 0) + 1; w[o] = (w[o] || 0) + (x.v || 0.5); } }); });
-    var b = Object.keys(n).sort(function (p, q) { return w[q] - w[p] || (I.s[q].lb || 0) - (I.s[p].lb || 0) || q - p; })[0];
-    if (!b) break;
-    out.push({ id: +b, n: n[b] });
-    ch[sp[b].ch] = 1;
-    left = left.filter(function (x) { return x.own.indexOf(+b) < 0; });
-  }
-  return out;
-}
-/* chỉ số tham khảo: trung bình 3 Uma điểm cao nhất của bạn hợp mặt sân và cự ly này */
-function dnRef(C) {
-  var T = (VETS || []).filter(function (v) { var a = v.aptitudes || {}; return v.stats && a[C.sf] >= 7 && a[CB_D[C.di]] >= 7; }).sort(function (a, b) { return (b.rank_score || 0) - (a.rank_score || 0); }).slice(0, 3), o = {};
-  if (!T.length) return null;
-  DN_ST.forEach(function (k) { o[k] = Math.round(T.reduce(function (s, v) { return s + (v.stats[k] || 0); }, 0) / T.length / 10) * 10; });
-  return o;
-}
-/* Stamina để HP đạt 1,1 lần mức cần (mức Đủ), khi có tổng hồi thể up (phần của HP tối đa) */
-function dnSta(C, y, ref, up) {
-  var gm = C.env.ground_condition >= 3 ? 1.02 : 1, need = cbNeed(C.G.L, y, (ref && ref.speed) || 1200, (ref && ref.guts) || 500, 7, gm);
-  var s = Math.max(0, ((1.1 * need) / (1 + up) - C.G.L) / (0.8 * CB_HC[y]));
-  return Math.ceil((s > 1200 ? 1200 + (s - 1200) * 2 : s) / 10) * 10;
-}
-/* phần HP hồi của 1 skill, đã nhân tỉ lệ kích thật như cbHp */
-function dnUp(id) {
-  var up = trc().sk[id].e.reduce(function (a, e) { return a + (e[0] == 9 && e[1] > 0 ? e[1] : 0); }, 0) / 10000, rs = rsSkill(id);
-  return up * (rs && rs.n >= 20 ? rs.k / rs.n : 0.8);
-}
-
-/* skill thẻ này tự có (Unique, có sẵn, tiềm năng, Evo) mà có ích ở sân này, lợi nhiều thân trước; mỗi dòng skill lấy bản mạnh nhất */
-function dnKit(m, y, C) {
-  var S = trc().sk, G = {};
-  (m.u || []).concat(m.i || [], m.p || [], (m.evo || []).map(function (e) { return e[1]; })).forEach(function (id) {
-    var s = S[id], v = s && cbEval(id, C, y).ok ? aceGain(id, C, y) : -1, g = cbGrp(id);
-    if (v < 0 || !(v > 0.05 || s.k == 'hea' || (s.k == 'pas' && dnSure(s)))) return;
-    if (!G[g] || v > G[g].v || (v == G[g].v && s.r == 'g')) G[g] = { id: id, s: s, v: v };
-  });
-  return Object.keys(G).map(function (g) { return G[g]; }).sort(function (a, b) { return b.v - a.v; });
-}
-
-/* ---------- hiển thị ---------- */
-/* Aptitude gốc dưới A cần kéo lên: "Long B, Late C" */
-function dnApt(m, C, y) {
-  return [[C.sf == 'dirt' ? 1 : 0, C.sf == 'dirt' ? 'Dirt' : 'Turf'], [1 + C.di, CB_DN[C.di]], [5 + y, STY_N[y]]].filter(function (k) { return CB_G.indexOf(m.ap[k[0]]) < 7; }).map(function (k) { return k[1] + ' ' + m.ap[k[0]]; }).join(', ');
-}
-/* v14.3: mỗi Uma một dòng, có kết quả mô phỏng thì xếp theo cơ hội về nhất; r = [thẻ, chiến thuật, %, %] */
-function dnHead() {
-  return '<div class="cbr cbrh dnr" aria-hidden="true"><span>Uma</span>' + [X('Style', 'Kiểu chạy'), 'Ace', X('1st', 'Về nhất'), 'Top 3', X('Your best', 'Đã nuôi')].map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>';
-}
-function dnItem(x, r, sel) {
-  var y = r ? r[1] : x.ys[0], a = x.A.filter(function (k) { return k.y == y; })[0] || x.A[0], c = function (t) { return '<span class="cbc num">' + t + '</span>'; };
-  return '<button type="button" class="cbr dnr" data-dnu="' + x.id + '" aria-pressed="' + sel + '"><span class="cbn">' + cbImg(x.id, 'cbi') + '<span><b>' + esc(x.m.n) + '</b><small>' + esc(x.m.tt || '') + '</small><small class="cbm">' + STY_N[y] + ' · ' + esc(x.m.tt || '') + '</small></span></span>' +
-    c(STY_N[y]) + c(aceN(a.p)) + '<span class="cbc num dnw">' + (r ? r[2] + '%' : '–') + '</span>' + c(r ? r[3] + '%' : '–') + c(x.best ? N(x.best.v.rank_score) : '–') + '</button>';
-}
-/* cơ hội về nhất của đơn này và của con tốt nhất đang có, cùng đội và cùng đối thủ */
-function dnWin(n) {
-  var U = n.U;
-  return '<div class="dnwn">' + (U ? '<p class="mpw"><b class="num">' + U.w + '%</b><small>' + X('to finish 1st', 'về nhất') + '</small></p>' + (U.now != null ? '<p class="mut">' + X('Your best one now: ', 'Con tốt nhất hiện có: ') + U.now + '%</p>' : '')
-    : dmBarHtml('u') + (REMOTE && VSK && !NH_SHARE ? '<div class="rpq"><button type="button" data-dng="u">' + X('Simulate', 'Mô phỏng') + '</button></div>' : '')) + '</div>';
-}
-function dnStats(n) {
-  var U = n.U;
-  return '<div class="dnst' + (U ? '' : ' one') + '"><p><span></span><span>' + X('Target', 'Cần đạt') + '</span>' + (U ? '<span title="' + X('Lengths gained by 100 more', 'Số thân lợi khi thêm 100') + '">' + X('Per +100', 'Mỗi +100') + '</span>' : '') + '</p>' + DN_SN.map(function (s, i) {
-    return '<p><span>' + s + '</span><b class="num">' + N(n.P.s[i]) + '</b>' + (U ? '<span class="num" title="' + aceT(U.st[i]) + '">' + (U.st[i] ? aceN(U.st[i], 1) : '–') + '</span>' : '') + '</p>';
-  }).join('') + '</div>';
-}
-function dnSup(n) {
-  var I = myIdx(), sp = trc().sp;
-  return n.P.K.length ? '<h3>' + X('Support to bring', 'Support nên mang') + '</h3><p class="dnk">' + n.P.K.map(function (d) { return skAva({ u: 0, id: d.id, m: sp[d.id] }, I.s[d.id]); }).join('') + '</p>' : '';
-}
-/* → [nên học, tự có]; đã mô phỏng thì số thân lấy từ mô phỏng, skill tự có luôn bật khi đo nên không ghi số */
-function dnLists(n, k) {
-  var I = myIdx(), sp = trc().sp, inK = function (o) { return n.P.K.some(function (d) { return d.id == o; }); };
-  var kind = function (x) { return k == 'all' || skKind(x.s) == k; }, F = n.P.W.filter(kind);
-  return [cbCol(X('To learn', 'Nên học'), F.slice(0, DN.n).map(function (x) {
-    return cbLine(x.id, x.v, x.own.slice().sort(function (a, b) { return inK(b) - inK(a) || (I.s[b].lb || 0) - (I.s[a].lb || 0); }).slice(0, 2).map(function (o) { return skAva({ u: 0, id: o, m: sp[o] }, I.s[o]); }).join(''));
-  }).concat(F.length > DN.n ? ['<button type="button" class="phmore" data-dnn="1">' + X('Show more', 'Xem thêm') + ' <small>' + (F.length - DN.n) + '</small></button>'] : []), X('None of your Support cards teach one here.', 'Support của bạn chưa dạy skill loại này cho sân này.')),
-  cbCol(X('Skills of its own', 'Skill tự có'), dnKit(n.c.m, n.y, n.C).filter(kind).map(function (x) { return cbLine(x.id, n.U ? 0 : x.v); }), X('None of this type.', 'Không có skill loại này.'))];
-}
-function dnName(n) {
-  var ap = dnApt(n.c.m, n.C, n.y);
-  return '<span><h3>' + esc(n.c.m.n) + '</h3><small>' + [esc(n.c.m.tt || ''), ap ? X('Raise with inheritance: ', 'Cần kế thừa: ') + ap : ''].filter(Boolean).join(' · ') + '</small></span>';
-}
-function dnSty(n) {
-  return n.c.ys.length > 1 ? '<div class="tabs">' + n.c.ys.map(function (s) { return '<button type="button" data-dny="' + s + '"' + (s == n.y ? ' class="on"' : '') + '>' + STY_N[s] + '</button>'; }).join('') + '</div>' : '';
-}
-/* điện thoại: chi tiết ở tấm trượt chung với Chuẩn bị đội (cbSheet) */
-function dnSheet() {
-  var n = DN.now, S = dnLists(n, 'all');
-  return '<div class="cbph cxh">' + dnName(n) + '</div>' + dnSty(n) + tcLine(n.c.id, n.C, n.y) + '<div class="tabs cbseg">' + [['b', X('Build', 'Đơn')], ['l', X('To learn', 'Nên học')], ['o', X('Its own', 'Tự có')]].map(function (x) {
-    return '<button type="button" data-dnv="' + x[0] + '"' + (x[0] == DN.tab ? ' class="on"' : '') + '>' + x[1] + '</button>';
-  }).join('') + '</div>' + (DN.tab == 'b' ? dnWin(n) + dnStats(n) + dnSup(n) : S[DN.tab == 'l' ? 0 : 1]);
-}
-function renderDn() {
-  var el = $('dn'), cups = cbCups().filter(function (c) { return num(c.row['Bắt đầu (Global)']) > TODAY; });
-  if (!el) return;
-  DN.now = null;
-  $('sec-dn').hidden = !(trc() && VETS && VETS.length && cups.length && M.U.some(function (u) { return u.own; }));
-  if ($('sec-dn').hidden) return;
-  var cup = cups.filter(function (c) { return c.id == DN.cm; })[0] || cups[0], C = cbCup(cup), L = dnCards(C), D1 = dmOf(C), rk = {};
-  var h = '<div class="tabs">' + cups.map(function (c) { return '<button type="button" data-dnc="' + c.id + '"' + (c.id == C.id ? ' class="on"' : '') + '>' + c.n + '</button>'; }).join('') + '</div>' +
-    '<p class="cbh"><b>' + esc(crsName(cup.cc)) + '</b><span>' + cbEnvTxt(C.row) + '</span></p>';
-  if (!L.length) { el.innerHTML = h + '<p class="mut">' + X('None of your Uma fit this course.', 'Chưa có Uma nào hợp sân này.') + '</p>'; pcDraw(); return; }
-  if (D1) D1.L.forEach(function (r, i) { rk[r[0]] = { i: i, r: r }; });
-  var O = L.slice().sort(function (a, b) { return (rk[a.id] ? rk[a.id].i : 99) - (rk[b.id] ? rk[b.id].i : 99) || L.indexOf(a) - L.indexOf(b); });
-  var R = DN.all ? O : O.slice(0, 8), c = R.filter(function (x) { return x.id == DN.u; })[0] || R[0], y = c.ys.indexOf(DN.y) >= 0 ? DN.y : rk[c.id] ? rk[c.id].r[1] : c.ys[0];
-  var U = dmU(C, c.id, y), n = (DN.now = { cup: cup, C: C, L: L, c: c, y: y, U: U, P: dmPlan(c, y, C, dnRef(C), dnSkills(c, y, C), U) }), ph = PH_Q.matches;
-  h += '<div class="cbpc"><div class="cbt">' + dmBarHtml('c') + (REMOTE && VSK && !NH_SHARE && !(D1 && D1.L.length) ? '<div class="rpq"><button type="button" data-dng="c">' + X('Compare in races', 'So bằng mô phỏng') + '</button></div>' : '') +
-    dnHead() + R.map(function (x) { return dnItem(x, rk[x.id] && rk[x.id].r, x == c); }).join('') +
-    (L.length > 8 ? '<button type="button" class="phmore" data-dna="1" aria-expanded="' + !!DN.all + '">' + (DN.all ? X('Show less', 'Thu gọn') : X('Show all', 'Xem tất cả') + ' <small>' + L.length + '</small>') + '</button>' : '') + '</div>';
-  if (!ph) h += '<aside><div class="cbsb"><h3>' + X('Build', 'Đơn') + '<small>' + esc(c.m.n) + '</small></h3>' + dnWin(n) + dnStats(n) + '</div>' + (n.P.K.length ? '<div class="cbsb">' + dnSup(n) + '</div>' : '') + tcCup(C) + '</aside>' +
-    '<div class="cbp" id="dnP"><div class="cbph">' + dnName(n) + '</div>' + dnSty(n) + tcLine(n.c.id, C, y) + cbKinds('dnk', DN.k, ['acc', 'tsp', 'csp', 'hea', 'pas']) + '<div class="cb2" id="dnSk">' + dnLists(n, DN.k).join('') + '</div></div>';
-  else h += tcCup(C);
-  el.innerHTML = h + '</div>';
-  if (CB.dn) cbSheetDraw();
-  pcDraw();
-  dmWant();
-  dmBar();
-}
-document.addEventListener('click', function (e) {
-  var t = e.target.closest && e.target.closest('[data-dnc],[data-dnu],[data-dny],[data-dnk],[data-dnn],[data-dna],[data-dnv],[data-dng]');
-  if (!t) return;
-  var d = t.dataset, y = window.scrollY;
-  if (d.dng) return dmWant(d.dng);
-  if (d.dnc) { DN.cm = d.dnc; DN.u = DN.y = null; }
-  if (d.dnu) { DN.u = +d.dnu; DN.y = null; DN.tab = 'b'; }
-  if (d.dny) DN.y = +d.dny;
-  if (d.dnk) DN.k = d.dnk;
-  if (d.dnv) DN.tab = d.dnv;
-  if (d.dna) DN.all = DN.all ? 0 : 1;
-  DN.n = d.dnn ? DN.n + 16 : 12;
-  renderDn();
-  window.scrollTo(0, y);
-  if (d.dnu && PH_Q.matches) cbSheet(true, true);
 });
 
 ;
@@ -18264,7 +17875,7 @@ window.addEventListener('hashchange', fmClose);
 
 ;
 /* js/29_ace.js */
-/* Điểm ace (v12.6): một thước đo chung cho Chuẩn bị đội (24), Đơn nuôi (27) và Gợi ý pull (25).
+/* Điểm ace (v12.6): một thước đo chung cho danh sách Uma (24), Chọn Parent (35) và Gợi ý pull (25).
    Cách CC chọn ace: 1) tăng tốc nổ ngay cửa Spurt, 2) Aptitude cự ly (S), 3) skill Target speed cuối trận, 4) tốc độ giữa trận, 5) độ chắc kích (vị trí, bị chặn đường).
    Phần tự tính: chạy 1 Uma theo công thức tốc độ / gia tốc của game, có và không có thứ đang xét, đổi thời gian tiết kiệm ra "thân" (1 thân = 2,5 m).
    Không có đối thủ, không ngẫu nhiên: vị trí trong đoàn chỉ là xác suất ước lượng theo chiến thuật (ACE_PO).
@@ -18449,6 +18060,12 @@ function aceUma(id, C) {
   var L = ACE.n[nk][id];
   return L ? Object.keys(L).map(function (y) { return L[y]; }).sort(function (a, b) { return b.p - a.p; }) : [];
 }
+/* skill xanh chỉ xét sân, mùa, thời tiết, mặt đất, chiến thuật: đã đúng kỳ này thì chắc chắn kích */
+function dnSure(s) {
+  return (s.c || []).join('') != 'always==1' && (s.c || []).every(function (g) {
+    return String(g).split('@').every(function (a) { return skTok(a).every(function (t) { return /^(rotation|track_id|is_basis_distance|ground_condition|ground_type|season|weather|distance_type|running_style|is_tight_track)$/.test(t[0]); }); });
+  });
+}
 /* 1 Uma đã nuôi: hơn Uma chuẩn (1.200 mọi chỉ số, Aptitude A, không skill) bao nhiêu thân, tách từng phần */
 function aceVet(o, C) {
   var s = o.v.stats;
@@ -18521,36 +18138,10 @@ function aceSup(id, cups) {
   return Object.keys(o).map(function (g) { return o[g]; }).sort(function (a, b) { return b.v - a.v; });
 }
 /* ---------- dẫn chứng từ số liệu thật (v14.6) ---------- */
-/* thẻ Uma ở cùng kỳ của bản Nhật → [câu, …] */
-function tcJp(id, C) {
-  var j = typeof TC != 'undefined' && TC && TC.jp[C.id], o = [];
-  if (j && (j.d || {})[id]) o.push(X('Japan: ', 'Nhật: ') + '<b class="num">' + Math.round(j.d[id]) + '%</b> ' + X('of opponents', 'đối thủ dùng'));
-  if (j && j.h[1][id]) o.push(j.h[0] + ' <b>' + j.h[1][id] + '</b>');
-  return o;
-}
 /* thành tích ở các CM Global đã qua → câu hoặc '' */
 function tcWin(id, y) {
   var r = tcRec(id, y);
   return r ? TC.cm + ': <b class="num">' + r[1] + '%</b> ' + X('finish 1st', 'về nhất') : '';
-}
-function tcUma(id, C, y) {
-  return tcJp(id, C).concat(tcWin(id, y) || []);
-}
-function tcLine(id, C, y) {
-  var L = tcUma(id, C, y);
-  return L.length ? '<p class="cbhp">' + L.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</p>' : '';
-}
-/* Uma mạnh nhất ở kỳ này của bản Nhật, thẻ bạn có thì sáng */
-function tcCup(C) {
-  var j = typeof TC != 'undefined' && TC && TC.jp[C.id], I = myIdx();
-  if (!j) return '';
-  var L = Object.keys(j.d || j.h[1]).filter(function (u) { return trc().uma[u]; });
-  var H = ['SS', '★5', 'S', '★4', 'A', '★3', 'B'], rk = function (u) { return j.d ? -j.d[u] : H.indexOf(j.h[1][u]); };
-  L.sort(function (a, b) { return rk(a) - rk(b); });
-  return '<div class="cbsb tcj"><h3>' + X('Japan, same cup', 'Nhật, cùng kỳ') + '<small>' + (j.d ? X('Share of opponents', 'Đối thủ dùng') : j.h[0]) + '</small></h3><div>' + L.slice(0, 10).map(function (u) {
-    var m = trc().uma[u], own = I.u[u] && I.u[u].own;
-    return '<button type="button" data-card="u' + u + '"' + (own ? ' class="on"' : '') + ' title="' + esc(m.n + ' ' + (m.tt || '')) + (own ? X(', owned', ', đã có') : '') + '">' + cbImg(u, 'cbi') + '<b class="num">' + (j.d ? Math.round(j.d[u]) + '%' : j.h[1][u]) + '</b></button>';
-  }).join('') + '</div></div>';
 }
 /* Support trong bộ bài Class 6 Global và ở kỳ CM 24 của Nhật; dưới 3 % thì không nói */
 function tcSup(id) {
@@ -18863,9 +18454,13 @@ function prUma() {
   var U = trc().uma, own = {}, q = PR.q.trim().toLowerCase();
   M.U.forEach(function (u) { if (u.own) own[u.id] = 1; });
   var L = Object.keys(U).filter(function (id) { return !U[id].so && (q ? (U[id].n + ' ' + (U[id].tt || '')).toLowerCase().indexOf(q) >= 0 : own[id]); });
-  /* gợi ý sẵn: Uma đáng nuôi nhất cho kỳ CM / LoH kế tiếp (Đơn nuôi) */
+  /* gợi ý sẵn: Uma đáng nuôi nhất cho kỳ CM / LoH kế tiếp (điểm ace, 29_ace.js) */
   var c = !q && cbCups().filter(function (x) { return num(x.row['Bắt đầu (Global)']) > TODAY; })[0], R = {};
-  if (c) dnCards(cbCup(c)).forEach(function (x, i) { R[x.id] = i + 1; });
+  if (c) {
+    var C = cbCup(c), P = {};
+    Object.keys(own).forEach(function (id) { var a = U[id] && aceUma(id, C)[0]; P[id] = a ? a.p : 0; });
+    Object.keys(P).sort(function (a, b) { return P[b] - P[a]; }).forEach(function (id, i) { R[id] = i + 1; });
+  }
   return L.sort(function (a, b) { return (R[a] || 999) - (R[b] || 999) || !own[a] - !own[b] || U[a].n.localeCompare(U[b].n); });
 }
 function prCard(p, m, ap) {
@@ -18963,9 +18558,7 @@ var MUC = {
   home: [['sec-soon'], ['sec-new']],
   cm: [
     ['sec-cm', 'Next CM', 'CM kế tiếp'],
-    ['sec-cb', 'Team prep', 'Chuẩn bị đội'],
-    ['sec-dn', 'Training plan', 'Đơn nuôi', 'x'],
-    ['sec-sk', 'Skill map', 'Bản đồ skill', 'x'],
+    ['sec-sk', 'Courses & skills', 'Sân & skill'],
     ['sec-doi', 'Team results', 'Theo đội', 'x'],
     ['sec-hof', 'Hall of Fame', 'Hall of Fame', 'x'],
     ['sec-an', 'Finals', 'Chung kết', 'x'],
@@ -20166,10 +19759,7 @@ function mpBox(C, T) {
   return T.length == 3 && T.every(function (o) { return o && o.sk && o.v.stats && o.di && o.sf && o.st; }) ? '<div id="mpBox">' + mpHtml(C, T) + '</div>' : '';
 }
 function mpNow() {
-  var on = $('cb') && $('cb').querySelector('[data-cbc].on'), cup = on && cbCups().filter(function (c) { return c.id == on.dataset.cbc; })[0];
-  if (!cup) return null;
-  var C = cbCup(cup), L = cbList(C);
-  return { cup: cup, C: C, T: cbTeam(C, L).ids.map(function (id) { return L.filter(function (o) { return o.v.id == id; })[0]; }) };
+  return sanSim(); /* 44_san.js: kỳ và 3 Uma đang chọn */
 }
 function mpShow() {
   var n = $('mpBox') && mpNow();
@@ -20301,237 +19891,251 @@ if (typeof document != 'undefined') document.addEventListener('toggle', function
 }, true);
 
 ;
-/* js/38_nuoi_mp.js */
-/* Đơn nuôi theo mô phỏng (v14.3): cho Uma "nuôi xong theo đơn" đua thử bằng máy của 34_mo_phong.js (đối thủ mức Thường gặp).
-   dmCmp: so các Uma đang có ở 1 kỳ, loại dần theo kết quả, 8 Uma cuối đua cùng 2 Uma sẵn có của bạn.
-   dmUma: 1 Uma, mỗi trận bật / tắt ngẫu nhiên từng skill và cộng / trừ 100 từng chỉ số, rồi so khoảng cách về đích giữa hai nửa số trận
-   → mỗi skill, mỗi 100 điểm chỉ số đáng bao nhiêu thân; cuối cùng đua thử đơn đã chọn và con tốt nhất hiện có.
-   Chạy từng đợt ngắn khi khung Đơn nuôi đang hiện. Nhớ ở localStorage oishi-nuoi-mp, PC gửi điện thoại qua vetskill.json (n). */
+/* js/44_san.js */
+/* Sân & skill (v15.1): chế độ Một sân của bản đồ skill (21_skills.js gọi sanHtml).
+   Mốc "bao nhiêu là đủ" cho Accel / Late velo / Mid velo theo Uma thắng nhiều ở CM thật (data/moc.js, tools/du_lieu/moc_skill.mjs),
+   3 Uma người dùng tự chọn, Stamina cần có, và khung Mô phỏng đua (34_mo_phong.js). Oishi chỉ đưa số để tham khảo, không tự chọn đội.
+   mocCls, mocCount cũng chạy trong tools/du_lieu/moc_skill.mjs: đổi cách đếm thì chạy lại file đó với --lai. */
 'use strict';
 
-/* DM: { mã kỳ: { s: ngày bắt đầu, k: dấu dữ liệu, L: [[thẻ, chiến thuật, % về nhất, % Top 3]], U: { 'thẻ:chiến thuật': { w, t, now, st: [thân mỗi +100], v: { dòng skill: thân } } } } } */
-var DM_KEY = 'oishi-nuoi-mp', DM = {}, DM_J = null, DM_IN = false, DM_N = 300, DM_C = 200, DM_F = 1500; /* số trận: đua thử đơn, so các Uma, đo skill */
-try { DM = JSON.parse(localStorage.getItem(DM_KEY) || '{}') || {}; } catch (e) {}
-function dmOf(C) {
-  var r = DM[C.id];
-  return r && r.s == num(C.row['Bắt đầu (Global)']) ? r : null;
+var SAN = { u: null, y: 0, mem: null, more: {}, lib: 0, all: 0, st: {} };
+/* 1 skill thuộc nhóm nào ở sân C, chiến thuật y: a = Accel (kích từ Spurt, lợi từ 0,3 thân), l / m = tốc độ kích ở 1/3 cuối / đoạn giữa (dễ đúng vị trí từ 40%), '' = không tính */
+function mocCls(id, C, y) {
+  var s = trc().sk[id];
+  if (!s || !/^(acc|spd)$/.test(s.k)) return '';
+  var e = cbEval(id, C, y), r = e.r, L = C.G.L;
+  if (!e.ok || r.kind == 'pas' || !(r.z || []).length) return '';
+  var at = r.z[0][0], t = 0, m = 0;
+  if (r.kind == 'rnd' || r.kind == 'any') {
+    r.z.forEach(function (z) { t += z[1] - z[0]; m += ((z[1] - z[0]) * (z[0] + z[1])) / 2; });
+    if (t) at = m / t;
+  }
+  var late = at >= (L * 2) / 3 - 1;
+  if (s.k == 'acc') return late && aceGain(id, C, y) >= 0.3 ? 'a' : '';
+  return at < L / 6 || (aceAt(s, C, y) || { p: 0 }).p < 0.4 ? '' : late ? 'l' : 'm';
 }
-function dmU(C, id, y) {
-  var r = dmOf(C);
-  return (r && r.U && r.U[id + ':' + y]) || null;
+/* danh sách skill → { a, l, m: { nhóm skill: mã } }: Gold / ◎ / ○ cùng dòng chỉ tính 1 */
+function mocCount(ids, C, y) {
+  var o = { a: {}, l: {}, m: {} };
+  (ids || []).forEach(function (id) {
+    var k = mocCls(id, C, y);
+    if (k) o[k][cbGrp(id)] = id;
+  });
+  return o;
 }
-/* đổi khi có Uma, thẻ hoặc skill mới; đổi cách tính ở file này thì tăng số đầu */
-function dmSig() {
-  var o = function (L) { return (L || []).filter(function (x) { return x.own; }).length; };
-  return '1:' + mptSig() + ':' + o(M.U) + ':' + o(M.SP);
+/* kỳ CM có số liệu giống sân G nhất cho chiến thuật y: cùng nhóm cự ly, rồi cùng mặt sân, rồi cự ly gần nhất, rồi kỳ mới nhất */
+function mocRef(G, y) {
+  var K = MOC.k, sc = function (r) { return (distType(r.L) == distType(G.L) ? 0 : 1000) + ((r.g == 'd') == (G.g == 'd') ? 0 : 300) + Math.abs(r.L - G.L); };
+  var id = Object.keys(K).filter(function (k) { return K[k].y[y]; }).sort(function (a, b) { return sc(K[a]) - sc(K[b]) || b - a; })[0];
+  return id ? { id: id, r: K[id], y: K[id].y[y] } : null;
 }
-function dmIn(t) {
-  Object.keys(t || {}).forEach(function (k) { if (t[k] && Array.isArray(t[k].L)) DM[k] = t[k]; });
-  dmSave();
+/* chỉ số thật → chỉ số game tính (trên 1.200 giảm nửa) có hàm cbCap; đây là chiều ngược lại */
+function sanUncap(x) {
+  return x > 1200 ? 1200 + (x - 1200) * 2 : x;
 }
-/* bỏ kỳ đã qua: file gửi điện thoại không phình ra */
-function dmSave() {
-  var on = {};
-  if (D && D.tblCM) cbCups(9).forEach(function (c) { on[c.id] = 1; });
-  if (Object.keys(on).length) Object.keys(DM).forEach(function (k) { if (!on[k]) delete DM[k]; });
-  try { localStorage.setItem(DM_KEY, JSON.stringify(DM)); } catch (e) {}
+/* Stamina cần để có 1,1 lần HP tiêu, với h skill hồi máu vàng (5,5% HP, tính 80% số lần kích). Công thức: cbNeed / cbHp */
+function sanSta(C, y, q, h) {
+  var need = 1.1 * cbNeed(C.G.L, y, q.speed, q.guts, q.di, cbWet(C, q.wet));
+  return Math.max(0, Math.ceil(sanUncap((need / (1 + 0.055 * 0.8 * h) - C.G.L) / (0.8 * CB_HC[y])) / 10) * 10);
 }
 
-/* chỉ số của đơn: Stamina đủ cho sân khi tính 2 hồi thể tốt nhất trong đơn (up), không dưới 600; 4 chỉ số kia co lại để tổng bằng tổng 3 Uma tốt nhất của bạn (nuôi tới được) */
-function dmStats(C, y, ref, up) {
-  var r = ref || { speed: 1200, stamina: 800, power: 1000, guts: 600, wiz: 1000 }, sta = Math.max(600, Math.min(1400, dnSta(C, y, r, up))), rest = r.speed + r.power + r.guts + r.wiz;
-  var k = Math.max(0.7, (rest + r.stamina - sta) / rest);
-  return DN_ST.map(function (s) { return s == 'stamina' ? sta : Math.min(1600, Math.round((r[s] * k) / 10) * 10); });
+/* ---------- trang ---------- */
+/* sân đang xem: { cup: kỳ sắp / đang diễn ra (null = sân khác), C } */
+function sanNow() {
+  var cc = skmCC(), src = SKM.src, id = String(SKM.id);
+  if (!cc) return null;
+  var cup = src == 'crs' ? null : cbCups(99).filter(function (c) { return c.id == (src == 'loh' ? 'L' : '') + id; })[0] || null;
+  if (cup) return { cup: cup, C: cbCup(cup) };
+  var row = src == 'crs' ? null : ((D && (src == 'loh' ? D.tblLoH : D.tblCM)) || []).filter(function (r) { return String(r[src == 'loh' ? 'LoH' : 'CM']) == id; })[0];
+  return { cup: null, C: cbCup({ id: 'x' + src + id, cc: cc, row: row || {} }) };
 }
-/* skill nên học kèm số thân theo mô phỏng (nếu đã chạy), lợi nhiều trước */
-function dmSkills(W, U) {
-  return !U ? W : W.map(function (x) { return Object.assign({}, x, { v: U.v[cbGrp(x.id)] || 0 }); }).sort(function (a, b) { return b.v - a.v; });
+/* 3 mã Veteran đang xem: đội của kỳ này; sân khác thì tạm dùng đội của kỳ kế tiếp */
+function sanIds(n) {
+  if (n.cup) return cbTeam(n.C);
+  if (SAN.mem) return SAN.mem.filter(cbCh);
+  var c = cbDef(cbCups());
+  return c ? cbTeam(c) : [];
 }
-/* đơn của 1 Uma: chỉ số, skill tự có, skill do 5 Support nên mang dạy (tổng tới 20 skill như đối thủ mẫu); chưa mô phỏng thì 2 hồi thể tốt nhất tính 1,5 thân */
-function dmPlan(c, y, C, ref, W, U) {
-  var S = dmSkills(W, U), H2 = W.filter(function (x) { return x.s.k == 'hea'; }).sort(function (a, b) { return dnUp(b.id) - dnUp(a.id); }).slice(0, 2);
-  var P = U ? S : S.map(function (x) { return H2.indexOf(x) >= 0 ? Object.assign({}, x, { v: 1.5 }) : x; }).sort(function (a, b) { return b.v - a.v; });
-  var K = dnDeck(U ? P.map(function (x) { return Object.assign({}, x, { v: Math.max(0.05, x.v) }); }) : P), sk = dmKit(c.m), has = {};
-  sk.forEach(function (id) { has[cbGrp(id)] = 1; });
-  P.forEach(function (x) {
-    if (sk.length >= 20 || has[cbGrp(x.id)] || !x.own.some(function (o) { return K.some(function (d) { return d.id == o; }); })) return;
-    has[cbGrp(x.id)] = 1;
-    sk.push(+x.id);
+function sanTeam(n) {
+  return sanIds(n).map(function (id) { return cbUma(VETS.filter(function (v) { return v.id == id; })[0], n.C); });
+}
+/* cho khung Mô phỏng đua */
+function sanSim() {
+  var n = SKM.mode == 'one' && trc() && VETS ? sanNow() : null;
+  return n && n.cup ? { cup: n.cup, C: n.C, T: sanTeam(n) } : null;
+}
+function sanMine() {
+  return !NH_SHARE && !!(VETS && VETS.length);
+}
+var SAN_K = [['a', 'Accel'], ['l', 'Late velo'], ['m', 'Mid velo']];
+function sanRows(k, ref, C, y, has) {
+  var S = trc().sk, L = [], g = {};
+  Object.keys(ref ? ref.y.s : {}).forEach(function (id) {
+    if (mocCls(id, C, y) != k) return;
+    g[cbGrp(id)] = 1;
+    L.push([id, ref.y.s[id]]);
   });
-  var s = dmStats(C, y, ref, dmHeal(sk, y, C)), g = U && U.st, a, b;
-  /* đã đo: chuyển 100 điểm từ chỉ số lợi ít nhất sang chỉ số lợi nhiều nhất (đúng khoảng ±100 đã đua thử) */
-  if (g) {
-    a = g.indexOf(Math.min.apply(null, g)); b = g.indexOf(Math.max.apply(null, g));
-    if (g[b] - g[a] >= 0.5) { s[a] -= 100; s[b] += 100; }
+  L.sort(function (a, b) { return b[1] - a[1]; });
+  Object.keys(has || {}).forEach(function (q) { if (!g[q]) L.push([String(has[q]), 0]); });
+  return L.filter(function (x) { return S[x[0]]; });
+}
+function sanCol(k, name, L, ref, has) {
+  var S = trc().sk, r = ref && ref.y[k], n = has ? Object.keys(has).length : 0, h = '<section class="snc"><div class="snh"><h3>' + name + '</h3>';
+  if (r) {
+    var mx = Math.max(4, r[1] * 1.4, n * 1.1), x = function (v) { return Math.max(0, Math.min(100, (v / mx) * 100)).toFixed(1) + '%'; };
+    h += '<b class="num">' + (r[0] == r[1] ? r[0] : r[0] + '–' + r[1]) + '</b></div><div class="snb" aria-hidden="true"><i style="left:' + x(r[0] - 0.3) + ';width:' + x(r[1] - r[0] + 0.6) + '"></i>' + (has ? '<u style="left:' + x(n) + '"></u>' : '') + '</div>' +
+      (has ? '<p class="snm"><span>' + X('Yours ', 'Của bạn ') + '<b class="num">' + n + '</b></span><span>' + (n < r[0] ? X((r[0] - n) + ' short', 'Thiếu ' + (r[0] - n)) : X('Enough', 'Đủ')) + '</span></p>' : '');
+  } else h += '</div>';
+  var few = PH_Q.matches ? 4 : 7, all = SAN.more[k];
+  return h + '<div class="snl">' + (all ? L : L.slice(0, few)).map(function (q) {
+    var s = S[q[0]], on = SKM.sel.indexOf(q[0]) >= 0, got = has && has[cbGrp(q[0])];
+    return '<div class="snr"' + (on ? ' style="--k:' + skCol(q[0]) + '"' : '') + '><button type="button" class="sni" data-skd="' + q[0] + '" aria-haspopup="dialog" aria-label="' + esc(s.n) + '">' + skIcon(s) + '</button><button type="button" data-kmsel="' + q[0] + '" aria-pressed="' + on + '"><b>' + esc(s.n) + '</b>' +
+      (got ? '<em aria-label="' + X('Learned', 'Đã có') + '">✓</em>' : '') + '<small class="num">' + (q[1] ? q[1] + '%' : '') + '</small></button></div>';
+  }).join('') + (L.length ? '' : '<p class="mut">' + X('None on this course', 'Không có ở sân này') + '</p>') + '</div>' +
+    (L.length > few ? '<button type="button" class="phmore" data-snmore="' + k + '" aria-expanded="' + !!all + '">' + (all ? X('Show less', 'Thu gọn') : X('Show all', 'Xem tất cả') + ' <small>' + L.length + '</small>') + '</button>' : '') + '</section>';
+}
+function sanUma(T, cur) {
+  return '<section class="snu"><h3>' + X('My Uma', 'Uma của tôi') + '</h3><div>' + T.map(function (o) {
+    return '<button type="button" data-snu="' + o.v.id + '" aria-pressed="' + (o == cur) + '">' + cbImg(o.v.card_id, 'cbi') + '<span><b>' + esc(vtName(o.v.card_id).c) + '</b><small>' + STY_N[o.y] + '</small></span></button>';
+  }).join('') + '<button type="button" class="sna" data-snpick="1" aria-haspopup="dialog">' + (T.length ? X('Change', 'Đổi Uma') : X('Pick Uma', 'Chọn Uma')) + '</button></div></section>';
+}
+/* ô nhập của Stamina: mặc định theo Uma đang chọn và mặt đất của kỳ */
+function sanStIn(o, C) {
+  var s = (o && o.v.stats) || {}, q = { speed: s.speed || ACE_REF.speed, guts: s.guts || ACE_REF.guts, di: (o && o.di) || 7, wet: C.env.ground_condition || 1 };
+  Object.keys(SAN.st).forEach(function (k) { if (SAN.st[k]) q[k] = SAN.st[k]; });
+  return q;
+}
+function sanStOut(o, C, y) {
+  var q = sanStIn(o, C), h = [0, 1, 2, 3].map(function (n) {
+    var v = sanSta(C, y, q, n);
+    return '<p><span>' + (n ? n + X(' gold heal' + (n > 1 ? 's' : ''), ' hồi máu vàng') : X('No heals', 'Không hồi máu')) + '</span><b class="num">' + (v > 1700 ? '> 1700' : v) + '</b></p>';
+  }).join('');
+  if (o && o.v.stats) {
+    var st = o.v.stats.stamina, C2 = { id: C.id + 'g' + q.wet, G: C.G, sf: C.sf, di: C.di, env: Object.assign({}, C.env, { ground_condition: q.wet }) };
+    var p = cbHp({ v: { stats: { speed: q.speed, guts: q.guts, stamina: st } }, y: y, di: q.di, sk: o.sk }, C2), d = p ? Math.max(0, Math.ceil((sanUncap(cbCap(st) + (1.1 * p.need - p.hp) / (0.8 * CB_HC[y])) - st) / 10) * 10) : 0;
+    if (p) h += '<p class="snm"><span>' + X('Yours ', 'Của bạn ') + '<b class="num">' + st + '</b></span><span' + (d ? ' class="w"' : '') + '>' + (d ? X(d + ' short', 'Thiếu ' + d) : X('Enough', 'Đủ')) + '</span></p>';
   }
-  return { s: s, sk: sk, K: K, W: S };
+  return h;
 }
-/* HP hồi của 2 hồi thể tốt nhất trong bộ skill sk (phần của HP tối đa), đã nhân tỉ lệ kích */
-function dmHeal(sk, y, C) {
-  return sk.filter(function (id) { var s = trc().sk[id]; return s && s.k == 'hea' && cbEval(id, C, y).ok; }).map(dnUp)
-    .sort(function (a, b) { return b - a; }).slice(0, 2).reduce(function (a, u) { return a + u; }, 0);
+function sanSt(o, C, y) {
+  var q = sanStIn(o, C), num = function (k, t) { return '<label><span>' + t + '</span><input type="number" inputmode="numeric" min="1" max="2000" data-snst="' + k + '" value="' + q[k] + '"></label>'; };
+  var sel = function (k, t, L) {
+    return '<label><span>' + t + '</span><select data-snst="' + k + '">' + L.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] == q[k] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>';
+  };
+  return '<section class="sns"><h3>Stamina</h3><div class="snf">' + num('speed', 'Speed') + num('guts', 'Guts') +
+    sel('di', X('Distance', 'Cự ly'), [8, 7, 6, 5, 4].map(function (g) { return [g, cbG(g)]; })) + sel('wet', X('Ground', 'Mặt đất'), [[1, 'Firm'], [2, 'Good'], [3, 'Soft'], [4, 'Heavy']]) + '</div><div id="snSt">' + sanStOut(o, C, y) + '</div></section>';
 }
-/* mỗi dòng skill chỉ giữ 1 bản */
-function dmKit(m) {
-  var has = {};
-  return (m.u || []).concat(m.i || [], m.p || []).filter(function (id) { var g = cbGrp(id); return !has[g] && (has[g] = 1); }).map(Number);
+function sanMp(n, T) {
+  if (!n.cup) return '';
+  return '<section class="snmp">' + (mpBox(n.C, T) || '<h3>' + X('Race simulation', 'Mô phỏng đua') + '</h3><p class="mut">' + (T.length < 3 ? X('Pick 3 Uma to run it.', 'Chọn đủ 3 Uma để chạy.') : X('Their skills have not been read yet.', 'Chưa đọc được skill của cả 3 Uma.')) + '</p>') + '</section>';
 }
-/* Uma trong trận: Aptitude A cả ba (kế thừa kéo lên) */
-function dmRun(s, y, sk, di) {
-  return { s: s, y: y, di: di || 7, sf: 7, st: 7, sk: sk, team: 1 };
+/* nội dung Một sân; map = bản đồ do 21_skills.js vẽ sau khi biết skill nào đang bật */
+function sanHtml(map, lib) {
+  var n = sanNow(), C = n.C, me = sanMine(), T = me ? sanTeam(n) : [];
+  var o = T.filter(function (q) { return q.v.id == SAN.u; })[0] || T[0] || null, y = SAN.y || (o ? o.y : 2);
+  var ref = mocRef(C.G, y), has = o && o.sk ? mocCount(o.sk, C, y) : null;
+  var R = SAN_K.map(function (k) { return sanRows(k[0], ref, C, y, has && has[k[0]]); });
+  /* lần đầu mở: bật sẵn skill phổ biến nhất của mỗi cột */
+  if (SKM.first) { SKM.first = 0; SKM.sel = R.filter(function (L) { return L.length; }).map(function (L) { return L[0][0]; }); }
+  SAN.now = { o: o, C: C, y: y };
+  var near = ref && ref.r.L != C.G.L;
+  return '<div class="tabs" role="group" aria-label="' + X('Style', 'Chiến thuật') + '">' + [1, 2, 3, 4].map(function (i) {
+    return '<button type="button" data-sny="' + i + '"' + (i == y ? ' class="on"' : '') + '>' + STY_N[i] + '</button>';
+  }).join('') + '</div><div class="sng"><div class="snmain">' + map() + '<div class="sn3">' + SAN_K.map(function (k, i) { return sanCol(k[0], k[1], R[i], ref, has && has[k[0]]); }).join('') + '</div>' +
+    (ref ? '<p class="snsrc">' + X('From the top 20% most-winning Uma at CM ', 'Theo 20% Uma thắng nhiều nhất ở CM ') + ref.id + ' (' + esc(crsName(CM_SAN[ref.id])) + ')' + (near ? X(', the closest cup with data', ', kỳ gần giống nhất có số liệu') : '') + X('. Source: uma.moe', '. Nguồn: uma.moe') + '</p>' : '') +
+    '<button type="button" class="phmore" data-snlib="1" aria-expanded="' + !!SAN.lib + '">' + (SAN.lib ? X('Hide skill list', 'Ẩn danh sách skill') : X('All skills on this course', 'Mọi skill trên sân này')) + '</button>' + (SAN.lib ? '<div class="kmpick">' + lib() + '</div>' : '') +
+    '</div><aside>' + (me ? sanUma(T, o) + sanMp(n, T) : '') + sanSt(o, C, y) + '</aside></div>';
 }
-/* 2 Uma đua cùng: đội đang chọn, thiếu thì lấy tiếp trong danh sách, khác nhân vật ch */
-function dmMates(C, L, ch) {
-  var ids = cbTeam(C, L).ids, used = {}, out = [];
-  used[ch] = 1;
-  ids.map(function (id) { return L.filter(function (o) { return o.v.id == id; })[0]; }).concat(L).forEach(function (o) {
-    var h = o && Math.floor(o.v.card_id / 100);
-    if (out.length > 1 || !o || used[h] || !o.fit || !o.sk || !o.v.stats) return;
-    used[h] = 1;
-    out.push(mpMine(o));
-  });
-  return out;
+/* vẽ lại khi đội, Veteran hay skill đã học đổi (nằm trong VE: chỉ chạy khi đang ở trang PvP) */
+function renderSan() {
+  if (SKM.mode != 'one' || !trc() || !$('skMap') || !$('skMap').querySelector('.sng')) return;
+  skmKeep(renderSkMap);
+  cbSheetDraw();
+}
+function cbShow() {
+  renderSan();
+  renderStage();
 }
 
-/* so các Uma: mọi người gặp cùng nhóm đối thủ; mỗi yield là phần đã xong (0–1) */
-function* dmCmp(cup, C, A, L, ref) {
-  var X1 = mpCup(cup, C), F = mpFoes(X1, 1, mpRng(7)), loh = C.id[0] == 'L', rnd = mpRng(21), E = [], i, j, k, done = 0;
-  for (i = 0; i < Math.min(45, A.length); i++) {
-    var c = A[i];
-    c.ys.slice(0, 2).forEach(function (y) {
-      var p = dmPlan(c, y, C, ref, dnSkills(c, y, C));
-      E.push({ c: c, y: y, u: dmRun(p.s, y, p.sk), n: 0, r: 0 });
-    });
-    yield 0;
+/* ---------- chọn Uma: tấm nổi #cbs, tối đa 3, mỗi nhân vật 1 con ---------- */
+function cbSheet(open) {
+  var w = $('cbs');
+  if (!open) {
+    if (w && !w.hidden) { w.classList.remove('on'); w.hidden = true; }
+    return;
   }
-  var by = function (a, b) { return b.r / b.n - a.r / a.n || a.c.id - b.c.id || a.y - b.y; }, B = E, R = [[24, 24], [36, 0]], all = E.length * 8 + 24 * 12 + 8 * DM_C;
-  for (var z = 0; z < 2; z++) {
-    for (var t = 0; t < R[z][0]; t++) {
-      var Q = B.slice();
-      for (i = Q.length - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); k = Q[i]; Q[i] = Q[j]; Q[j] = k; }
-      for (k = 0; Q.length % 3; k++) Q.push(B[k]);
-      for (i = 0; i < Q.length; i += 3) {
-        var T = Q.slice(i, i + 3);
-        mpRace(X1, T.map(function (e) { return e.u; }), F, loh, rnd).ord.forEach(function (x, q) {
-          if (x < 3) { T[x].n++; T[x].r += (q == 0) + 0.2 * (q < 3) - 0.02 * q; }
-        });
-        yield Math.min(0.99, ++done / all);
-      }
-    }
-    B = B.slice().sort(by);
-    if (R[z][1]) B = B.slice(0, R[z][1]);
+  if (!w) {
+    w = document.createElement('div');
+    w.id = 'cbs';
+    w.className = 'cxs';
+    w.innerHTML = '<div class="cxbg"></div><div class="cxp" role="dialog" aria-modal="true" tabindex="-1"></div>';
+    w.hidden = true;
+    document.body.appendChild(w);
+    w.querySelector('.cxbg').onclick = function () { cbSheet(false); };
+    cdDrag(w.querySelector('.cxp'), function () { cbSheet(false); });
+    document.addEventListener('keydown', function (e) { if (e.key == 'Escape' && lopTop() == 'cbs') cbSheet(false); });
   }
-  var seen = {}, G = B.filter(function (e) { return !seen[e.c.id] && (seen[e.c.id] = 1); }).slice(0, 8), out = [];
-  for (i = 0; i < G.length; i++) {
-    var W = { n: 0 }, it = dmRace(X1, [G[i].u].concat(dmMates(C, L, G[i].c.m.ch)), F, loh, W, DM_C);
-    while (!it.next().done) yield Math.min(0.99, ++done / all);
-    out.push([G[i].c.id, G[i].y, Math.round((W.w / W.n) * 100), Math.round((W.t / W.n) * 100)]);
-  }
-  return out.sort(dmBy);
+  SAN.all = 0;
+  SAN.top = sanIds(sanNow()); /* Uma đang chọn lên đầu lúc mở; chọn thêm thì dòng đứng yên */
+  w.hidden = false;
+  cbSheetDraw();
+  var p = w.querySelector('.cxp');
+  p.scrollTop = 0;
+  requestAnimationFrame(function () { w.classList.add('on'); p.focus({ preventScroll: true }); });
 }
-function dmBy(a, b) {
-  return b[2] - a[2] || b[3] - a[3] || a[0] - b[0];
+function cbSheetDraw() {
+  var w = $('cbs'), n = w && !w.hidden && sanNow();
+  if (!n) return;
+  var ids = sanIds(n), L = cbList(n.C), p = w.querySelector('.cxp'), at = p.scrollTop;
+  var R = L.filter(function (o) { return SAN.top.indexOf(o.v.id) >= 0; }).concat(L.filter(function (o) { return SAN.top.indexOf(o.v.id) < 0; }));
+  p.innerHTML = '<i class="cxgrab"></i><div class="cxh snp"><h3>' + X('Pick up to 3 Uma', 'Chọn tối đa 3 Uma') + '</h3><button type="button" class="v6pill" data-snclose="1">' + X('Done', 'Xong') + '</button></div><p class="mut" id="cbSync">' + cbSyncTxt() + '</p><div class="snpl">' +
+    (SAN.all ? R : R.slice(0, 12)).map(function (o) {
+      var s = o.v.stats || {}, on = ids.indexOf(o.v.id) >= 0;
+      return '<button type="button" data-snt="' + o.v.id + '" aria-pressed="' + on + '">' + cbImg(o.v.card_id, 'cbi') + '<span><b>' + esc(vtName(o.v.card_id).c) + '</b><small>' + STY_N[o.y] + ' · <span class="num">' + [s.speed, s.stamina, s.power, s.guts, s.wiz].join(' ') + '</span></small></span><em>' + [o.sf, o.di, o.st].map(cbG).join(' ') + '</em><i>' + (on ? '✓' : '') + '</i></button>';
+    }).join('') + '</div>' + (R.length > 12 ? '<button type="button" class="phmore" data-snall="1" aria-expanded="' + !!SAN.all + '">' + (SAN.all ? X('Show less', 'Thu gọn') : X('Show all', 'Xem tất cả') + ' <small>' + R.length + '</small>') + '</button>' : '');
+  p.scrollTop = at;
 }
-/* Uma đầu của T đua max trận → W = { n, w: về nhất, t: Top 3 }; mọi lần gọi dùng cùng dãy ngẫu nhiên */
-function* dmRace(X1, T, F, loh, W, max) {
-  var g = mpRng(77);
-  for (W.n = W.w = W.t = 0; W.n < max; ) {
-    var p = mpRace(X1, T, F, loh, g).ord.indexOf(0);
-    W.n++; W.w += p == 0; W.t += p < 3;
-    yield 0;
-  }
+/* chỉ báo khi lần sửa đội chưa lên được GitHub: máy kia chưa thấy */
+function cbSyncTxt() {
+  return NH.dirty && /^(notoken|badtoken|err)$/.test(NH_st) ? X('Saved on this device only', 'Mới lưu trên máy này') : '';
 }
-/* 1 Uma: đo từng skill và chỉ số, rồi đua thử đơn cuối cùng và con tốt nhất hiện có */
-function* dmUma(cup, C, c, y, L, ref) {
-  var X1 = mpCup(cup, C), F = mpFoes(X1, 1, mpRng(7)), loh = C.id[0] == 'L', rnd = mpRng(33), W = dnSkills(c, y, C).slice(0, 40), M2 = dmMates(C, L, c.m.ch);
-  var kit = dmKit(c.m), s0 = dmPlan(c, y, C, ref, W).s, all = DM_F + 2 * DM_N, done = 0, K = 5 + W.length, i, k;
-  var pr = Math.max(0.2, Math.min(0.5, (20 - kit.length) / Math.max(1, W.length))), S = [];
-  for (k = 0; k < K; k++) S.push([[0, 0, 0], [0, 0, 0]]); /* [tắt, bật] × [số trận, tổng, tổng bình phương] */
-  for (i = 0; i < DM_F; i++) {
-    var b = S.map(function (x, k) { return rnd() < (k < 5 ? 0.5 : pr) ? 1 : 0; });
-    var o = mpRace(X1, [dmRun(s0.map(function (v, k) { return v + (b[k] ? 100 : -100); }), y, kit.concat(W.filter(function (x, k) { return b[5 + k]; }).map(function (x) { return +x.id; })))].concat(M2), F, loh, rnd);
-    /* hơn trung bình các Uma khác bao nhiêu giây; chặn 3 giây để vài trận cạn HP không lấn át */
-    var d = Math.max(-3, Math.min(3, o.t.slice(1).reduce(function (a, t) { return a + t; }, 0) / (o.t.length - 1) - o.t[0]));
-    for (k = 0; k < K; k++) { var q = S[k][b[k]]; q[0]++; q[1] += d; q[2] += d * d; }
-    yield ++done / all;
-  }
-  /* chênh lệch dưới 2 lần sai số thì coi như chưa thấy lợi */
-  var gain = S.map(function (x) {
-    var a = x[0], b = x[1];
-    if (a[0] < 2 || b[0] < 2) return 0;
-    var m = b[1] / b[0] - a[1] / a[0], e = Math.sqrt((a[2] / a[0] - Math.pow(a[1] / a[0], 2)) / a[0] + (b[2] / b[0] - Math.pow(b[1] / b[0], 2)) / b[0]);
-    return m > 2 * e ? aceLen(m) : 0;
-  });
-  var r = { st: gain.slice(0, 5).map(function (g) { return Math.round((g / 2) * 10) / 10; }), v: {} };
-  W.forEach(function (x, k) { if (gain[5 + k]) r.v[cbGrp(x.id)] = Math.round(gain[5 + k] * 10) / 10; });
-  var P = dmPlan(c, y, C, ref, W, r), R = [dmRun(P.s, y, P.sk)], best = dmBest(c);
-  if (best) R.push(mpMine(best));
-  for (i = 0; i < R.length; i++) {
-    var N1 = { n: 0 }, it = dmRace(X1, [R[i]].concat(M2), F, loh, N1, DM_N);
-    while (!it.next().done) yield Math.min(0.99, ++done / all);
-    r[i ? 'now' : 'w'] = Math.round((N1.w / N1.n) * 100);
-    if (!i) r.t = Math.round((N1.t / N1.n) * 100);
-  }
-  return r;
+function cbSync() {
+  if ($('cbSync')) $('cbSync').textContent = cbSyncTxt();
 }
-/* con tốt nhất đã nuôi của thẻ này, đã đọc được skill */
-function dmBest(c) {
-  return c.best && c.best.sk && c.best.v.stats ? c.best : null;
-}
-
-/* ---------- chạy nền ---------- */
-/* PC: khung hiện ra thì tự so Uma, rồi tự chạy Uma đang chọn. Điện thoại dùng kết quả PC gửi; chưa có thì bấm nút (go: 'c' so Uma, 'u' một Uma) */
-function dmWant(go) {
-  var n = DN.now;
-  if (!n || !trc() || !VSK || NH_SHARE || PAGE != 'cm' || $('sec-dn').hidden) return;
-  if (!go && (REMOTE || !DM_IN || $('sec-dn').matches('.shut, .pcoff'))) return;
-  var r = dmOf(n.C), sig = dmSig();
-  if (go == 'u' && !r) r = DM[n.C.id] = { s: num(n.C.row['Bắt đầu (Global)']), k: '', L: [], U: {} };
-  var cmp = go != 'u' && (!r || !r.L.length || (!REMOTE && r.k != sig)), key = n.C.id + (cmp ? '' : ':' + n.c.id + ':' + n.y);
-  if (DM_J && DM_J.key == key) return;
-  if (!cmp && dmU(n.C, n.c.id, n.y)) { DM_J = null; return; }
-  var it = cmp ? dmCmp(n.cup, n.C, n.L, cbList(n.C), dnRef(n.C)) : dmUma(n.cup, n.C, n.c, n.y, cbList(n.C), dnRef(n.C)), J = (DM_J = { key: key, id: n.C.id, cmp: cmp, p: 0 });
-  dmBar();
-  (function run() {
-    if (DM_J != J) return; /* đã chọn Uma hoặc kỳ khác */
-    if (MP.key || MPT_J || document.hidden) return setTimeout(run, 400); /* nhường lượt mô phỏng đội */
-    if (PAGE != 'cm') { DM_J = null; return; }
-    var t = performance.now(), x;
-    try { do x = it.next(); while (!x.done && performance.now() - t < 24); }
-    catch (e) { console.error('v5', e); return; } /* giữ DM_J: không chạy lại lỗi cũ */
-    if (!x.done) { J.p = x.value; dmBar(); return setTimeout(run, 12); }
-    DM_J = null;
-    if (cmp) DM[n.C.id] = { s: num(n.C.row['Bắt đầu (Global)']), k: sig, L: x.value, U: REMOTE && r ? r.U : {} };
+window.addEventListener('hashchange', function () { cbSheet(false); });
+if (window.PH_Q) PH_Q.addEventListener('change', function () { cbSheet(false); renderSan(); });
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-sny],[data-snu],[data-snpick],[data-snmore],[data-snlib],[data-snt],[data-snall],[data-snclose]');
+  if (!t) return;
+  var d = t.dataset;
+  if (d.snclose) return cbSheet(false);
+  if (d.snpick) return cbSheet(true);
+  if (d.snall) { SAN.all = SAN.all ? 0 : 1; return cbSheetDraw(); }
+  if (d.sny) SAN.y = +d.sny;
+  if (d.snu) { SAN.u = +d.snu; SAN.y = 0; SAN.st = {}; }
+  if (d.snmore) SAN.more[d.snmore] = !SAN.more[d.snmore];
+  if (d.snlib) SAN.lib = SAN.lib ? 0 : 1;
+  if (d.snt) {
+    var n = sanNow(), L = cbToggle(sanIds(n), +d.snt, cbCh);
+    SAN.y = 0; SAN.st = {};
+    if (L.indexOf(+d.snt) >= 0) SAN.u = +d.snt;
+    if (!n.cup) SAN.mem = L;
     else {
-      r = dmOf(n.C);
-      r.U[n.c.id + ':' + n.y] = x.value;
-      /* bảng dùng luôn kết quả đua nhiều trận hơn */
-      r.L.forEach(function (q) { if (q[0] == n.c.id && q[1] == n.y) { q[2] = x.value.w; q[3] = x.value.t; } });
-      r.L.sort(dmBy);
-      DN.u = n.c.id; DN.y = n.y; /* thứ tự đổi nhưng vẫn ở Uma này */
+      cbSave(n.C.id, L);
+      GY = { m: null, x: {} }; /* gợi ý pull xét skill đội còn thiếu: đội đổi thì tính lại */
+      renderScn(); renderHomeGy();
+      return cbShow();
     }
-    dmSave();
-    var y = window.scrollY;
-    renderDn();
-    window.scrollTo(0, y);
-    if (!REMOTE && typeof phoneSyncSoon == 'function') phoneSyncSoon(60000);
-  })();
-}
-function dmBar() {
-  [].forEach.call(document.querySelectorAll('.dmb'), function (e) {
-    var on = DM_J && (DM_J.cmp ? 'c' : 'u') == e.dataset.dmb;
-    e.hidden = !on;
-    if (on) { e.querySelector('i').style.width = DM_J.p * 100 + '%'; e.setAttribute('aria-valuenow', Math.round(DM_J.p * 100)); }
-  });
-}
-/* thanh tiến độ; k: 'c' so Uma, 'u' một Uma */
-function dmBarHtml(k) {
-  return '<div class="mpb dmb" data-dmb="' + k + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="' + (k == 'c' ? X('Comparing Uma', 'Đang so các Uma') : X('Running races', 'Đang chạy')) + '" hidden><i></i></div>';
-}
-(function () {
-  if (typeof document == 'undefined' || !$('sec-dn') || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (es) { DM_IN = es[es.length - 1].isIntersecting; dmWant(); }, { threshold: [0, 0.05, 0.2] }).observe($('sec-dn'));
-})();
+  }
+  renderSan();
+});
+/* gõ số thì chỉ thay phần kết quả, không vẽ lại ô nhập */
+document.addEventListener('input', function (e) {
+  var k = e.target.dataset && e.target.dataset.snst, n = SAN.now;
+  if (!k || !n) return;
+  SAN.st[k] = Math.max(0, Math.min(2000, +e.target.value || 0));
+  $('snSt').innerHTML = sanStOut(n.o, n.C, n.y);
+});
 
 ;
 /* data/loop.js */
@@ -20986,7 +20590,7 @@ function faWant(go) {
   var J = (FA_J = { id: id, p: 0, it: faSteps(RACES[id]) });
   faBar();
   (function run() {
-    if (MP.key || MPT_J || DM_J || document.hidden) return setTimeout(run, 400); /* nhường các lượt mô phỏng khác */
+    if (MP.key || document.hidden) return setTimeout(run, 400); /* nhường các lượt mô phỏng khác */
     if (PAGE != 'cm') { FA_J = null; return; }
     var t = performance.now(), x;
     try { do x = J.it.next(); while (!x.done && performance.now() - t < 24); }
@@ -21914,7 +21518,7 @@ document.addEventListener('click', function (e) {
 var PC_Q = window.matchMedia('(min-width: 1101px)');
 /* trang → [mục chính, phần đi kèm (trên hoặc dưới mục chính), nhãn riêng nếu khác MUC] */
 var PC_SEC = {
-  cm: [['sec-cm'], ['sec-cb'], ['sec-dn'], ['sec-sk'], ['sec-doi'], ['sec-hof'], ['sec-an']],
+  cm: [['sec-cm'], ['sec-sk'], ['sec-doi'], ['sec-hof'], ['sec-an']],
   plan: [['sec-bal', ['sec-scn'], ['Pull plan', 'Kế hoạch pull']], ['sec-loop'], ['sec-mon'], ['sec-led']],
   collection: [['sec-alb', ['svStats', 'compBar']], ['vtBox'], ['sec-par']],
   journey: [['sec-tl', ['jStats']], ['sec-rc']],
@@ -21979,7 +21583,7 @@ function pcDraw() {
     if (a.nextElementSibling != b) a.after(b);
     if (b.__h != h) b.innerHTML = b.__h = h;
   }
-  /* tiêu đề trang = tên mục, kèm sân của kỳ đang chọn ở Chuẩn bị đội và Đơn nuôi */
+  /* tiêu đề trang = tên mục, kèm mùa, thời tiết, mặt đất của kỳ đang chọn ở Sân & skill */
   var hd = page.querySelector(':scope > .phead');
   if (!hd) return;
   var t = hd.querySelector('.pct');
@@ -22029,7 +21633,7 @@ PC_Q.addEventListener('change', function () {
 var VE = {
   home: ['renderPullCard', 'renderSoon', 'renderOtd', 'whatsNew', 'v5Date', 'renderStage', 'v5Hero', 'v5Next', 'renderHomeGy'],
   banners: ['renderBanners'],
-  cm: ['renderCM', 'renderCb', 'renderHof'],
+  cm: ['renderCM', 'renderSan', 'renderHof'],
   plan: ['renderScn', 'renderChecks', 'renderWeekly', 'renderFvr'],
   collection: ['renderColl', 'renderVets'],
   journey: ['renderJourney', 'renderRecap'],
@@ -22053,7 +21657,7 @@ Object.keys(VE).forEach(function (pg) {
 function veHas(pg, id) {
   if (VE_1[pg]) return !$(id).hidden;
   if (id == 'sec-doi') return typeof RS != 'undefined' && Object.keys(RS.t).length > 0;
-  return !/^(sec-cb|sec-dn|vtBox|sec-par|sec-loop)$/.test(id) || !!(VETS && VETS.length);
+  return !/^(vtBox|sec-par|sec-loop)$/.test(id) || !!(VETS && VETS.length);
 }
 /* vẽ phần đang chờ của trang vừa mở; trả về true nếu có vẽ */
 function veFlush() {
@@ -22061,9 +21665,9 @@ function veFlush() {
   if (!M || !Q || !Q.length) return false;
   VE_Q[PAGE] = [];
   VE_1[PAGE] = 1;
-  /* theo thứ tự trong VE; renderCM tự gọi renderCb */
+  /* theo thứ tự trong VE; renderCM đã vẽ lại Sân & skill */
   VE[PAGE].forEach(function (n) {
-    if (Q.indexOf(n) >= 0 && !(n == 'renderCb' && Q.indexOf('renderCM') >= 0)) rTry(VE_F[n]);
+    if (Q.indexOf(n) >= 0 && !(n == 'renderSan' && Q.indexOf('renderCM') >= 0)) rTry(VE_F[n]);
   });
   [v51Hook, v66Motion].forEach(rTry);
   return true;
