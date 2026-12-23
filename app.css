@@ -5791,7 +5791,7 @@ button.cbr:hover { background: rgba(255, 255, 255, 0.04); }
 }
 .svk {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   margin-bottom: 12px;
 }
@@ -5948,14 +5948,16 @@ button.cbr:hover { background: rgba(255, 255, 255, 0.04); }
     position: absolute;
     inset: -9px -2px;
   }
-  .svk { grid-template-columns: repeat(2, 1fr); }
+  .svk { grid-template-columns: auto auto 1fr; gap: 6px; }
   /* Umamusume / Support Cards: số đếm xuống dưới nhãn ở cả hai nút để cao bằng nhau */
   .svk button {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 9px 6px;
+    padding: 9px 13px;
+    font-size: 14px;
+    white-space: nowrap;
     line-height: 1.25;
   }
   .svk small {
@@ -6297,23 +6299,14 @@ body.cxopen { overflow: hidden; }
 .cxbn a.on { color: var(--pink); background: var(--auL); }
 .cxbn small { font-size: 12px; font-weight: 400; color: var(--t2); }
 /* ===== v13.4: Event khi nuôi (33_su_kien.js) ===== */
-.evrun { display: grid; grid-template-columns: repeat(7, minmax(0, 92px)); gap: 10px; margin: 4px 0 6px; }
-.evx { position: relative; min-width: 0; padding: 0; border: 0; background: none; color: var(--t2); font: inherit; text-align: center; }
-.evx small { display: block; margin-top: 6px; font-size: 12px; color: var(--t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.evi, .evx.none i { display: grid; place-items: center; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
-.evi img { width: 100%; height: 100%; object-fit: cover; }
-.evx.none i { font-style: normal; font-size: 22px; font-weight: 300; color: var(--t3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); cursor: pointer; }
-.evx.none:hover i { color: #fff; }
-.evd { position: absolute; top: -6px; right: -6px; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: #2a2832; color: #fff; font-size: 14px; line-height: 1; box-shadow: 0 0 0 2px #14131a; }
-.evh { margin: 22px 2px 10px; font-size: 14px; font-weight: 600; color: var(--t2); }
-.evn { margin: 18px 2px 0; }
-.evl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
-.evl > section > h4 { margin: 0 0 6px; font-size: 12px; font-weight: 500; color: var(--t3); }
-.evl > section > h4 button { display: flex; align-items: center; gap: 7px; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
-.evl > section > h4 img { width: 24px; height: 24px; border-radius: 8px; object-fit: cover; }
-.evl > section > h4.run { color: var(--pink); }
 .evk { padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.045); }
 .cxsec > .evk + .evk { margin-top: 8px; }
+.eva { margin-top: 14px; }
+.eva summary { display: flex; align-items: center; min-height: 40px; font-size: 13px; font-weight: 600; color: var(--t2); cursor: pointer; }
+.eva summary:before { content: '›'; width: 18px; font-size: 17px; }
+.eva[open] summary:before { transform: rotate(90deg); transform-origin: 30% 55%; }
+.eva summary::-webkit-details-marker { display: none; }
+.eva .evk + .evk { margin-top: 8px; }
 .evk.hit { box-shadow: inset 0 0 0 1px var(--pink); }
 .evk h5 { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 9px; font-size: 14px; font-weight: 600; line-height: 1.35; }
 .evk h5 small { flex: none; font-size: 12px; font-weight: 400; color: var(--t3); }
@@ -6334,20 +6327,6 @@ body.cxopen { overflow: hidden; }
 .evsk .kli { width: 20px; height: 20px; border-radius: 6px; }
 .evsk b { font-weight: 600; }
 .evsk:hover span { text-decoration: underline; }
-.evc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.evp { display: flex; align-items: center; min-width: 0; border-radius: 16px; background: rgba(255, 255, 255, 0.045); }
-.evp > button:first-child { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
-.evp img { flex: none; width: 40px; height: 40px; border-radius: 11px; object-fit: cover; }
-.evp span { min-width: 0; }
-.evp b, .evp small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.evp b { font-size: 14px; font-weight: 600; }
-.evp small { font-size: 12px; color: var(--t3); }
-.eva { flex: none; width: 34px; height: 34px; margin-right: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.09); color: #fff; font-size: 17px; }
-.eva.on { background: var(--pink); color: var(--au2); font-size: 14px; }
-@media (max-width: 700px) {
-  .evrun { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 10px; }
-  .evl, .evc { grid-template-columns: minmax(0, 1fr); }
-}
 
 /* css/10_journey.css */
 /* Trang Journey và poster tổng kết năm. */

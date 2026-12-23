@@ -362,6 +362,7 @@ var WN_EN = {
   'v14.9.1': 'Pull advice no longer ranks the same card twice, Home fits narrow PC windows, no more false "could not read your Log" warning',
   'v14.9': 'Plan has Pulls by style: a separate plan for Front, Pace, Late and End that fits your carats and ignores skills you already loop through your parents',
   'v14.8': 'Support details now compare the card with yours: stats gained or lost at each LB in the same deck. Look up every Uma and every SR / SSR Support already out in Japan, even those 2–3 years away from Global; conditional Unique effects on Support cards are now spelled out',
+  'v14.9.3': 'The Events tab in Collection is gone, it repeated the card details. Events every Uma has are now at the end of each Uma page',
   'v14.9.2': '3D race: past the finish each Uma stops at her own spot instead of overlapping, and the starting gate is gone before a second lap',
   'v14.7': 'Deep analysis of every CM final: how much of the gap came from position, stats, Aptitude, skills or HP, what each skill was worth, your chance before the race and what to improve',
   'v14.6': 'CM / LoH and pull suggestions now come with real numbers: how often an Uma finished 1st in CM 16–23, the strongest Uma in the same cup in Japan, and how many Class 6 decks use a Support',
@@ -3686,6 +3687,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v14.9.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Gợi ý pull không xếp cùng một thẻ hai lần; Home vừa khít cửa sổ PC hẹp; hết báo nhầm chưa đọc được Log.' },
   { 'Phiên bản': 'v14.9', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Plan có mục Pull theo style: kế hoạch riêng cho Front, Pace, Late, End vừa số carat, bỏ qua những skill bạn đã loop qua Parent.' },
   { 'Phiên bản': 'v14.8', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Chi tiết Support so luôn với thẻ của bạn: mỗi mức LB hơn hay kém bao nhiêu chỉ số trong cùng một deck. Tra cứu đủ mọi thẻ Uma và Support SR / SSR đã ra ở bản Nhật, kể cả thẻ còn 2–3 năm nữa mới đến Global; Unique effect có điều kiện của Support giờ hiện thành câu.' },
+  { 'Phiên bản': 'v14.9.3', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Bỏ mục Events ở Bộ sưu tập vì trùng với trang chi tiết thẻ. Event chung mọi Uma nay nằm ở cuối trang chi tiết của từng Uma.' },
   { 'Phiên bản': 'v14.9.2', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Đua 3D: qua đích mỗi Uma dừng ở một chỗ riêng, không chồng vào nhau; cổng xuất phát được kéo đi ở sân chạy hơn 1 vòng' },
   { 'Phiên bản': 'v14.7', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Phân tích sâu từng trận chung kết: khoảng cách đến từ vị trí, chỉ số, Aptitude, skill hay HP, skill nào đáng mấy thân, cơ hội thắng trước trận và nên thêm gì.' },
   { 'Phiên bản': 'v14.6', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Gợi ý CM / LoH và pull có số liệu thật đi kèm: tỉ lệ về nhất của Uma ở CM 16–23, Uma mạnh cùng kỳ ở Nhật, Support có trong bao nhiêu bộ bài Class 6.' },
@@ -9722,11 +9724,9 @@ function renderColl() {
   [].forEach.call($('svKind').children, function (b) {
     b.classList.toggle('on', b.dataset.k == svState.k);
   });
-  $('svOwn').style.display = svState.k == 'E' ? 'none' : '';
-  $('svQ').placeholder = svState.k == 'E' ? X('Search event or card', 'Tìm event hoặc thẻ') : svState.k == 'K' ? X('Search skill or card', 'Tìm skill hoặc thẻ') : X('Search name or ID', 'Tìm tên hoặc ID');
+  $('svQ').placeholder = svState.k == 'K' ? X('Search skill or card', 'Tìm skill hoặc thẻ') : X('Search name or ID', 'Tìm tên hoặc ID');
   /* v10: mục Skills (21_skills.js) */
   if (svState.k == 'K') return skColl();
-  if (svState.k == 'E') return evtColl(); /* v13.4: 33_su_kien.js */
   var S = svState.k == 'S';
   /* 9.3: ký ức CM của từng Uma (lọc "Từng đá CM" + mặt sau thẻ) */
   var mem = !S && typeof vtMem == 'function' ? vtMem() : {},
@@ -13679,14 +13679,13 @@ $('svOwn').onclick = function (e) {
 };
 $('svType').onclick = function (e) {
   var b = e.target.closest('button');
-  if (!b || svState.k == 'K' || svState.k == 'E') return; /* mục Skills: lọc độ hiếm / loại ở 21_skills.js */
+  if (!b || svState.k == 'K') return; /* mục Skills: lọc độ hiếm / loại ở 21_skills.js */
   if (b.dataset.mlb) svState.mlb = !svState.mlb;
   else if (b.dataset.bnf) svState.bn = !svState.bn;
   else svState.t = b.dataset.t;
   renderColl();
 };
 $('svQ').oninput = function () {
-  EVT_ST.n = 20;
   svState.q = this.value;
   renderColl();
 };
@@ -18777,13 +18776,13 @@ function tcSup(id) {
 
 ;
 /* js/33_su_kien.js */
-/* ===== v13.4: Event khi nuôi (Collection › Events, chi tiết thẻ, ô tìm chung) =====
+/* ===== v13.4: Event khi nuôi (cuối trang chi tiết Uma / Support, ô tìm chung) =====
    Dữ liệu: data/su_kien.js (tools/du_lieu/su_kien.py, tải lười): e = [tên, [[mã…] mỗi lựa chọn], nhóm]; c / u / s = event theo nhân vật / trang phục / Support;
    g = event chung mọi Uma. Lựa chọn đánh số từ trên xuống như trong game. Mã: 'loại:giá trị:chi tiết', ! ở đầu = ngẫu nhiên có.
-   Lượt nuôi đang chọn (1 Uma + 6 Support) nhớ trên máy: localStorage oishi-nuoi. */
+   v14.9.3: bỏ mục Events ở Collection (trùng với trang chi tiết thẻ), event chung nằm ở trang chi tiết mọi Uma. */
 'use strict';
 
-var EVT_P = null, EVT_KEY = 'oishi-nuoi';
+var EVT_P = null;
 function evt() {
   return typeof SU_KIEN != 'undefined' && SU_KIEN && SU_KIEN.e ? SU_KIEN : null;
 }
@@ -18874,8 +18873,12 @@ function evtCtx(k, id) {
 }
 function evtList(k, id) {
   var S = evt(), o = evtCtx(k, id);
-  return evtOf(k, id).map(function (i) { return evtHtml(S.e[i], o, i); }).join('') +
-    (k == 'u' && o.ny ? evtHtml(S.g[0], o, 'g0') + evtHtml(S.g[3], o, 'g3') : '');
+  return evtOf(k, id).map(function (i) { return evtHtml(S.e[i], o, i); }).join('');
+}
+/* event chung mọi Uma: gập sẵn, chỉ số chính và Dance Lesson theo đúng Uma đang xem */
+function evtAll(id) {
+  var o = evtCtx('u', id);
+  return '<details class="eva"><summary>' + X('Events every Uma has', 'Event chung mọi Uma') + '</summary>' + evt().g.map(function (e, i) { return evtHtml(e, o, 'g' + i); }).join('') + '</details>';
 }
 /* phần cuối trang chi tiết thẻ (22_cards.js) */
 function evtCard(k, id) {
@@ -18883,7 +18886,7 @@ function evtCard(k, id) {
     evtLoad().then(function (s) { if (s && CD.id == id) cdDraw(); });
     return '';
   }
-  return cdSec(X('Training events', 'Event khi nuôi'), evtList(k, id));
+  return cdSec(X('Training events', 'Event khi nuôi'), evtList(k, id) + (k == 'u' ? evtAll(id) : ''));
 }
 
 /* ---------- tìm: mỗi event 1 dòng, kèm thẻ có event đó (thẻ đang nuôi, rồi thẻ đã có đứng trước) ---------- */
@@ -18903,116 +18906,23 @@ function evtIndex() {
   EVT_I = { m: M, s: S, L: L };
   return L;
 }
-function evtEv(i) {
-  return i[0] == 'g' ? evt().g[+i.slice(1)] : evt().e[i];
+/* event chung thì xem ở Uma sắp nuôi (đang chọn ở Parents), không có thì Uma đầu tiên đang có */
+function evtUma() {
+  var U = trc().uma;
+  if (PR.u && U[PR.u]) return PR.u;
+  var L = Object.keys(U), I = myIdx().u;
+  return L.filter(function (id) { return I[id] && I[id].own; })[0] || L[0];
 }
-/* mở từ ô tìm chung: chi tiết thẻ, cuộn tới event; event chung thì mở mục Events */
+/* mở từ ô tìm chung: chi tiết thẻ, cuộn tới event */
 function evtGo(i) {
   var x = evtIndex().filter(function (y) { return y.i == i; })[0];
   if (!x) return;
-  if (x.c.length) {
-    cdOpen(x.c[0].k, x.c[0].id);
-    var el = $('cxs').querySelector('[data-evid="' + i + '"]');
-    if (el) { el.classList.add('hit'); el.scrollIntoView({ block: 'center' }); }
-    return;
-  }
-  timClose();
-  svState.k = 'E';
-  svState.q = $('svQ').value = x.n;
-  renderColl();
-  if (location.hash == '#/collection/sec-alb') route();
-  else location.hash = '#/collection/sec-alb';
+  if (x.c.length) cdOpen(x.c[0].k, x.c[0].id);
+  else cdOpen('u', evtUma());
+  var el = $('cxs').querySelector('[data-evid="' + i + '"]'), d = el && el.closest('details');
+  if (d) d.open = true;
+  if (el) { el.classList.add('hit'); el.scrollIntoView({ block: 'center' }); }
 }
-
-/* ---------- lượt nuôi đang chọn ---------- */
-var EVT_R = { u: null, s: [] };
-try {
-  var evtSv = JSON.parse(localStorage.getItem(EVT_KEY) || '{}') || {};
-  EVT_R = { u: evtSv.u ? String(evtSv.u) : null, s: (Array.isArray(evtSv.s) ? evtSv.s : []).map(String).slice(0, 6) };
-} catch (e) {}
-function evtHas(k, id) {
-  return k == 'u' ? EVT_R.u == id : EVT_R.s.indexOf(String(id)) >= 0;
-}
-/* thêm / bỏ 1 thẻ; Uma mới thay Uma cũ; đủ 6 Support thì không thêm. Trả về true nếu có đổi */
-function evtPick(R, k, id) {
-  id = String(id);
-  if (k == 'u') R.u = R.u == id ? null : id;
-  else if (R.s.indexOf(id) >= 0) R.s = R.s.filter(function (x) { return x != id; });
-  else if (R.s.length < 6) R.s = R.s.concat(id);
-  else return false;
-  return true;
-}
-function evtToggle(k, id) {
-  if (!evtPick(EVT_R, k, id)) return v51Toast(X('6 Support cards already picked', 'Đã đủ 6 Support'));
-  try { localStorage.setItem(EVT_KEY, JSON.stringify(EVT_R)); } catch (e) {}
-  renderColl();
-}
-function evtSlot(k, id) {
-  var D = trc(), m = id && (k == 'u' ? D.uma[id] : D.sp[id]);
-  if (!m) return '<button type="button" class="evx none" data-evadd="' + k + '" aria-label="' + (k == 'u' ? X('Add an Uma', 'Thêm Uma') : X('Add a Support', 'Thêm Support')) + '"><i>+</i><small>' + (k == 'u' ? 'Uma' : 'Support') + '</small></button>';
-  return '<div class="evx"><button type="button" class="evi" data-card="' + k + id + '" aria-label="' + esc(m.n) + '"><img loading="lazy" alt="" src="' + (k == 's' ? ucSup(+id) || cardSrc(+id) : cardSrc(+id)) + '" onerror="this.remove()"></button>' +
-    '<button type="button" class="evd" data-evt="' + k + id + '" aria-label="' + X('Remove ', 'Bỏ ') + esc(m.n) + '">×</button><small>' + esc(m.n) + '</small></div>';
-}
-
-/* ---------- Collection › Events ---------- */
-var EVT_ST = { n: 20 };
-function evtColl() {
-  $('svApt').style.display = 'none';
-  $('svType').innerHTML = '';
-  $('svSum').textContent = '';
-  if (!evt() || !trc()) {
-    $('svOut').innerHTML = '<p class="mut klwait">' + X('Loading events…', 'Đang tải event…') + '</p>';
-    Promise.all([trcLoad(), evtLoad()]).then(function (a) {
-      if (svState.k != 'E') return;
-      if (a[0] && a[1]) renderColl();
-      else $('svOut').innerHTML = '<p class="mut klwait">' + X('Event data is not on this device yet. Open once with internet.', 'Chưa có dữ liệu event trên máy này. Mở lại khi có mạng.') + '</p>';
-    });
-    return;
-  }
-  var D = trc(), I = myIdx(), q = timNorm(svState.q), h = '';
-  /* đang tìm thì nhường chỗ cho kết quả (điện thoại còn bàn phím) */
-  var run = q ? '' : '<div class="evrun">' + evtSlot('u', EVT_R.u) + EVT_R.s.concat(EVT_R.s.length < 6 ? [null] : []).map(function (s) { return evtSlot('s', s); }).join('') + '</div>';
-  if (q) {
-    var C = [];
-    [['u', D.uma, I.u], ['s', D.sp, I.s]].forEach(function (g) {
-      Object.keys(g[1]).forEach(function (id) {
-        var m = g[1][id], s = timScore(q, timNorm(m.n + ' ' + m.tt)), my = g[2][id];
-        if (s && evtOf(g[0], id).length) C.push({ k: g[0], id: id, m: m, my: my, s: s + (my && my.own ? 2 : 0) + (m.r || 0) / 10 });
-      });
-    });
-    C.sort(function (a, b) { return b.s - a.s; });
-    if (C.length) h += '<h4 class="evh">' + X('Cards', 'Thẻ') + '</h4><div class="evc">' + C.slice(0, EVT_ST.n > 20 ? 40 : 6).map(function (x) {
-      var on = evtHas(x.k, x.id);
-      return '<div class="evp"><button type="button" data-card="' + x.k + x.id + '"><img loading="lazy" alt="" src="' + cardSrc(+x.id) + '" onerror="this.remove()"><span><b>' + esc(x.m.n) + '</b><small>' +
-        esc(x.k == 'u' ? x.m.tt : ['', 'R', 'SR', 'SSR'][x.m.r] + ' · ' + timTy(x.m.ty) + (x.my && x.my.own ? ' · ' + (x.my.lb == 4 ? 'MLB' : 'LB' + (x.my.lb || 0)) : '')) + '</small></span></button>' +
-        '<button type="button" class="eva' + (on ? ' on' : '') + '" data-evt="' + x.k + x.id + '" aria-pressed="' + on + '" aria-label="' + X('In this run: ', 'Trong lượt nuôi: ') + esc(x.m.n) + '">' + (on ? '✓' : '+') + '</button></div>';
-    }).join('') + '</div>';
-    var L = evtIndex().map(function (x) {
-      var s = timScore(q, x.k), r = s && x.c.filter(function (c) { return evtHas(c.k, c.id); })[0];
-      return s ? { x: x, c: r || x.c[0], s: s + (r ? 10 : 0) + (x.c[0] && x.c[0].own ? 0.5 : 0), run: !!r } : null;
-    }).filter(Boolean).sort(function (a, b) { return b.s - a.s || (a.x.n < b.x.n ? -1 : 1); });
-    if (L.length) h += '<h4 class="evh">Event</h4><div class="evl">' + L.slice(0, EVT_ST.n).map(function (y) {
-      var m = y.c && (y.c.k == 'u' ? D.uma : D.sp)[y.c.id];
-      return '<section><h4' + (y.run ? ' class="run"' : '') + '>' + (m ? '<button type="button" data-card="' + y.c.k + y.c.id + '"><img loading="lazy" alt="" src="' + cardSrc(+y.c.id) + '" onerror="this.remove()">' + esc(m.n) + '</button>' : y.x.w) + '</h4>' + evtHtml(evtEv(y.x.i), y.c ? evtCtx(y.c.k, y.c.id) : evtCtx('u', EVT_R.u)) + '</section>';
-    }).join('') + '</div>' + (L.length > EVT_ST.n ? '<button type="button" class="phmore" data-evm="1">' + X('Show more', 'Xem thêm') + ' <small>' + (L.length - EVT_ST.n) + '</small></button>' : '');
-    if (!h) h = '<p class="mut" style="text-align:center">' + X('No event or card matches.', 'Không có event hay thẻ nào khớp.') + '</p>';
-  } else {
-    var R = (EVT_R.u ? [['u', EVT_R.u]] : []).concat(EVT_R.s.map(function (s) { return ['s', s]; })).filter(function (r) { return (r[0] == 'u' ? D.uma : D.sp)[r[1]]; });
-    if (!R.length) h += '<p class="mut evn">' + X('Search an event name, or add the cards of your run.', 'Tìm theo tên event, hoặc thêm các thẻ của lượt nuôi.') + '</p>';
-    h += R.map(function (r) {
-      return '<section class="evg"><h4 class="evh">' + esc((r[0] == 'u' ? D.uma : D.sp)[r[1]].n) + '</h4><div class="evl">' + evtList(r[0], r[1]) + '</div></section>';
-    }).join('');
-    h += '<section class="evg"><h4 class="evh">' + X('Every Uma', 'Mọi Uma') + '</h4><div class="evl">' + evt().g.map(function (e, i) { return EVT_R.u && (i == 0 || i == 3) ? '' : evtHtml(e, evtCtx('u', EVT_R.u)); }).join('') + '</div></section>';
-  }
-  $('svOut').innerHTML = run + h;
-}
-document.addEventListener('click', function (e) {
-  var t = e.target.closest && e.target.closest('[data-evt],[data-evadd],[data-evm]');
-  if (!t) return;
-  if (t.dataset.evm) { EVT_ST.n += 40; return renderColl(); }
-  if (t.dataset.evadd) { $('svQ').focus(); return; }
-  evtToggle(t.dataset.evt[0], t.dataset.evt.slice(1));
-});
 
 ;
 /* js/35_parent.js */
