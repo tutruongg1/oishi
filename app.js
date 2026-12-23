@@ -364,6 +364,7 @@ var WN_EN = {
   'v14.2': 'Separate layouts for PC and phone: a side menu with one screen per section and a Team prep table on PC; a Log carats button on Home and Uma details in a bottom sheet on the phone',
   'v14.1': 'Oishi opens faster: only the page you are on is drawn, and pull advice and the 3D race no longer freeze the screen',
   'v14.0': 'Cleaner look on every page: easier to read, less scrolling in PvP, Collection and Journey',
+  'v14.4.1': '3D race: Uma follow the real ground on every course, no more sinking into the slope past the finish or jumping on races over one lap',
   'v13.9': 'Team prep: the automatic team is the one that does best in race simulation, and stamina warnings match it',
   'v13.8.2': 'CM film: the race no longer turns black when the page refreshes while the video is being made, another encoder is tried if one fails, and phone videos show every Uma',
   'v13.8.1': 'Plan: trying a banner and the Short label now use your pity, tickets and pay day, the same numbers you get after saving',
@@ -3675,6 +3676,7 @@ var CL_WEB = [
   { 'Phiên bản': 'v14.2', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Bố cục riêng cho PC và điện thoại: PC có menu bên trái, mỗi mục một màn hình, Chuẩn bị đội dạng bảng; điện thoại có nút Ghi số carat ở đầu Home và chi tiết Uma trượt lên từ dưới.' },
   { 'Phiên bản': 'v14.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Mở app nhanh hơn: chỉ vẽ trang đang xem, Gợi ý pull và sân đua 3D tính sau, không làm đơ màn hình.' },
   { 'Phiên bản': 'v14.0', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Giao diện gọn và rõ hơn ở mọi trang: chữ dễ đọc hơn, tiêu đề và thanh mục chung một hàng, CM kế tiếp, Album và Dòng thời gian ngắn lại.' },
+  { 'Phiên bản': 'v14.4.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Đua 3D: Uma bám đúng mặt sân trên mọi sân, hết chìm vào dốc sau vạch đích và hết nhảy chỗ ở sân chạy hơn 1 vòng' },
   { 'Phiên bản': 'v13.9', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Chuẩn bị đội: đội tự động là đội đua tốt nhất khi mô phỏng, và báo đúng Uma nào thiếu sức bền.' },
   { 'Phiên bản': 'v13.8.2', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Phim CM: hết cảnh đua bị đen khi trang tự cập nhật lúc đang tạo video, tự thử cách mã hoá khác khi máy báo lỗi; trên điện thoại video hiện đủ Uma.' },
   { 'Phiên bản': 'v13.8.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Plan: thử thêm / bỏ banner và nhãn Thiếu carat tính đúng số pity, ticket và ngày trừ, khớp với số sau khi lưu.' },
@@ -5563,16 +5565,28 @@ function ov9Geo(R) {
   /* hơn 1 vòng (hơn 4 khúc cua): chỉ vẽ vòng cuối, đoạn đầu chạy chồng lên cùng vòng đó */
   var cs = cc.c.slice().sort(function (u, v) { return u[0] - v[0]; }), m = cs.length;
   var lap = m > 4 ? cs[m - 1][0] - cs[m - 5][0] : 0, k0 = lap ? Math.max(0, Math.floor((R.dist - lap) / st)) : 0;
+  /* khép kín vòng: hình dựng từ khúc cua nên đi hết 1 vòng có thể lệch tới cả trăm mét so với vạch đích. ks = điểm trên
+     lượt chạy trước nằm đúng vạch đích; dồn độ lệch vào các khúc cua (đoạn thẳng giữ nguyên hướng, chỗ nối không gãy),
+     nhờ vậy qua vạch đích đường chạy nối đúng vào vòng sau. lp = độ dài vòng, 0 = sân không đi hết 1 vòng */
+  var ks = lap ? k0 : -1, lp = 0;
+  if (!lap && m == 4) {
+    for (k = 0, d = 60; k * st <= cs[0][0] + 20 && k < n; k++) if (Math.abs(P[k][1]) < d) { d = Math.abs(P[k][1]); ks = k; }
+  }
+  if (ks >= 0 && n - ks > 400) {
+    lp = (n - ks) * st;
+    if (lap) lap = lp;
+    var gx = P[n][0] - P[ks][0], gy = P[n][1] - P[ks][1], cv = cs.slice(-4).map(function (c) { return [Math.max(c[0], ks * st), c[0] + c[1]]; }), ct = cv.reduce(function (t, c) { return t + c[1] - c[0]; }, 0);
+    P = P.map(function (p, k) {
+      var t = 0;
+      cv.forEach(function (c) { var u = Math.max(0, Math.min(1, (k * st - c[0]) / (c[1] - c[0]))); t += (c[1] - c[0]) * (u - Math.sin(2 * Math.PI * u) / (2 * Math.PI)); });
+      return [p[0] + gx * (1 - t / ct), p[1] + gy * (1 - t / ct)];
+    });
+  }
   var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   P.slice(k0).forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
   /* 8.2: 1 vòng (4 khúc cua) mà vạch xuất phát nằm trên đoạn thẳng về đích: đoạn đầu chạy chồng lên đoạn cuối.
-     Tìm độ dài vòng zl để đoạn đầu dùng chung cao độ với đoạn cuối (không thành 2 lớp sân lệch cao ở 3D). */
-  var zl = lap, e, eb = 70;
-  if (!lap && m == 4)
-    for (k = Math.ceil(800 / st); k <= n; k++) {
-      e = Math.hypot(P[k][0] - P[0][0], P[k][1] - P[0][1]);
-      if (e < eb) { eb = e; zl = k * st; }
-    }
+     Độ dài vòng zl để đoạn đầu dùng chung cao độ với đoạn cuối (không thành 2 lớp sân lệch cao ở 3D). */
+  var zl = lp;
   /* vừa khung 3:4; sân quá hẹp thì giãn trục ngắn tối đa ×1.4 để chữ giữa sân không đè lên đường chạy */
   var pd = OV8.pad, fx = (OV8.W - 2 * pd) / Math.max(1, x1 - x0), fy = (OV8.H - 2 * pd) / Math.max(1, y1 - y0), sc = Math.min(fx, fy);
   var sx = Math.min(fx, sc * 1.4), sy = Math.min(fy, sc * 1.4);
@@ -5620,10 +5634,17 @@ function ov9Geo(R) {
     } else if (kl >= 0) break;
   }
   if (ka >= 0) for (k = ka; k <= Math.min(n, kl + 61); k++) A[k] = Math.atan2(P[Math.min(n, k + 1)][1] - P[k][1], P[Math.min(n, k + 1)][0] - P[k][0]);
-  return (OV9[key] = { P: P, A: A, Z: Z, zl: zl, dup: ka < 0 ? null : [ka * st, kl * st], st: st, n: n, sc: sc, sg: sg, cc: cc, lap: lap, d0: k0 * st, kz: kz });
+  return (OV9[key] = { P: P, A: A, Z: Z, zl: zl, lp: lp, dup: ka < 0 ? null : [ka * st, kl * st], st: st, n: n, sc: sc, sg: sg, cc: cc, lap: lap, d0: k0 * st, kz: kz });
+}
+/* quãng đường → chỗ trên hình: qua vạch đích thì nối vào đầu vòng, đoạn trước vòng cuối thì chồng lên vòng cuối */
+function ov9D(G, d) {
+  var D = G.n * G.st;
+  if (G.lp && d > D) d -= G.lp;
+  if (G.lap && d < G.d0) d += G.lap * Math.ceil((G.d0 - d) / G.lap);
+  return d;
 }
 function ov9Pt(G, d, off) {
-  if (G.lap && d < G.d0) d += G.lap * Math.ceil((G.d0 - d) / G.lap);
+  d = ov9D(G, d);
   var k = d / G.st, i, w, p, a;
   if (k <= 0) { p = G.P[0]; a = G.A[0]; p = [p[0] + Math.cos(a) * d * G.sc, p[1] + Math.sin(a) * d * G.sc]; }
   else if (k >= G.n) { p = G.P[G.n]; a = G.A[G.n]; var e = (d - G.n * G.st) * G.sc; p = [p[0] + Math.cos(a) * e, p[1] + Math.sin(a) * e]; }
@@ -5664,7 +5685,7 @@ var RP3D = (function () {
   try { return localStorage.getItem('oishi-rp3d') != '0'; } catch (e) { return true; }
 })();
 function ovZ(G, d) {
-  if (G.lap && d < G.d0) d += G.lap * Math.ceil((G.d0 - d) / G.lap);
+  d = ov9D(G, d);
   var k = Math.max(0, Math.min(G.n, d / G.st)), i = Math.min(G.n - 1, Math.floor(k));
   return G.Z[i] + (G.Z[i + 1] - G.Z[i]) * (k - i);
 }
@@ -7330,7 +7351,7 @@ function rp3Build(R) {
     }
   });
   /* mặt sân, bờ cỏ 2 bên, rào trắng tròn, hàng bụi cây sát rào trong */
-  var st = 4, Dx = D + 110; /* chạy quá vạch đích: Uma về sau vẫn chạy tiếp trên sân */
+  var st = 4, Dx = G.lp ? D : D + 110; /* chạy quá vạch đích: đi hết vòng thì chạy tiếp vào vòng sau (đã vẽ), không thì nối thêm đoạn thẳng */
   var hp = [[1.25, 0], [1.1, 0.62], [1.4, 0.96], [2.4, 0.96], [2.75, 0.6], [2.6, 0]], hn = [[1, 0], [0.95, 0.3], [0.5, 0.86], [-0.5, 0.86], [-0.95, 0.3], [-1, 0]];
   var rp = [[0.09, 0], [0, 0.08], [-0.09, 0], [0, -0.08]], rn = [[1, 0], [0, 1], [-1, 0], [0, -1]];
   for (a = G.lap || G.dup ? G.d0 : -60; a < Dx - 0.01; a = b) {
@@ -7635,7 +7656,7 @@ function rp3Tex() {
 
 /* ---------- WebGL ---------- */
 /* shader phẳng cho đĩa đế, vòng xung kỹ năng và bóng mềm */
-var RP3_VS = 'attribute vec3 p;uniform mat4 M;uniform vec4 O;void main(){gl_Position=M*vec4(p*O.w+O.xyz,1.);}';
+var RP3_VS = 'attribute vec3 p;uniform mat4 M;uniform vec4 O;uniform vec2 N;void main(){vec3 q=p*O.w;q.y+=dot(N,q.xz);gl_Position=M*vec4(q+O.xyz,1.);}';
 var RP3_FS = 'precision mediump float;uniform vec3 K;uniform float A;void main(){gl_FragColor=vec4(K,A);}';
 var RP3_TVS = 'attribute vec3 p;attribute vec2 u;uniform mat4 M;varying vec2 vu;void main(){gl_Position=M*vec4(p,1.);vu=u;}';
 var RP3_TFS = 'precision mediump float;varying vec2 vu;uniform sampler2D T;void main(){gl_FragColor=texture2D(T,vu);}';
@@ -7939,6 +7960,11 @@ function rp3Full(on) {
   S.pn = S.pt = 0;
 }
 /* vị trí ngang của Uma trên làn: rải theo số cổng lúc xuất phát, rồi gom về 5 làn sát rào trong sau 300 m */
+/* độ nghiêng mặt sân tại p, đang chạy hướng h (ngang): [dy/dx, dy/dz], để bóng và vòng dưới chân nằm đúng theo dốc */
+function rp3Grad(B, d, lane, h) {
+  var a = B.pos(d - 1, lane), b = B.pos(d + 1, lane), k = (b[1] - a[1]) / Math.max(0.5, Math.hypot(b[0] - a[0], b[2] - a[2]));
+  return [h[0] * k, h[2] * k];
+}
 function rp3Lane(h, n, d) {
   var W = RP3_W, s0 = -W + 1.2 + ((h.post || 1) - 1) * ((2 * W - 2.4) / Math.max(1, n - 1)), s1 = -W + 2.2 + (((h.post || 1) - 1) % 5) * 2.6, k = Math.max(0, Math.min(1, d / 300));
   return s0 + (s1 - s0) * k;
@@ -8060,9 +8086,10 @@ function rp3Draw(box, t, H, opt) {
   var pr = S.p;
   g.useProgram(pr.p);
   g.uniformMatrix4fv(pr.u.M, false, new Float32Array(M));
-  var draw = function (buf, n, o, k, a) {
+  var draw = function (buf, n, o, k, a, n2) {
     if (S.ub != buf) { rp3Attr(g, pr, buf, 12, [['p', 3, 0]]); S.ub = buf; }
     g.uniform4fv(pr.u.O, o);
+    g.uniform2fv(pr.u.N, n2 || [0, 0]);
     g.uniform3fv(pr.u.K, k);
     g.uniform1f(pr.u.A, a);
     g.drawArrays(g.TRIANGLES, 0, n);
@@ -8070,11 +8097,11 @@ function rp3Draw(box, t, H, opt) {
   S.ub = null;
   H.forEach(function (x, r) {
     var p = pts[r], k = x.fs;
-    draw(S.disc, 72, [p[0], p[1] + 0.03, p[2], 0.62 * k], [0, 0, 0], 0.12);
-    draw(S.disc, 72, [p[0], p[1] + 0.04, p[2], 0.36 * k], [0, 0, 0], 0.2);
+    draw(S.disc, 72, [p[0], p[1] + 0.03, p[2], 0.62 * k], [0, 0, 0], 0.12, x.gr);
+    draw(S.disc, 72, [p[0], p[1] + 0.04, p[2], 0.36 * k], [0, 0, 0], 0.2, x.gr);
   });
   /* vòng dưới chân: hồng = Uma của bạn, vàng = người dẫn */
-  H.forEach(function (x, r) { if (x.h.mine || r == 0) draw(S.ring, 144, [pts[r][0], pts[r][1] + 0.06, pts[r][2], 0.72 * x.fs], x.h.mine ? pink : [1, 0.8, 0.42], 0.9); });
+  H.forEach(function (x, r) { if (x.h.mine || r == 0) draw(S.ring, 144, [pts[r][0], pts[r][1] + 0.06, pts[r][2], 0.72 * x.fs], x.h.mine ? pink : [1, 0.8, 0.42], 0.9, x.gr); });
   g.disable(g.POLYGON_OFFSET_FILL);
   g.depthMask(true);
   /* hạt văng sau gót: cỏ, cát, tuyết hoặc nước */
@@ -8305,12 +8332,12 @@ function um2Hinh(S, x) {
 /* ---------- shader ----------
    p = ngang 0…1 trong nửa của mình, cao 0…1, nửa (-1 / 1). T = pha, chạy, nước rút, hướng chạy trên màn hình (-1…1); K = rộng/cao, mốc giữa 2 chân, cao (m).
    2 chân đánh ngược nhau quanh hông, cả người nhún và nghiêng về phía trước, tóc và đuôi lay trễ theo nhịp. Q = 1: bóng nắng */
-var UM2_VS = 'attribute vec3 p;uniform mat4 M;uniform vec3 R,U,D,L,K;uniform vec4 O,T;uniform float Q;varying vec2 vu;varying vec3 vw;' +
+var UM2_VS = 'attribute vec3 p;uniform mat4 M;uniform vec3 R,U,D,L,K;uniform vec4 O,T;uniform vec2 N;uniform float Q;varying vec2 vu;varying vec3 vw;' +
   'void main(){float ph=T.x,r=T.y,d=T.w,f=d<0.?-1.:1.,u=p.z<0.?p.x*K.y:K.y+p.x*(1.-K.y),x=(u-K.y)*K.x*f,y=p.y,q=ph+(p.z*f>0.?0.:3.1416),sq=1.+r*.045*cos(2.*ph+.6);' +
   'float g=smoothstep(.2,0.,y),w=smoothstep(.09,.4,abs(x))*(1.-g);x+=g*sin(q)*r*.085*(.35+.65*abs(d))*f;y+=g*g*max(0.,cos(q))*r*.075;' +
   'y+=w*r*.05*sin(2.*ph-abs(x)*9.);x-=w*r*f*.03*(1.+sin(2.*ph-y*7.));x+=(1.-r)*w*.006*sin(ph*.7+y*6.);' +
   'y=y*sq+r*.07*abs(sin(ph));x/=mix(1.,sq,.8);float a=-d*r*(.13+.09*T.z)-r*.035*sin(ph),c=cos(a),z=sin(a);vec2 b=vec2(x*c-y*z,x*z+y*c)*K.z*O.w;' +
-  'vec3 v=O.xyz+R*b.x+U*b.y;if(Q>.5){v=O.xyz+D*b.x;v.xz-=L.xz/L.y*max(b.y,0.);v.y=O.y+.05;}gl_Position=M*vec4(v,1.);vw=v;vu=vec2(u,1.-p.y);}';
+  'vec3 v=O.xyz+R*b.x+U*b.y;if(Q>.5){v=O.xyz+D*b.x;v.xz-=L.xz/L.y*max(b.y,0.);v.y=O.y+.05+dot(N,v.xz-O.xz);}else v.y+=dot(N,R.xz)*b.x;gl_Position=M*vec4(v,1.);vw=v;vu=vec2(u,1.-p.y);}';
 /* màu hình được giải ngược qua fin() để ra đúng màu gốc giữa trời nắng; mép phía nắng sáng, mép kia sẫm. Z = viền hồng lúc dùng skill */
 var UM2_FS = RP3_LIB + 'varying vec2 vu;varying vec3 vw;uniform sampler2D TF;uniform float Q,A,Z;uniform vec2 X,I;' +
   'void main(){vec4 t=texture2D(TF,vu);if(Q>.5){if(t.a<.5)discard;gl_FragColor=vec4(0.,.01,.03,A*shd(vw,vec3(0.,1.,0.)));return;}' +
@@ -8370,6 +8397,7 @@ function um2Place(S, H, cam, rm) {
     x.pt = p;
     x.hd = h;
     x.run = run;
+    x.gr = rp3Grad(B, v, lane, h);
     x.fs = Math.max(1.3, Math.min(3.4, Math.hypot(p[0] - cam.e[0], p[1] - cam.e[1], p[2] - cam.e[2]) / 50));
     x.sp = sp;
     /* pha bước chạy theo quãng đường, đứng yên thì theo giờ; giảm chuyển động: giữ 1 dáng */
@@ -8402,6 +8430,7 @@ function um2Draw(S, M, H, eye, glow) {
       var k = um2Hinh(S, x), o = UM2[x.h.card].l[k], s = x.dir < 0 ? -1 : 1;
       g.bindTexture(g.TEXTURE_2D, um2Tex(S, x.h.card, k));
       g.uniform4f(pr.u.O, x.pt[0], x.pt[1], x.pt[2], x.fs);
+      g.uniform2fv(pr.u.N, x.gr);
       g.uniform4f(pr.u.T, x.ph, x.run, x.sp, s * Math.max(0.15, Math.abs(x.dir)));
       g.uniform3f(pr.u.K, o.w, o.x, UM2_H);
       g.uniform2f(pr.u.X, 1 / 512 / o.w, 1 / 512);
@@ -8531,9 +8560,11 @@ function fx3Geo(S, H, eye, t, q) {
     var f = v3n(v3s(eye, p)), s = v3n([f[2], 0, -f[0]]), u = v3c(f, s), P = function (x, y) { return v3a(v3a(p, s, x * r), u, y * r); };
     quad(P(-1, -1), P(1, -1), P(1, 1), P(-1, 1), SQ, k, add, c, a);
   };
-  var flat = function (p, r, k, add, c, a) {
+  /* vòng nằm trên mặt sân, nghiêng theo dốc (gr) */
+  var flat = function (p, r, k, add, c, a, gr) {
     if (a <= 0.004) return;
-    var P = function (x, z) { return [p[0] + x * r, p[1] + 0.09, p[2] + z * r]; };
+    gr = gr || [0, 0];
+    var P = function (x, z) { return [p[0] + x * r, p[1] + 0.09 + (gr[0] * x + gr[1] * z) * r, p[2] + z * r]; };
     quad(P(-1, -1), P(1, -1), P(1, 1), P(-1, 1), SQ, k, add, c, a);
   };
   var fr = R.fr[rpAt(R, t)] || R.fr[0], snow = E.w == 'Snow', wet = E.wet >= 2, dust = snow ? [0.92, 0.95, 1] : wet ? [0.7, 0.76, 0.8] : R.ground != 2 ? [0.62, 0.64, 0.5] : [0.72, 0.6, 0.44];
@@ -8555,7 +8586,7 @@ function fx3Geo(S, H, eye, t, q) {
     /* vào nước rút: sóng đất và tia bật ra sau */
     if (age < 0.9) {
       var g = age / 0.9, w = B.pos(D ? Math.min(x.v, (x.h.lsd || R.last)) : x.v, rp3Lane(x.h, n, x.d));
-      flat(w, (0.7 + (x.h.mine ? 3 : 1.6) * Math.sqrt(g)) * f, 4, 0.35, col, (x.h.mine ? 0.95 : 0.22) * (1 - g));
+      flat(w, (0.7 + (x.h.mine ? 3 : 1.6) * Math.sqrt(g)) * f, 4, 0.35, col, (x.h.mine ? 0.95 : 0.22) * (1 - g), x.gr);
       for (k = 0; k < 7 * q; k++) {
         var a = (fx3Rnd(k, i) - 0.5) * 2.2, l = (0.6 + 3 * fx3Rnd(k, i + 9)) * g * f, pp = v3a(v3a(x.pt, x.hd, -Math.cos(a) * l), side, Math.sin(a) * l);
         pp[1] += (0.3 + 1.3 * fx3Rnd(k, i + 5)) * f * (0.4 + g);
@@ -8584,14 +8615,14 @@ function fx3Geo(S, H, eye, t, q) {
     var a = t - e[0], x = by[e[1]];
     if (a < 0 || a > 1.6 || !x || x.v > D + 20) return;
     var f = x.fs, p = x.pt, g = a / 1.6, rar = fx3Rar(e[2]), base = rar == 2 ? [1, 0.74, 0.25] : pink, C = function (k) { return rar >= 3 ? FX3_RB[k % 5] : base; };
-    if (!x.h.mine) return flat(p, (0.6 + 1.6 * g) * f, 4, 0.6, [0.9, 0.92, 1], 0.26 * (1 - g));
+    if (!x.h.mine) return flat(p, (0.6 + 1.6 * g) * f, 4, 0.6, [0.9, 0.92, 1], 0.26 * (1 - g), x.gr);
     var hi = rar >= 3 ? 4.6 : rar == 2 ? 3.6 : 2.7, fade = Math.min(1, a / 0.12) * Math.pow(1 - g, 1.3);
     var w = v3s(eye, p), s = v3n([w[2], 0, -w[0]]), cw = (rar >= 3 ? 1 : 0.75) * f * (0.6 + 0.5 * Math.sqrt(g));
     for (var k = 0; k < (rar >= 3 ? 3 : 1); k++) {
       var c0 = v3a(p, s, (k ? (k == 1 ? -0.4 : 0.4) : 0) * f), A = v3a(c0, s, -cw), B2 = v3a(c0, s, cw), up = [0, hi * f * (1 - 0.18 * k), 0];
       quad(A, B2, v3a(B2, up, 1), v3a(A, up, 1), [-1, 0, 1, 0, 1, 1, -1, 1], 5, 0.45, C(k * 3), (rar >= 3 ? 0.6 : 0.62) * fade);
     }
-    for (k = 0; k < (rar >= 3 ? 3 : 2); k++) { var u = (a - k * 0.16) / 0.9; if (u > 0 && u < 1) flat(p, (0.6 + (rar >= 3 ? 3 : 2.2) * Math.sqrt(u)) * f, 4, 0.35, C(k + 1), 0.85 * (1 - u)); }
+    for (k = 0; k < (rar >= 3 ? 3 : 2); k++) { var u = (a - k * 0.16) / 0.9; if (u > 0 && u < 1) flat(p, (0.6 + (rar >= 3 ? 3 : 2.2) * Math.sqrt(u)) * f, 4, 0.35, C(k + 1), 0.85 * (1 - u), x.gr); }
     var ns = (rar >= 3 ? 18 : rar == 2 ? 13 : 9) * q;
     for (k = 0; k < ns; k++) {
       var z = fx3Rnd(k, e[0]), life = (a - z * 0.5) / 1.1;
@@ -8620,7 +8651,7 @@ function fx3Geo(S, H, eye, t, q) {
       quad(v3s(v3s(b, e1), e2), v3s(v3a(b, e1, 1), e2), v3a(v3a(b, e1, 1), e2, 1), v3a(v3s(b, e1), e2, 1), SQ, 3, 0, c, Math.min(1, yy / 0.6));
     }
     if (x) {
-      flat(x.pt, 1.25 * x.fs, 4, 0.35, ac, 0.9);
+      flat(x.pt, 1.25 * x.fs, 4, 0.35, ac, 0.9, x.gr);
       for (k = 0; k < 8 * q; k++) {
         var z = (af * 0.8 + fx3Rnd(k, 21)) % 1, an = fx3Rnd(k, 22) * 6.283;
         bill([x.pt[0] + Math.cos(an) * 0.8 * x.fs, x.pt[1] + (0.2 + 2 * z) * x.fs, x.pt[2] + Math.sin(an) * 0.8 * x.fs], 0.13 * x.fs, 1, 1, ac, Math.sin(z * Math.PI) * 0.8 * Math.min(1, af * 2));
