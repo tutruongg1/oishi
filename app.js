@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v13.8.2': 'CM film: the race no longer turns black when the page refreshes while the video is being made, another encoder is tried if one fails, and phone videos show every Uma',
   'v13.8.1': 'Plan: trying a banner and the Short label now use your pity, tickets and pay day, the same numbers you get after saving',
   'v1.0': 'First Oishi database',
   'v1.1': 'Banner warnings for short carats',
@@ -3663,6 +3664,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v13.8.2', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Phim CM: hết cảnh đua bị đen khi trang tự cập nhật lúc đang tạo video, tự thử cách mã hoá khác khi máy báo lỗi; trên điện thoại video hiện đủ Uma.' },
   { 'Phiên bản': 'v13.8.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Plan: thử thêm / bỏ banner và nhãn Thiếu carat tính đúng số pity, ticket và ngày trừ, khớp với số sau khi lưu.' },
   { 'Phiên bản': 'v13.5', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Chuẩn bị đội và Đơn nuôi chia hai cột: chọn Uma bên trái, xem ngay skill đã có và skill còn thiếu kèm thẻ dạy được ở bên phải.' },
   { 'Phiên bản': 'v13.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Banners: thanh tháng gọn lại thành tháng đang xem với nút trước / sau, chạm vào để chọn tháng theo năm.' },
@@ -7815,6 +7817,8 @@ function rp3Free() {
 }
 /* gắn vào khung .ov8.gl của replay; trả false nếu không dựng được (06_races.js sẽ dùng sa bàn SVG) */
 function rp3Init(box, R) {
+  /* đang quay Phim CM (28_phim.js): trang phía sau vẽ lại thì không được giành bộ dựng, đóng phim sẽ dựng lại */
+  if (RP3.S && RP3.S.film && RP3.S.ov != box.querySelector('.ov8')) return false;
   rp3Free();
   var ov = box.querySelector('.ov8'), cv = ov && ov.querySelector('.rp3gl'), hud = ov && ov.querySelector('.rp3hud');
   if (!cv || !hud) return false;
@@ -8111,9 +8115,10 @@ function rp3Hud(S, M, H, pts, pulses, t, lead, opt, dt, fin, glow) {
     var top = rp3Proj(S, M, v3a(pts[r], [0, 1.05 * UM2_H * (x.fs || 1), 0])) || p, hh = Math.abs(p[1] - top[1]);
     x.sy = top[1] - 4;
     var hinh = um2Hud(S, c, x, p, hh / 1.05, glow[x.h.i] || 0);
-    /* cận cảnh mà chưa có hình chibi: huy hiệu tròn ảnh Uma (của bạn viền hồng, người dẫn viền trắng) để biết ai là ai */
-    if (!hinh && close && (x.h.mine || r == 0) && hh > 22) {
-      var rr = Math.max(11, Math.min(20, hh * 0.28)), cy = top[1] - rr - 6, im = rp3Img(cardSrc(x.h.card));
+    /* cận cảnh mà chưa có hình chibi: huy hiệu tròn ảnh Uma (của bạn viền hồng, người dẫn viền trắng) để biết ai là ai.
+       Phim CM trên app điện thoại không dùng được hình chibi (ảnh khác trang): mọi Uma đều có huy hiệu, đứng ngay trên sân */
+    if (!hinh && (S.film || (close && (x.h.mine || r == 0) && hh > 22))) {
+      var rr = S.film ? Math.max(13, Math.min(34, hh * 0.4)) : Math.max(11, Math.min(20, hh * 0.28)), cy = S.film ? p[1] - rr - 4 : top[1] - rr - 6, im = rp3Img(cardSrc(x.h.card));
       c.save();
       c.beginPath(); c.arc(p[0], cy, rr, 0, 6.3);
       c.fillStyle = 'rgba(20,18,26,0.7)'; c.fill(); c.clip();
@@ -17820,7 +17825,7 @@ document.addEventListener('click', function (e) {
    rồi tự đóng gói MP4 (fmMp4). Từng khung có giờ riêng nên máy chậm vẫn ra video mượt. Không gửi gì ra ngoài. */
 'use strict';
 
-var FM = null, FM_W = 1280, FM_H = 720, FM_FPS = 30;
+var FM = null, FM_W = 1280, FM_H = 720, FM_FPS = 30, FM_WAIT = 20000; /* bộ mã hoá im quá 20 giây = kẹt */
 var FM_ICO = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 11 6-3v8l-6-3z"/></svg>';
 var FM_F = "Outfit,'Oishi Sym','Segoe UI',system-ui,sans-serif";
 
@@ -17970,18 +17975,61 @@ function fmMp4(P, desc, w, h, fps) {
   var m = moov(ftyp.length + moov(0).length + 8);
   return new Blob([ftyp, m, u8(n32(size + 8).concat(chr('mdat')))].concat(P.map(function (x) { return x.d; })), { type: 'video/mp4' });
 }
-/* cấu hình H.264 đầu tiên máy này mã hoá được */
+/* các cấu hình H.264 máy này nhận, thử lần lượt: để trình duyệt tự chọn (thường là chip đồ hoạ), rồi mã hoá bằng phần mềm.
+   Có máy báo nhận nhưng tới lúc mã hoá mới lỗi nên cần cấu hình dự phòng */
 async function fmCodec() {
-  var L = ['avc1.640028', 'avc1.4d0028', 'avc1.42e01f', 'avc1.42001f'];
-  for (var i = 0; i < L.length; i++) {
-    var c = { codec: L[i], width: FM_W, height: FM_H, bitrate: 5e6, framerate: FM_FPS };
-    try { if ((await VideoEncoder.isConfigSupported(c)).supported) return c; } catch (e) {}
-  }
-  return null;
+  var L = ['avc1.640028', 'avc1.4d0028', 'avc1.42e01f', 'avc1.42001f'], H = ['no-preference', 'prefer-software'], out = [];
+  for (var j = 0; j < H.length; j++)
+    for (var i = 0; i < L.length; i++) {
+      var c = { codec: L[i], width: FM_W, height: FM_H, bitrate: 5e6, framerate: FM_FPS, hardwareAcceleration: H[j] };
+      try { if ((await VideoEncoder.isConfigSupported(c)).supported) { out.push(c); break; } } catch (e) {}
+    }
+  return out;
 }
 /* nhường luồng cho trang vẽ và nhận bấm; MessageChannel không bị trình duyệt làm chậm khi ẩn tab như setTimeout */
 function fmYield() {
   return new Promise(function (ok) { var c = new MessageChannel(); c.port1.onmessage = function () { c.port1.close(); ok(); }; c.port2.postMessage(0); });
+}
+/* quay và mã hoá cả phim từ đầu với cấu hình cfg; trả Blob MP4, null nếu người dùng đã đóng, ném lỗi nếu hỏng giữa chừng */
+async function fmMake(F, cfg) {
+  var P = [], desc = null, err = null, bar = F.w.querySelector('.fmp i'), more = true, at;
+  F.i = F.s = F.p = F.n = 0;
+  F.t = null;
+  /* canvas mới cho mỗi lần quay: canvas đã mất khung 3D thì không dựng lại được */
+  F.box.innerHTML = '<div class="ov8"><canvas class="rp3gl"></canvas><canvas class="rp3hud"></canvas></div>';
+  if (!rp3Init(F.box, F.R)) throw new Error('webgl');
+  F.S = RP3.S;
+  F.S.film = 1.5; /* tỉ lệ điểm ảnh cố định, không theo màn hình */
+  F.enc = new VideoEncoder({
+    output: function (c, m) {
+      var b = new Uint8Array(c.byteLength);
+      c.copyTo(b);
+      if (m && m.decoderConfig && m.decoderConfig.description && !desc) { var q = m.decoderConfig.description; desc = q instanceof ArrayBuffer ? new Uint8Array(q) : new Uint8Array(q.buffer, q.byteOffset, q.byteLength); }
+      P.push({ d: b, k: c.type == 'key' });
+    },
+    error: function (e) { err = e; },
+  });
+  F.enc.configure(cfg);
+  while (more) {
+    more = fmFrame(F, 1 / FM_FPS);
+    var v = new VideoFrame(F.cv, { timestamp: Math.round((F.n * 1e6) / FM_FPS), duration: Math.round(1e6 / FM_FPS) });
+    F.enc.encode(v, { keyFrame: F.n % 60 == 0 });
+    v.close();
+    F.n++;
+    bar.style.transform = 'scaleX(' + F.p.toFixed(3) + ')';
+    at = performance.now();
+    do {
+      await fmYield();
+      if (FM != F) return null;
+      if (err) throw err;
+      if (RP3.S != F.S) throw new Error('webgl lost'); /* máy thu hồi khung 3D: không ghi tiếp cảnh đen */
+      if (performance.now() - at > FM_WAIT) throw new Error('encoder stuck');
+    } while (F.enc.encodeQueueSize > 6);
+  }
+  await Promise.race([F.enc.flush(), new Promise(function (ok, no) { setTimeout(function () { no(new Error('encoder stuck')); }, FM_WAIT); })]);
+  if (FM != F) return null;
+  if (err || !desc || !P.length) throw err || new Error('empty');
+  return fmMp4(P, desc, FM_W, FM_H, FM_FPS);
 }
 async function fmOpen(id) {
   var R = RACES[id], d = null;
@@ -17993,7 +18041,7 @@ async function fmOpen(id) {
   w.innerHTML = '<div class="kxbg"></div><div class="kxc" role="dialog" aria-modal="true" tabindex="-1" aria-label="' + X('CM film', 'Phim CM') + '">' +
     '<div class="kxh"><div><b>' + X('CM film', 'Phim CM') + '</b><small>' + esc(d.tag + ' · ' + d.cup) + '</small></div><button type="button" class="v51x" data-fmx="1" aria-label="' + X('Close', 'Đóng') + '">×</button></div>' +
     '<div class="fmv"><canvas width="' + FM_W + '" height="' + FM_H + '"></canvas></div><div class="fmp"><i></i></div>' +
-    '<p class="fmn" role="status">' + X('Making the video…', 'Đang tạo video…') + '</p></div><div class="fms" aria-hidden="true"><div class="ov8"><canvas class="rp3gl"></canvas><canvas class="rp3hud"></canvas></div></div>';
+    '<p class="fmn" role="status">' + X('Making the video…', 'Đang tạo video…') + '</p></div><div class="fms" aria-hidden="true"></div>';
   document.body.appendChild(w);
   w.querySelector('.kxc').focus({ preventScroll: true });
   var F = (FM = { w: w, R: R, d: d, box: w.querySelector('.fms'), cv: w.querySelector('.fmv canvas'), L: fmScenes(R), i: 0, s: 0, t: null, p: 0, n: 0 });
@@ -18003,39 +18051,20 @@ async function fmOpen(id) {
     F.im = await oxAssets(d).catch(function () { return null; });
     await Promise.race([rpSkills().catch(function () {}), new Promise(function (ok) { setTimeout(ok, 3000); })]);
     await um2Load(R);
-    var cfg = await fmCodec(), P = [], desc = null, err = null;
+    var C = await fmCodec(), b = null;
     if (FM != F) return;
-    if (!cfg || !rp3Init(F.box, R)) throw new Error('codec / webgl');
-    F.S = RP3.S;
-    F.S.film = 1.5; /* tỉ lệ điểm ảnh cố định, không theo màn hình */
-    F.enc = new VideoEncoder({
-      output: function (c, m) {
-        var b = new Uint8Array(c.byteLength);
-        c.copyTo(b);
-        if (m && m.decoderConfig && m.decoderConfig.description && !desc) { var q = m.decoderConfig.description; desc = q instanceof ArrayBuffer ? new Uint8Array(q) : new Uint8Array(q.buffer, q.byteOffset, q.byteLength); }
-        P.push({ d: b, k: c.type == 'key' });
-      },
-      error: function (e) { err = e; },
-    });
-    F.enc.configure(cfg);
-    var bar = w.querySelector('.fmp i'), more = true;
-    while (more) {
-      more = fmFrame(F, 1 / FM_FPS);
-      var v = new VideoFrame(F.cv, { timestamp: Math.round((F.n * 1e6) / FM_FPS), duration: Math.round(1e6 / FM_FPS) });
-      F.enc.encode(v, { keyFrame: F.n % 60 == 0 });
-      v.close();
-      F.n++;
-      bar.style.transform = 'scaleX(' + F.p.toFixed(3) + ')';
-      do {
-        await fmYield();
+    if (!C.length) throw new Error('codec');
+    if (C.length < 2) C.push(C[0]); /* mất khung 3D giữa chừng thì vẫn được làm lại 1 lần */
+    for (var i = 0; i < C.length && !b; i++) {
+      try { b = await fmMake(F, C[i]); } catch (e) {
         if (FM != F) return;
-        if (err) throw err;
-      } while (F.enc.encodeQueueSize > 6);
+        fmStop(F);
+        if (i == C.length - 1) throw e;
+        console.log('film', C[i].codec, C[i].hardwareAcceleration, e);
+      }
+      if (FM != F) return;
     }
-    await F.enc.flush();
-    if (FM != F) return;
-    if (err || !desc || !P.length) throw err || new Error('empty');
-    fmDone(fmMp4(P, desc, FM_W, FM_H, FM_FPS));
+    fmDone(b);
   } catch (e) {
     console.log('film', e);
     if (FM != F) return;
@@ -18057,12 +18086,18 @@ function fmDone(b) {
   F.w.querySelector('.fmp').remove();
   F.w.querySelector('.fmn').outerHTML = '<button type="button" class="v51go" data-fms="1">' + (F.sh ? X('Share video', 'Chia sẻ video') : X('Save video', 'Lưu video')) + '</button>';
 }
+function fmSave(F) {
+  var a = document.createElement('a');
+  a.href = F.url;
+  a.download = F.f.name;
+  a.click();
+}
 function fmClose() {
   var F = FM;
   if (!F) return;
   FM = null;
   fmStop(F);
-  if (F.url) URL.revokeObjectURL(F.url);
+  if (F.url) setTimeout(function () { URL.revokeObjectURL(F.url); }, 60000); /* bấm Lưu rồi đóng ngay: chờ tải xong */
   F.w.remove();
   if (document.querySelector('#hof .rp')) renderHof(); /* replay đang mở dùng chung bộ dựng 3D: dựng lại */
 }
@@ -18072,11 +18107,10 @@ document.addEventListener('click', function (e) {
   e.preventDefault();
   if (t.dataset.fm) return fmOpen(t.dataset.fm);
   if (t.dataset.fmx) return fmClose();
-  if (FM.sh) return navigator.share({ files: [FM.f] }).catch(function () {});
-  var a = document.createElement('a');
-  a.href = FM.url;
-  a.download = FM.f.name;
-  a.click();
+  var F = FM;
+  if (!F.sh) return fmSave(F);
+  /* người dùng tự huỷ thì thôi; máy không chia sẻ được thì tải về */
+  navigator.share({ files: [F.f] }).catch(function (e) { if (e.name != 'AbortError') fmSave(F); });
 });
 document.addEventListener('keydown', function (e) {
   if (e.key == 'Escape' && FM) { e.stopImmediatePropagation(); fmClose(); }
