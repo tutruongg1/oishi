@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v14.9.1': 'Pull advice no longer ranks the same card twice, Home fits narrow PC windows, no more false "could not read your Log" warning',
   'v14.9': 'Plan has Pulls by style: a separate plan for Front, Pace, Late and End that fits your carats and ignores skills you already loop through your parents',
   'v14.8': 'Support details now compare the card with yours: stats gained or lost at each LB in the same deck. Look up every Uma and every SR / SSR Support already out in Japan, even those 2–3 years away from Global; conditional Unique effects on Support cards are now spelled out',
   'v14.7': 'Deep analysis of every CM final: how much of the gap came from position, stats, Aptitude, skills or HP, what each skill was worth, your chance before the race and what to improve',
@@ -3681,6 +3682,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v14.9.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Gợi ý pull không xếp cùng một thẻ hai lần; Home vừa khít cửa sổ PC hẹp; hết báo nhầm chưa đọc được Log.' },
   { 'Phiên bản': 'v14.9', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Plan có mục Pull theo style: kế hoạch riêng cho Front, Pace, Late, End vừa số carat, bỏ qua những skill bạn đã loop qua Parent.' },
   { 'Phiên bản': 'v14.8', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Chi tiết Support so luôn với thẻ của bạn: mỗi mức LB hơn hay kém bao nhiêu chỉ số trong cùng một deck. Tra cứu đủ mọi thẻ Uma và Support SR / SSR đã ra ở bản Nhật, kể cả thẻ còn 2–3 năm nữa mới đến Global; Unique effect có điều kiện của Support giờ hiện thành câu.' },
   { 'Phiên bản': 'v14.7', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Phân tích sâu từng trận chung kết: khoảng cách đến từ vị trí, chỉ số, Aptitude, skill hay HP, skill nào đáng mấy thân, cơ hội thắng trước trận và nên thêm gì.' },
@@ -8951,7 +8953,7 @@ function khMore(key, show) {
 /* banner chưa định đáng xem, đáng nhất trước */
 function khGood() {
   if (!trc()) return [];
-  return M.B.filter(function (b) { return b.e >= TODAY && !b.pull && gyHit(b); }).sort(function (a, b) { return gyRank(a) - gyRank(b); });
+  return M.B.filter(function (b) { return b.e >= TODAY && !b.pull && gyHit(b); }).sort(function (a, b) { return (gyRank(a) || 99) - (gyRank(b) || 99) || a.s - b.s; });
 }
 function khFind(k) {
   return M.pulls.concat(M.B).filter(function (b) { return b.k == k; })[0] || null;
@@ -11553,7 +11555,9 @@ async function nhPull() {
     if (before != nhSig()) return nhRefresh();
   } catch (e) {
     if (NH_st != 'badtoken') nhStatus('err', e.message);
-    if (await nhPullPage()) return nhRefresh();
+    var ch = await nhPullPage();
+    if (window.M) staleWarn(); /* đã lấy được Log ngay trên trang thì bỏ cảnh báo */
+    if (ch) return nhRefresh();
   }
   nhRender();
 }
@@ -11568,6 +11572,7 @@ async function nhPullPage() {
     NH = nhMerge(await r.json(), NH);
     NH.dirty = dirty;
     nhKeep();
+    try { localStorage.setItem('oishi-nhok', String(Date.now())); } catch (e) {}
     return before != nhSig();
   } catch (e) {
     return false;
@@ -17722,6 +17727,7 @@ function gyOf(b) {
   var I = myIdx(), cups = gyCups(b), T = gyCards(b), bal = M.pulls.some(function (x) { return x.k == b.k; }) ? gyBal(b) : { af: null, lo: null }, o = { v: 'skip', why: [], bal: bal, k: b.k };
   var done = T.length && T.every(function (c) { var y = b.t == 'S' ? I.s[c.id] : I.u[c.id]; return y && y.own && (b.t == 'U' || y.lb == 4); }), pr = 0;
   if (!T.length) return (GY.x[b.k] = null);
+  var best = function (id, p) { if (p > pr) { pr = p; o.tp = id; } }; /* tp: thẻ làm banner này đáng pull nhất */
   T.forEach(function (c) {
     var y = b.t == 'S' ? I.s[c.id] : I.u[c.id], own = y && y.own;
     o.why.push({ t: 'own', id: c.id, own: !!own, lb: own ? y.lb || 0 : null });
@@ -17732,11 +17738,11 @@ function gyOf(b) {
       var s = gySup(c.id, cups), cc = typeof CC_SUP != 'undefined' ? CC_SUP[c.id] || 0 : 0, k = s.filter(function (x) { return x.v >= GY_SK; });
       if (cc) o.why.push({ t: 'cc', id: c.id, cc: cc });
       if (s.length) o.why.push({ t: 'sk', id: c.id, L: s });
-      pr = Math.max(pr, cc * 2 + (k.length ? Math.min(4, k[0].v) : 0));
+      best(c.id, cc * 2 + (k.length ? Math.min(4, k[0].v) : 0));
     } else {
       var u = own ? [] : gyUma(c.id, cups);
       if (u.length) o.why.push({ t: 'ace', id: c.id, L: u });
-      pr = Math.max(pr, u.reduce(function (q, x) { return q + x.up; }, 0));
+      best(c.id, u.reduce(function (q, x) { return q + x.up; }, 0));
     }
   });
   o.pr = pr; /* độ đáng: Uma = tổng điểm ace hơn Uma đang có ở các kỳ; Support = mức cộng đồng khuyên ×2 + skill quyết định */
@@ -17785,11 +17791,14 @@ function gyWarm(done) {
     if (GY.ok) F.forEach(rTry);
   })();
 }
-/* thứ tự ưu tiên trong các banner chưa định còn đáng pull: 1 = đáng nhất, 0 = không xếp */
+/* thứ tự ưu tiên trong các banner chưa định còn đáng pull: 1 = đáng nhất, 0 = không xếp.
+   Cùng một thẻ ở nhiều banner thì chỉ xếp banner tốt nhất (cùng độ đáng thì sớm nhất) */
 function gyRank(b) {
   var o = gyOf(b);
   if (!o || !o.need || o.done || o.bal.pl) return 0;
-  GY.rk = GY.rk || M.B.filter(function (x) { return x.e >= TODAY && !x.pull && gyHit(x); }).sort(function (x, y) { return gyOf(y).pr - gyOf(x).pr || x.s - y.s; }).map(function (x) { return x.k; });
+  GY.rk = GY.rk || M.B.filter(function (x) { return x.e >= TODAY && !x.pull && gyHit(x); }).sort(function (x, y) { return gyOf(y).pr - gyOf(x).pr || x.s - y.s; }).filter(function (x, i, L) {
+    return !L.slice(0, i).some(function (y) { return y.t == x.t && gyOf(y).tp == gyOf(x).tp; });
+  }).map(function (x) { return x.k; });
   return GY.rk.indexOf(b.k) + 1;
 }
 
@@ -17911,7 +17920,7 @@ function homeSpark() {
 }
 /* banner chưa định mà có gợi ý: đáng pull nhất trước */
 function homeGyList() {
-  return M.B.filter(function (b) { return b.e >= TODAY && gyHit(b); }).sort(function (a, b) {
+  return M.B.filter(function (b) { return b.e >= TODAY && gyRank(b); }).sort(function (a, b) {
     return gyRank(a) - gyRank(b);
   }).slice(0, 6);
 }
