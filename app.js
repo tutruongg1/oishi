@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v14.4': 'Team results are split by CM and LoH, cups on the same course are no longer mixed',
   'v14.3': 'Training plan now runs on race simulation: your Uma ranked by chance to finish 1st, target stats, and how many lengths each skill and each 100 stat points are worth',
   'v14.2': 'Separate layouts for PC and phone: a side menu with one screen per section and a Team prep table on PC; a Log carats button on Home and Uma details in a bottom sheet on the phone',
   'v14.1': 'Oishi opens faster: only the page you are on is drawn, and pull advice and the 3D race no longer freeze the screen',
@@ -3669,6 +3670,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v14.4', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Thắng thua theo đội chia theo từng kỳ CM / LoH, không còn gộp các kỳ cùng sân.' },
   { 'Phiên bản': 'v14.3', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Đơn nuôi dựa trên mô phỏng đua: xếp Uma đang có theo cơ hội về nhất, chỉ số cần đạt, mỗi skill và mỗi 100 điểm chỉ số đáng bao nhiêu thân.' },
   { 'Phiên bản': 'v14.2', Ngày: 46379, Loại: 'Thêm', 'Nội dung': 'Bố cục riêng cho PC và điện thoại: PC có menu bên trái, mỗi mục một màn hình, Chuẩn bị đội dạng bảng; điện thoại có nút Ghi số carat ở đầu Home và chi tiết Uma trượt lên từ dưới.' },
   { 'Phiên bản': 'v14.1', Ngày: 46379, Loại: 'Sửa', 'Nội dung': 'Mở app nhanh hơn: chỉ vẽ trang đang xem, Gợi ý pull và sân đua 3D tính sau, không làm đơ màn hình.' },
@@ -16685,7 +16687,7 @@ function rsNew() {
   /* f: file đã đọc, d: randomSeed đã tính, n: số trận, c: sân [trackId, cự ly, mặt sân],
      s: { skill: { sân: [lần học, lần kích, { ô: số lần }] } }, t: { sân: { đội: [Room trận, Room thắng, CM trận, CM thắng, giờ gần nhất] } } */
   /* k (v12.2, chỉ trên PC): khám trận Room match / CM { seed: { c: sân, t: đội, src, ms, u: 3 Uma của mình theo mã thẻ [thẻ, về thứ, lý do của game, cạn HP cách đích mấy mét] } }
-     q (chỉ trên điện thoại): bản cộng dồn của k, xem rsSum */
+     q (chỉ trên điện thoại): bản cộng dồn của k, xem rsSum. Trên điện thoại t và q đã chia theo kỳ (rsGroups) */
   return { v: RS_V, f: {}, d: {}, n: 0, c: {}, s: {}, t: {}, k: {}, q: {} };
 }
 var RS = rsNew(), RS_DIR = null, RS_ST = { busy: 0, need: 0, i: 0, all: 0, crs: '', full: 0 };
@@ -16761,10 +16763,49 @@ function rsExam(d, sim, ms) {
   return { c: cs.id, t: u.map(function (x) { return x[0]; }).join(','), src: src, ms: ms || 0, u: u };
 }
 var RS_OUT = 10; /* cạn HP ở vài mét cuối gần như không ảnh hưởng: chỉ tính từ 10 m */
-/* cộng các trận của 1 đội ở 1 sân → mỗi Uma [thẻ, số trận, số trận cạn HP, xa đích nhất (m), { lý do: số lần }] */
-function rsSum(cid, team) {
-  if (RS.q && RS.q[cid] && RS.q[cid][team]) return RS.q[cid][team];
-  var L = rsRaces(cid, team);
+/* chia trận theo kỳ (v14.4): 'CM-23', 'LoH-1', hoặc mã sân khi trận không thuộc kỳ nào.
+   Trận CM: kỳ cùng sân bắt đầu gần nhất. Room match: kỳ cùng sân sắp tới gần nhất, từ RS_PRE ngày trước ngày bắt đầu đến hết kỳ */
+var RS_PRE = 60;
+function rsCups() {
+  var L = function (T, k, S) {
+    return (T || []).filter(function (r) { return S[r[k]] && num(r['Bắt đầu (Global)']) != null; }).map(function (r) {
+      var s = num(r['Bắt đầu (Global)']), e = num(r['Kết thúc (Global)']);
+      return { id: k + '-' + r[k], cc: S[r[k]], s: s, e: (e == null ? s : e) + 1 };
+    });
+  };
+  if (typeof D == 'undefined' || !D) return [];
+  return L(D.tblCM, 'CM', typeof CM_SAN != 'undefined' ? CM_SAN : {}).concat(L(D.tblLoH, 'LoH', typeof LOH_SAN != 'undefined' ? LOH_SAN : {}))
+    .sort(function (a, b) { return a.s - b.s; });
+}
+function rsSame(cc, cid) {
+  var c = RS.c[cid] || [], C = (trc() && trc().crs) || {};
+  return cc.n == TRACK_ID[c[0]] && cc.L == c[1] && (cc.g == 'd') == (c[2] == 2) && (!C[cid] || (C[cid].v || '') == (cc.v || ''));
+}
+function rsKey(r, cups) {
+  var x = r.ms / 864e5 + 7 / 24 + 25569, L = cups.filter(function (c) { return rsSame(c.cc, r.c); });
+  var hit = r.src == 'C' ? L.sort(function (a, b) { return Math.abs(x - a.s) - Math.abs(x - b.s); })[0]
+    : L.filter(function (c) { return x < c.e && x >= c.s - RS_PRE; })[0];
+  return hit ? hit.id : String(r.c);
+}
+/* → { t: { kỳ: { đội: [Room trận, Room thắng, CM trận, CM thắng, giờ gần nhất] } }, r: { kỳ: { đội: [trận, mới trước] } } }.
+   Điện thoại không có từng trận: t của bản gửi đã chia sẵn */
+function rsGroups() {
+  var K = RS.k || {}, S = Object.keys(K), o = { t: {}, r: {} }, cups;
+  if (!S.length) return { t: RS.t, r: {} };
+  cups = rsCups();
+  S.map(function (s) { return K[s]; }).sort(function (a, b) { return b.ms - a.ms; }).forEach(function (r) {
+    var g = rsKey(r, cups), T = (o.t[g] = o.t[g] || {}), t = (T[r.t] = T[r.t] || [0, 0, 0, 0, 0]), R = (o.r[g] = o.r[g] || {}), i = r.src == 'C' ? 2 : 0;
+    t[i]++;
+    if (r.u.some(function (x) { return x[1] == 1; })) t[i + 1]++;
+    t[4] = Math.max(t[4], r.ms);
+    (R[r.t] = R[r.t] || []).push(r);
+  });
+  return o;
+}
+/* cộng các trận của 1 đội ở 1 kỳ → mỗi Uma [thẻ, số trận, số trận cạn HP, xa đích nhất (m), { lý do: số lần }] */
+function rsSum(G, g, team) {
+  if (RS.q && RS.q[g] && RS.q[g][team]) return RS.q[g][team];
+  var L = rsRaces(G, g, team);
   return !L.length ? null : L[0].u.map(function (z, i) {
     var o = [z[0], L.length, 0, 0, {}];
     L.forEach(function (r) {
@@ -16775,9 +16816,8 @@ function rsSum(cid, team) {
     return o;
   });
 }
-function rsRaces(cid, team) {
-  var K = RS.k || {};
-  return Object.keys(K).map(function (s) { return K[s]; }).filter(function (r) { return r.c == cid && r.t == team; }).sort(function (a, b) { return b.ms - a.ms; });
+function rsRaces(G, g, team) {
+  return (G.r[g] && G.r[g][team]) || [];
 }
 /* tổng của 1 skill: ở sân cid, hoặc mọi sân khi không có cid. null = chưa từng gặp trong replay */
 function rsSkill(id, cid) {
@@ -16890,12 +16930,12 @@ async function rsStart() {
 /* bản gửi điện thoại: chỉ số cộng dồn, không có tên file, mã trận hay người chơi khác */
 /* bản công khai cho điện thoại: không có ngày giờ (người dùng chốt 22/12/2026), giờ trận gần nhất chỉ nằm trên PC */
 function rsOut() {
-  var t = {}, Q = {};
-  Object.keys(RS.t).forEach(function (c) {
+  var t = {}, Q = {}, G = rsGroups();
+  Object.keys(G.t).forEach(function (c) {
     t[c] = {};
-    Object.keys(RS.t[c]).sort().forEach(function (k) {
-      t[c][k] = RS.t[c][k].slice(0, 4);
-      var q = rsSum(c, k);
+    Object.keys(G.t[c]).sort().forEach(function (k) {
+      t[c][k] = G.t[c][k].slice(0, 4);
+      var q = rsSum(G, c, k);
       if (q) (Q[c] = Q[c] || {})[k] = q;
     });
   });
@@ -16957,10 +16997,14 @@ function rsLeg(id, cid) {
   var r = rsSkill(id, cid);
   return r ? '<small class="rsl">' + X('Your replays ', 'Kích thật ') + rsTxt(r) + '</small>' : '';
 }
-/* thắng / thua theo đội (3 Uma) trên từng sân */
+/* thắng / thua theo đội (3 Uma) ở từng kỳ CM / LoH; trận không thuộc kỳ nào thì theo sân */
 function rsCrsName(cid) {
   var C = trc() && trc().crs, c = RS.c[cid] || [];
   return C && C[cid] ? crsName(C[cid]) : (TRACK_ID[c[0]] || '') + ' ' + c[1] + 'm' + (c[2] == 2 ? ' Dirt' : '');
+}
+function rsName(g) {
+  var m = /^(CM|LoH)-(\d+)$/.exec(g), cc = m && (m[1] == 'CM' ? CM_SAN : LOH_SAN)[m[2]];
+  return m ? m[1] + ' ' + m[2] + (cc ? ' · ' + cc.n + ' ' + cc.L + 'm' + (cc.g == 'd' ? ' Dirt' : '') : '') : 'Room match · ' + rsCrsName(g);
 }
 /* lý do thua: tên của game → chữ hiện */
 var RS_WHY = {
@@ -16976,13 +17020,13 @@ function rsIcon(c) {
   return '<img loading="lazy" alt="' + esc(n) + '" title="' + esc(n) + '" src="' + GT + 'characters/icons/chr_icon_' + Math.floor(c / 100) + '.png">';
 }
 /* khám trận của 1 đội: mỗi Uma vì sao thua và cạn HP mấy trận; trên PC có thêm từng trận */
-function rsWhyBox(cid, team, S) {
+function rsWhyBox(G, g, team, S) {
   var h = '<div class="exd">' + S.map(function (o) {
     var W = Object.keys(o[4]).sort(function (a, b) { return o[4][b] - o[4][a]; });
     return '<div class="exq">' + rsIcon(o[0]) + '<p>' + (o[2] ? '<span class="hp">' + X('Out of HP ', 'Cạn HP ') + '<b>' + o[2] + '/' + o[1] + '</b> · ' + X('up to ', 'xa nhất ') + o[3] + 'm</span>' : '') +
       W.map(function (k) { return '<span>' + rsWhy(k) + ' <b>' + o[4][k] + '</b></span>'; }).join('') + (W.length || o[2] ? '' : '<span>' + X('Won every race', 'Thắng mọi trận') + '</span>') + '</p></div>';
   }).join('');
-  var L = rsRaces(cid, team);
+  var L = rsRaces(G, g, team);
   h += L.slice(0, RS_ST.races || 5).map(function (r) {
     return '<div class="exx"><small>' + dm(Math.floor((r.ms - new Date(r.ms).getTimezoneOffset() * 6e4) / 864e5) + 25569) + '<br>' + (r.src == 'C' ? 'CM' : 'Room') + '</small>' + r.u.map(function (x) {
       return '<span' + (x[1] == 1 ? ' class="w"' : '') + '><b>' + x[1] + '</b><small>' + (x[1] == 1 ? X('Won', 'Thắng') : rsWhy(x[2])) + (x[3] >= RS_OUT ? '<br>' + X('No HP ', 'Cạn HP ') + x[3] + 'm' : '') + '</small></span>';
@@ -16994,23 +17038,24 @@ function rsWhyBox(cid, team, S) {
 function rsTeams() {
   var el = $('rsTeam');
   if (!el) return;
-  var last = function (c) { return Math.max.apply(null, Object.keys(RS.t[c]).map(function (k) { return RS.t[c][k][4] || 0; })); };
-  var all = function (c) { return Object.keys(RS.t[c]).reduce(function (s, k) { return s + RS.t[c][k][0] + RS.t[c][k][2]; }, 0); };
-  var cs = Object.keys(RS.t).sort(function (a, b) { return last(b) - last(a) || all(b) - all(a); }); /* điện thoại không có giờ: sân đá nhiều nhất trước */
-  $('sec-doi').hidden = !cs.length;
-  if (!cs.length) return;
-  var cid = RS.t[RS_ST.crs] ? RS_ST.crs : cs[0], T = RS.t[cid];
+  var G = rsGroups(), at = {};
+  rsCups().forEach(function (c) { at[c.id] = c.s; });
+  var all = function (g) { return Object.keys(G.t[g]).reduce(function (s, k) { return s + G.t[g][k][0] + G.t[g][k][2]; }, 0); };
+  var gs = Object.keys(G.t).sort(function (a, b) { return (at[b] || 0) - (at[a] || 0) || all(b) - all(a); }); /* kỳ mới nhất trước, Room match ngoài kỳ ở cuối */
+  $('sec-doi').hidden = !gs.length;
+  if (!gs.length) return;
+  var g = G.t[RS_ST.crs] ? RS_ST.crs : gs[0], T = G.t[g];
   var L = Object.keys(T).sort(function (a, b) { return T[b][0] + T[b][2] - T[a][0] - T[a][2] || (T[b][4] || 0) - (T[a][4] || 0); });
   var cell = function (n, w, lab) {
     return '<span class="rsw"><small>' + lab + '</small>' + (n ? '<b>' + w + '/' + n + '</b>' + (n >= 5 ? '<em>' + Math.round((w / n) * 100) + '%</em>' : '') : '<b class="mut">–</b>') + '</span>';
   };
-  el.innerHTML = '<div class="kmrow"><select id="rsCrs" aria-label="' + X('Course', 'Sân') + '">' + cs.map(function (c) {
-      return '<option value="' + c + '"' + (c == cid ? ' selected' : '') + '>' + esc(rsCrsName(c)) + '</option>';
+  el.innerHTML = '<div class="kmrow"><select id="rsCrs" aria-label="' + X('Cup', 'Kỳ') + '">' + gs.map(function (c) {
+      return '<option value="' + c + '"' + (c == g ? ' selected' : '') + '>' + esc(rsName(c)) + '</option>';
     }).join('') + '</select></div><div class="rst">' + L.slice(0, RS_ST.full ? L.length : 6).map(function (k) {
       var t = T[k];
-      var S = rsSum(cid, k), op = S && RS_ST.team == k, tag = S ? 'button' : 'div';
+      var S = rsSum(G, g, k), op = S && RS_ST.team == k, tag = S ? 'button' : 'div';
       return '<' + tag + ' class="rsr"' + (S ? ' type="button" data-rsteam="' + k + '" aria-expanded="' + !!op + '"' : '') + '><span class="rsu">' + k.split(',').map(rsIcon).join('') +
-        '</span>' + cell(t[0], t[1], 'Room match') + cell(t[2], t[3], 'CM') + '</' + tag + '>' + (op ? rsWhyBox(cid, k, S) : '');
+        '</span>' + cell(t[0], t[1], 'Room match') + cell(t[2], t[3], 'CM') + '</' + tag + '>' + (op ? rsWhyBox(G, g, k, S) : '');
     }).join('') + '</div>' + (L.length > 6 ? '<button type="button" class="phmore" data-rsfull="1">' + (RS_ST.full ? X('Show less', 'Thu gọn') : X('Show all', 'Xem tất cả') + ' <small>' + (L.length - 6) + '</small>') + '</button>' : '');
 }
 document.addEventListener('click', function (e) {
