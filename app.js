@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v16.3': 'Take the track is now watch only: every run replays the Final with the same nine Umas, stats and skills while the luck is rolled again, and Oishi counts how many runs you won. Tap a portrait to follow that Uma, or skip ahead to the last spurt. Oishi Kinen is rolled again each time too',
   'v16.2': 'One race, one answer everywhere: comebacks, your line-up, places, time gaps and wins in PvP, Journey, the Almanac, films and Collection now come from the same source. A new replay also refreshes Home and Collection at once. When you change the team for the Final, Oishi shows the round team and the Final team, and the Final no longer counts in the round win rate',
   'v16.1': 'Save a CM Final replay and Oishi records it: place, your best Uma and the top rival go to PvP and Journey by themselves. A result you typed is never replaced. The Uma picker of Take the track and the title cards of the CM film now show the same chibi as the race',
   'v16.0': 'Take the track: run your Finals again with your own hands. Rivals run exactly as in the replay while you steer your Uma (lane, push, skills) to win back the races you lost. Oishi Kinen puts every Uma who ran a Final for you into one snowy night race. CM 23 opens by itself once its replay is saved',
@@ -3707,6 +3708,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v16.3', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Vào sân giờ chỉ để xem: mỗi lần bấm là trận Final chạy lại với đúng 9 Uma, chỉ số và skill của trận thật, còn may rủi gieo lại từ đầu. Oishi đếm bạn thắng mấy trên mấy lần. Chạm chân dung để máy quay theo Uma đó, Tua tới để vào thẳng nước rút. Oishi Kinen cũng gieo lại mỗi lần.' },
   { 'Phiên bản': 'v16.2', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Một trận hiện giống nhau ở mọi nơi: lội ngược dòng, Uma ra sân, thứ hạng, chênh giờ và số lần thắng ở PvP, Journey, Niên giám, phim, Collection đều lấy từ một chỗ. Lưu replay mới thì Home và Collection cũng cập nhật ngay. Kỳ CM đổi đội ở Final thì ghi rõ đội vòng loại và đội Final, trận Final không còn cộng vào tỉ lệ vòng loại.' },
   { 'Phiên bản': 'v16.1', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Lưu replay trận Final CM là Oishi tự ghi: hạng, Uma về đích tốt nhất và đối thủ đứng đầu vào thẳng PvP và Journey. Kết quả bạn đã tự ghi thì giữ nguyên. Màn chọn Uma của Vào sân, tấm mở đầu và kết quả của Phim CM dùng chibi như trong trận.' },
   { 'Phiên bản': 'v16.0', Ngày: 46380, Loại: 'Thêm', 'Nội dung': 'Vào sân: chạy lại trận Final bằng chính tay bạn. Đối thủ chạy đúng như replay, bạn điều khiển Uma của mình (đổi làn, bung sức, bấm skill) để gỡ những trận từng thua. Oishi Kinen gom mọi Uma từng vào Final cho bạn vào một trận đêm tuyết. CM 23 tự mở khi có replay.' },
@@ -8140,14 +8142,13 @@ function rp3Lane(h, n, d) {
 /* sau vạch đích: chậm dần rồi dừng, về trước dừng xa hơn, và dạt ra mỗi Uma 1 chỗ theo bề ngang sân (giữ nguyên thứ tự làn nên không ai
    cắt qua ai). Ghi x.v = quãng để vẽ, x.ln = làn, x.go = còn chạy nhanh bao nhiêu phần (1 = đang đua, 0 = đứng) */
 function rp3Out(H, D) {
-  /* x.lx: làn do người chơi lái (49_vao_san.js) */
-  var n = H.length, by = H.slice().sort(function (a, b) { return (a.lx != null ? a.lx : rp3Lane(a.h, n, D)) - (b.lx != null ? b.lx : rp3Lane(b.h, n, D)); });
+  var n = H.length, by = H.slice().sort(function (a, b) { return rp3Lane(a.h, n, D) - rp3Lane(b.h, n, D); });
   by.forEach(function (x, i) {
     var L = 46 - (30 * (x.h.fo || 0)) / Math.max(1, n - 1), e = Math.max(0, x.v - D), s = L * (1 - Math.exp(-e / L)), k = Math.max(0, Math.min(1, s / 22));
     k = k * k * (3 - 2 * k);
     x.go = Math.exp(-e / L);
     x.v = Math.min(x.v, D) + s;
-    x.ln = x.lx != null ? x.lx : rp3Lane(x.h, n, x.d);
+    x.ln = rp3Lane(x.h, n, x.d);
     x.ln += ((n > 1 ? -RP3_W + 1.8 + (i * (2 * RP3_W - 3.6)) / (n - 1) : x.ln) - x.ln) * k;
   });
 }
@@ -8623,7 +8624,7 @@ function um2Draw(S, M, H, eye, glow) {
       g.uniform2f(pr.u.X, 1 / 512 / o.w, 1 / 512);
       g.uniform2f(pr.u.I, v3d(L, R) * s, -Math.max(0.3, L[1]));
       g.uniform1f(pr.u.Z, Math.min(1, (glow[x.h.i] || 0) * 1.4));
-      if (!Q) g.uniform1f(pr.u.A, x.mo || 1); /* x.mo: bóng mờ của trận thật (49_vao_san.js) */
+      if (!Q) g.uniform1f(pr.u.A, 1);
       g.drawArrays(g.TRIANGLES, 0, S.u2n);
     });
   };
@@ -8655,7 +8656,6 @@ function um2Hud(S, c, x, p, h, glow) {
   if (S.film) return false; /* ảnh khác trang làm khoá canvas, không quay phim được */
   var im = o.r[um2Hinh(S, x)], n = im.naturalWidth, k = h / n, r = x.run, s = x.dir < 0 ? -1 : 1, sq = 1 + r * 0.045 * Math.cos(2 * x.ph + 0.6), cut = Math.round(n * 0.86);
   c.save();
-  if (x.mo) c.globalAlpha = x.mo;
   c.translate(p[0], p[1] - r * 0.07 * h * Math.abs(Math.sin(x.ph)));
   c.rotate((x.dir || 0) * r * (0.13 + 0.09 * x.sp) + r * 0.035 * Math.sin(x.ph) * s);
   c.scale(s / sq, sq);
@@ -18937,7 +18937,7 @@ function timIndex() {
   });
   if (!NH_SHARE) {
     add('p', '@bal', X('Log carats', 'Ghi số carat'), 'Log', 'log carat nhat ky so du balance');
-    if (vsHas()) add('p', '@san', X('Take the track', 'Vào sân'), 'CM', 'vao san choi game dua play race oishi kinen');
+    if (vsHas()) add('p', '@san', X('Take the track', 'Vào sân'), 'CM', 'vao san chay lai xem dua may rui rng rerun race oishi kinen');
     add('p', '@set', X('Settings', 'Cài đặt'), 'Log', 'settings cai dat');
   }
   /* thẻ: tra_cuu có đủ; chưa tải thì dùng danh mục của Collection */
@@ -22750,138 +22750,48 @@ window.matchMedia('(max-width: 700px)').addEventListener('change', function () {
 
 ;
 /* js/49_vao_san.js */
-/* ===== v16.0: Vào sân, chạy lại trận chung kết bằng tay của mình =====
-   Mỗi kỳ CM có replay là một màn. Đối thủ và đồng đội chạy đúng quãng đường, đúng giờ đã ghi trong replay; chỉ Uma bạn chọn là do bạn điều khiển.
-   Uma đó chạy theo công thức công khai của game (tốc độ, gia tốc, HP, dốc, đấu tay đôi) với chỉ số và skill thật lúc đấu. Trước khi chạy có bước
-   cân chỉnh (vsFit): làm y như trận cũ thì về đích đúng giờ cũ, nên hơn hay kém là do bạn chứ không do sai số của công thức.
-   Phần máy (vsPrep, vsStep, vsBot…) không đụng DOM. Màn chơi: vsGo → vsTick → vsEnd. Màn chọn trận: vsMenu.
-   Kết quả chỉ là trò chơi: lưu riêng ở localStorage `oishi-vao-san`, không ghi vào nhap.json hay replay. */
+/* ===== v16.3: Vào sân, chạy lại trận chung kết với may rủi mới, chỉ xem =====
+   Mỗi kỳ CM có replay là một trận chạy lại được bao nhiêu lần cũng được: đúng các Uma, chỉ số, skill và tâm trạng của trận thật; cổng xuất phát,
+   skill có kích hay không, xuất phát trễ, rushed, bị chặn… thì gieo lại mỗi lần (máy mô phỏng 34_mo_phong.js). Người dùng không điều khiển gì:
+   game là may rủi, nên Oishi chỉ cho xem và đếm thắng mấy trên mấy lần.
+   vsRoll (không đụng DOM) ra một trận hoàn chỉnh cùng dạng với replay, nên xem lại và làm video như trận thật. Màn: vsMenu → vsGo → vsAdv → vsEnd.
+   Kết quả lưu riêng ở localStorage `oishi-chay-lai`, không ghi vào nhap.json hay replay. */
 'use strict';
 
-var VS_DT = 1 / 30, VS_SK = 5; /* bước tính (giây mô phỏng); số skill bạn tự bấm */
-var VS_LO = 1.6 - RP3_W, VS_HI = 1.5; /* làn trong cùng / ngoài cùng được chạy (mét, tính từ giữa sân) */
-
-/* ---------- máy chạy ---------- */
 /* chạy được khi replay có đủ chỉ số và skill (từ v14.7) và biết hình sân */
 function vsOk(R) {
   return !!(R && R.horses && R.fr && R.fr.length && (R.cc || ovCC(R.cm)) && R.horses.some(function (h) { return h.mine && h.s && h.s[0] && h.sk && h.ap; }));
 }
-/* skill có ích khi tự bấm: đáng mấy mét (ước lượng để chọn 5 skill mạnh nhất) */
-function vsWorth(k) {
-  return (k.ts + k.cs * 1.1) * k.dur + k.ac * Math.min(k.dur, 3.5) * 4;
-}
-/* chuẩn bị Uma h (của trận R) → trạng thái đứng ở cổng xuất phát */
-function vsPrep(R, h) {
-  var C = faCup(R), P = mpPrep(C, [faU(h)]), u = P.U[0], a = u.a.slice(), L = R.dist, B = P.base, ev = {}, tc = rpCross(R)[h.i];
-  u.ps.forEach(function (p) { if (!p.f.length) p.e.forEach(function (e) { if (e[0] <= 5) a[e[0] - 1] = Math.max(1, a[e[0] - 1] + e[1] / 10000); }); });
-  (R.ev || []).forEach(function (e) { if (e[1] == h.i && !(e[2] in ev)) ev[e[2]] = rpDistAt(R, h.i, e[0]); });
-  var sq = Math.sqrt(500 * a[0]) * CB_DP[u.di] * 0.002, cs = CB_SP[u.y], tg = [B * cs[0], B * cs[1], B * cs[2] + sq];
-  var K = u.K.filter(function (k) { return k.dur && (k.ts > 0 || k.cs > 0 || k.ac > 0); }).sort(function (p, q) { return vsWorth(q) - vsWorth(p); });
-  /* ◎ và bản thường của cùng một skill: chỉ giữ bản mạnh */
-  var g = {};
-  K = K.filter(function (k) { var z = cbGrp(k.id); return g[z] ? false : (g[z] = 1); });
-  var bar = K.slice(0, VS_SK).sort(function (p, q) { return (ev[p.id] == null ? 1e6 : ev[p.id]) - (ev[q.id] == null ? 1e6 : ev[q.id]); });
-  var auto = u.K.filter(function (k) { return bar.indexOf(k) < 0 && ev[k.id] != null && (k.hp > 0 || (k.dur && k.ts + k.cs + k.ac > 0)); }).map(function (k) { return { k: k, x: ev[k.id] }; });
-  var hpM = 0.8 * CB_HC[u.y] * a[1] + L;
-  return {
-    R: R, h: h, L: L, B: B, G: C.G, gh: P.gh, a: a, tg: tg, vm: (tg[2] + 0.01 * B) * 1.05 + sq + Math.pow(450 * a[3], 0.597) * 0.0001,
-    mn: 0.85 * B + Math.sqrt(200 * a[3]) * 0.001, ak: Math.sqrt(500 * a[2]) * ACE_SF[u.sf] * MP_DA[u.di], acP: MP_AC[u.y], gm: 1 + 200 / Math.sqrt(600 * a[3]),
-    hpM: hpM, hp: hpM, x: 0, v: 3, t: 0, dl: h.dl || 0, ln: 0, act: [], bar: bar.map(function (k) { return { k: k, x: ev[k.id], on: 0 }; }), auto: auto, kf: 1, tc: tc, ev: [], du: 0, duC: 0, bl: 0, fin: 0, log: [], lsd: h.lsd > 0 ? h.lsd : (L * 2) / 3,
+/* gieo lại trận R bằng mầm seed → trận mới (R giữ nguyên). Cùng mầm thì ra cùng một trận */
+function vsRoll(R, seed) {
+  var rnd = mpRng(seed), D = R.dist, n = R.horses.length, K = R.fr.length ? rp3Scale(R) : 1, g = R.horses.map(function (h, k) { return k + 1; }), k, j, q, c = 0, fr = [];
+  for (k = n - 1; k > 0; k--) { j = Math.floor(rnd() * (k + 1)); q = g[k]; g[k] = g[j]; g[j] = q; }
+  var U = R.horses.map(function (h, k) { return Object.assign(faU(h), { gate: g[k] }); });
+  var push = function (t, H) {
+    var a = [t, [], [], [], []];
+    H.forEach(function (h) { var i = R.horses[h.i].i; a[1][i] = Math.min(D + 60, h.x); a[2][i] = h.v; a[3][i] = Math.max(0, h.hp); a[4][i] = h.ru > 0 ? 1 : 0; });
+    fr.push(a);
   };
+  var o = mpRun(mpPrep(faCup(R), U), rnd, { f: function (t, H) {
+    if (!c) fr.push([0, H.map(function () { return 0; }), H.map(function () { return 3; }), H.map(function (h) { return h.hpM; }), H.map(function () { return 0; })]);
+    if (c++ % 3 == 2) push(t + MP_DT, H); /* H là trạng thái sau bước tính */
+  } });
+  push(Math.max(Math.max.apply(null, o.t), fr[fr.length - 1][0]) + 0.05, o.H);
+  var N = Object.assign({}, R, { fr: fr, ev0: [], ev: [], ev2: [] }), tc = {};
+  o.sk.forEach(function (e) { N[e[0] > 0 ? 'ev' : 'ev0'].push([e[0], R.horses[e[1]].i, e[2]]); });
+  N.horses = R.horses.map(function (h, k) {
+    var z = o.H[k];
+    tc[h.i] = o.t[k];
+    return Object.assign({}, h, { post: g[k], fo: o.ord.indexOf(k), t: o.t[k] * K, tr: o.t[k], dl: z.dl, lsd: z.lsd > 0 ? z.lsd : R.last });
+  });
+  if (RP_TC) RP_TC.set(N, tc); /* giờ qua vạch chính xác, không nội suy giữa hai khung */
+  return N;
 }
-function vsFire(s, k) {
-  if (k.hp > 0) s.hp = Math.min(s.hpM, s.hp + s.hpM * k.hp);
-  if (k.dur) s.act.push({ e: s.t + k.dur, d: k.dur, ts: k.ts, cs: k.cs, ac: k.ac });
-  s.ev.push([s.t, s.h.i, k.id]);
-}
-/* bấm skill thứ j trên thanh */
-function vsUse(s, j) {
-  var b = s.bar[j];
-  if (!b || b.on || s.fin || s.x <= 0) return false;
-  b.on = s.t || 0.001;
-  vsFire(s, b.k);
-  return true;
-}
-/* 1 bước. I = { p: -1 giữ sức, 0 đều, 1 bung sức; y: -1 vào trong, 1 ra ngoài }; Q = Uma khác lúc này [{ x, ln, v }]; W = hệ số quãng đường theo làn (khúc cua) */
-function vsStep(s, I, Q, W) {
-  var dt = VS_DT, L = s.L, x = s.x, i, q;
-  s.t += dt;
-  if (s.fin) return;
-  if (s.t < s.dl) return;
-  for (i = s.auto.length - 1; i >= 0; i--) if (x >= s.auto[i].x) vsFire(s, s.auto.splice(i, 1)[0].k);
-  var ph = x < L / 6 ? 0 : x < (L * 2) / 3 ? 1 : 2, g, hm = 1, ts = 0, cs = 0, ac = 0, B = s.B;
-  for (i = s.act.length - 1; i >= 0; i--) {
-    q = s.act[i];
-    if (s.t >= q.e) { s.act.splice(i, 1); continue; }
-    ts += q.ts; cs += q.cs; ac += q.ac;
-  }
-  if (ph < 2) {
-    g = s.tg[ph];
-    if (I.p > 0) { g *= 1.03; hm = 1.8; }
-    else if (I.p < 0) { g *= 0.955; hm = 0.6; }
-  } else g = I.p > 0 ? s.vm : I.p < 0 ? s.tg[2] * 0.97 : s.tg[2];
-  /* bị chặn, kẹp bên, đấu tay đôi */
-  var bl = null, inn = 0, out = 0, near = 0;
-  for (i = 0; Q && i < Q.length; i++) {
-    q = Q[i];
-    var dx = q.x - x, dy = q.ln - s.ln, ay = Math.abs(dy);
-    if (dx > 0 && dx < 2.4 && ay < 1.05 && (!bl || dx < bl.x - x)) bl = q;
-    if (Math.abs(dx) < 1.7 && ay < 1.5 && ay > 0.2) { if (dy > 0) out = 1; else inn = 1; }
-    if (Math.abs(dx) < 3 && ay < 4) near = 1;
-  }
-  s.bl = bl ? s.bl + dt : 0;
-  if (x > s.G.ls && near && I.p > 0 && s.hp > s.hpM * 0.05) { s.duC += dt; if (s.duC > 1) s.du = 1; } else { s.duC = 0; s.du = 0; }
-  if (s.du) { g += Math.pow(200 * s.a[3], 0.708) * 0.0001; ac += Math.pow(160 * s.a[3], 0.59) * 0.0001; }
-  var hill = 0;
-  s.G.sl.forEach(function (z) { if (x >= z.a && x < z.b && z.g > 0) hill = z.g; });
-  if (hill) g -= (hill * 200) / s.a[2];
-  g += ts;
-  if (s.hp <= 0) g = s.mn;
-  if (bl) g = Math.min(g, (0.988 + 0.012 * ((bl.x - x) / 2.4)) * bl.v);
-  if (s.v < g) {
-    ac += (hill ? 0.0004 : 0.0006) * s.ak * s.acP[ph];
-    if (!s.dash) { if (s.v < 0.85 * B) ac += 24; else s.dash = 1; }
-    s.v = Math.min(g, s.v + ac * dt);
-  } else s.v = Math.max(g, s.v - dt * (s.hp <= 0 ? 1.2 : bl ? 3 : 1));
-  if (s.hp > 0) { s.hp -= dt * ((20 * Math.pow(s.v - B + 12, 2)) / 144) * hm * s.gh * (ph == 2 ? s.gm : 1); if (s.hp <= 0) { s.hp = 0; s.dry = L - x; } }
-  /* đổi làn: 3,4 m mỗi giây mô phỏng, có đà */
-  var ty = I.y > 0 && !out ? 3.4 : I.y < 0 && !inn ? -3.4 : 0;
-  s.vy = (s.vy || 0) + Math.max(-11 * dt, Math.min(11 * dt, ty - (s.vy || 0)));
-  if ((s.vy > 0 && out) || (s.vy < 0 && inn)) s.vy = 0;
-  s.ln = Math.max(VS_LO, Math.min(Math.max(VS_HI, s.ln), s.ln + s.vy * dt));
-  var v = (s.v + cs) * s.kf * (W || 1), nx = x + v * dt;
-  s.sp = v;
-  if (nx >= L) s.fin = s.t - dt + (L - x) / v;
-  s.x = nx;
-}
-/* làm y như trận cũ: chạy đều, nước rút đúng chỗ cũ, skill kích đúng chỗ cũ → giờ về đích */
-function vsBot(R, h, kf) {
-  var s = vsPrep(R, h), I = { p: 0, y: 0 };
-  s.kf = kf;
-  while (!s.fin && s.t < 400) {
-    I.p = s.x >= s.lsd ? 1 : 0;
-    s.bar.forEach(function (b, j) { if (!b.on && b.x != null && s.x >= b.x) vsUse(s, j); });
-    vsStep(s, I);
-  }
-  return s;
-}
-/* hệ số để vsBot về đích đúng giờ thật */
-function vsFit(R, h) {
-  var a = 0.9, b = 1.12, tc = rpCross(R)[h.i], i, m;
-  if (tc == null) return 1;
-  for (i = 0; i < 14; i++) { m = (a + b) / 2; if (vsBot(R, h, m).fin > tc) a = m; else b = m; }
-  return (a + b) / 2;
-}
-
-/* HP cần để chạy đều tới chặng cuối rồi bung sức tới đích (vạch trên thanh HP) */
-function vsNeed(s) {
-  var L = s.L, B = s.B, m = Math.max(0, (L * 2) / 3 - Math.max(s.x, L / 6)), a = Math.max(0, L / 6 - s.x), e = Math.min(L / 3, L - s.x), f = function (v) { return (20 * Math.pow(v - B + 12, 2)) / 144 / v; };
-  return s.gh * (a * f(s.tg[0]) + m * f(s.tg[1]) + Math.max(0, e) * f(s.vm) * s.gm);
-}
+function vsSort(R) { return R.horses.slice().sort(function (a, b) { return a.fo - b.fo; }); }
 
 /* ---------- Oishi Kinen: mọi Uma từng vào chung kết cho bạn ----------
    Mỗi Uma lấy từ trận chung kết hạng cao nhất của mình (skill, chiến thuật thật), chỉ số để ngang nhau, chạy Nakayama 2.500 m.
-   Đối thủ chạy bằng máy mô phỏng (34_mo_phong.js) với một mầm cố định, nên cùng dữ liệu thì mọi máy ra cùng một trận. */
+   Khung mẫu này chỉ để dựng màn chọn; mỗi lần vào sân vẫn gieo lại như các trận khác. */
 var VS_KN = 2026;
 function vsKinen() {
   var ids = Object.keys(RACES).map(Number).filter(function (id) { return vsOk(RACES[id]); }), key = ids.join(), by = {}, cc = trc() && (trc().crs || {})[10506];
@@ -22899,29 +22809,28 @@ function vsKinen() {
     return { i: i, card: o.h.card, name: o.h.name, mine: 1, post: ((i * 5) % L.length) + 1, rs: o.h.rs || 1, s: [1200, 1150, 1100, 800, 1100], ap: [7, 7, 7], m: 5, tm: i, pop: i + 1, sk: o.h.sk, dl: 0.05, lsd: 0, cm: o.cm, f0: o.h.fo };
   });
   if (L.length % 5 == 0) R.horses.forEach(function (h, i) { h.post = i + 1; });
-  var P = mpPrep(faCup(R), R.horses.map(faU)), k = 0, tr = { f: function (t, H) {
-    if (k++ % 3) return;
-    var a = [[], [], []];
-    H.forEach(function (h) { a[0][h.i] = Math.min(R.dist + 60, h.x); a[1][h.i] = h.v; a[2][h.i] = Math.max(0, h.hp); });
-    R.fr.push([t, a[0], a[1], a[2]]);
-  } };
-  var o = mpRun(P, mpRng(L.length * 1009 + 7), tr), T = Math.max.apply(null, o.t);
-  /* khung cuối: ai cũng đã qua vạch */
-  R.fr.push([T + 0.05, o.H.slice().sort(function (a, b) { return a.i - b.i; }).map(function () { return R.dist + 60; }), L.map(function () { return 18; }), L.map(function () { return 0; })]);
-  o.ord.forEach(function (u, j) { R.horses[u].fo = j; });
-  R.horses.forEach(function (h) { h.t = h.tr = o.t[h.i]; h.dl = o.H[h.i].dl; h.lsd = o.H[h.i].lsd > 0 ? o.H[h.i].lsd : R.end; });
-  R.ev = o.sk.filter(function (e) { return e[0] > 0; }).map(function (e) { return [e[0], e[1], e[2]]; });
+  if (!faCup(R)) return null;
+  R.fr.push([0, L.map(function () { return 0; }), L.map(function () { return 3; }), L.map(function () { return 1; })]);
+  if (RP_TC) RP_TC.set(R, R.horses.reduce(function (o, h) { h.fo = h.i; h.t = h.tr = o[h.i] = cc.L / 16; return o; }, {}));
   return (VS.kn = R);
 }
 
 /* ---------- trạng thái ---------- */
-var VS = { id: null, i: 0, st: '', S: null, g: null, raf: 0, kn: null, rec: {}, mute: false, I: { p: 0, y: 0 }, key: {}, n: 0 };
-try { VS.rec = JSON.parse(localStorage.getItem('oishi-vao-san') || '{}') || {}; VS.mute = localStorage.getItem('oishi-vao-san-am') == '0'; } catch (e) {}
+var VS = { id: null, i: 0, st: '', S: null, g: null, raf: 0, kn: null, rec: {}, mute: false };
+try { VS.rec = JSON.parse(localStorage.getItem('oishi-chay-lai') || '{}') || {}; VS.mute = localStorage.getItem('oishi-vao-san-am') == '0'; } catch (e) {}
 
 function vsRace(id) { return id == VS_KN ? vsKinen() : RACES[id]; }
 function vsMine(R) { return R.horses.filter(function (h) { return h.mine && h.s && h.sk && h.ap; }).sort(function (a, b) { return R.kn ? a.i - b.i : a.fo - b.fo; }); }
 function vsRk(r) { return LANG == 'vi' ? (r == 1 ? 'Hạng nhất' : 'Hạng ' + r) : r == 1 ? '1st place' : ordn(r) + ' place'; }
 function vsSec(v) { v = Math.abs(v); return (LANG == 'vi' ? v.toFixed(v < 0.1 ? 3 : 2).replace('.', ',') + ' giây' : v.toFixed(v < 0.1 ? 3 : 2) + 's'); }
+/* các lần chạy lại của kỳ id: { n: số lần, w: { Uma: số lần về nhất } }. Final đếm cả đội; Oishi Kinen toàn Uma của mình nên đếm từng Uma */
+function vsKey(R, h) { return R.kn ? h.name : h.i; }
+function vsWins(id, h) {
+  var o = VS.rec[id], R = o && vsRace(id);
+  if (!R) return null;
+  return { n: o.n, w: (h ? [h] : vsMine(R)).reduce(function (s, q) { return s + (o.w[vsKey(R, q)] || 0); }, 0) };
+}
+function vsTally(b) { return X('Won ' + b.w + ' of ' + b.n + (b.n > 1 ? ' runs' : ' run'), 'Thắng ' + b.w + ' / ' + b.n + ' lần chạy lại'); }
 /* kỳ CM kế tiếp chưa có replay → { id, r } */
 function vsNext() {
   var L = Object.keys(RACES).map(Number), top = Math.max.apply(null, L.concat(0));
@@ -22995,7 +22904,7 @@ function vsaRamp(g, v, s) {
 }
 function vsaMix() {
   if (!VSA.on) return;
-  var k = VS.st == 'run' ? (VS.g.s.x >= (VS.g.s.L * 2) / 3 ? 2 : 1) : 0;
+  var k = VS.st == 'run' ? (VS.g.late ? 2 : 1) : 0;
   vsaRamp(VSA.m[0], k == 1 ? 0.5 : 0, k == 2 ? 0.12 : 0.5);
   vsaRamp(VSA.m[1], k == 2 ? 0.62 : 0, k ? 0.1 : 0.8);
 }
@@ -23020,9 +22929,6 @@ function vsEl() {
   e.innerHTML = '<div class="jf3 vs3"></div><i class="vsv"></i><div class="vsui" role="dialog" aria-modal="true"></div><div class="vsfl"></div>';
   document.body.appendChild(e);
   e.addEventListener('click', vsClick);
-  e.addEventListener('pointerdown', vsPad);
-  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (k) { e.addEventListener(k, vsPadUp); });
-  e.addEventListener('contextmenu', function (q) { if (VS.st == 'run' || VS.st == 'gate') q.preventDefault(); });
   return e;
 }
 function vsUi() { return $('vs').querySelector('.vsui'); }
@@ -23072,10 +22978,6 @@ function vsStage(R) {
   VS.S.giu = 1;
   return VS.S;
 }
-function vsBest(id, i) {
-  var o = VS.rec[id];
-  return o && (i == null ? Object.keys(o).map(function (k) { return o[k]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; })[0] : o[i]);
-}
 function vsMenu() {
   var L = vsList(), nx = vsNext(), kn = vsKinen(), Y = jfYears(), hd = {}, R = vsRace(VS.id), wait = nx && VS.id == nx.id;
   VS.st = 'menu'; VS.g = null;
@@ -23084,10 +22986,10 @@ function vsMenu() {
   Object.keys(Y).forEach(function (y) { Y[y].forEach(function (x) { hd[x.c.id] = x; }); });
   if (!R && !wait) { VS.id = L[L.length - 1]; R = RACES[VS.id]; }
   var strip = L.map(function (id) {
-    var b = vsBest(id);
-    return '<button type="button" data-vsid="' + id + '"' + (id == VS.id ? ' class="on"' : '') + ' aria-label="CM ' + id + '">' + jfLine(id, 44, 28) + '<b>' + id + '</b>' + (b ? '<i' + (b[0] == 1 ? ' class="w"' : '') + '>' + b[0] + '</i>' : '') + '</button>';
+    var b = vsWins(id);
+    return '<button type="button" data-vsid="' + id + '"' + (id == VS.id ? ' class="on"' : '') + ' aria-label="CM ' + id + '">' + jfLine(id, 44, 28) + '<b>' + id + '</b>' + (b ? '<i' + (b.w ? ' class="w"' : '') + '>' + b.w + '/' + b.n + '</i>' : '') + '</button>';
   }).join('') + (nx ? '<button type="button" data-vsid="' + nx.id + '" class="nx' + (wait ? ' on' : '') + '" aria-label="CM ' + nx.id + '">' + jfLine(nx.id, 44, 28) + '<b>' + nx.id + '</b></button>' : '') +
-    (kn ? '<button type="button" data-vsid="' + VS_KN + '" class="kn' + (VS.id == VS_KN ? ' on' : '') + '">' + jfLine(VS_KN, 44, 28, kn.cc) + '<b>Oishi Kinen</b>' + (vsBest(VS_KN) ? '<i' + (vsBest(VS_KN)[0] == 1 ? ' class="w"' : '') + '>' + vsBest(VS_KN)[0] + '</i>' : '') + '</button>' : '');
+    (kn ? '<button type="button" data-vsid="' + VS_KN + '" class="kn' + (VS.id == VS_KN ? ' on' : '') + '">' + jfLine(VS_KN, 44, 28, kn.cc) + '<b>Oishi Kinen</b>' + '</button>' : '');
   var body, x = hd[VS.id];
   if (wait) {
     var sc = cmSched(nx.r), fi = sc[4][1], done = nowVN() > fi;
@@ -23096,13 +22998,13 @@ function vsMenu() {
   } else {
     var U = vsMine(R);
     VS.i = Math.min(VS.i, U.length - 1);
-    var h = U[VS.i], b = vsBest(VS.id, h.i);
+    var h = U[VS.i], b = vsWins(VS.id, R.kn ? h : null);
     body = '<div class="vsi"><small>' + (R.kn ? 'Nakayama ' + R.dist + ' m · ' + X('level stats', 'chỉ số ngang nhau') : x ? jfSub(x.c) : 'CM ' + VS.id + (ovCC(VS.id) ? ' · ' + esc(crsName(ovCC(VS.id))) : '')) + '</small><h3>' + (R.kn ? 'Oishi Kinen' : x ? x.h : esc(vsCup(VS.id))) + '</h3>' +
       (R.kn ? '<p>' + X(U.length + ' Uma who ran a Final for you', U.length + ' Uma từng vào Final cho bạn') + '</p>' : '') + '</div>' +
       '<div class="vsu n' + (U.length > 3 ? 'k' : U.length) + '" style="--n:' + U.length + '">' + U.map(function (q, j) {
         return '<button type="button" data-vsu="' + j + '"' + (j == VS.i ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + ' aria-label="' + esc(q.name) + '"><img alt="" src="' + CHIBI + q.card + (j == VS.i ? '_0011' : '_0010') + '.png" onerror="this.src=\'' + cardSrc(q.card) + '\';this.onerror=null;this.className=\'sm\'"></button>';
       }).join('') + '</div>' +
-      '<div class="vsg0"><div><b>' + esc(h.name) + '</b><span>' + (R.kn ? 'CM ' + h.cm + ' · ' + vsRk(h.f0 + 1) : X('Then: ', 'Trận thật: ') + vsRk(h.fo + 1).toLowerCase()) + ' · ' + (RS_SHORT[h.rs] || '') + '</span>' + (b ? '<span class="me">' + X('You: ', 'Bạn chạy: ') + vsRk(b[0]).toLowerCase() + '</span>' : '') + '</div>' +
+      '<div class="vsg0"><div><b>' + esc(h.name) + '</b><span>' + (R.kn ? 'CM ' + h.cm + ' · ' + vsRk(h.f0 + 1) : X('Then: ', 'Trận thật: ') + vsRk(h.fo + 1).toLowerCase()) + ' · ' + (RS_SHORT[h.rs] || '') + '</span>' + (b ? '<span class="me">' + vsTally(b) + '</span>' : '') + '</div>' +
       '<button type="button" class="jfbt pm" data-vsgo="1">' + JF_PLAY + X('Take the track', 'Vào sân') + '</button></div>';
   }
   vsUi().innerHTML = '<div class="vsh"><button type="button" class="vsx" data-vsx="1" aria-label="' + X('Close', 'Đóng') + '">×</button></div>' + body + '<div class="vsl">' + strip + '</div>';
@@ -23129,13 +23031,13 @@ function vsBack(R) {
   S.ov.parentNode.classList.add('in');
 }
 
-/* Home: 1 dòng mời vào sân. Trận mới xong trong 2 tuần mà chưa chạy đứng trước, rồi tới trận thua sát nhất chưa gỡ, hết thì Oishi Kinen */
+/* Home: 1 dòng mời vào sân. Trận mới xong trong 2 tuần mà chưa chạy lại đứng trước, rồi tới trận thua sát nhất mà chạy lại chưa thắng lần nào, hết thì Oishi Kinen */
 function vsPick() {
   var L = vsList(), top = L[L.length - 1], c = (M.CMS || []).filter(function (x) { return x.id == top; })[0], e = c && num(c.e);
   if (e && TODAY - e <= 14 && !VS.rec[top]) return { id: top };
   var o = L.map(function (id) {
-    var R = RACES[id], h = vsMine(R)[0], b = vsBest(id);
-    if (h.fo == 0 || (b && b[0] == 1)) return null;
+    var R = RACES[id], h = vsMine(R)[0], b = vsWins(id);
+    if (h.fo == 0 || (b && b.w)) return null;
     return { id: id, g: h.t - R.horses.filter(function (q) { return q.fo == 0; })[0].t };
   }).filter(function (x) { return x && x.g > 0 && x.g < 1; }).sort(function (a, b) { return a.g - b.g; });
   return o[0] || { id: 'kinen' };
@@ -23152,29 +23054,18 @@ function renderVsHome() {
 
 /* ---------- vào trận ---------- */
 function vsGo() {
-  var R = vsRace(VS.id), h = vsMine(R)[VS.i], S = vsStage(R);
+  var R0 = vsRace(VS.id), S = vsStage(R0);
   if (!S) return;
   cancelAnimationFrame(VS.raf);
-  um2Load(R);
-  var tc0 = rpCross(R), tc = {}, me = Object.assign({}, h, { mine: 1, lsd: 0 }), hs = R.horses.map(function (q) { return q.i == h.i ? me : Object.assign({}, q, { mine: 0 }); });
-  /* bản sao của trận: đối thủ giữ nguyên, Uma của bạn thì giờ qua vạch, hạng, skill ghi lại từ đầu */
-  var G = Object.assign({}, R, { horses: hs, ev: R.ev.filter(function (e) { return e[1] != h.i; }) });
-  R.horses.forEach(function (q) { tc[q.i] = q.i == h.i ? 1e9 : tc0[q.i]; });
-  if (RP_TC) RP_TC.set(G, tc);
-  hs.filter(function (q) { return q != me; }).sort(function (a, b) { return a.fo - b.fo; }).forEach(function (q, i) { q.fo = i; });
-  me.fo = hs.length - 1;
-  var s = vsPrep(R, h);
-  s.kf = vsFit(R, h);
-  s.dl = 1e9;
-  s.ln = rp3Lane(h, hs.length, 0);
-  VS.g = { R0: R, R: G, h: h, me: me, s: s, tc: tc, K: rp3Scale(R), acc: 0, at: 0, tr: [], gh: Object.assign({}, h, { i: 99, mine: 0, fo: h.fo }), px: 0, pl: s.ln, W: vsLaneW(S.B, R.dist), dir: 0, tx: [], vs: R.dist / Math.min.apply(null, R.horses.map(function (q) { return tc0[q.i] || 1e9; })) };
-  VS.g.tip = Object.keys(VS.rec).length ? 0 : 1;
-  S.R = G;
-  S.xs = fx3Spurt(G);
-  S.xs[h.i] = 1e9; S.xs[99] = 1e9;
-  S.H = hs; S.tvKey = ''; S.cam = null; S.t = null; S.canh = 1; S.gone = !!S.gone;
+  um2Load(R0);
+  var R = vsRoll(R0, (Math.random() * 4294967296) >>> 0), O = vsSort(R), tc = rpCross(R);
+  VS.rp = R;
+  VS.g = { R0: R0, R: R, O: O, tc: tc, f: vsMine(R0)[VS.i].i, K: rp3Scale(R), t: 0, ends: tc[O[0].i], cl: O[1] ? tc[O[1].i] - tc[O[0].i] : 9, ne: 0 };
+  R.ev.sort(function (a, b) { return a[0] - b[0]; });
+  S.R = R;
+  S.xs = fx3Spurt(R);
+  S.H = O; S.gap = rp3Gaps(R); S.tvKey = ''; S.cam = null; S.t = null; S.canh = 1;
   S.k = VS.g.K;
-  VS.I = { p: 0, y: 0 }; VS.key = {};
   VS.st = 'gate';
   VS.t0 = 0;
   vsaStart();
@@ -23182,39 +23073,8 @@ function vsGo() {
   if (VSA.on) vsaRamp(VSA.cr, 0.05, 0.6);
   $('vs').className = 'vs run' + (R.kn ? ' kn' : '');
   vsHud();
+  VS.last = 0;
   VS.raf = requestAnimationFrame(vsTick);
-}
-/* khúc cua: chạy làn ngoài phải đi xa hơn làn trong. Bảng [đoạn 10 m] = độ dài tăng thêm mỗi mét lệch làn */
-function vsLaneW(B, D) {
-  var o = [];
-  for (var d = 0; d <= D; d += 10) {
-    var f = function (y) { var a = B.pos(d, y), b = B.pos(d + 6, y); return Math.hypot(b[0] - a[0], b[2] - a[2]); }, a = f(-9), b = f(-1);
-    o.push(a > 0 ? Math.max(0, (b / a - 1) / 8) : 0);
-  }
-  return o;
-}
-function vsW(g) { return 1 / (1 + 0.15 * (g.W[Math.floor(g.s.x / 10)] || 0) * Math.max(-3, g.s.ln + 7)); }
-/* vị trí mọi Uma ở giây mô phỏng t; u = phần lẻ của bước tính để chuyển động liền mạch */
-function vsField(g, t, u) {
-  var L = rpOrd(g.R0, t), s = g.s, D = s.L, H = [];
-  L.forEach(function (x) {
-    if (x.h.i != g.h.i) return H.push({ h: g.R.horses[g.R0.horses.indexOf(x.h)], d: x.d, v: x.v });
-    if (VS.st == 'run' && t > 0.3 && !g.R0.kn) H.push({ h: g.gh, d: x.d, v: x.v, mo: 0.32, gh: 1 });
-  });
-  var x = s.fin ? D + Math.max(0, t - s.fin) * g.vs : g.px + (s.x - g.px) * u;
-  H.push({ h: g.me, d: Math.min(D, x), v: x, lx: g.pl + (s.ln - g.pl) * u, me: 1 });
-  return H.sort(function (a, b) { return b.v - a.v || a.h.fo - b.h.fo; });
-}
-function vsRank(H) { return H.filter(function (x) { return !x.gh; }).findIndex(function (x) { return x.me; }) + 1; }
-/* đối thủ quanh mình cho vsStep: vị trí, làn, tốc độ */
-function vsNear(g) {
-  var t = g.s.t, R = g.R0, k = rpAt(R, t), a = R.fr[k], b = R.fr[k + 1] || a, w = b[0] > a[0] ? Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))) : 0, n = R.horses.length + 1, o = [];
-  R.horses.forEach(function (h) {
-    if (h.i == g.h.i) return;
-    var x = a[1][h.i] + (b[1][h.i] - a[1][h.i]) * w;
-    if (Math.abs(x - g.s.x) < 12 && x < R.dist) o.push({ x: x, ln: rp3Lane(h, n, x), v: b[0] > a[0] ? (b[1][h.i] - a[1][h.i]) / (b[0] - a[0]) / g.s.kf : 16 });
-  });
-  return o;
 }
 
 /* ---------- máy quay ---------- */
@@ -23225,25 +23085,32 @@ function vsGate(S, u) {
 }
 /* chạy ngang bên sân trong, hơi phía sau; chặng cuối hạ thấp và sát hơn, qua vạch thì vòng ra trước mặt */
 function vsCam(S, g, q, dt) {
-  var P = S.B.pos, D = g.s.L, up = function (p, y) { return [p[0], p[1] + y, p[2]]; }, sm = function (a, b, v) { v = Math.max(0, Math.min(1, (v - a) / (b - a))); return v * v * (3 - 2 * v); }, por = S.w < S.h;
+  var P = S.B.pos, D = g.R.dist, up = function (p, y) { return [p[0], p[1] + y, p[2]]; }, sm = function (a, b, v) { v = Math.max(0, Math.min(1, (v - a) / (b - a))); return v * v * (3 - 2 * v); }, por = S.w < S.h;
   var st = sm(0, 60, q.v), l = sm(D * 0.655, D * 0.7, q.v), f = sm(D - 6, D + 14, q.v), mx = function (a, b, k) { return a + (b - a) * k; };
-  /* q.ln nằm trong x.lx; máy quay chỉ theo một phần để thấy mình đang đổi làn */
-  g.cy = g.cy == null ? q.lx : g.cy + (q.lx - g.cy) * Math.min(1, dt * 2.2);
+  g.cy = g.cy == null ? q.y : g.cy + (q.y - g.cy) * Math.min(1, dt * 2.2);
   var ea = mx(mx(mx(15, -7.5, st), -5.5, l), 9, f), el = mx(mx(-RP3_W - 8.2, -RP3_W - 6.2, l), -RP3_W - 4, f) + (g.cy + 7) * 0.35, eh = mx(mx(4.3, 3.3, l), 2.4, f), la = mx(mx(mx(1, 3.4, st), 3.2, l), 0, f), fv = mx(mx(47, 50, l), 42, f);
   if (por) { eh += 1.6; la -= 1.4; el -= 1; }
-  /* rung nhẹ theo bước chạy khi bung sức ở chặng cuối */
-  var k = RM ? 0 : l * (1 - f) * (VS.I.p > 0 ? 1 : 0.4) * 0.05, a = g.s.x * 1.2;
+  /* rung nhẹ theo bước chạy ở chặng cuối */
+  var k = RM ? 0 : l * (1 - f) * 0.03, a = q.v * 1.2;
   return [up(P(q.v + ea, el), eh + Math.sin(a) * k), up(P(q.v + la, mx(g.cy * 0.55 - 3.6, g.cy, f)), (por ? 0.7 : 1.5) + Math.sin(a * 0.7) * k), l > 0.5 && f < 0.3 ? 'last' : 'vs1', fv];
 }
+/* máy quay theo ai: Uma đã chọn; gần đích mà Uma đó bị bỏ lại thì chuyển sang người dẫn đầu để thấy ai thắng. Đổi người thì lướt qua, không nhảy */
+function vsEye(g, H, dt) {
+  var q = H.filter(function (x) { return x.h.i == g.f; })[0], D = g.R.dist;
+  if (g.ld || (H[0].v > D - 180 && H[0].v - q.v > 9)) { g.ld = 1; q = H[0]; }
+  if (g.ti != q.h.i) { g.co = g.cv == null ? 0 : g.cv - q.v; g.ti = q.h.i; }
+  g.co *= Math.exp(-dt * 2.6);
+  g.cv = q.v + g.co;
+  return { v: g.cv, y: rp3Lane(q.h, H.length, q.v) };
+}
 
-/* ---------- vòng chơi ---------- */
-function vsRate(g) {
-  var s = g.s, L = s.L, k = s.x / L;
-  if (s.fin) return 1;
-  if (s.t < 1.6) return 1;
+/* ---------- vòng chạy ---------- */
+function vsRate(g, x) {
+  var D = g.R.dist, k = x / D;
+  if (g.t < 1.6 || x >= D) return !RM && g.t < g.ends + g.cl && g.cl < 0.12 ? 0.38 : 1;
   /* đường trường chạy nhanh gấp đôi, chặng cuối về gần giờ thật; sát nút ở vạch thì quay chậm */
-  if (!RM && L - s.x < 16 && g.cl < 1.6) return 0.38;
-  return k < 0.63 ? Math.min(2.2, 1 + (s.t - 1.6) * 0.5) : Math.max(1.15, 2.2 - ((k - 0.63) / 0.045) * 1.05);
+  if (!RM && D - x < 16 && g.cl < 0.12) return 0.38;
+  return k < 0.63 ? Math.min(2.2, 1 + (g.t - 1.6) * 0.5) : Math.max(1.15, 2.2 - ((k - 0.63) / 0.045) * 1.05);
 }
 function vsTick(now) {
   var g = VS.g, S = VS.S;
@@ -23255,79 +23122,62 @@ function vsTick(now) {
 }
 /* tiến dt giây thật rồi vẽ (tách riêng để kiểm tra được từng khung) */
 function vsAdv(dt) {
-  var g = VS.g, S = VS.S, s = g.s, H, sh, t = 0;
+  var g = VS.g, S = VS.S, R = g.R, H, sh, x;
   if (VS.st == 'gate') {
     VS.t0 += dt;
     /* 0–2,4 giây: lia máy dọc cổng; rồi 3 đèn, cổng mở */
     var L = RM ? 0.3 : 2.4, k = VS.t0 - L, li = Math.max(0, Math.min(3, Math.floor(k / 0.55) + 1));
     if (li != g.li && k >= 0) { g.li = li; vsUi().querySelector('.vsq').innerHTML = [0, 1, 2].map(function (j) { return '<i' + (j < li ? ' class="on"' : '') + '></i>'; }).join(''); vsBeep(false); }
-    H = vsField(g, 0, 1);
-    var c0 = vsGate(S, Math.min(1, VS.t0 / L)), c1 = vsCam(S, g, H.filter(function (x) { return x.me; })[0], dt), m = Math.max(0, Math.min(1, k / 1.5));
+    H = rpOrd(R, 0);
+    var c0 = vsGate(S, Math.min(1, VS.t0 / L)), c1 = vsCam(S, g, vsEye(g, H, dt), dt), m = Math.max(0, Math.min(1, k / 1.5));
     m = m * m * (3 - 2 * m);
     sh = [v3l(c0[0], c1[0], m), v3l(c0[1], c1[1], m), 'vs0', c0[3] + (c1[3] - c0[3]) * m];
     if (k >= 2.05) {
       VS.st = 'run';
       vsUi().querySelector('.vsq').innerHTML = '';
       vsBeep(true); vsaPlay(); vsaMix();
-      if (VS.I.p > 0) { s.dl = 0.09; }
     }
   } else if (VS.st == 'run') {
-    var rate = vsRate(g) / g.K, Q;
-    g.acc += dt * rate;
-    while (g.acc >= VS_DT) {
-      g.acc -= VS_DT;
-      g.px = s.x; g.pl = s.ln;
-      if (s.dl > 1e8) { /* chờ bấm xuất phát; chậm quá thì tự chạy */
-        if (VS.I.p > 0 || s.t > 0.55) { s.dl = s.t; if (s.t < 0.3) vsSay(X('Great start', 'Xuất phát tốt')); else if (s.t > 0.5) vsSay(X('Late start', 'Xuất phát trễ')); }
-      }
-      Q = vsNear(g);
-      /* lần chạy đầu tiên: hai câu chỉ dẫn, sau đó không hiện nữa */
-      if (g.tip && s.x > (g.tip == 1 ? s.L * 0.12 : s.L * 0.45)) {
-        vsSay(g.tip == 1 ? X('Keep HP above the white mark', 'Giữ HP trên vạch trắng') : X('Save skills and push for the last third', 'Để dành skill và bung sức cho 1/3 cuối'), 'tip');
-        g.tip = g.tip == 1 ? 2 : 0;
-      }
-      var ph0 = s.x >= (s.L * 2) / 3, du = s.du, hp = s.hp, n = s.ev.length;
-      vsStep(s, { p: s.t < 1.2 ? 0 : VS.I.p, y: VS.I.y }, Q, vsW(g));
-      /* chưa lái: tự vào hàng như lúc đấu */
-      if (!g.st && !VS.I.y && s.x < 320) s.ln += Math.max(-0.12, Math.min(0.12, rp3Lane(g.h, g.R.horses.length + 1, s.x) - s.ln));
-      if (VS.I.y) g.st = 1;
-      for (; n < s.ev.length; n++) { g.R.ev.push(s.ev[n]); vsSkillOn(s.ev[n][2]); }
-      if (!ph0 && s.x >= (s.L * 2) / 3) { vsSay(X('Last spurt', 'Nước rút'), 'big'); vsaMix(); if (VSA.on) vsaRamp(VSA.cr, 0.13, 1.4); vsUi().classList.add('late'); }
-      if (ph0 && VS.I.p > 0 && !g.sp) { g.sp = 1; S.xs[g.h.i] = s.t; g.me.lsd = s.x; }
-      if (s.du && !du) vsSay(X('Duel', 'Đấu tay đôi'));
-      if (hp > 0 && s.hp <= 0) vsSay(X('Out of HP', 'Cạn HP'), 'bad');
-      g.cl = 99;
-      Q.forEach(function (q) { g.cl = Math.min(g.cl, Math.abs(q.x - s.x)); });
-      if (!(g.n = (g.n || 0) + 1) || g.n % 3 == 0) g.tr.push([s.t, Math.min(s.L + 40, s.x), s.sp || 0, s.hp]);
-      if (s.fin && !g.done) vsCrossed(g);
-    }
-    t = s.t + g.acc;
-    H = vsField(g, t, g.acc / VS_DT);
-    sh = vsCam(S, g, H.filter(function (x) { return x.me; })[0], dt);
-    if (g.done && (g.done += dt) > (RM ? 1.5 : 4)) { vsEnd(); }
+    g.t += (dt * vsRate(g, g.x || 0)) / g.K;
+    H = rpOrd(R, g.t);
+    x = g.x = H[0].v;
+    for (; g.ne < R.ev.length && R.ev[g.ne][0] <= g.t; g.ne++) if (R.ev[g.ne][1] == g.f && !g.done) vsSkillOn(R.ev[g.ne][2]);
+    if (!g.late && x >= (R.dist * 2) / 3) { g.late = 1; vsSay(X('Last spurt', 'Nước rút'), 'big'); vsaMix(); if (VSA.on) vsaRamp(VSA.cr, 0.13, 1.4); }
+    if (!g.done && g.t >= g.ends) vsCrossed(g);
+    sh = vsCam(S, g, vsEye(g, H, dt), dt);
+    if (g.done && (g.done += dt) > (RM ? 1.5 : 4)) return vsEnd();
   } else return;
   S.cam = null; /* máy quay tự lo độ mượt, không qua lò xo của replay */
-  rp3Draw(S.ov.parentNode, t, H, { playing: true, T1: rpT1(g.R0) + 9, shot: function () { return sh; } });
-  vsHudT(g, H, dt);
+  var P = H.slice(); /* rp3Draw sửa x.v; thứ hạng đọc theo thứ tự đã xếp */
+  rp3Draw(S.ov.parentNode, g.t, H, { playing: true, T1: rpT1(R) + 9, shot: function () { return sh; } });
+  vsHudT(g, P, dt);
 }
-/* Uma của bạn vừa qua vạch */
+/* Uma đầu tiên vừa qua vạch */
 function vsCrossed(g) {
-  var s = g.s, R = g.R;
+  var w = g.O[0];
   g.done = 0.001;
-  g.tc[g.h.i] = s.fin;
-  var O = R.horses.slice().sort(function (a, b) { return g.tc[a.i] - g.tc[b.i]; });
-  O.forEach(function (h, i) { h.fo = i; });
-  g.rank = g.me.fo + 1;
-  g.gain = (rpCross(g.R0)[g.h.i] - s.fin) * g.K;
-  g.me.t = s.fin * g.K;
-  VS.S.H = O;
-  VS.S.gap = {};
-  if (VSA.on) { vsaRamp(VSA.cr, g.rank == 1 ? 0.3 : 0.17, 0.12); VSA.m.forEach(function (m) { vsaRamp(m, 0, 0.5); }); if (O[1] && Math.abs(g.tc[O[1].i] - g.tc[O[0].i]) < 0.12) rpShutter(RPSFX.ac); }
+  if (VSA.on) { vsaRamp(VSA.cr, w.mine ? 0.3 : 0.17, 0.12); VSA.m.forEach(function (m) { vsaRamp(m, 0, 0.5); }); if (g.cl < 0.12) rpShutter(RPSFX.ac); }
   vsUi().classList.add('fin');
-  vsSay(vsRk(g.rank), 'end' + (g.rank == 1 ? ' w' : ''));
-  var o = VS.rec[VS.id] || (VS.rec[VS.id] = {}), b = o[g.h.i], v = [g.rank, +(-g.gain).toFixed(3)];
-  g.best = !b || v[0] < b[0] || (v[0] == b[0] && v[1] < b[1]);
-  if (g.best) { o[g.h.i] = v; try { localStorage.setItem('oishi-vao-san', JSON.stringify(VS.rec)); } catch (e) {} }
+  vsSay(w.name, 'end' + (w.mine ? ' w' : ''));
+}
+/* đếm vào thành tích trên máy, mỗi lần chạy một lượt */
+function vsCount(g) {
+  if (g.ct) return;
+  g.ct = 1;
+  var o = VS.rec[VS.id] || (VS.rec[VS.id] = { n: 0, w: {} }), w = g.O[0], k = vsKey(g.R, w);
+  o.n++;
+  if (w.mine) o.w[k] = (o.w[k] || 0) + 1;
+  try { localStorage.setItem('oishi-chay-lai', JSON.stringify(VS.rec)); } catch (e) {}
+}
+/* bỏ qua đường trường tới trước nước rút; đã ở nước rút thì tới thẳng kết quả */
+function vsSkip() {
+  var g = VS.g, R = g && g.R, D = R && R.dist;
+  if (!g || (VS.st != 'run' && VS.st != 'gate')) return;
+  if (VS.st == 'gate') { VS.t0 = 1e3; g.li = 3; return; }
+  if (g.x >= D * 0.6) { if (!g.done) { g.t = g.ends + 1.2; g.done = 1; g.cv = null; g.ti = null; vsAdv(0); } return vsEnd(); }
+  g.t = R.horses.reduce(function (t, h) { return Math.min(t, rp3TimeAt(R, h.i, D * 0.6)); }, 1e9);
+  while (g.ne < R.ev.length && R.ev[g.ne][0] <= g.t) g.ne++;
+  g.cv = null; g.ti = null;
 }
 
 /* ---------- lớp chữ trong trận ---------- */
@@ -23335,89 +23185,66 @@ function vsSkN(id) {
   var a = SKN && SKN[id], b = trc().sk[id], c = !a && !b && id >= 900000 ? trc().sk[id - 800000] || {} : null;
   return { n: (a && a[0]) || (b && b.n) || (c && c.n) || '', i: (a && a[1]) || (b && b.i) || (c && c.i) || 0, r: a ? a[2] : b ? { g: 2, u: 3, e: 3 }[b.r] || 1 : 1 };
 }
-function vsSkT(k) { return k.ac > 0 && k.ts + k.cs <= 0 ? X('Accel', 'Gia tốc') : k.ac > 0 ? X('Both', 'Cả hai') : X('Speed', 'Tốc độ'); }
 function vsHud() {
-  var g = VS.g, tap = matchMedia('(pointer: coarse)').matches || !pcOn();
-  $('vs').classList.toggle('tap', tap);
+  var g = VS.g, R = g.R;
   vsUi().className = 'vsui';
-  vsUi().innerHTML = '<div class="vsr"><b></b><span></span></div><div class="vsc"><div class="vsp">' + g.R.horses.map(function (h) { return '<i data-h="' + h.i + '"' + (h == g.me ? ' class="me"' : '') + '></i>'; }).join('') + '</div><b></b></div>' +
+  vsUi().innerHTML = '<div class="vsr"><b></b><span></span></div><div class="vsc"><div class="vsp">' + R.horses.map(function (h) { return '<i' + (h.mine ? ' class="me"' : '') + '></i>'; }).join('') + '</div><b></b></div>' +
     '<div class="vsb"><button type="button" data-vsm="1" aria-label="' + X('Sound', 'Âm thanh') + '" aria-pressed="' + !VS.mute + '">' + RPSFX_ICO(!VS.mute) + '</button><button type="button" data-vsp="1" aria-label="' + X('Pause', 'Tạm dừng') + '"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" fill="currentColor"/></svg></button></div>' +
     '<div class="vsq" aria-hidden="true"></div><div class="vsy" role="status"></div>' +
-    '<div class="vsd"><div class="vsk">' + g.s.bar.map(function (b, j) {
-      var n = vsSkN(b.k.id);
-      return '<button type="button" data-vss="' + j + '" class="r' + n.r + '" title="' + esc(n.n) + '"><span>' + (n.i ? '<img alt="" src="' + GTI + 'skill_icons/utx_ico_skill_' + n.i + '.png" onerror="this.remove()">' : '') + '<em>' + (j + 1) + '</em></span><b>' + esc(n.n) + '</b><small>' + vsSkT(b.k) + '</small></button>';
-    }).join('') + '</div><div class="vse"><span>HP</span><div><i></i><u></u></div></div>' +
-    '<p class="vsn">' + X('<kbd>↑</kbd><kbd>↓</kbd> lane <kbd>Space</kbd> push <kbd>Shift</kbd> ease', '<kbd>↑</kbd><kbd>↓</kbd> đổi làn <kbd>Space</kbd> bung sức <kbd>Shift</kbd> giữ sức') + '</p></div>' +
-    '<div class="vsj"><div><button type="button" data-vsj="up" aria-label="' + X('Outer lane', 'Ra làn ngoài') + '">' + VS_AR(0) + '</button><button type="button" data-vsj="dn" aria-label="' + X('Inner lane', 'Vào làn trong') + '">' + VS_AR(180) + '</button></div>' +
-    '<div><button type="button" class="ez" data-vsj="ez">' + X('Ease', 'Giữ sức') + '</button><button type="button" class="go" data-vsj="go">' + X('Push', 'Bung sức') + '</button></div></div>';
-  g.el = { r: vsUi().querySelector('.vsr b'), rg: vsUi().querySelector('.vsr span'), m: vsUi().querySelector('.vsc > b'), hp: vsUi().querySelector('.vse i'), nd: vsUi().querySelector('.vse u'), sk: [].slice.call(vsUi().querySelectorAll('.vsk button')), d: [].slice.call(vsUi().querySelectorAll('.vsp i')) };
+    '<div class="vsd"><button type="button" class="vsff" data-vsff="1">' + X('Skip ahead', 'Tua tới') + '<svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M1 2l5 5-5 5zM7 2l5 5-5 5z" fill="currentColor"/></svg></button><div class="vsk" style="--n:' + R.horses.length + '">' + R.horses.map(function (h) {
+      return '<button type="button" data-vsf="' + h.i + '" class="' + (h.mine && !R.kn ? 'me' : '') + '" aria-label="' + X('Follow ', 'Theo ') + esc(h.name) + '"><i></i><span style="background-image:url(' + cardSrc(h.card) + ')"></span></button>';
+    }).join('') + '</div></div>';
+  var q = function (s) { return [].slice.call(vsUi().querySelectorAll(s)); };
+  g.el = { r: q('.vsr b')[0], rg: q('.vsr span')[0], m: q('.vsc > b')[0], k: q('.vsk button'), d: q('.vsp i') };
+  vsFollow(g.f);
 }
-function VS_AR(r) { return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(' + r + 'deg)" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>'; }
+/* máy quay chuyển sang Uma i */
+function vsFollow(i) {
+  var g = VS.g, h = g.R.horses.filter(function (x) { return x.i == i; })[0];
+  g.f = i;
+  g.hh = 0;
+  g.el.k.forEach(function (b, k) { b.setAttribute('aria-pressed', g.R.horses[k] == h); });
+  g.el.rg.textContent = h.name;
+}
 function vsSay(t, c) {
   var e = vsUi().querySelector('.vsy');
   if (e) e.innerHTML = '<b class="' + (c || '') + '">' + esc(t) + '</b>';
 }
 function vsSkillOn(id) {
-  var n = vsSkN(id), j = VS.g.s.bar.findIndex(function (b) { return b.k.id == id; });
+  var n = vsSkN(id);
   if (n.n) vsSay(n.n, 'sk r' + n.r);
-  if (j >= 0) VS.g.el.sk[j].classList.add('used');
   if (VSA.on && RPSFX.ac && n.r >= 2) rpChime(RPSFX.ac);
 }
 function vsHudT(g, H, dt) {
-  var s = g.s, L = s.L, E = g.el, q = H.filter(function (x) { return x.me; })[0], o = H.filter(function (x) { return x.gh; })[0];
-  E.hp.style.transform = 'scaleX(' + Math.max(0, s.hp / s.hpM).toFixed(3) + ')';
-  H.forEach(function (x) { if (!x.gh) { var i = g.R.horses.indexOf(x.h); E.d[i].style.left = (Math.min(1, x.d / L) * 100).toFixed(2) + '%'; } });
-  s.bar.forEach(function (b, j) {
-    if (!b.on) return;
-    E.sk[j].style.setProperty('--u', Math.max(0, 1 - (s.t - b.on) / b.k.dur).toFixed(3));
-  });
+  var L = g.R.dist, E = g.el, n = H.length;
+  H.forEach(function (x) { E.d[g.R.horses.indexOf(x.h)].style.left = (Math.min(1, x.d / L) * 100).toFixed(2) + '%'; });
   g.ht = (g.ht || 0) + dt;
   if (g.ht < 0.1 && g.hh) return;
   g.ht = 0; g.hh = 1;
-  E.nd.style.left = Math.min(100, (vsNeed(s) / s.hpM) * 100).toFixed(1) + '%';
-  E.hp.parentNode.classList.toggle('low', s.hp < vsNeed(s) * 0.97 && !s.fin);
-  E.hp.parentNode.parentNode.classList.toggle('hot', VS.I.p > 0 && VS.st == 'run');
-  E.m.textContent = s.fin ? '' : Math.max(0, Math.round(L - s.x)) + ' m';
-  if (VS.st == 'run') {
-    E.r.innerHTML = (s.fin ? g.rank : vsRank(H)) + '<small>/' + g.R.horses.length + '</small>';
-    /* so với bóng của trận thật; Oishi Kinen không có trận thật thì so với Uma dẫn đầu */
-    if (!o) o = H.filter(function (x) { return !x.me; })[0];
-    var df = s.fin ? 0 : q.v - o.v;
-    E.rg.textContent = !s.fin ? (g.R0.kn ? X('vs. leader ', 'so với đầu ') : X('vs. then ', 'so trận thật ')) + (df >= 0 ? '+' : '−') + Math.abs(df).toFixed(1).replace('.', LANG == 'vi' ? ',' : '.') + ' m' : '';
-    E.rg.className = df >= 0 ? 'up' : '';
-  }
+  E.m.textContent = g.done ? '' : Math.max(0, Math.round(L - H[0].d)) + ' m';
+  if (VS.st != 'run' || g.t < 1) return;
+  E.r.innerHTML = H.findIndex(function (x) { return x.h.i == g.f; }) + 1 + '<small>/' + n + '</small>';
+  /* dải chân dung xếp theo thứ tự đang chạy, dẫn đầu ở ngoài cùng bên trái */
+  H.forEach(function (x, j) { var b = E.k[g.R.horses.indexOf(x.h)]; if (b.p != j) { b.p = j; b.style.order = j; b.firstChild.textContent = j + 1; } });
 }
 
 /* ---------- kết quả ---------- */
 function vsEnd() {
-  var g = VS.g, R = g.R, K = g.K, O = R.horses.slice().sort(function (a, b) { return a.fo - b.fo; }), t0 = g.tc[O[0].i], w0 = R.horses.length, re = g.h.fo + 1, S = VS.S;
+  var g = VS.g, R = g.R, kn = R.kn, t0 = g.O[0].t, one = function (r) { return r.horses.filter(function (h) { return h.i == vsMine(VS.g.R0)[VS.i].i; })[0]; };
   cancelAnimationFrame(VS.raf);
   VS.st = 'end';
-  var up = re - g.rank, ds = Math.abs(g.gain) < 0.0005 ? X('Same time as then', 'Bằng đúng giờ cũ') : g.gain > 0 ? vsSec(g.gain) + X(' faster', ' nhanh hơn') : vsSec(g.gain) + X(' slower', ' chậm hơn');
-  $('vs').className = 'vs end' + (R.kn ? ' kn' : '');
+  vsCount(g);
+  /* Final: Uma về trước nhất của đội; Oishi Kinen: Uma đã chọn */
+  var h = kn ? one(R) : g.O.filter(function (x) { return x.mine; })[0], b = vsWins(VS.id, kn ? h : null), old = vsMine(g.R0)[0];
+  $('vs').className = 'vs end' + (kn ? ' kn' : '');
   vsUi().className = 'vsui';
-  vsUi().innerHTML = '<div class="vsh"><button type="button" class="vsx" data-vsx="1" aria-label="' + X('Close', 'Đóng') + '">×</button></div><div class="vso"><small>' + (R.kn ? 'Oishi Kinen' : 'CM ' + R.cm) + ' · ' + esc(g.h.name) + '</small><h3 class="' + (g.rank == 1 ? 'w' : '') + '">' + vsRk(g.rank) + '</h3>' +
-    '<p>' + (R.kn ? '' : X('Then: ', 'Trận thật: ') + vsRk(re).toLowerCase() + (up > 0 ? ' <b>+' + up + '</b>' : '') + ' · ') + (R.kn ? X('Time ', 'Giờ chạy ') + rp3Clock(g.me.t) : ds) + '</p>' +
+  vsUi().innerHTML = '<div class="vsh"><button type="button" class="vsx" data-vsx="1" aria-label="' + X('Close', 'Đóng') + '">×</button></div><div class="vso"><small>' + (kn ? 'Oishi Kinen' : 'CM ' + R.cm) + ' · ' + esc(h.name) + '</small><h3 class="' + (h.fo ? '' : 'w') + '">' + vsRk(h.fo + 1) + '</h3>' +
+    '<p><b>' + vsTally(b) + '</b>' + (kn ? '' : ' · ' + X('Then: ', 'Trận thật: ') + vsRk(old.fo + 1).toLowerCase()) + '</p>' +
     '<div class="jfb"><button type="button" class="jfbt pm" data-vsgo="1">' + X('Run again', 'Chạy lại') + '</button><button type="button" class="jfbt" data-vsrp="1">' + JF_PLAY + X('Watch', 'Xem lại') + '</button>' + (vsFilmOk() ? '<button type="button" class="jfbt" data-vsfm="1">' + FM_ICO + X('Make video', 'Tạo video') + '</button>' : '') + '<button type="button" class="jfbt" data-vsmn="1">' + X('Other race', 'Trận khác') + '</button></div></div>' +
-    '<ol class="vsz">' + O.map(function (h) {
-      return '<li' + (h == g.me ? ' class="me"' : '') + '><i>' + (h.fo + 1) + '</i><span style="background-image:url(' + cardSrc(h.card) + ')"></span><b>' + esc(h.name) + '</b><em>' + (h.fo ? '+' + ((g.tc[h.i] - t0) * K).toFixed(2) : rp3Clock(g.tc[h.i] * K)) + '</em></li>';
+    '<ol class="vsz">' + g.O.map(function (x) {
+      return '<li' + ((kn ? x == h : x.mine) ? ' class="me"' : '') + '><i>' + (x.fo + 1) + '</i><span style="background-image:url(' + cardSrc(x.card) + ')"></span><b>' + esc(x.name) + '</b><em>' + (x.fo ? '+' + (x.t - t0).toFixed(2) : rp3Clock(x.t)) + '</em></li>';
     }).join('') + '</ol>';
-  if (VSA.on) vsaRamp(VSA.cr, 0.04, 1.5);
-  VS.rp = vsReplay(g);
-}
-/* lần chạy vừa rồi thành một trận hoàn chỉnh, xem được bằng replay và phim như trận thật */
-function vsReplay(g) {
-  var R0 = g.R0, i = g.h.i, T = g.tr, D = R0.dist, end = Math.max(R0.fr[R0.fr.length - 1][0], g.s.fin + 0.1), at = function (t) {
-    if (t >= g.s.fin) return [D + (t - g.s.fin) * 17, 17, g.s.hp];
-    for (var k = 1; k < T.length; k++) if (T[k][0] >= t) { var a = T[k - 1], b = T[k], w = (t - a[0]) / Math.max(1e-6, b[0] - a[0]); return [1, 2, 3].map(function (j) { return a[j] + (b[j] - a[j]) * w; }); }
-    var z = T[T.length - 1], w2 = (t - z[0]) / Math.max(1e-6, g.s.fin - z[0]);
-    return [z[1] + (D - z[1]) * w2, z[2], z[3]];
-  };
-  var F = R0.fr.slice(), z = F[F.length - 1];
-  while (z[0] < end) { z = [z[0] + 0.25, z[1].map(function (v) { return v + 4; }), z[2], z[3]]; F.push(z); }
-  /* thêm khung ở đúng giờ Uma của bạn qua vạch để thứ hạng khớp tới phần nghìn giây */
-  F = F.map(function (f) { var q = at(f[0]), o = f.slice(); [1, 2, 3].forEach(function (j) { if (f[j]) { o[j] = f[j].slice(); o[j][i] = q[j - 1]; } }); return o; });
-  return Object.assign({}, R0, { horses: g.R.horses.map(function (h) { return Object.assign({}, h, { t: g.tc[h.i] * g.K, tr: g.tc[h.i] }); }), ev: g.R.ev.slice().sort(function (a, b) { return a[0] - b[0]; }), fr: F, vs: 1 });
+  if (VSA.on) { VSA.m.forEach(function (m) { vsaRamp(m, 0, 0.5); }); vsaRamp(VSA.cr, 0.04, 1.5); }
 }
 /* xem lại lần chạy vừa rồi bằng máy quay truyền hình của replay */
 function vsWatch() {
@@ -23448,11 +23275,11 @@ function vsEndBack() {
 /* video của lần chạy: dùng nguyên máy quay phim CM (28_phim.js), chỉ lấy các cảnh chạy */
 function vsFilmOk() { return 'VideoEncoder' in window && !!FM_ICO; }
 function vsFilm() {
-  var R = VS.rp, kn = R && R.kn, h = VS.g && VS.g.h;
+  var R = VS.rp, kn = R && R.kn, h = VS.g && VS.g.O[0];
   if (!R || FM) return;
   vsFree();
   var tag = kn ? 'Oishi Kinen' : 'CM ' + R.cm, d = { tag: tag, cup: h.name, file: (kn ? 'Kinen' : 'CM' + R.cm) + '_vao_san' };
-  var F = (FM = Object.assign(fmWin(X('Your run', 'Lần chạy của bạn'), tag + ' · ' + h.name, FM_W, FM_H), { R: R, d: d, L: fmScenes(R).filter(function (x) { return x.k == 'run'; }) }));
+  var F = (FM = Object.assign(fmWin(X('This run', 'Lần chạy lại này'), tag + ' · ' + h.name, FM_W, FM_H), { R: R, d: d, L: fmScenes(R).filter(function (x) { return x.k == 'run'; }) }));
   F.all = F.L.reduce(function (n, x) { return n + x.d; }, 0);
   R.horses.forEach(function (q) { fmCors(cardSrc(q.card)); });
   fmRun(F, function () { return um2Load(R); });
@@ -23464,11 +23291,10 @@ function vsPause() {
   VS.was = VS.st;
   VS.st = 'pause';
   cancelAnimationFrame(VS.raf);
-  VS.I = { p: 0, y: 0 }; VS.key = {};
   if (VSA.on) vsaRamp(VSA.g, 0, 0.05);
   var e = document.createElement('div');
   e.className = 'vspz';
-  e.innerHTML = '<button type="button" class="jfbt pm" data-vsct="1">' + X('Continue', 'Chạy tiếp') + '</button><button type="button" class="jfbt" data-vsgo="1">' + X('Restart', 'Chạy lại từ đầu') + '</button><button type="button" class="jfbt" data-vsmn="1">' + X('Leave', 'Rời sân') + '</button>';
+  e.innerHTML = '<button type="button" class="jfbt pm" data-vsct="1">' + X('Continue', 'Chạy tiếp') + '</button><button type="button" class="jfbt" data-vsmn="1">' + X('Leave', 'Rời sân') + '</button>';
   vsUi().appendChild(e);
   e.firstChild.focus({ preventScroll: true });
 }
@@ -23482,7 +23308,7 @@ function vsCont() {
   VS.raf = requestAnimationFrame(vsTick);
 }
 function vsClick(e) {
-  var t = e.target.closest('[data-vsx],[data-vsid],[data-vsu],[data-vsgo],[data-vsmn],[data-vsrp],[data-vsbk],[data-vsp],[data-vsct],[data-vsm],[data-vsfm]');
+  var t = e.target.closest('[data-vsx],[data-vsid],[data-vsu],[data-vsgo],[data-vsmn],[data-vsrp],[data-vsbk],[data-vsp],[data-vsct],[data-vsm],[data-vsfm],[data-vsff],[data-vsf]');
   if (!t) return;
   var d = t.dataset;
   if (d.vsx) return vsClose();
@@ -23495,6 +23321,8 @@ function vsClick(e) {
   if (d.vsfm) return vsFilm();
   if (d.vsp) return vsPause();
   if (d.vsct) return vsCont();
+  if (d.vsff) return vsSkip();
+  if (d.vsf) return vsFollow(+d.vsf);
   if (d.vsm) {
     VS.mute = !VS.mute;
     try { localStorage.setItem('oishi-vao-san-am', VS.mute ? '0' : '1'); } catch (x) {}
@@ -23502,36 +23330,6 @@ function vsClick(e) {
     t.setAttribute('aria-pressed', !VS.mute);
     if (VS.mute) vsaStop(); else { vsaStart(); if (VS.st == 'run') vsaPlay(); }
   }
-}
-/* giữ nút trên màn cảm ứng: mỗi ngón một nút */
-var VS_PT = {};
-function vsHold() {
-  var k = VS.key, p = Object.keys(VS_PT).map(function (i) { return VS_PT[i]; }), on = function (n) { return p.indexOf(n) >= 0; }, r = VS.g && VS.S && VS.g.s.G.d == 'l' ? -1 : 1;
-  /* mũi tên ngang: cùng hướng chạy trên màn hình là bung sức, ngược hướng là giữ sức */
-  var fw = r > 0 ? k.ArrowRight : k.ArrowLeft, bw = r > 0 ? k.ArrowLeft : k.ArrowRight;
-  VS.I.p = k[' '] || fw || on('go') ? 1 : k.Shift || bw || on('ez') ? -1 : 0;
-  VS.I.y = (k.ArrowUp || k.w || on('up') ? 1 : 0) - (k.ArrowDown || k.s || on('dn') ? 1 : 0);
-  [].forEach.call(document.querySelectorAll('#vs [data-vsj]'), function (b) { b.classList.toggle('on', on(b.dataset.vsj)); });
-}
-function vsPad(e) {
-  var b = e.target.closest('[data-vsj],[data-vss]');
-  if (!b || (VS.st != 'run' && VS.st != 'gate')) return;
-  e.preventDefault();
-  if (b.dataset.vss) { if (VS.st == 'run') vsUse(VS.g.s, +b.dataset.vss) && vsPush(); return; }
-  try { b.setPointerCapture(e.pointerId); } catch (x) {}
-  VS_PT[e.pointerId] = b.dataset.vsj;
-  vsHold();
-}
-function vsPadUp(e) {
-  if (!(e.pointerId in VS_PT)) return;
-  delete VS_PT[e.pointerId];
-  vsHold();
-}
-/* skill bấm giữa hai bước tính: đưa ngay vào trận để hiện hiệu ứng */
-function vsPush() {
-  var g = VS.g, e = g.s.ev[g.s.ev.length - 1];
-  g.R.ev.push(e);
-  vsSkillOn(e[2]);
 }
 window.addEventListener('keydown', function (e) {
   if (!VS.st || $('vs').hidden || FM) return;
@@ -23547,15 +23345,8 @@ window.addEventListener('keydown', function (e) {
     return;
   }
   if (!run) return;
-  if (/^[1-9]$/.test(k)) { if (!e.repeat && VS.st == 'run' && vsUse(VS.g.s, k - 1)) vsPush(); return; }
-  if (/^(Arrow|Shift$| $|w$|s$)/.test(k)) { e.preventDefault(); VS.key[k] = 1; vsHold(); }
+  if (run && (k == 'ArrowRight' || (k == ' ' && !document.querySelector('#vs button:focus-visible')))) { e.preventDefault(); if (!e.repeat) { if (k == ' ') vsPause(); else vsSkip(); } }
 }, true);
-window.addEventListener('keyup', function (e) {
-  if (!VS.st) return;
-  delete VS.key[e.key.length == 1 ? e.key.toLowerCase() : e.key];
-  if (VS.st == 'run' || VS.st == 'gate') { e.preventDefault(); vsHold(); }
-}, true);
-window.addEventListener('blur', function () { VS_PT = {}; VS.key = {}; vsPause(); });
 document.addEventListener('visibilitychange', function () { if (document.hidden) vsPause(); });
 window.addEventListener('resize', function () {
   if (VS.st == 'menu' && VS.S && vsRace(VS.id) == VS.S.R0) requestAnimationFrame(function () { if (VS.st == 'menu' && VS.S) vsBack(VS.S.R0); });
