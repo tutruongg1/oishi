@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v16.8': 'Make video in replays and Take the track now saves the whole race, from the gate until everyone has finished, with no part cut out',
   'v16.7': 'New CM report in Hall of Fame: your ace stands inside the real course of that cup, every race is a glowing post (a loss is a hollow dot), and the bottom line shows all your CMs so far. Save report saves this same sheet as a 1080×1440 image and replaces the Night and Newsprint styles. LoH uses the same design',
   'v16.6.1': 'First person view and the CM 19 film: the Umas ahead no longer jerk from side to side. Corners and the finish line are smoother in every camera too',
   'v16.6': '3D course in longer races: the rail and hedge of the starting chute no longer cut across the track on the second lap. The chute now works like a real one: it sits outside the main course with a rail behind the gate, and a movable rail closes it once the field has gone',
@@ -3711,6 +3712,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v16.8', Ngày: 46381, Loại: 'Sửa', 'Nội dung': 'Tạo video từ replay và Vào sân giờ lưu trọn trận, từ cổng xuất phát đến khi cả đoàn về đích, không còn cắt đoạn giữa.' },
   { 'Phiên bản': 'v16.7', Ngày: 46381, Loại: 'Thêm', 'Nội dung': 'Phiếu tổng kết CM ở Hall of Fame: ace đứng giữa vòng đua thật của kỳ đó, mỗi trận là một cọc sáng (thua là chấm rỗng), đáy phiếu là mọi kỳ CM từ đầu. Nút Lưu báo cáo lưu đúng phiếu này thành ảnh 1080×1440, thay hai kiểu Bản Đêm và Báo giấy. LoH dùng chung mẫu.' },
   { 'Phiên bản': 'v16.6.1', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Góc Mắt Uma và phim CM 19: các Uma phía trước không còn giật sang hai bên. Khúc cua và lúc qua vạch đích cũng êm hơn ở mọi góc quay.' },
   { 'Phiên bản': 'v16.6', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Sân 3D ở đường dài: rào và hàng cây của nhánh xuất phát không còn chắn ngang đường ở vòng hai. Nhánh giờ như sân thật: nằm phía ngoài vòng chính, sau lưng cổng có rào chặn, đoàn chạy qua rồi thì rào di động khép miệng nhánh lại.' },
@@ -8152,6 +8154,7 @@ function rp3Hud(S, M, H, pts, pulses, t, lead, opt, dt, fin, glow) {
     /* đỉnh đầu khối 3D trên màn hình: nhãn đặt ngay trên đó */
     var top = rp3Proj(S, M, v3a(pts[r], [0, 1.05 * UM2_H * (x.fs || 1), 0])) || p, hh = Math.abs(p[1] - top[1]);
     x.sy = top[1] - 4;
+    x.sx = p[0];
     var hinh = um2Hud(S, c, x, p, hh / 1.05, glow[x.h.i] || 0);
     /* cận cảnh mà chưa có hình chibi: huy hiệu tròn ảnh Uma (của bạn viền hồng, người dẫn viền trắng) để biết ai là ai.
        Phim CM trên app điện thoại không dùng được hình chibi (ảnh khác trang): mọi Uma đều có huy hiệu, đứng ngay trên sân */
@@ -17831,7 +17834,7 @@ document.addEventListener('click', function (e) {
 
 ;
 /* js/28_phim.js */
-/* Phim CM (v12.4; khung quay dùng chung với phim mùa giải 46_phim_mua.js): xuất trận chung kết 3D thành video MP4 ngắn ngay trên máy: mở đầu, xuất phát, nước rút, kết quả.
+/* Phim CM (v12.4; khung quay dùng chung với phim mùa giải 46_phim_mua.js): xuất trận chung kết 3D thành video MP4 ngay trên máy: mở đầu, trọn trận, kết quả.
    Dựng khung 3D riêng (rp3Init / rp3Draw, 20_race3d.js), ghép chữ lên canvas 1280×720, mã hoá từng khung bằng WebCodecs (H.264, 30 khung/giây)
    rồi tự đóng gói MP4 (fmMp4). Từng khung có giờ riêng nên máy chậm vẫn ra video mượt. Không gửi gì ra ngoài. */
 'use strict';
@@ -17844,17 +17847,11 @@ var FM_F = "Outfit,'Oishi Sym','Segoe UI',system-ui,sans-serif";
 function fmOk(id) {
   return !!(RACES[id] && 'VideoEncoder' in window && ov9Geo(RACES[id]) && rp3Ok());
 }
-/* các cảnh: { k: 'in' | 'run' | 'out', d: giây phim } ; 'run' chạy replay từ a đến b (giây mô phỏng).
-   Xuất phát 5 giây, rồi từ 600 m cuối đến 2 giây sau khi Uma của bạn (tối đa hạng 4) qua đích; trận ngắn thì chạy liền */
+/* các cảnh: { k: 'in' | 'run' | 'out', d: giây phim } ; 'run' chạy replay từ a đến b (giây mô phỏng): trọn trận, từ cổng xuất phát
+   đến khi cả đoàn qua đích và dừng lại, đúng như xem replay (v16.8; trước đó bỏ đoạn giữa) */
 function fmScenes(R) {
-  var K = rp3Scale(R), T1 = rpT1(R), tc = rpCross(R), H = R.horses.slice().sort(function (a, b) { return a.fo - b.fo; });
-  var me = H.filter(function (h) { return h.mine; })[0], last = H[Math.min(3, H.length - 1, Math.max(0, me ? me.fo : 0))], a = 0;
-  R.fr.some(function (f) { if (Math.max.apply(null, f[1]) >= R.dist - 600) return true; a = f[0]; });
-  var b = Math.min(T1, (tc[last.i] == null ? T1 : tc[last.i]) + 2 / K), s = 5 / K, out = [{ k: 'in', d: 2.6 }];
-  if (s < a - 1) out.push({ k: 'run', a: 0, b: s }, { k: 'run', a: a, b: b });
-  else out.push({ k: 'run', a: 0, b: b });
-  out.push({ k: 'out', d: 4 });
-  return out.map(function (x) { if (x.k == 'run') x.d = (x.b - x.a) * K; return x; });
+  var T1 = rpT1(R);
+  return [{ k: 'in', d: 2.6 }, { k: 'run', a: 0, b: T1, d: T1 * rp3Scale(R) }, { k: 'out', d: 4 }];
 }
 
 /* ---------- vẽ ---------- */
@@ -17925,6 +17922,9 @@ function fmRace(c, F, t) {
   fmBox(c, FM_W - 72 - w, 32, w + 40, 52);
   fmTxt(c, left, FM_W - 52, 69, 30, 600, '#fff', 'right');
   var L = H.map(function (x, r) { return [r, x]; }).filter(function (q) { return q[0] < 3 || q[1].h.mine; }), h = L.length * 46 + 20, y = FM_H - 32 - h;
+  c.save();
+  c.globalAlpha = fmBen(F, H, y);
+  if (F.ben) c.translate(FM_W - 464, 0);
   fmBox(c, 32, y, 400, h);
   L.forEach(function (q, i) {
     var x = q[1], yy = y + 33 + i * 46, im = rp3Img(cardSrc(x.h.card)), me = x.h.mine;
@@ -17936,6 +17936,20 @@ function fmRace(c, F, t) {
     fmTxt(c, x.h.name, 130, yy + 8, 21, 600, me ? '#ff6aa9' : '#fff');
     if (q[0] && x.d < R.dist) fmTxt(c, '−' + (lead - x.d).toFixed(1) + ' m', 414, yy + 8, 18, 500, 'rgba(255,255,255,.65)', 'right');
   });
+  c.restore();
+}
+/* bảng thứ tự đứng góc dưới bên trái (F.ben = 0) hay phải (1): Uma chạy vào sau bảng quá 0,4 giây mà góc kia thoáng hơn thì mờ đi rồi hiện ở góc kia.
+   y = mép trên của bảng; trả độ mờ của bảng ở khung này */
+function fmBen(F, H, y) {
+  var S = F.S, dem = function (b) {
+    return H.filter(function (x) { var p = (x.sx / S.hw) * FM_W, q = (x.sy / S.hh) * FM_H + 30; return (b ? p > FM_W - 450 && p < FM_W : p > 0 && p < 450) && q > y - 60 && q < FM_H; }).length;
+  };
+  F.ben = F.ben || 0;
+  F.che = dem(F.ben) > dem(1 - F.ben) ? (F.che || 0) + 1 / FM_FPS : 0;
+  if (F.che > 0.4) F.doi = 1;
+  F.mo = Math.max(0, Math.min(1, (F.mo == null ? 1 : F.mo) + (F.doi ? -4 : 4) / FM_FPS));
+  if (F.doi && !F.mo) { F.ben = 1 - F.ben; F.doi = F.che = 0; }
+  return F.mo;
 }
 /* vẽ khung kế tiếp (dt giây phim); trả false khi hết phim. Chuyển cảnh mờ 0,35 giây */
 function fmFrame(F, dt) {
