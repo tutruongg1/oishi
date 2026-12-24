@@ -311,7 +311,7 @@ var VAL = {
   'Sửa Cup Key (dạng CM-23)': 'Fix the cup key (like CM-23)',
   'Wins lớn hơn Races': 'More wins than races',
   'Sửa Wins / Races': 'Fix wins / races',
-  'Uma ở Slot 1 khác My Uma trong Nhật ký PvP': 'Team slot 1 differs from your ace Uma',
+  'Uma của tôi trong Nhật ký PvP không có trong đội hình': 'Your Uma in the PvP log is not in the team',
   'Sửa cho khớp': 'Make them match',
   'Uma ở Đội hình không có trong danh sách Uma': 'Team Uma not in the Uma list',
   'Chọn Uma đúng như cột Display Name ở dmUma': 'Pick the Uma from the list',
@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v16.1': 'Save a CM Final replay and Oishi records it: place, your best Uma and the top rival go to PvP and Journey by themselves. A result you typed is never replaced',
   'v16.0': 'Take the track: run your Finals again with your own hands. Rivals run exactly as in the replay while you steer your Uma (lane, push, skills) to win back the races you lost. Oishi Kinen puts every Uma who ran a Final for you into one snowy night race. CM 23 opens by itself once its replay is saved',
   'v15.6': 'The top of Home has its own backdrop: the course of the next CM or LoH under the lights, with your Uma standing on the track. It changes by itself with each cup',
   'v15.5': 'Pull advice for a low spender: choose the styles you play (now Front + Pace), keep only Supports uma.guide rates for them, see which planned banners to drop, with MLB odds and your borrowed card counted. A skill alone is no longer a reason to pull',
@@ -1107,12 +1108,13 @@ var OE = (function () {
     });
     var names = dmUma.map(function (u) { return u['Display Name']; }), cups = dmCup.map(function (c) { return c['Cup Key']; });
     var me = index(gCup, 'Cup Key');
-    var out = keep.concat(W).map(function (r) {
+    var all = keep.concat(W);
+    var out = all.map(function (r) {
       var m = me[r['Cup Key']], my = m ? m['My Uma'] : null;
       return Object.assign({}, r, {
         'Cup Exists': cups.indexOf(r['Cup Key']) >= 0 ? 'Yes' : 'No',
         'Uma Valid': blank(r.Uma) ? null : names.indexOf(r.Uma) >= 0 ? 'Yes' : 'No',
-        'Matches Log': r.Slot !== 1 ? null : blank(my) ? null : my === r.Uma ? 'Yes' : 'No',
+        'Matches Log': r.Slot !== 1 ? null : blank(my) ? null : all.some(function (q) { return q['Cup Key'] === r['Cup Key'] && q.Uma === my; }) ? 'Yes' : 'No', /* v16.1: Uma về đích tốt nhất có thể đứng ở bất kỳ ô nào của đội */
       });
     });
     return sortBy(out, [['Cup Key', 1], ['Slot', 1]]);
@@ -1406,7 +1408,7 @@ var OE = (function () {
       [21, 'Dòng mốc thiếu ticket', Last == null ? 1 : Last['Uma Tickets'] == null || Last['Support Tickets'] == null ? 1 : 0, 'Ghi đủ 2 loại ticket ở dòng mới nhất'],
       [22, 'Đội hình: Cup Key không có trong danh mục', rc(Team, function (r) { return r['Cup Exists'] === 'No'; }), 'Sửa Cup Key (dạng CM-23)'],
       [23, 'Wins lớn hơn Races', rc(Cup, function (r) { return r.Wins != null && r.Races != null && r.Wins > r.Races; }), 'Sửa Wins / Races'],
-      [24, 'Uma ở Slot 1 khác My Uma trong Nhật ký PvP', rc(Team, function (r) { return r['Matches Log'] === 'No'; }), 'Sửa cho khớp'],
+      [24, 'Uma của tôi trong Nhật ký PvP không có trong đội hình', rc(Team, function (r) { return r['Matches Log'] === 'No'; }), 'Sửa cho khớp'],
       [25, 'Uma ở Đội hình không có trong danh sách Uma', rc(Team, function (r) { return r['Uma Valid'] === 'No'; }), 'Chọn Uma đúng như cột Display Name ở dmUma'],
       [26, 'Có Wins mà thiếu Races (hoặc ngược lại)', rc(Cup, function (r) { return (r.Wins == null) !== (r.Races == null); }), 'Ghi đủ cả hai'],
       [27, 'Hằng số bị trống hoặc không phải số', rc(Konst, function (r) { return typeof r.Value !== 'number'; }), 'Sửa ở Cài đặt → Nâng cao'],
@@ -2255,7 +2257,9 @@ function build(D) {
         g = 'Open';
         rk = +mm[1];
       }
-      var chua = r['Tình trạng'] == 'Chưa tới',
+      /* v16.1: đã có hạng và Final đã bắt đầu thì tính luôn, không đợi hết ngày cuối của kỳ */
+      var cs = cmSched(sc),
+        chua = r['Tình trạng'] == 'Chưa tới' && !(rk && cs && cs[4][1] <= nowVN()),
         toi = r['Uma của tôi'] || null,
         dt = r['Uma đối thủ'] || null;
       /* Hạng 1 → Uma của tôi về nhất; còn lại → Uma đối thủ về nhất, Uma của tôi về nhì */
@@ -3702,6 +3706,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v16.1', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Lưu replay trận Final CM là Oishi tự ghi: hạng, Uma về đích tốt nhất và đối thủ đứng đầu vào thẳng PvP và Journey. Kết quả bạn đã tự ghi thì giữ nguyên.' },
   { 'Phiên bản': 'v16.0', Ngày: 46380, Loại: 'Thêm', 'Nội dung': 'Vào sân: chạy lại trận Final bằng chính tay bạn. Đối thủ chạy đúng như replay, bạn điều khiển Uma của mình (đổi làn, bung sức, bấm skill) để gỡ những trận từng thua. Oishi Kinen gom mọi Uma từng vào Final cho bạn vào một trận đêm tuyết. CM 23 tự mở khi có replay.' },
   { 'Phiên bản': 'v15.6', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Đầu trang Home có nền riêng: sân của kỳ CM / LoH kế tiếp lúc lên đèn, Uma của bạn đứng trên mặt sân. Sang kỳ mới thì sân tự đổi.' },
   { 'Phiên bản': 'v15.5', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Gợi ý pull theo người nạp ít: chọn style bạn theo (đang là Front + Pace), chỉ giữ Support uma.guide khuyên và hợp style đó, chỉ ra banner nên bỏ khỏi kế hoạch, tính cơ hội MLB và ô mượn thẻ. Skill không còn tự thành lý do pull.' },
@@ -21515,6 +21520,91 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-ghi]');
   if (b) gtOpen(b.dataset.ghi);
 });
+
+/* ---------- v16.1: replay Final (file CM23.json trong thư mục replay) tự ghi hạng, Uma và đối thủ ---------- */
+/* kết quả của đội mình trong replay Final: [hạng 0–2, thẻ Uma về tốt nhất, thẻ đối thủ về tốt nhất].
+   Hạng là hạng của ĐỘI (theo Uma về tốt nhất của mỗi đội), không phải thứ tự về đích: khớp cả 12 kỳ đã ghi tay (CM 11–22) */
+function gtRepRes(R) {
+  var h = R.horses.slice().sort(function (a, b) { return a.fo - b.fo; }), me = h.filter(function (x) { return x.mine; })[0], op = h.filter(function (x) { return !x.mine; })[0], tm = [];
+  h.forEach(function (x) { if (tm.indexOf(x.tm) < 0) tm.push(x.tm); });
+  return me && op && me.tm != null && tm.length == 3 ? [tm.indexOf(me.tm), me.card, op.card] : null;
+}
+/* dòng `pvp` mới cho kỳ n, hoặc null. Chỉ điền ô còn trống; bảng (Final A / B) suy từ vé, chưa biết thì để hạng cho người dùng chọn */
+function gtRepRec(old, R, name) {
+  var q = gtRepRes(R);
+  if (!q || (old && old.rank)) return null;
+  var g = { A: 0, B: 1 }[gtGroups(gtNorm(old && old.t).t, [true, true])[1]];
+  var r = Object.assign({ k: 'CM-' + R.cm, rank: '', me: '', opp: '' }, old || {});
+  if (g != null) r.rank = V51_GRP[g][1][q[0]];
+  r.me = r.me || name(q[1]) || '';
+  r.opp = r.opp || name(q[2]) || '';
+  return old && old.rank == r.rank && (old.me || '') == r.me && (old.opp || '') == r.opp ? null : r;
+}
+var GT_REP = { sig: null, busy: false };
+/* lưu replay mới lúc Oishi đang mở: quay lại trang là đọc */
+async function gtRepLoad() {
+  var L = [];
+  for await (var e of RP.dir.values()) {
+    if (e.kind != 'file' || !/^CM\s*\d+.*\.json$/i.test(e.name)) continue;
+    var f = await e.getFile();
+    L.push(e.name + '|' + f.lastModified + '|' + f.size);
+  }
+  var s = L.sort().join('\n'), old = GT_REP.sig;
+  if (old != null && old != s) {
+    await rpLoadDir(RP.dir);
+    nhRefresh();
+    if (typeof phoneSyncSoon == 'function') phoneSyncSoon(1500);
+  }
+  GT_REP.sig = s;
+}
+async function gtRepRun() {
+  if (GT_REP.busy || NH_SHARE || typeof RP == 'undefined' || !RP.dir || !window.M || !D || !D.tblCM) return;
+  GT_REP.busy = true;
+  try {
+    if ((await RP.dir.queryPermission({ mode: 'read' })) != 'granted') return;
+    await gtRepLoad();
+    /* mỗi replay chỉ tự ghi một lần: bạn xoá hoặc sửa kết quả sau đó thì giữ theo bạn */
+    var st = {};
+    try { st = JSON.parse(localStorage.getItem('oishi-cmfin') || '{}') || {}; } catch (e) {}
+    var name = function (id) { return (M.umaName || {})[id] || ''; };
+    /* kỳ cũ có kết quả ở dữ liệu nền, không nằm trong nhap.json: phải xét cả ở đó, không thì dòng mới đè mất */
+    var xl = function (k) {
+      var r = (D.tblNhatKy || []).filter(function (z) { return nhPvpKey(z) == k; })[0], s = r ? nhPvpState(r) : null;
+      return s && (s.rank || s.me || s.opp || s.n != null) ? { k: k, rank: s.rank, me: s.me, opp: s.opp, w: s.w, n: s.n } : null;
+    };
+    var plan = function () {
+      return D.tblCM.map(function (r) {
+        var n = num(r['CM']), R = RACES[n], sc = cmSched(r);
+        return R && sc && sc[4][1] <= nowVN() && st[n] != faSig(R) ? gtRepRec(nhPvpOf('CM-' + n) || xl('CM-' + n), R, name) : null;
+      }).filter(Boolean);
+    };
+    if (!plan().length) return;
+    try { await nhPull(); } catch (e) {} /* có thể vừa ghi trên điện thoại */
+    var L = plan(), at = new Date().toISOString();
+    if (!L.length) return;
+    L.forEach(function (r) {
+      r.at = at;
+      NH.pvp = NH.pvp.filter(function (z) { return z.k != r.k; }).concat([r]);
+      st[r.k.slice(3)] = faSig(RACES[r.k.slice(3)]);
+    });
+    localStorage.setItem('oishi-cmfin', JSON.stringify(st));
+    nhQueue();
+    gtAgain();
+    v51Toast(L.map(function (r) {
+      var g = v51Grp(r.rank);
+      return r.k.replace('-', ' ') + ': ' + (g ? gtResult({ fin: g[0], place: g[1] }) + ' · ' : '') + cupNmRc(r.me);
+    }).join(' · '));
+  } catch (e) {
+    console.log('cm final', e);
+  } finally {
+    GT_REP.busy = false;
+  }
+}
+/* chạy sau khi vé Round 1, Round 2 đã cộng xong, vì bảng của Final suy từ vé */
+(function () {
+  var _im = v51Import;
+  v51Import = async function () { await _im.apply(this, arguments); await gtRepRun(); };
+})();
 
 ;
 /* js/46_phim_mua.js */
