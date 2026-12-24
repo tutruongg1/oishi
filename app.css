@@ -3173,60 +3173,9 @@ a.new7::after { content: ''; position: absolute; top: 6px; right: 8px; width: 7p
   display: grid;
   gap: 6px;
 }
-/* 8.0: ảnh bán thân Uma của bạn (kỳ không có replay), tựa đáy thẻ, chữ chừa chỗ bên trái */
-.hc.bu .bd {
-  min-height: 168px;
-  padding-right: 128px;
-}
-.hc .bst {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  top: 0;
-  width: 124px;
-  overflow: hidden;
-  pointer-events: none;
-  background: radial-gradient(70% 60% at 50% 100%, rgba(255, 255, 255, 0.09), transparent 72%);
-}
-.hc .bst img {
-  position: absolute;
-  left: 50%;
-  top: 6px;
-  height: 430px;
-  width: auto;
-  max-width: none;
-  transform: translateX(-50%);
-}
-.hc .bst img.fb {
-  top: 6px;
-  height: 330px;
-}
 .hc .co {
   font-size: 12px;
   color: var(--t2);
-}
-.hc .um {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-}
-.hc .um img {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: top;
-  background: #252a34;
-  flex: none;
-}
-.hc .um small {
-  display: block;
-  color: var(--t3);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-weight: 700;
 }
 .hc .nt {
   font-size: 12px;
@@ -3247,7 +3196,6 @@ a.new7::after { content: ''; position: absolute; top: 6px; right: 8px; width: 7p
 .hc .oxb {
   justify-self: start;
   position: relative;
-  margin-top: 4px;
   padding: 8px 14px;
   border-radius: 99px;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -3259,11 +3207,11 @@ a.new7::after { content: ''; position: absolute; top: 6px; right: 8px; width: 7p
 .hc .oxb:hover, .hc .oxb:focus-visible { background: rgba(255, 106, 169, 0.16); border-color: rgba(255, 106, 169, 0.5); }
 .oxb svg { color: var(--pink); flex: none; }
 .oxpv { border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
-.oxpv canvas { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1350; background: #0b0a0f; }
-.hc.win {
-  border-color: rgba(255, 200, 61, 0.55);
-  box-shadow: 0 0 0 1px rgba(255, 200, 61, 0.15) inset;
-}
+.oxpv canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; background: #0b0a0f; }
+/* phiếu tổng kết (52_phieu.js): canvas là cả tấm thẻ, thông tin phụ và nút nằm ngoài */
+body.v5 article.hc.ph { gap: 12px; background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; overflow: visible; }
+.phc { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 20px; background: #0b0a0f; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.phb { display: flex; flex-wrap: wrap; gap: 8px; }
 .cab {
   position: relative;
   padding: 14px;
@@ -3613,13 +3561,6 @@ a.new7::after { content: ''; position: absolute; top: 6px; right: 8px; width: 7p
 }
 .ttl.chip .tx {
   font-size: 12px;
-}
-.hc .tpl {
-  margin: 2px 0 2px;
-}
-.hc .tpl .ttl {
-  width: max-content;
-  max-width: calc(100% - 16px);
 }
 .cabdet.wide .hc {
   max-width: none;
