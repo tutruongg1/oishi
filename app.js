@@ -359,7 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
-  'v16.1': 'Save a CM Final replay and Oishi records it: place, your best Uma and the top rival go to PvP and Journey by themselves. A result you typed is never replaced',
+  'v16.1': 'Save a CM Final replay and Oishi records it: place, your best Uma and the top rival go to PvP and Journey by themselves. A result you typed is never replaced. The Uma picker of Take the track and the title cards of the CM film now show the same chibi as the race',
   'v16.0': 'Take the track: run your Finals again with your own hands. Rivals run exactly as in the replay while you steer your Uma (lane, push, skills) to win back the races you lost. Oishi Kinen puts every Uma who ran a Final for you into one snowy night race. CM 23 opens by itself once its replay is saved',
   'v15.6': 'The top of Home has its own backdrop: the course of the next CM or LoH under the lights, with your Uma standing on the track. It changes by itself with each cup',
   'v15.5': 'Pull advice for a low spender: choose the styles you play (now Front + Pace), keep only Supports uma.guide rates for them, see which planned banners to drop, with MLB odds and your borrowed card counted. A skill alone is no longer a reason to pull',
@@ -3706,7 +3706,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
-  { 'Phiên bản': 'v16.1', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Lưu replay trận Final CM là Oishi tự ghi: hạng, Uma về đích tốt nhất và đối thủ đứng đầu vào thẳng PvP và Journey. Kết quả bạn đã tự ghi thì giữ nguyên.' },
+  { 'Phiên bản': 'v16.1', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Lưu replay trận Final CM là Oishi tự ghi: hạng, Uma về đích tốt nhất và đối thủ đứng đầu vào thẳng PvP và Journey. Kết quả bạn đã tự ghi thì giữ nguyên. Màn chọn Uma của Vào sân, tấm mở đầu và kết quả của Phim CM dùng chibi như trong trận.' },
   { 'Phiên bản': 'v16.0', Ngày: 46380, Loại: 'Thêm', 'Nội dung': 'Vào sân: chạy lại trận Final bằng chính tay bạn. Đối thủ chạy đúng như replay, bạn điều khiển Uma của mình (đổi làn, bung sức, bấm skill) để gỡ những trận từng thua. Oishi Kinen gom mọi Uma từng vào Final cho bạn vào một trận đêm tuyết. CM 23 tự mở khi có replay.' },
   { 'Phiên bản': 'v15.6', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Đầu trang Home có nền riêng: sân của kỳ CM / LoH kế tiếp lúc lên đèn, Uma của bạn đứng trên mặt sân. Sang kỳ mới thì sân tự đổi.' },
   { 'Phiên bản': 'v15.5', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Gợi ý pull theo người nạp ít: chọn style bạn theo (đang là Front + Pace), chỉ giữ Support uma.guide khuyên và hợp style đó, chỉ ra banner nên bỏ khỏi kế hoạch, tính cơ hội MLB và ô mượn thẻ. Skill không còn tự thành lý do pull.' },
@@ -17692,7 +17692,13 @@ function fmCard(c, F, end) {
   c.fillStyle = '#0b0a0f';
   c.fillRect(0, 0, FM_W, FM_H);
   fmTxt(c, String(d.no), FM_W - 40, FM_H - 40, 560, 800, 'rgba(255,255,255,.05)', 'right');
-  if (u) {
+  /* v16.1: chibi như trong trận (bản sao trên PC); app điện thoại không có bản sao nên giữ ảnh bán thân */
+  var me = F.R && F.R.horses.filter(function (h) { return h.mine; }).sort(function (p, q) { return p.fo - q.fo; })[0], ch = me && UM2[me.card] && UM2[me.card].l;
+  if (ch) {
+    var im = (ch[end && me.fo == 0 ? 1 : 0] || ch[0]).im, h = 480, w = (h * im.naturalWidth) / im.naturalHeight;
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(im, 930 - w / 2, 150, w, h);
+  } else if (u) {
     var s = 560 / 360, x = 660, y0 = FM_H - 560;
     c.drawImage(u.b, x, y0, 560, 560);
     if (u.f) c.drawImage(u.f, x - 16 * s, y0 - 60 * s, 392 * s, 420 * s);
@@ -23100,7 +23106,7 @@ function vsMenu() {
     body = '<div class="vsi"><small>' + (R.kn ? 'Nakayama ' + R.dist + ' m · ' + X('level stats', 'chỉ số ngang nhau') : x ? jfSub(x.c) : 'CM ' + VS.id + (ovCC(VS.id) ? ' · ' + esc(crsName(ovCC(VS.id))) : '')) + '</small><h3>' + (R.kn ? 'Oishi Kinen' : x ? x.h : esc(vsCup(VS.id))) + '</h3>' +
       (R.kn ? '<p>' + X(U.length + ' Uma who ran a Final for you', U.length + ' Uma từng vào Final cho bạn') + '</p>' : '') + '</div>' +
       '<div class="vsu n' + (U.length > 3 ? 'k' : U.length) + '" style="--n:' + U.length + '">' + U.map(function (q, j) {
-        return '<button type="button" data-vsu="' + j + '"' + (j == VS.i ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + ' aria-label="' + esc(q.name) + '"><img alt="" src="' + V5_RENDER + q.card + '.png" onerror="this.src=\'' + cardSrc(q.card) + '\';this.onerror=null;this.className=\'sm\'"></button>';
+        return '<button type="button" data-vsu="' + j + '"' + (j == VS.i ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + ' aria-label="' + esc(q.name) + '"><img alt="" src="' + CHIBI + q.card + (j == VS.i ? '_0011' : '_0010') + '.png" onerror="this.src=\'' + cardSrc(q.card) + '\';this.onerror=null;this.className=\'sm\'"></button>';
       }).join('') + '</div>' +
       '<div class="vsg0"><div><b>' + esc(h.name) + '</b><span>' + (R.kn ? 'CM ' + h.cm + ' · ' + vsRk(h.f0 + 1) : X('Then: ', 'Trận thật: ') + vsRk(h.fo + 1).toLowerCase()) + ' · ' + (RS_SHORT[h.rs] || '') + '</span>' + (b ? '<span class="me">' + X('You: ', 'Bạn chạy: ') + vsRk(b[0]).toLowerCase() + '</span>' : '') + '</div>' +
       '<button type="button" class="jfbt pm" data-vsgo="1">' + JF_PLAY + X('Take the track', 'Vào sân') + '</button></div>';
