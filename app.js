@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v16.6.1': 'First person view and the CM 19 film: the Umas ahead no longer jerk from side to side. Corners and the finish line are smoother in every camera too',
   'v16.6': '3D course in longer races: the rail and hedge of the starting chute no longer cut across the track on the second lap. The chute now works like a real one: it sits outside the main course with a rail behind the gate, and a movable rail closes it once the field has gone',
   'v16.5': 'Watch your Finals through the eyes of your Uma: pick First person in the 3D replay or Take the track on PC. The CM 19 scene in Journey has a Film button that makes a short anime-style film from the replay. Chibi in replays are sharper.',
   'v16.4.1': 'CM milestones in Journey and On this day now use the day of the Final, no longer one day late',
@@ -3717,6 +3718,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v16.6.1', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Góc Mắt Uma và phim CM 19: các Uma phía trước không còn giật sang hai bên. Khúc cua và lúc qua vạch đích cũng êm hơn ở mọi góc quay.' },
   { 'Phiên bản': 'v16.6', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Sân 3D ở đường dài: rào và hàng cây của nhánh xuất phát không còn chắn ngang đường ở vòng hai. Nhánh giờ như sân thật: nằm phía ngoài vòng chính, sau lưng cổng có rào chặn, đoàn chạy qua rồi thì rào di động khép miệng nhánh lại.' },
   { 'Phiên bản': 'v16.5', Ngày: 46380, Loại: 'Thêm', 'Nội dung': 'Xem lại trận Final từ mắt Uma của bạn: chọn Mắt Uma ở replay 3D hoặc Vào sân trên PC. Cảnh CM 19 ở Journey có nút Phim, xuất phim ngắn kiểu anime dựng từ replay. Chibi trong replay nét hơn.' },
   { 'Phiên bản': 'v16.4.1', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Mốc CM ở Journey và Ngày này năm ngoái dùng đúng ngày đá Final, không còn trễ một ngày.' },
@@ -5811,6 +5813,7 @@ function ov9D(G, d) {
   return d;
 }
 function ov9Pt(G, d, off) {
+  var D = G.n * G.st, qua = G.lp && d > D && d < D + 60 ? (d - D) / 60 : 0;
   d = ov9D(G, d);
   var k = d / G.st, i, w, p, a;
   if (k <= 0) { p = G.P[0]; a = G.A[0]; p = [p[0] + Math.cos(a) * d * G.sc, p[1] + Math.sin(a) * d * G.sc]; }
@@ -5818,7 +5821,18 @@ function ov9Pt(G, d, off) {
   else {
     i = Math.floor(k); w = k - i;
     p = [G.P[i][0] + (G.P[i + 1][0] - G.P[i][0]) * w, G.P[i][1] + (G.P[i + 1][1] - G.P[i][1]) * w];
-    a = G.A[i];
+    /* hướng đổi dần từ giữa đốt này sang giữa đốt sau: lấy nguyên hướng từng đốt thì mỗi 2 m điểm lệch khỏi tâm đường lại nhảy một chút */
+    i = Math.max(0, Math.floor(k - 0.5));
+    var da = G.A[i + 1] - G.A[i];
+    if (Math.abs(da) > Math.PI) da -= Math.sign(da) * 2 * Math.PI;
+    a = G.A[i] + da * Math.max(0, k - 0.5 - i);
+  }
+  if (qua) {
+    /* vạch đích sát khúc cua (CM 13): đầu vòng sau lệch nửa mét và vài độ so với vạch, trả dần trong 60 m để không khựng lúc qua vạch */
+    var g = 1 - qua * qua * (3 - 2 * qua), q = Math.round((D - G.lp) / G.st), lech = G.A[G.n] - G.A[q];
+    if (Math.abs(lech) > Math.PI) lech -= Math.sign(lech) * 2 * Math.PI;
+    p = [p[0] + (G.P[G.n][0] - G.P[q][0]) * g, p[1] + (G.P[G.n][1] - G.P[q][1]) * g];
+    a += lech * g;
   }
   off = (off || 0) * -G.sg; /* dương = phía ngoài khúc cua */
   return [p[0] - Math.sin(a) * off, p[1] + Math.cos(a) * off];
@@ -8599,10 +8613,10 @@ function um2Hinh(S, x) {
 }
 
 /* ---------- shader ----------
-   p = ngang 0…1 trong nửa của mình, cao 0…1, nửa (-1 / 1). T = pha, chạy, nước rút, hướng chạy trên màn hình (-1…1); K = rộng/cao, mốc giữa 2 chân, cao (m).
+   p = ngang 0…1 trong nửa của mình, cao 0…1, nửa (-1 / 1). T = pha, chạy, nước rút, hướng chạy trên màn hình (-1…1); Y = lật ngang hay không (-1 / 1); K = rộng/cao, mốc giữa 2 chân, cao (m).
    2 chân đánh ngược nhau quanh hông, cả người nhún và nghiêng về phía trước, tóc và đuôi lay trễ theo nhịp. Q = 1: bóng nắng */
-var UM2_VS = 'attribute vec3 p;uniform mat4 M;uniform vec3 R,U,D,L,K;uniform vec4 O,T;uniform vec2 N;uniform float Q;varying vec2 vu;varying vec3 vw;' +
-  'void main(){float ph=T.x,r=T.y,d=T.w,f=d<0.?-1.:1.,u=p.z<0.?p.x*K.y:K.y+p.x*(1.-K.y),x=(u-K.y)*K.x*f,y=p.y,q=ph+(p.z*f>0.?0.:3.1416),sq=1.+r*.045*cos(2.*ph+.6);' +
+var UM2_VS = 'attribute vec3 p;uniform mat4 M;uniform vec3 R,U,D,L,K;uniform vec4 O,T;uniform vec2 N;uniform float Q,Y;varying vec2 vu;varying vec3 vw;' +
+  'void main(){float ph=T.x,r=T.y,d=T.w,f=Y,u=p.z<0.?p.x*K.y:K.y+p.x*(1.-K.y),x=(u-K.y)*K.x*f,y=p.y,q=ph+(p.z*f>0.?0.:3.1416),sq=1.+r*.045*cos(2.*ph+.6);' +
   'float g=smoothstep(.2,0.,y),w=smoothstep(.09,.4,abs(x))*(1.-g);x+=g*sin(q)*r*.085*(.35+.65*abs(d))*f;y+=g*g*max(0.,cos(q))*r*.075;' +
   'y+=w*r*.05*sin(2.*ph-abs(x)*9.);x-=w*r*f*.03*(1.+sin(2.*ph-y*7.));x+=(1.-r)*w*.006*sin(ph*.7+y*6.);' +
   'y=y*sq+r*.07*abs(sin(ph));x/=mix(1.,sq,.8);float a=-d*r*(.13+.09*T.z)-r*.035*sin(ph),c=cos(a),z=sin(a);vec2 b=vec2(x*c-y*z,x*z+y*c)*K.z*O.w;' +
@@ -8673,6 +8687,13 @@ function um2Place(S, H, cam, rm) {
     x.ph = rm ? x.h.i * 0.9 : (v / 5.2) * Math.PI * 2 + x.h.i * 1.7 + S.t * 2 * (1 - run);
   });
 }
+/* Uma x hiện ra sao với camera ở eye: b = nhìn từ sau lưng, s = lật ngang (-1 / 1), d = hướng chạy trên màn hình, để nghiêng người.
+   Nhìn từ mắt Uma khác thì cả đoàn chạy gần như đúng hướng nhìn, x.dir cứ dao động quanh 0: hình sau lưng không lật theo dấu của nó, không thì cả hình giật qua lại.
+   Camera đứng đón đầu cũng vậy, nên chỉ lật khi đã lệch rõ sang trái */
+function um2Mat(S, x, eye) {
+  var b = S.mat != null && v3d(x.hd, v3n(v3s(x.pt, eye))) > 0.25, s = !b && x.dir < -0.06 ? -1 : 1;
+  return { b: b, s: s, d: b ? x.dir : s * Math.max(0.15, Math.abs(x.dir)) };
+}
 /* glow[i] = độ sáng hồng của Uma i (đang dùng skill) */
 function um2Draw(S, M, H, eye, glow) {
   var g = S.g, pr = S.up, E = S.B.E, L = E.L, f = v3n(v3s(S.cam.c, eye)), R = v3n(v3c(f, [0, 1, 0]));
@@ -8696,11 +8717,12 @@ function um2Draw(S, M, H, eye, glow) {
   var all = function (Q) {
     g.uniform1f(pr.u.Q, Q);
     ord.forEach(function (x) {
-      var sau = S.mat != null && v3d(x.hd, v3n(v3s(x.pt, eye))) > 0.25, k = sau ? 's' : um2Hinh(S, x), o = sau ? muLung(UM2[x.h.card].l[0]) : UM2[x.h.card].l[k], s = x.dir < 0 ? -1 : 1;
+      var m = um2Mat(S, x, eye), sau = m.b, s = m.s, k = sau ? 's' : um2Hinh(S, x), o = sau ? muLung(UM2[x.h.card].l[0]) : UM2[x.h.card].l[k];
       g.bindTexture(g.TEXTURE_2D, um2Tex(S, x.h.card, k));
       g.uniform4f(pr.u.O, x.pt[0], x.pt[1], x.pt[2], x.fs);
       g.uniform2fv(pr.u.N, x.gr);
-      g.uniform4f(pr.u.T, x.ph, x.run, x.sp, s * Math.max(0.15, Math.abs(x.dir)));
+      g.uniform4f(pr.u.T, x.ph, x.run, x.sp, m.d);
+      g.uniform1f(pr.u.Y, s);
       g.uniform3f(pr.u.K, o.w, o.x, UM2_H);
       g.uniform2f(pr.u.X, 1 / 512 / o.w, 1 / 512);
       g.uniform2f(pr.u.I, v3d(L, R) * s, -Math.max(0.3, L[1]));
