@@ -4976,6 +4976,8 @@ body.v5 #mpBox .tabs button:not(.on) { background: none; box-shadow: none; }
 .ov8.gl .cen8 .rpm small { font-size: 11px; color: rgba(255, 255, 255, 0.72); }
 .ov8.gl .cen8 .rpm.nm { font-size: 15px; margin: 0; }
 .v3t.v3c { left: 0; right: auto; }
+/* khung hẹp không đủ chỗ cho nút thứ tư cạnh 3D / 2D; toàn màn hình thì đủ */
+@media (max-width: 600px) { .rp:not(.fs) .v3t.v3c [data-v="mat"] { display: none; } }
 .rpfs { all: unset; position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; background: rgba(14, 12, 18, 0.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); cursor: pointer; }
 .ov8.gl .rpfs svg { position: static; display: block; width: 18px; height: 18px; }
 .rpfs:focus-visible { outline: 1.5px solid var(--pink); outline-offset: 2px; }
