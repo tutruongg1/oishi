@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v16.2': 'One race, one answer everywhere: comebacks, your line-up, places, time gaps and wins in PvP, Journey, the Almanac, films and Collection now come from the same source. A new replay also refreshes Home and Collection at once. When you change the team for the Final, Oishi shows the round team and the Final team, and the Final no longer counts in the round win rate',
   'v16.1': 'Save a CM Final replay and Oishi records it: place, your best Uma and the top rival go to PvP and Journey by themselves. A result you typed is never replaced. The Uma picker of Take the track and the title cards of the CM film now show the same chibi as the race',
   'v16.0': 'Take the track: run your Finals again with your own hands. Rivals run exactly as in the replay while you steer your Uma (lane, push, skills) to win back the races you lost. Oishi Kinen puts every Uma who ran a Final for you into one snowy night race. CM 23 opens by itself once its replay is saved',
   'v15.6': 'The top of Home has its own backdrop: the course of the next CM or LoH under the lights, with your Uma standing on the track. It changes by itself with each cup',
@@ -1114,7 +1115,7 @@ var OE = (function () {
       return Object.assign({}, r, {
         'Cup Exists': cups.indexOf(r['Cup Key']) >= 0 ? 'Yes' : 'No',
         'Uma Valid': blank(r.Uma) ? null : names.indexOf(r.Uma) >= 0 ? 'Yes' : 'No',
-        'Matches Log': r.Slot !== 1 ? null : blank(my) ? null : all.some(function (q) { return q['Cup Key'] === r['Cup Key'] && q.Uma === my; }) ? 'Yes' : 'No', /* v16.1: Uma về đích tốt nhất có thể đứng ở bất kỳ ô nào của đội */
+        'Matches Log': r.Slot !== 1 || /^CM-/.test(r['Cup Key']) ? null : blank(my) ? null : all.some(function (q) { return q['Cup Key'] === r['Cup Key'] && q.Uma === my; }) ? 'Yes' : 'No', /* v16.1: Uma về đích tốt nhất có thể đứng ở bất kỳ ô nào của đội. v16.2: CM không xét, vì đội Final có thể khác đội vòng loại đã ghi */
       });
     });
     return sortBy(out, [['Cup Key', 1], ['Slot', 1]]);
@@ -3706,6 +3707,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v16.2', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Một trận hiện giống nhau ở mọi nơi: lội ngược dòng, Uma ra sân, thứ hạng, chênh giờ và số lần thắng ở PvP, Journey, Niên giám, phim, Collection đều lấy từ một chỗ. Lưu replay mới thì Home và Collection cũng cập nhật ngay. Kỳ CM đổi đội ở Final thì ghi rõ đội vòng loại và đội Final, trận Final không còn cộng vào tỉ lệ vòng loại.' },
   { 'Phiên bản': 'v16.1', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Lưu replay trận Final CM là Oishi tự ghi: hạng, Uma về đích tốt nhất và đối thủ đứng đầu vào thẳng PvP và Journey. Kết quả bạn đã tự ghi thì giữ nguyên. Màn chọn Uma của Vào sân, tấm mở đầu và kết quả của Phim CM dùng chibi như trong trận.' },
   { 'Phiên bản': 'v16.0', Ngày: 46380, Loại: 'Thêm', 'Nội dung': 'Vào sân: chạy lại trận Final bằng chính tay bạn. Đối thủ chạy đúng như replay, bạn điều khiển Uma của mình (đổi làn, bung sức, bấm skill) để gỡ những trận từng thua. Oishi Kinen gom mọi Uma từng vào Final cho bạn vào một trận đêm tuyết. CM 23 tự mở khi có replay.' },
   { 'Phiên bản': 'v15.6', Ngày: 46380, Loại: 'Sửa', 'Nội dung': 'Đầu trang Home có nền riêng: sân của kỳ CM / LoH kế tiếp lúc lên đèn, Uma của bạn đứng trên mặt sân. Sang kỳ mới thì sân tự đổi.' },
@@ -3843,7 +3845,7 @@ function renderOtd() {
     c = o.c,
     what = o.k == 'cm'
       ? 'CM ' + c.id + (c.cup ? ' ' + c.cup : '') + ' · ' +
-        (c.g == 'A' ? (c.r == 1 ? X('Champion', 'Vô địch') : 'A Finals ' + ordn(c.r)) : c.g == 'Open' ? 'Open League ' + c.r : X('Group ' + c.g + ' ' + ordn(c.r), 'Nhóm ' + c.g + ' · hạng ' + c.r))
+        cmRankT(c)
       : o.t;
   el.dataset.cm = o.k == 'cm' ? c.id : '';
   el.href = o.k == 'cm' ? '#/cm/hofDet' : '#/journey';
@@ -4310,6 +4312,9 @@ function evSteps(sc, now) {
 function evTeam(S) {
   var T = S.team.filter(function (u) { return u.id; });
   if (T.length) return T;
+  /* chưa ghi đội mà đã có replay Final: đúng 3 Uma trong trận */
+  var R = S.cm && !Object.keys(gtWins(S.x)).length && RACES[S.n], H = R ? R.horses.filter(function (h) { return h.mine; }) : [];
+  if (H.length) return H.map(function (h) { return { id: h.card, y: STY_N[h.rs] }; });
   return cbTeam({ id: (S.cm ? '' : 'L') + S.n }).map(function (id) {
     var v = VETS.filter(function (x) { return x.id == id; })[0];
     return { id: v.card_id, y: STY_N[cbSty(v)] };
@@ -4345,8 +4350,8 @@ function evRounds(S, now) {
     return '<section><h3>Round ' + (r + 1) + (t ? '<small>' + t + '</small>' : '') + '<b>' + (s || evTime(S.sc[r + 1][1])) + '</b></h3>' + (s ? evDots(S.t[r], now >= S.sc[r ? 4 : 2][1]) : '') + '</section>';
   }).join('');
   /* kết quả Final chỉ hiện khi Final đã chạy */
-  var res = g && g[0] >= 0 ? (g[0] == 0 && !g[1] ? X('Champion', 'Vô địch') : gtOrd(g[1])) : '', me = res && gtId(S.me);
-  return h + '<section class="ecf">' + (md ? '<img alt="" src="' + md + '">' : '') + '<h3>Final' + (me ? '<small>' + esc(gtNm(me)) + '</small>' : '') + (res ? '<b class="w">' + res : '<b>' + evTime(S.sc[4][1])) + '</b></h3></section>';
+  var res = g && g[0] >= 0 ? (g[0] ? gtOrd(g[1]) : cmRankT({ g: 'A', r: g[1] + 1 })) : '', me = res && gtId(S.me);
+  return h + '<section class="ecf">' + (md ? '<img alt="" src="' + md + '">' : '') + '<h3>Final' + (me ? '<small>' + esc(gtNm(me)) + '</small>' : '') + (res ? '<b class="w">' + res : '<b>' + evTime(S.sc[4][1])) + '</b></h3>' + (fin && cmTeams(S.n).d ? cmTeamHtml(X('Final team', 'Đội Final'), cmTeams(S.n).f) : '') + '</section>';
 }
 /* LoH: điểm, hạng và các lượt đã ghi */
 function evLoh(S) {
@@ -4397,6 +4402,16 @@ function renderCM(gio) {
     '<div class="ecg">' + evStage(S, T) + '<div class="ecr">' + (!race ? evCourse(S, T) : S.cm ? evRounds(S, now) : evLoh(S)) + '</div></div>';
   if (el.__h != h || !el.firstElementChild) el.innerHTML = el.__h = h;
   if (S.sc) el.querySelector('.ecs').innerHTML = evSteps(S.sc, now);
+}
+/* 3 Uma của một đội: nhãn và 3 hình nhỏ */
+function cmTeamHtml(t, L) {
+  return '<div class="cmt"><small>' + t + '</small>' + L.map(rsIcon).join('') + '</div>';
+}
+/* thứ hạng của một kỳ CM bằng chữ, dùng chung mọi trang. Hạng là hạng của đội */
+function cmRankT(c) {
+  if (c.g == 'A') return [X('Champion', 'Vô địch'), X('Runner-up', 'Á quân'), X('3rd place', 'Hạng ba')][c.r - 1] || ordn(c.r);
+  if (c.g == 'Open') return 'Open League ' + c.r;
+  return c.g ? X('Group ' + c.g + ' · ' + ordn(c.r), 'Bảng ' + c.g + ' · hạng ' + c.r) : ordn(c.r);
 }
 var TIER_NM = {
   plat: ['Platinum', 'Bạch kim'],
@@ -4460,24 +4475,8 @@ function hofCard(c, star) {
   var rk = !c.r
     ? ['', X('Upcoming', 'Sắp diễn ra')]
     : c.g == 'A'
-      ? c.r == 1
-        ? ['g1', X('Champion', 'Vô địch')]
-        : c.r == 2
-          ? ['g2', X('2nd · A Finals', 'Hạng 2 · A Finals')]
-          : c.r == 3
-            ? ['g3', X('3rd · A Finals', 'Hạng 3 · A Finals')]
-            : ['', 'A Finals']
-      : c.g == 'Open'
-        ? ['', 'Open League ' + (c.r || '')]
-        : c.g
-          ? [
-              '',
-              X(
-                'Group ' + c.g + ' · ' + c.r + (c.r == 1 ? 'st' : c.r == 2 ? 'nd' : c.r == 3 ? 'rd' : 'th'),
-                'Nhóm ' + c.g + ' · hạng ' + c.r,
-              ),
-            ]
-          : ['', '—'];
+      ? [c.r <= 3 ? 'g' + c.r : '', cmRankT(c) + (c.r == 1 ? '' : ' · A Finals')]
+      : ['', c.g ? cmRankT(c) : '—'];
   var me = c.o1 == 'Me' ? c.w1 : c.w2,
     op = c.o1 == 'Me' ? null : c.w1,
     /* 8.0: kỳ không có replay: ảnh 3D bán thân Uma của bạn tựa đáy thẻ (lỗi thì về ảnh đứng cardSrc) */
@@ -4530,6 +4529,7 @@ function hofCard(c, star) {
         esc(op) +
         '</div></div>'
       : '') +
+    (c.r && cmTeams(c.id).d ? '<div class="cmts">' + cmTeamHtml(X('Round team', 'Đội vòng loại'), cmTeams(c.id).r) + cmTeamHtml(X('Final team', 'Đội Final'), cmTeams(c.id).f) + '</div>' : '') +
     (c.m ? '<div class="nt">' + esc(c.m) + '</div>' : '') +
     (c.r ? '<button type="button" class="oxb" data-ox="cm" data-id="' + c.id + '">' + OX_ICO + X('Save report', 'Lưu báo cáo') + '</button>' : '') +
     (vsHas(c.id) ? '<button type="button" class="oxb" data-vsan="' + c.id + '">' + JF_PLAY + X('Take the track', 'Vào sân') + '</button>' : '') +
@@ -4559,8 +4559,7 @@ function hofTro(c, star) {
   var t = cmTitleTier(c),
     md = CM_MED[cupKey(c.cup)],
     mid = c.r ? hofMine(c) : 0,
-    grp = c.g == 'A' ? 'A Finals' : c.g == 'Open' ? 'Open League' : c.g ? X('Group ' + c.g, 'Nhóm ' + c.g) : '',
-    sub = 'CM ' + c.id + ' · ' + (!c.r ? X('Upcoming', 'Sắp diễn ra') : (grp ? grp + ' · ' : '') + ordn(c.r));
+    sub = 'CM ' + c.id + ' · ' + (!c.r ? X('Upcoming', 'Sắp diễn ra') : cmRankT(c));
   return (
     '<button type="button" class="tro t-' + t + (hofSel == c.id ? ' sel' : '') + '" data-id="' + c.id + '" aria-pressed="' + (hofSel == c.id) + '">' +
     '<span class="tv">' +
@@ -4798,7 +4797,7 @@ function oxData(kind, id) {
       pv = typeof nhPvpOf == 'function' ? nhPvpOf(k) : null,
       team = typeof nhTeamOf == 'function' ? nhTeamOf(k).slots : [],
       tier = cmTitleTier(c),
-      grp = c.g == 'A' ? 'A Finals' : c.g == 'Open' ? 'Open League' : c.g ? X('Group ' + c.g, 'Nhóm ' + c.g) : '',
+      grp = c.g == 'A' ? 'A Finals' : c.g == 'Open' ? 'Open League' : c.g ? X('Group ' + c.g, 'Bảng ' + c.g) : '',
       me = c.o1 == 'Me' ? c.w1 : c.w2,
       Q = R ? rpMom(R) : null,
       cc = ovCC(c.id);
@@ -4807,7 +4806,7 @@ function oxData(kind, id) {
       date: c.s ? fd(c.s) + (c.e ? ' – ' + fdy(c.e) : '') : '',
       cup: c.cup || '', med: CM_MED[cupKey(c.cup)] || '',
       title: [grp, TIER_NM[tier] ? X(TIER_NM[tier][0], TIER_NM[tier][1]) : ordn(c.r)].filter(Boolean).join(' · '),
-      kick: c.g == 'A' && c.r == 1 ? X('Champion', 'Vô địch') : grp + ' · ' + ordn(c.r),
+      kick: cmRankT(c),
       course: [sc['Trường đua'], sc['Mét'] ? N(sc['Mét']) + ' m' : '', sc['Mặt sân']].filter(Boolean).join(' · '),
       note: c.m || '', rows: [], story: [], badge: '', res: '',
     };
@@ -4820,7 +4819,7 @@ function oxData(kind, id) {
       var top = Q.H.slice(0, 3);
       if (Q.my && Q.my.fo > 2) top.push(Q.my);
       d.rows = top.map(function (h) {
-        return { rk: h.fo + 1, n: h.name, s: RS_SHORT[h.rs] || '', t: h.fo ? '+' + (h.t - Q.win.t).toFixed(2) + ' s' : h.t.toFixed(2) + ' s', me: !!h.mine };
+        return { rk: h.fo + 1, n: h.name, s: RS_SHORT[h.rs] || '', t: (h.fo ? '+' + rpSec(h.t - Q.win.t) : rpSec(h.t, 2)) + ' s', me: !!h.mine };
       });
       d.head = '着順';
       d.headT = X('Finish order', 'Thứ tự về đích');
@@ -5434,12 +5433,7 @@ async function rpConnect(pick) {
     RP.err = String(e.message || e);
   }
   rpBar();
-  if (typeof M != 'undefined' && M) {
-    renderHof();
-    renderCanh();
-    renderJourney();
-    renderRecap();
-  }
+  if (typeof M != 'undefined' && M) racesShow();
 }
 function rpBar() {
   var el = $('rpBar');
@@ -5489,6 +5483,44 @@ async function rpSkills() {
 }
 var RPLAY = { raf: 0, t: 0, playing: false, pt: null, sp: 3 };
 try { RPLAY.sp = [1, 3, 6].indexOf(+localStorage.getItem('oishi-rpsp')) >= 0 ? +localStorage.getItem('oishi-rpsp') : 3; } catch (e) {}
+/* ===== v16.2: một trận, một cách tính. Mọi trang (PvP, Journey, Niên giám, phim, phân tích, Collection) hỏi các hàm này, không tự tính lại ===== */
+/* số giây: chênh dưới 0,1 giây thì ghi 3 số lẻ, còn lại 2; tiếng Việt dùng dấu phẩy. k = số số lẻ cố định */
+function rpSec(v, k) {
+  var t = v.toFixed(k == null ? (Math.abs(v) < 0.1 ? 3 : 2) : k);
+  return LANG == 'vi' ? t.replace('.', ',') : t;
+}
+/* Uma i lúc vào chặng cuối (R.end): { k: khung hình, p: hạng lúc đó }; không có thì null */
+function rpLeg(R, i) {
+  for (var k = 1; k < R.fr.length; k++) {
+    var ds = R.fr[k][1];
+    if (ds[i] >= R.end) return { k: k, p: 1 + ds.filter(function (d) { return d > ds[i]; }).length };
+  }
+  return null;
+}
+/* hạng của đội mình (1–3) khi khác hạng của Uma về tốt nhất, vì hai Uma cùng đội đối thủ có thể cùng đứng trước; giống nhau thì 0 */
+function rpTeam(R) {
+  var q = gtRepRes(R), my = R.horses.filter(function (h) { return h.mine; }).sort(function (a, b) { return a.fo - b.fo; })[0];
+  return q && my && q[0] != my.fo ? q[0] + 1 : 0;
+}
+/* Uma của bạn trong Final kỳ c, về trước đứng trước: [{ n: tên đủ, card, fo }]. Có replay thì đủ 3 Uma, không thì Uma đã ghi (fo = null khi không thắng) */
+function cmOwn(c) {
+  var R = RACES && RACES[c.id], me = c.o1 == 'Me' ? c.w1 : c.w2;
+  var L = R ? R.horses.filter(function (h) { return h.mine; }).sort(function (a, b) { return a.fo - b.fo; }).map(function (h) { return { n: (M.umaName || {})[h.card] || h.name, card: h.card, fo: h.fo }; }) : [];
+  if (L.length || !me) return L;
+  return [{ n: me, card: M.dispId[me] || M.charId[String(me).replace(/\s*\[.*$/, '')] || 0, fo: c.r == 1 ? 0 : null }];
+}
+/* một kỳ CM có thể có hai đội: đội vòng loại (đã ghi, lấy tỉ lệ thắng) và đội Final (theo replay Final, đổi ace để thắng một trận).
+   → { r: 3 thẻ vòng loại, f: 3 thẻ Final, d: hai đội khác nhau }. Chưa biết đủ một trong hai thì d = false */
+function cmTeams(id) {
+  var R = RACES && RACES[id], s = function (L) { return L.slice().sort().join(); };
+  var r = nhTeamOf('CM-' + id).slots.map(function (y) { return gtId(y[0]); }).filter(Boolean);
+  var f = R ? R.horses.filter(function (h) { return h.mine; }).sort(function (a, b) { return a.fo - b.fo; }).map(function (h) { return h.card; }) : [];
+  return { r: r, f: f, d: r.length == 3 && f.length == 3 && s(r) != s(f) };
+}
+/* có replay mới: vẽ lại mọi nơi dùng tới replay (trang đang ẩn thì chờ tới lúc mở) */
+function racesShow() {
+  [renderCM, renderHof, renderCanh, renderJourney, renderRecap, renderVsHome, renderColl].forEach(rTry);
+}
 /* các khoảnh khắc của trận chung kết (dùng ở chi tiết kỳ CM và báo cáo Oishi Extra).
    Trả về { H, win, my, won, gap, p0, mom: [[icon, html]] }; p0 = hạng của Uma bạn lúc vào chặng cuối */
 function rpMom(R) {
@@ -5511,22 +5543,7 @@ function rpMom(R) {
     took = k;
   }
   var won = my && my.fo == 0;
-  var pos = function (k, idx) {
-    var ds = fr[k][1],
-      v = ds[idx];
-    return (
-      1 +
-      ds.filter(function (x) {
-        return x > v;
-      }).length
-    );
-  };
-  var kEnd = 0;
-  for (var q = 0; q < fr.length; q++)
-    if (fr[q][1][my ? my.i : win.i] >= R.end) {
-      kEnd = q;
-      break;
-    }
+  var leg = my && rpLeg(R, my.i);
   var mom = [];
   if (took != null)
     mom.push([
@@ -5546,8 +5563,8 @@ function rpMom(R) {
           m: Math.round(R.dist - my.lsd),
         }),
       ]);
-    if (kEnd) {
-      var p0 = pos(kEnd, my.i),
+    if (leg) {
+      var p0 = leg.p,
         p1 = my.fo + 1;
       if (p0 > p1)
         mom.push([
@@ -5563,11 +5580,13 @@ function rpMom(R) {
     mom.push([
       won ? 'crown' : 'clock',
       won
-        ? RT('Về nhất, hơn hạng 2 {s} giây', { s: gap.toFixed(2) })
-        : RT('Kém người thắng {s} giây', { s: gap.toFixed(2) }),
+        ? RT('Về nhất, hơn hạng 2 {s} giây', { s: rpSec(gap) })
+        : RT('Kém người thắng {s} giây', { s: rpSec(gap) }),
     ]);
+    var tm = rpTeam(R);
+    if (tm) mom.push(['flag', X(esc(my.name) + ' finished ' + ordn(my.fo + 1) + ', team ' + ordn(tm), esc(my.name) + ' về thứ ' + (my.fo + 1) + ', đội hạng ' + tm)]);
   }
-  return { H: H, win: win, my: my, won: won, gap: my ? gap : null, p0: my && kEnd ? pos(kEnd, my.i) : null, mom: mom };
+  return { H: H, win: win, my: my, won: won, gap: my ? gap : null, p0: leg ? leg.p : null, mom: mom };
 }
 function rpMoment(c) {
   var R = RACES[c.id];
@@ -5581,7 +5600,7 @@ function rpMoment(c) {
       return (
         '<div class="pf7 p' + (h.fo + 1) + (h.mine ? ' me' : '') + '"><div class="pfi">' +
         '<img src="' + V5_RENDER + h.card + '.png" alt="" loading="lazy" onerror="this.remove()"><span class="pfn">' + (h.fo + 1) + '</span></div>' +
-        '<b>' + esc(h.name) + '</b><small>' + (h.fo ? '+' + (h.t - win.t).toFixed(2) + ' s' : h.t.toFixed(2) + ' s') +
+        '<b>' + esc(h.name) + '</b><small>' + (h.fo ? '+' + rpSec(h.t - win.t) : rpSec(h.t, 2)) + ' s' +
         (RS_SHORT[h.rs] ? '<i class="rs7">' + RS_SHORT[h.rs] + '</i>' : '') + '</small></div>'
       );
     })
@@ -5589,7 +5608,7 @@ function rpMoment(c) {
   var rows = H.map(function (h) {
     return (
       '<tr class="' + (h.mine ? 'me' : '') + '"><td class="c"><b>' + (h.fo + 1) + '</b></td><td>' + esc(h.name) +
-      '</td><td class="r num">' + h.t.toFixed(2) + '</td><td class="r mute">' + (h.fo ? '+' + (h.t - win.t).toFixed(2) : '—') + '</td></tr>'
+      '</td><td class="r num">' + rpSec(h.t, 2) + '</td><td class="r mute">' + (h.fo ? '+' + rpSec(h.t - win.t) : '—') + '</td></tr>'
     );
   }).join('');
   var nSk = R.ev.filter(function (e) { return my && e[1] == my.i; }).length,
@@ -5977,7 +5996,7 @@ function rpDraw(box, t) {
     lst.innerHTML = rows.map(function (r) {
       var x = H[r];
       if (!x) return '';
-      var g = end ? (x.h.fo ? '+' + (x.h.t - win.t).toFixed(2) + ' s' : x.h.t.toFixed(2) + ' s') : r ? '−' + (lead - x.d).toFixed(1) + ' m' : '';
+      var g = end ? (x.h.fo ? '+' + rpSec(x.h.t - win.t) : rpSec(x.h.t, 2)) + ' s' : r ? '−' + rpSec(lead - x.d, 1) + ' m' : '';
       return '<li class="' + (x.h.mine ? 'me' : '') + (end && r == 0 ? ' w' : '') + '"><i>' + (r + 1) + '</i><span class="f" style="background-image:url(' + cardSrc(x.h.card) + ')"></span><span class="n">' + esc(x.h.name) + '</span><em>' + g + '</em></li>';
     }).join('');
   }
@@ -6778,26 +6797,21 @@ function rpRunStats(R, h) {
   return o;
 }
 /* 9.1: góc Duyên nợ & Kỷ lục (3 thẻ kính, chỉ dữ liệu thật; thiếu dữ liệu thì bỏ thẻ đó).
-   Át chủ bài: Uma của bạn vào A Finals nhiều nhất (rồi nhiều cúp nhất). Khắc tinh: Uma đối thủ về nhất khi bạn thua,
-   ít nhất 2 lần (hoà thì hiện cả). Đối đầu = số kỳ gặp nhau (log + replay). Lội ngược dòng: từ replay, hạng của bạn lúc
-   người dẫn đầu vào nước rút (R.last, đúng mốc "Nước rút" trên thanh tua) so với hạng về đích; chạm để mở replay tại mốc đó. */
-function cmLegK(R) {
-  for (var k = 0; k < R.fr.length; k++) if (Math.max.apply(null, R.fr[k][1]) >= R.last) return k;
-  return -1;
-}
+   Át chủ bài: Uma của bạn vào A Finals nhiều nhất (rồi nhiều cúp nhất), tính cả 3 Uma khi có replay. Khắc tinh: Uma đối thủ về nhất khi bạn thua,
+   ít nhất 2 lần (hoà thì hiện cả). Đối đầu = số kỳ gặp nhau (log + replay). Lội ngược dòng: từ replay, hạng lúc
+   Uma đó vào chặng cuối (rpLeg, cùng mốc với Journey và phim) so với hạng về đích; chạm để mở replay tại mốc đó. */
 function cmRiv() {
   var nm = function (s) { return String(s || '').replace(/\s*\[.*$/, ''); },
     idOf = function (n) { return (M.dispId || {})[n] || (M.charId || {})[nm(n)] || 0; },
     C = ((M && M.CMS) || []).filter(function (c) { return c.r; }),
     A = {}, F = {}, out = { ace: null, foe: [], back: null };
   C.forEach(function (c) {
-    var me = c.o1 == 'Me' ? c.w1 : c.w2;
-    if (c.g == 'A' && me) {
-      var a = (A[me] = A[me] || { n: me, a: 0, w: 0, last: 0 });
+    if (c.g == 'A') cmOwn(c).forEach(function (u) {
+      var k = nm(u.n), a = (A[k] = A[k] || { n: u.n, id: u.card, a: 0, w: 0, last: 0 });
       a.a++;
-      if (c.r == 1) a.w++;
+      if (u.fo === 0) a.w++;
       a.last = Math.max(a.last, c.id);
-    }
+    });
     if (c.o1 != 'Me' && c.w1) {
       var f = (F[c.w1] = F[c.w1] || { n: c.w1, k: 0, cm: {} });
       f.k++;
@@ -6807,7 +6821,6 @@ function cmRiv() {
   out.ace = Object.keys(A).map(function (k) { return A[k]; }).sort(function (x, y) {
     return y.a - x.a || y.w - x.w || y.last - x.last;
   })[0] || null;
-  if (out.ace) out.ace.id = idOf(out.ace.n);
   var fs = Object.keys(F).map(function (k) { return F[k]; }),
     top = Math.max.apply(null, [0].concat(fs.map(function (f) { return f.k; })));
   out.foe = top < 2 ? [] : fs.filter(function (f) { return f.k == top; }).slice(0, 3);
@@ -6821,16 +6834,14 @@ function cmRiv() {
   });
   Object.keys(RACES || {}).forEach(function (id) {
     var R = RACES[id];
-    if (!R || !R.fr || !R.fr.length || !R.last) return;
-    var k = cmLegK(R);
-    if (k < 0) return;
-    var ds = R.fr[k][1];
+    if (!R || !R.fr || !R.fr.length || !R.end) return;
     R.horses.forEach(function (h) {
-      if (!h.mine) return;
-      var p0 = 1 + ds.filter(function (x) { return x > ds[h.i]; }).length,
+      var q = h.mine && rpLeg(R, h.i);
+      if (!q) return;
+      var p0 = q.p,
         g = p0 - (h.fo + 1);
       if (g > 0 && (!out.back || g > out.back.g || (g == out.back.g && h.fo < out.back.h.fo)))
-        out.back = { cm: +id, h: h, p0: p0, g: g, t: R.fr[k][0] };
+        out.back = { cm: +id, h: h, p0: p0, g: g, t: R.fr[q.k][0] };
     });
   });
   return out;
@@ -6956,11 +6967,11 @@ function renderCmAn() {
     '</b></div><div><small>' +
     X('Average best finish', 'Hạng tốt nhất trung bình') +
     '</small><b>' +
-    avgBest.toFixed(1) +
+    rpSec(avgBest, 1) +
     '</b></div><div><small>' +
     X('Behind the winner when you lost', 'Kém người thắng khi thua') +
     '</small><b>' +
-    avgGap.toFixed(2) +
+    rpSec(avgGap) +
     ' s</b></div></div>';
   // gap chart (one series, one axis)
   var W = Math.max(280, Math.round(el.clientWidth || (innerWidth <= 700 ? innerWidth - 72 : 1000))),
@@ -7021,7 +7032,7 @@ function renderCmAn() {
           ' ' +
           ordn(r.best.fo + 1) +
           ' · +' +
-          r.gap.toFixed(2) +
+          rpSec(r.gap) +
           ' s</title></rect>'
         : '<circle class="gw" cx="' +
           (x + w / 2) +
@@ -7075,7 +7086,7 @@ function renderCmAn() {
           '</td><td class="r num">' +
           a.w +
           '</td><td class="r num"><b>' +
-          (a.f / a.n).toFixed(1) +
+          rpSec(a.f / a.n, 1) +
           '</b></td></tr>'
         );
       })
@@ -7113,7 +7124,7 @@ function renderCmAn() {
           '</td><td class="r num">' +
           b.w +
           '</td><td class="r num"><b>' +
-          (b.f / b.n).toFixed(1) +
+          rpSec(b.f / b.n, 1) +
           '</b></td><td class="r num">' +
           ordn(b.best) +
           '</td></tr>'
@@ -7171,7 +7182,7 @@ function renderCmAn() {
             })
             .join('') +
           '</td><td class="r num">' +
-          (r.gap > 0 ? '+' + r.gap.toFixed(2) + ' s' : '<b class="wn">' + X('Won', 'Thắng') + '</b>') +
+          (r.gap > 0 ? '+' + rpSec(r.gap) + ' s' : '<b class="wn">' + X('Won', 'Thắng') + '</b>') +
           '</td><td class="hm"><small>' +
           (notes.join(' · ') || '—') +
           '</small></td></tr>'
@@ -10072,13 +10083,7 @@ function jItems() {
       return num(c.e) || num(c.s);
     };
   var res = function (c) {
-    return c.g == 'A'
-      ? c.r == 1
-        ? X('A Finals champion', 'Vô địch A Finals')
-        : X(ord(c.r) + ' in A Finals', 'Hạng ' + c.r + ' A Finals')
-      : c.g == 'Open'
-        ? 'Open League ' + c.r
-        : X('Group ' + c.g + ' · ' + ord(c.r), 'Nhóm ' + c.g + ' · hạng ' + c.r);
+    return cmRankT(c) + (c.g == 'A' ? ' · A Finals' : '');
   };
   var cmIt = function (c, t, s, hl) {
     return { d: cd(c), type: 'CM', t: t, s: s, cm: c.id, hl: hl };
@@ -10147,7 +10152,7 @@ function jItems() {
     );
   }
   var ag = C.filter(function (c) {
-    return /Agnes Digital/.test((c.o1 == 'Me' ? c.w1 : c.w2) || '');
+    return cmOwn(c).some(function (u) { return /Agnes Digital/.test(u.n); });
   })[0];
   if (ag)
     L.push(
@@ -10212,8 +10217,8 @@ function jItems() {
         cmIt(
           r.c,
           b.fo == 0
-            ? X('Photo finish win: ' + gap.toFixed(2) + ' s', 'Thắng sát nút ' + gap.toFixed(2) + ' giây')
-            : X('Lost the final by ' + gap.toFixed(2) + ' s', 'Thua chung kết chỉ ' + gap.toFixed(2) + ' giây'),
+            ? X('Photo finish win: ' + rpSec(gap) + ' s', 'Thắng sát nút ' + rpSec(gap) + ' giây')
+            : X('Lost the final by ' + rpSec(gap) + ' s', 'Thua chung kết chỉ ' + rpSec(gap) + ' giây'),
           'CM ' +
             r.c.id +
             ' · ' +
@@ -10226,20 +10231,7 @@ function jItems() {
         ),
       );
     r.mine.forEach(function (h) {
-      var R = r.R,
-        k = 0;
-      for (var q = 0; q < R.fr.length; q++)
-        if (R.fr[q][1][h.i] >= R.end) {
-          k = q;
-          break;
-        }
-      if (!k) return;
-      var ds = R.fr[k][1],
-        p0 =
-          1 +
-          ds.filter(function (x) {
-            return x > ds[h.i];
-          }).length;
+      var p0 = (rpLeg(r.R, h.i) || {}).p;
       if (p0 >= 6 && h.fo < 3)
         L.push(
           cmIt(
@@ -10261,8 +10253,8 @@ function jItems() {
       cmIt(
         wm.c,
         X(
-          'Biggest finals win: +' + (wm.H[1].t - wm.mine[0].t).toFixed(2) + ' s',
-          'Thắng chung kết đậm nhất: +' + (wm.H[1].t - wm.mine[0].t).toFixed(2) + ' giây',
+          'Biggest finals win: +' + rpSec(wm.H[1].t - wm.mine[0].t) + ' s',
+          'Thắng chung kết đậm nhất: +' + rpSec(wm.H[1].t - wm.mine[0].t) + ' giây',
         ),
         'CM ' + wm.c.id + ' · ' + wm.c.cup + ' · ' + wm.mine[0].name,
       ),
@@ -10388,10 +10380,11 @@ function recapData(Y) {
     });
   var use = {},
     card = {};
-  reps.forEach(function (r) {
-    r.mine.forEach(function (h) {
-      use[h.name] = (use[h.name] || 0) + 1;
-      if (h.card && !card[h.name]) card[h.name] = h.card;
+  C.forEach(function (c) {
+    cmOwn(c).forEach(function (u) {
+      var n = cupNmRc(u.n);
+      use[n] = (use[n] || 0) + 1;
+      if (u.card && !card[n]) card[n] = u.card;
     });
   });
   var top = Object.keys(use).sort(function (a, b) {
@@ -10503,12 +10496,12 @@ function rcText(d) {
     u: X(d.C.length == 1 ? ' season' : ' seasons', ' mùa'),
     s: d.A + X(' A Finals', ' lần A Finals'),
   });
-  if (d.reps)
+  if (d.A)
     T.led.push({
-      k: X('Finals won', 'Chung kết thắng'),
-      v: d.won.length + ' / ' + d.reps,
+      k: X('A Finals won', 'A Finals thắng'),
+      v: d.tiers.plat + ' / ' + d.A,
       u: '',
-      s: d.pod + X(' podiums', ' lần lên bục'),
+      s: d.reps ? X('Top 3 in ', 'Vào top 3: ') + d.pod + ' / ' + d.reps + ' replay' + X(d.reps == 1 ? '' : 's', '') : '',
     });
   /* chưa ghi được carat chi nào trong năm thì ẩn hẳn, không hiện 0 */
   if (d.led != null && d.spd > 0)
@@ -10522,7 +10515,7 @@ function rcText(d) {
     });
   var f = d.start;
   if (f) {
-    var g = f.c.g == 'A' ? 'A Finals' : f.c.g == 'Open' ? 'Open League' : X('Group ', 'Nhóm ') + f.c.g;
+    var g = f.c.g == 'A' ? 'A Finals' : f.c.g == 'Open' ? 'Open League' : X('Group ', 'Bảng ') + f.c.g;
     T.title = X(d.Y + ' · The CM journey begins', d.Y + ' · Bắt đầu hành trình CM');
     T.range = X('Registration for CM ' + f.c.id + ' opened ', 'CM ' + f.c.id + ' mở đăng ký ') + dmy(f.reg);
     T.first = {
@@ -10539,7 +10532,7 @@ function rcText(d) {
     T.mom = {
       k: X('Moment of the year', 'Khoảnh khắc của năm'),
       t: 'CM ' + m.c.id + ' · ' + cupKey(m.c.cup) + ' Cup',
-      s: cupNmRc(m.h.name) + ' · ' + X(m.close ? 'photo finish ' : 'won by ', m.close ? 'thắng sát nút ' : 'thắng cách ') + '+' + m.m.toFixed(2) + 's',
+      s: cupNmRc(m.h.name) + ' · ' + X(m.close ? 'photo finish ' : 'won by ', m.close ? 'thắng sát nút ' : 'thắng cách ') + '+' + rpSec(m.m) + 's',
       q: m.note,
     };
   }
@@ -13108,15 +13101,16 @@ function vtName(id) {
 function vtImg(id, cls) {
   return fr(id, '<img src="' + cardSrc(id) + '" alt="" loading="lazy" onerror="imgFb(this)">', cls || '');
 }
-/* 7.8: các kỳ CM mà một trang phục (card id) của bạn từng vào chung kết, lấy từ replay RACES.
+/* 7.8: các kỳ CM mà một trang phục (card id) của bạn từng vào chung kết, theo cmOwn (06_races.js).
    Khớp theo card id chứ không theo tên, để không lẫn các bộ đồ khác nhau của cùng một Uma. */
 function vtCmHist() {
   var o = {};
-  if (typeof RACES == 'undefined' || !RACES) return o;
-  Object.keys(RACES).forEach(function (k) {
-    ((RACES[k] || {}).horses || []).forEach(function (h) {
-      if (h.mine) (o[h.card] = o[h.card] || []).push({ cm: +k, fo: h.fo });
-    });
+  /* kỳ có replay mà chưa ghi kết quả cũng tính; kỳ không có replay thì tính Uma đã ghi */
+  var C = ((M && M.CMS) || []).filter(function (c) { return c.r; }), has = {};
+  C.forEach(function (c) { has[c.id] = 1; });
+  Object.keys(RACES || {}).forEach(function (k) { if (!has[k]) C = C.concat([{ id: +k }]); });
+  C.forEach(function (c) {
+    cmOwn(c).forEach(function (u) { if (u.card) (o[u.card] = o[u.card] || []).push({ cm: +c.id, fo: u.fo }); });
   });
   Object.keys(o).forEach(function (c) { o[c].sort(function (a, b) { return a.cm - b.cm; }); });
   return o;
@@ -13163,7 +13157,7 @@ function vtBack(m, x) {
   if (m.cms.length || m.loh.length)
     h += '<div class="vb"><small>CM · LoH</small><span class="vt-cms">' +
       m.cms.slice(-3).map(function (c) {
-        return '<span class="vt-cm' + (c.fo == 0 ? ' w' : '') + '" title="CM ' + c.cm + ' · ' + ordn(c.fo + 1) + '">' + vtCmMed(c.cm) + '<i>' + c.cm + '</i></span>';
+        return '<span class="vt-cm' + (c.fo === 0 ? ' w' : '') + '" title="CM ' + c.cm + (c.fo == null ? '' : ' · ' + ordn(c.fo + 1)) + '">' + vtCmMed(c.cm) + '<i>' + c.cm + '</i></span>';
       }).join('') +
       m.loh.slice(-Math.max(0, 3 - Math.min(3, m.cms.length))).map(function (l) {
         return '<span class="vt-cm loh' + (l.r == 1 ? ' w' : '') + '">LoH <i>' + l.n + '</i></span>';
@@ -13751,12 +13745,7 @@ try {
           if (r) RACES[r.cm] = r;
         } catch (e) {}
       }
-      if (M) {
-        renderHof();
-        renderCanh();
-        renderJourney();
-        renderRecap();
-      }
+      if (M) racesShow();
     })();
 })();
 setTimeout(function () {
@@ -16595,7 +16584,7 @@ function cdUma(D, id) {
   var my = myIdx().u[id], mem = my && my.own && typeof vtMem == 'function' ? vtMem()[id] : null;
   if (mem && (mem.cms.length || mem.cnt))
     h += cdSec(X('Yours', 'Của bạn'), '<div class="cxmy">' +
-      (mem.cms.length ? '<span><small>' + X('CM finals', 'Chung kết CM') + '</small><b>' + mem.cms.map(function (c) { return 'CM ' + c.cm + (c.fo == 0 ? ' ★' : ''); }).join(' · ') + '</b></span>' : '') +
+      (mem.cms.length ? '<span><small>' + X('CM finals', 'Chung kết CM') + '</small><b>' + mem.cms.map(function (c) { return 'CM ' + c.cm + (c.fo === 0 ? ' ★' : ''); }).join(' · ') + '</b></span>' : '') +
       (mem.cnt ? '<span><small>' + X('Personal best', 'Kỷ lục') + '</small><b class="num">' + N(mem.best) + '</b></span><span><small>' + X('Trained', 'Đã train') + '</small><b class="num">' + mem.cnt + '</b></span>' : '') + '</div>');
   h += evtCard('u', id);
   return h;
@@ -17038,6 +17027,15 @@ function rsWhyBox(G, g, team, S) {
   if (L.length > (RS_ST.races || 5)) h += '<button type="button" class="phmore" data-rsmore="1">' + X('Show more', 'Xem thêm') + ' <small>' + (L.length - (RS_ST.races || 5)) + '</small></button>';
   return h + '</div>';
 }
+/* trận Final của kỳ g nếu do đội k chạy → { w: 1 nếu về nhất, r: chữ thứ hạng }, không thì null.
+   Trận này nằm chung trong số trận CM nên phải tách ra: đội Final có thể khác đội vòng loại. File Final chưa đếm xong (PC) thì chưa tách */
+function rsFinal(g, k) {
+  var m = /^CM-(\d+)$/.exec(g), R = m && RACES[m[1]], H = R ? R.horses.filter(function (h) { return h.mine; }) : [];
+  if (!H.length || H.map(function (h) { return h.card; }).sort(function (a, b) { return a - b; }).join() != k) return null;
+  if (!REMOTE && !Object.keys(RS.f || {}).some(function (n) { var q = /^CM\s*(\d+)/i.exec(n); return q && q[1] == m[1]; })) return null;
+  var c = (M.CMS || []).filter(function (x) { return x.id == m[1] && x.r; })[0];
+  return { w: H.some(function (h) { return h.fo == 0; }) ? 1 : 0, r: c ? cmRankT(c) : '' };
+}
 function rsTeams() {
   var el = $('rsTeam');
   if (!el) return;
@@ -17048,7 +17046,9 @@ function rsTeams() {
   $('sec-doi').hidden = !gs.length;
   if (!gs.length) return;
   var g = G.t[RS_ST.crs] ? RS_ST.crs : gs[0], T = G.t[g];
-  var L = Object.keys(T).sort(function (a, b) { return T[b][0] + T[b][2] - T[a][0] - T[a][2] || (T[b][4] || 0) - (T[a][4] || 0); });
+  var F = {};
+  Object.keys(T).forEach(function (k) { F[k] = T[k][2] ? rsFinal(g, k) : null; });
+  var L = Object.keys(T).sort(function (a, b) { return !!F[b] - !!F[a] || T[b][0] + T[b][2] - T[a][0] - T[a][2] || (T[b][4] || 0) - (T[a][4] || 0); });
   var cell = function (n, w, lab) {
     return '<span class="rsw"><small>' + lab + '</small>' + (n ? '<b>' + w + '/' + n + '</b>' + (n >= 5 ? '<em>' + Math.round((w / n) * 100) + '%</em>' : '') : '<b class="mut">–</b>') + '</span>';
   };
@@ -17057,8 +17057,8 @@ function rsTeams() {
     }).join('') + '</select></div><div class="rst">' + L.slice(0, RS_ST.full ? L.length : 6).map(function (k) {
       var t = T[k];
       var S = rsSum(G, g, k), op = S && RS_ST.team == k, tag = S ? 'button' : 'div';
-      return '<' + tag + ' class="rsr"' + (S ? ' type="button" data-rsteam="' + k + '" aria-expanded="' + !!op + '"' : '') + '><span class="rsu">' + k.split(',').map(rsIcon).join('') +
-        '</span>' + cell(t[0], t[1], 'Room match') + cell(t[2], t[3], 'CM') + '</' + tag + '>' + (op ? rsWhyBox(G, g, k, S) : '');
+      return '<' + tag + ' class="rsr"' + (S ? ' type="button" data-rsteam="' + k + '" aria-expanded="' + !!op + '"' : '') + '><span class="rsu">' + k.split(',').map(rsIcon).join('') + (F[k] ? '<em class="rsf">Final' + (F[k].r ? ' · ' + F[k].r : '') + '</em>' : '') +
+        '</span>' + cell(t[0], t[1], 'Room match') + cell(t[2] - (F[k] ? 1 : 0), t[3] - (F[k] ? F[k].w : 0), /^CM-/.test(g) ? X('Rounds', 'Vòng loại') : 'CM') + '</' + tag + '>' + (op ? rsWhyBox(G, g, k, S) : '');
     }).join('') + '</div>' + (L.length > 6 ? '<button type="button" class="phmore" data-rsfull="1">' + (RS_ST.full ? X('Show less', 'Thu gọn') : X('Show all', 'Xem tất cả') + ' <small>' + (L.length - 6) + '</small>') + '</button>' : '');
 }
 document.addEventListener('click', function (e) {
@@ -18197,7 +18197,7 @@ function aceVet(o, C) {
 }
 function aceN(v, sign) {
   var r = Math.round(v * 10) / 10 || 0;
-  return (r < 0 ? '−' : sign ? '+' : '') + Math.abs(r).toFixed(1);
+  return (r < 0 ? '−' : sign ? '+' : '') + rpSec(Math.abs(r), 1);
 }
 function aceT(v) {
   return aceN(v, 1) + X(' lengths', ' thân');
@@ -20673,15 +20673,16 @@ function faWhy(R, h, w, d, k) {
   if (k == 'sk') return (lose ? X('Final-leg skills cost ', 'Skill chặng cuối kém ') : X('Final-leg skills gained ', 'Skill chặng cuối hơn ')) + v + ': ' + X(d.L.length + ' useful against ' + d.W.length + ' of ' + W, d.L.length + ' skill có ích so với ' + d.W.length + ' của ' + W);
   if (lose && a.low) return X('Running out of HP cost ', 'Thiếu HP làm mất ') + v + (a.out ? X(': empty ' + a.out + ' m before the finish', ': cạn khi còn ' + a.out + ' m') : X(': the last spurt came late', ': nước rút muộn'));
   if (!lose && b.low) return X(W + ' ran short of HP, worth ' + v, W + ' thiếu HP, giúp hơn ' + v);
-  return (lose ? X('Race flow cost ', 'Diễn biến trận làm mất ') : X('Race flow gained ', 'Diễn biến trận giúp hơn ')) + v + (lose && h.bl && h.bl[1] >= 1 ? X(' (blocked for ' + h.bl[1].toFixed(1) + ' s)', ' (bị chặn ' + h.bl[1].toFixed(1) + ' giây)') : '');
+  return (lose ? X('Race flow cost ', 'Diễn biến trận làm mất ') : X('Race flow gained ', 'Diễn biến trận giúp hơn ')) + v + (lose && h.bl && h.bl[1] >= 1 ? X(' (blocked for ' + rpSec(h.bl[1], 1) + ' s)', ' (bị chặn ' + rpSec(h.bl[1], 1) + ' giây)') : '');
 }
 function faGapT(R, h, w) {
-  return faV(aceLen(h.tr - w.tr)) + ' (' + Math.abs(h.t - w.t).toFixed(2) + X(' s)', ' giây)');
+  return faV(aceLen(h.tr - w.tr)) + ' (' + rpSec(Math.abs(h.t - w.t)) + X(' s)', ' giây)');
 }
 /* kết luận của cả trận: kết quả, 2 lý do lớn nhất, cơ hội trước trận, Uma không có cơ hội */
 function faSay(R, O) {
   var h = faMine(R)[0], w = faRef(R), d = faDec(R, h, w), won = h.tr < w.tr, W = faNm(R, w), out = [];
   out.push('<b>' + faNm(R, h) + '</b> ' + (won ? X('won by ' + faGapT(R, h, w) + ' over ' + W, 'về nhất, hơn ' + W + ' ' + faGapT(R, h, w)) : X('finished ' + ordn(h.fo + 1) + ', ' + faGapT(R, h, w) + ' behind ' + W, 'về thứ ' + (h.fo + 1) + ', sau ' + W + ' ' + faGapT(R, h, w))));
+  if (rpTeam(R)) out[0] += X(', team ' + ordn(rpTeam(R)), ', đội hạng ' + rpTeam(R));
   if (d) FA_P.map(function (p) { return p[0]; }).filter(function (k) { return won ? d[k] <= -0.5 : d[k] >= 0.5; }).sort(function (a, b) { return Math.abs(d[b]) - Math.abs(d[a]); }).slice(0, 2).forEach(function (k) { out.push(faWhy(R, h, w, d, k)); });
   if (O) {
     var at = O.tm.findIndex(function (t) { return t[2]; }) + 1, p = Math.round(O.my), weak = faMine(R).filter(function (q) { return O.u[q.i] < 3; });
@@ -20728,8 +20729,8 @@ function faFacts(R, h) {
   for (var k = 0; k < R.fr.length; k++) if (R.fr[k][1][h.i] >= R.dist || R.fr[k] === last) { end = R.fr[k][3][h.i]; break; }
   var F = [
     [X('Skills triggered', 'Skill đã kích'), Object.keys(on).length + '/' + all],
-    [X('Blocked', 'Bị chặn'), h.bl[0].toFixed(1) + X(' s', ' giây'), h.bl[1] >= 1],
-    [X('Start delay', 'Xuất phát chậm'), h.dl.toFixed(2) + X(' s', ' giây'), h.dl >= 0.08],
+    [X('Blocked', 'Bị chặn'), rpSec(h.bl[0], 1) + X(' s', ' giây'), h.bl[1] >= 1],
+    [X('Start delay', 'Xuất phát chậm'), rpSec(h.dl, 2) + X(' s', ' giây'), h.dl >= 0.08],
     p.out ? [X('Out of HP', 'Cạn HP'), X(p.out + ' m left', 'còn ' + p.out + ' m'), 1] : [X('HP at the finish', 'HP về đích'), N(end), end < 1],
   ];
   if (rpRunStats(R, h).rush) F.push([X('Rushed', 'Mất bình tĩnh'), rpRunStats(R, h).rush + X('×', ' lần'), 1]);
@@ -21333,7 +21334,10 @@ function gtShelf(S) {
   }).join('') + '</div>';
 }
 function gtFinal(S, I) {
-  var id = I.place >= 0 ? gtId(S.me) : 0, res = gtResult(I), T = S.team.filter(function (u) { return u.id; });
+  var id = I.place >= 0 ? gtId(S.me) : 0, res = gtResult(I), T = S.team.filter(function (u) { return u.id; }), fi = cmTeams(S.n).f;
+  /* Uma để chọn ở Final: đội trong replay Final (có thể khác đội vòng loại), chưa có replay thì đội đã ghi; Uma đang được chọn luôn có mặt */
+  if (fi.length) T = fi.map(function (c) { return { id: c, n: (M.umaName || {})[c] || '' }; });
+  if (gtId(S.me) && !T.some(function (u) { return u.id == gtId(S.me); })) T.push({ id: gtId(S.me), n: S.me });
   var h = '<div class="gthr' + (id ? '' : ' m') + (GTM.pop == 'fin' ? ' pop' : '') + '">' + (id ? gtBig(id) : CM_MED[cupKey(S.cup)] ? '<img class="md" alt="" src="' + CM_MED[cupKey(S.cup)] + '">' : '') +
     '<div><b>' + (res || I.fn || 'Final') + '</b><small>' + (id ? esc(gtNm(id)) : res ? I.fn : S.sc && !GT_PC.matches ? dmhm(S.sc[4][1]) : '') + '</small></div></div>';
   h += '<div class="gtg"><select data-gtg aria-label="' + X('Final group', 'Bảng chung kết') + '">' + (I.fin == null ? '<option value="">' + X('Group', 'Bảng') + '</option>' : '') +
@@ -21687,9 +21691,7 @@ function pmCam(k, S, H, u, o) {
 /* ---------- kịch bản ---------- */
 function pmRank(id) {
   var c = M.CMS.filter(function (x) { return x.id == id; })[0];
-  if (!c || !c.r) return '';
-  if (c.g != 'A') return c.g == 'Open' ? 'Open League ' + c.r : X('Group ' + c.g + ' · ' + ordn(c.r), c.r == 1 ? 'Nhất bảng ' + c.g : 'Bảng ' + c.g + ' · hạng ' + c.r);
-  return [X('Champion', 'Vô địch'), X('Runner-up', 'Á quân'), X('Third', 'Hạng ba')][c.r - 1] || '';
+  return c && c.r ? cmRankT(c) : '';
 }
 function pmNum(n, k) { return n.toFixed(k).replace('.', LANG == 'vi' ? ',' : '.'); }
 /* chênh giờ giữa 2 người về đầu */
@@ -22333,13 +22335,7 @@ function jfMe(R) {
   return R.horses.filter(function (h) { return h.mine; }).sort(function (a, b) { return a.fo - b.fo; })[0];
 }
 function jfSec(v) {
-  var t = v.toFixed(3);
-  return LANG == 'vi' ? t.replace('.', ',') + ' giây' : t + 's';
-}
-/* hạng của Uma i lúc vào chặng cuối (cùng mốc R.end với jItems) */
-function jfFrom(R, i) {
-  var f = R.fr.filter(function (q) { return q[1][i] >= R.end; })[0];
-  return f ? 1 + f[1].filter(function (d) { return d > f[1][i]; }).length : 0;
+  return rpSec(v) + (LANG == 'vi' ? ' giây' : 's');
 }
 /* một câu cho mỗi kỳ, lấy điều đáng nhớ nhất. H = { a: kỳ A Finals đầu tiên, d: kỳ đầu có Agnes Digital, p: số cúp Platinum tính tới kỳ này } */
 function jfHead(c, R, H) {
@@ -22350,13 +22346,11 @@ function jfHead(c, R, H) {
     if (g <= 0.05 && me.fo < 2) return me.fo ? X('Lost by ', 'Thua ') + jfSec(g) : X('Won by ', 'Thắng ') + jfSec(g);
   }
   if (win) return H.p < 6 ? X(E9[H.p - 1] + ' trophy', 'Chiếc cúp ' + N9[H.p - 1]) : X('Trophy #' + H.p, 'Chiếc cúp thứ ' + H.p);
-  var p0 = me && me.fo < 3 ? jfFrom(R, me.i) : 0;
+  var p0 = me && me.fo < 3 ? (rpLeg(R, me.i) || {}).p : 0;
   if (p0 >= 6) return p0 + ' <i>→</i> ' + (me.fo + 1);
   /* tên Uma đã đứng ngay dưới câu */
   if (H.d == c.id && me && /Agnes Digital/.test(me.name)) return X('First final', 'Final đầu tiên');
-  if (c.g == 'Open') return 'Open League ' + c.r;
-  var r = c.r == 1 ? X('1st', 'Hạng nhất') : c.r == 2 ? X('Runner-up', 'Á quân') : c.r == 3 ? X('3rd place', 'Hạng ba') : ordn(c.r);
-  return c.g == 'A' ? r : r + X(', Group ', ', bảng ') + esc(c.g);
+  return esc(cmRankT(c));
 }
 /* các năm có kết quả CM → các kỳ của năm đó */
 function jfYears() {
@@ -22368,7 +22362,7 @@ function jfYears() {
       if (!H.a) H.a = c.id;
       if (c.r == 1) H.p++;
     }
-    if (!H.d && (R ? R.horses.some(function (h) { return h.mine && /Agnes Digital/.test(h.name); }) : /Agnes Digital/.test(nm || ''))) H.d = c.id;
+    if (!H.d && cmOwn(c).some(function (u) { return /Agnes Digital/.test(u.n); })) H.d = c.id;
     (o[y] = o[y] || []).push({ c: c, R: R, h: jfHead(c, R, H), u: R ? jfMe(R).name : cupNmRc(nm), win: c.g == 'A' && c.r == 1 });
   });
   return o;
