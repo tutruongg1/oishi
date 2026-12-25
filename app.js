@@ -359,6 +359,8 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v17.3': 'The month bar on Banners is simpler: Collapse all now sits in the panel that opens when you tap the month',
+  'v17.2': 'No more empty area under Pull advice on the PC Home: What\'s new moved to the left column and both columns end at the same height. Pull advice adapts its row to the number of banners, on phones too',
   'v17.1': 'Every page now opens in front of its own building: the racetrack for PvP, the dormitory for Collection, the gate for Banners and the two side halls for Plan and Journey. The camera flights are gone: pages open at once with a short fade',
   'v17.0': 'Home is now a campus modelled on Tracen Academy. It follows the time of day and the tower clock shows your local time. Opening a page from Home flies the camera to its building, tap to skip. The map button next to your Uma shows the whole campus. The night course moved to the event section of PvP',
   'v16.8': 'Make video in replays and Take the track now saves the whole race, from the gate until everyone has finished, with no part cut out',
@@ -3714,6 +3716,8 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v17.3', Ngày: 46381, Loại: 'Đổi', 'Nội dung': 'Thanh tháng ở Banners gọn hơn: nút thu gọn tất cả chuyển vào bảng hiện ra khi chạm tên tháng.' },
+  { 'Phiên bản': 'v17.2', Ngày: 46381, Loại: 'Sửa', 'Nội dung': 'Home trên PC không còn khoảng đen dưới Gợi ý pull: Có gì mới chuyển sang cột trái, hai cột cao bằng nhau. Hàng Gợi ý pull tự chia theo số banner, cả trên điện thoại.' },
   { 'Phiên bản': 'v17.1', Ngày: 46381, Loại: 'Đổi', 'Nội dung': 'Mỗi trang có nền là công trình của mình: PvP là sân đua, Collection là ký túc xá, Banners là cổng, Plan và Journey là hai nhà bên. Bỏ cảnh bay: trang mở ngay, nền cũ mờ dần sang nền mới.' },
   { 'Phiên bản': 'v17.0', Ngày: 46381, Loại: 'Thêm', 'Nội dung': 'Home là khuôn viên theo Tracen Academy, đổi theo ngày, chiều, đêm, đồng hồ trên tháp chạy đúng giờ máy. Từ Home mở trang nào thì máy quay bay tới công trình của trang đó, chạm là bỏ qua. Nút bản đồ cạnh Uma mở toàn cảnh để chọn trang. Sân đua đêm chuyển sang mục Sự kiện của PvP.' },
   { 'Phiên bản': 'v16.8', Ngày: 46381, Loại: 'Sửa', 'Nội dung': 'Tạo video từ replay và Vào sân giờ lưu trọn trận, từ cổng xuất phát đến khi cả đoàn về đích, không còn cắt đoạn giữa.' },
@@ -17808,7 +17812,7 @@ function renderHomeGy() {
   if (!gyReady()) return gyWarm(function () { renderStage(); renderHomeGy(); });
   var L = homeGyList();
   el.hidden = !L.length;
-  el.innerHTML = '<div class="v5h2"><span>' + X('Pull advice', 'Gợi ý pull') + '</span><a href="#/plan/scn">' + X('Plan', 'Kế hoạch') + ' ›</a></div><div class="hgl">' + L.map(function (b) {
+  el.innerHTML = '<div class="v5h2"><span>' + X('Pull advice', 'Gợi ý pull') + '</span><a href="#/plan/scn">' + X('Plan', 'Kế hoạch') + ' ›</a></div><div class="hgl n' + L.length + '">' + L.map(function (b) {
     var c = v6Tg(b)[0];
     return '<button type="button" data-hgy="' + esc(b.k) + '" aria-haspopup="dialog"><span class="hga">' + v5Art(c, b.t) + '</span><b>' + esc(v6Name(b, [c])) + '</b><span class="hgm"><small>' + dm(b.s) + '</small>' + gyTag(b) + '</span></button>';
   }).join('') + '</div>';
@@ -18848,7 +18852,7 @@ document.addEventListener('input', function (e) {
 /* ===== v12.7: nhảy nhanh và thu gọn =====
    Mỗi trang dài có 1 thanh mục (.muc) dính dưới header: chạm để tới mục, mục đang xem sáng lên, nút cuối thu gọn / mở tất cả.
    Mỗi thẻ có id trong MUC thu gọn được bằng cách chạm tiêu đề; nhớ trên máy (localStorage oishi-muc).
-   Nhảy tới một mục đang đóng thì mở tạm, không đổi lựa chọn đã nhớ. Banners: mục = tháng (BN_M, bnShut ở 18_pages.js), thanh là ‹ tháng đang xem › + bảng chọn tháng theo năm (mucMon). */
+   Nhảy tới một mục đang đóng thì mở tạm, không đổi lựa chọn đã nhớ. Banners: mục = tháng (BN_M, bnShut ở 18_pages.js), thanh là ‹ tháng đang xem ›, chạm tháng mở bảng chọn tháng theo năm, cuối bảng là thu gọn / mở tất cả (mucMon). */
 var MUC = {
   /* [id, nhãn Anh, nhãn Việt, 'x' = đóng sẵn, '-' = không thu gọn (thẻ đã có khung gọn riêng)] */
   home: [['sec-soon'], ['sec-new']],
@@ -18924,7 +18928,7 @@ function mucAnyOpen(pg) {
   return mucFold(pg).some(function (m) { return !$(m[0]).classList.contains('shut'); });
 }
 /* v13.1: Banners có quá nhiều tháng để dàn một hàng */
-function mucMon() {
+function mucMon(op, all) {
   var Y = [], by = {}, ar = function (id, d, t) { return '<button type="button" class="mucn" data-mucn="' + id + '" title="' + t + '" aria-label="' + t + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>'; };
   BN_M.forEach(function (d) {
     var x = dd(Math.max(d, TODAY)), y = x.getUTCFullYear();
@@ -18940,13 +18944,17 @@ function mucMon() {
         var d = by[y][m], t = X(n, 'Thg ' + (m + 1));
         return d == null ? '<button type="button" disabled>' + t + '</button>' : '<button type="button" data-muc="bm-' + d + '">' + t + '</button>';
       }).join('') + '</div>';
-    }).join('') + '</div>';
+    }).join('') + '<button type="button" class="mucf" data-muca="' + (op ? 0 : 1) + '">' + all + '</button></div>';
 }
 function mucPick(open) {
   var p = document.querySelector('.mucp'), t = document.querySelector('.muct');
   if (!p || p.hidden == !open) return;
   p.hidden = !open;
   t.setAttribute('aria-expanded', open);
+  if (open) { /* đáy bảng dừng trên thanh điều hướng của điện thoại, không che nút cuối bảng */
+    var dk = document.querySelector('.v5dock'), y = dk && dk.getClientRects().length ? dk.getBoundingClientRect().top : innerHeight;
+    p.style.maxHeight = Math.max(200, y - p.getBoundingClientRect().top - 12) + 'px';
+  }
   var on = open && p.querySelector('.on');
   if (on) p.scrollTop = on.offsetTop - p.clientHeight / 2;
 }
@@ -18966,8 +18974,8 @@ function mucDraw() {
   n.hidden = MUC_L.length < 2;
   if (n.hidden) { MUC_L = []; return; }
   var op = mucAnyOpen(pg), all = op ? X('Collapse all', 'Thu gọn tất cả') : X('Expand all', 'Mở tất cả'),
-    h = (pg == 'banners' ? mucMon() : '<div class="mucs">' + MUC_L.map(function (m) { return '<button type="button" data-muc="' + m[0] + '">' + esc(m[1]) + '</button>'; }).join('') + '</div>') +
-      (pg == 'banners' || (!pcOn() && mucFold(pg).length > 1)
+    h = (pg == 'banners' ? mucMon(op, all) : '<div class="mucs">' + MUC_L.map(function (m) { return '<button type="button" data-muc="' + m[0] + '">' + esc(m[1]) + '</button>'; }).join('') + '</div>') +
+      (pg != 'banners' && !pcOn() && mucFold(pg).length > 1
         ? '<button type="button" class="muca" data-muca="' + (op ? 0 : 1) + '" title="' + all + '" aria-label="' + all + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
           (op ? 'M7 4l5 5 5-5M7 20l5-5 5 5' : 'M7 9l5-5 5 5M7 15l5 5 5-5') + '"/></svg></button>'
         : '');
@@ -19031,7 +19039,7 @@ function mucAll(open) {
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-muc],[data-mucn],.muct,[data-muca],[data-bm],.fold > h2');
     if (t && t.classList.contains('muct')) return mucPick(t.getAttribute('aria-expanded') != 'true');
-    if (!e.target.closest('.mucp') || (t && t.dataset.muc)) mucPick(false);
+    if (!e.target.closest('.mucp') || (t && (t.dataset.muc || t.dataset.muca))) mucPick(false);
     if (!t) return;
     if (t.dataset.mucn) {
       var n = t.closest('.muc'), k = MUC_L.map(function (m) { return m[0]; }).indexOf(n.__on) + +t.dataset.mucn;

@@ -1778,7 +1778,7 @@ body.v5 .fold.shut > :not(h2) { height: 0; min-height: 0; margin-block: 0; paddi
 .muct svg { width: 16px; height: 16px; color: var(--t2); }
 .muct[aria-expanded="true"] svg { transform: rotate(180deg); }
 .mucp {
-  position: absolute; top: calc(100% + 8px); left: 0; box-sizing: border-box; width: min(340px, calc(100vw - 36px)); max-height: calc(100dvh - 330px); overflow-y: auto; overscroll-behavior: contain;
+  position: absolute; top: calc(100% + 8px); left: 0; box-sizing: border-box; width: min(340px, calc(100vw - 36px)); overflow-y: auto; overscroll-behavior: contain;
   padding: 14px; border-radius: 24px; background: rgb(24, 20, 28); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 .mucp[hidden] { display: none; }
@@ -1786,6 +1786,7 @@ body.v5 .fold.shut > :not(h2) { height: 0; min-height: 0; margin-block: 0; paddi
 .mucp div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .mucp div + b { margin-top: 14px; }
 .mucp button { padding: 0; justify-content: center; }
+.muc .mucf { position: sticky; bottom: -14px; width: calc(100% + 28px); height: 48px; margin: 12px -14px -14px; border-radius: 0 0 24px 24px; background: rgb(24, 20, 28); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); color: var(--t1, #fff); }
 /* v14: PC rộng: thanh mục nằm cùng hàng với tiêu đề trang, bên phải */
 @media (min-width: 1101px) {
   .muc { margin: -64px 0 20px auto; }
@@ -2343,11 +2344,18 @@ body.v5 .v5hero .v.big { font-size: 68px; font-weight: 200; letter-spacing: -0.0
 .hgl b { display: block; margin-top: 10px; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hgm { display: flex; justify-content: space-between; gap: 6px; font-size: 13px; }
 .hgm small { font-size: 13px; color: var(--t2); }
-/* v14: Sắp tới | Có gì mới đứng cạnh nhau trên PC */
-.hg3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; margin: 34px 0 24px; }
-.hg3 > .card.shut { align-self: start; }
-body.v5 .hg3 > .card { margin: 0; }
-@media (max-width: 900px) { .hg3 { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+/* v17.2: hàng gợi ý luôn kín bề ngang dù chỉ có 1–5 banner; ít banner thì ảnh nằm trái, chữ nằm phải */
+.hgl:is(.n1, .n2, .n3) button { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 16px; }
+.hgl:is(.n1, .n2, .n3) .hga { grid-row: 1 / -1; }
+.hgl:is(.n1, .n2, .n3) b { grid-row: 2; margin: 0 0 4px; font-size: 17px; }
+.hgl:is(.n1, .n2, .n3) .hgm { grid-row: 3; justify-content: flex-start; gap: 12px; }
+.hgl.n1 { grid-template-columns: minmax(0, 1fr); }
+.hgl.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hgl.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hgl.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hgl.n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+body.v5 #sec-soon { margin: 34px 0 14px; }
+body.v5 #sec-new { margin: 0 0 24px; }
 /* Coming up: danh sách nhóm (Apple grouped list) + ô lịch */
 body.v5 .soon .si { border: 0; background: none; border-radius: 0; padding: 12px 4px; position: relative; box-shadow: none; }
 body.v5 .soon .si + .si:before { content: ""; position: absolute; top: 0; left: 64px; right: 0; height: 1px; background: rgba(255, 255, 255, 0.07); }
@@ -2387,7 +2395,12 @@ body.v5 .soon .th { border-radius: 12px; }
   .v5next .nt { font-size: 17px; margin: 3px 0 6px; }
   .v5next .fv { font-size: 17px; gap: 7px; }
   .v5next .fv .grade { display: none; }
-  .hgl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px; }
+  .hgl:not(.n1, .n2, .n4) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hgl:is(.n2, .n4) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hgl { gap: 14px 12px; }
+  .hgl:is(.n2, .n3) button { display: block; }
+  .hgl:is(.n2, .n3) b { margin: 7px 0 0; font-size: 13px; }
+  .hgl:is(.n2, .n3) .hgm { justify-content: space-between; gap: 6px; }
   .hga { border-radius: 16px; }
   .hgl b { font-size: 13px; margin-top: 7px; }
   .hgm, .hgm small { font-size: 12px; }
@@ -2445,11 +2458,24 @@ body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink
   .stage .v5dc:not(.ev) { display: none; }
   .otd { order: 2; }
   #homeGy { order: 3; }
-  .hg3 { order: 4; }
+  #sec-soon { order: 4; }
+  #sec-new { order: 5; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .page[data-page="home"]:not([hidden]) { flex-flow: row wrap; column-gap: 20px; }
+  .page[data-page="home"] :is(.stage, .hg2, .otd, #homeGy) { flex: 0 0 100%; }
+  body.v5 :is(#sec-soon, #sec-new) { flex: 1 1 calc(50% - 10px); min-width: 0; margin: 34px 0 24px; }
 }
 @media (min-width: 1101px) {
-  .page[data-page="home"]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 400px); gap: 20px; align-items: start; }
-  .hml, .hmr { min-width: 0; }
+  .page[data-page="home"]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 400px); gap: 20px; }
+  /* v17.2: hai cột cao bằng nhau, thẻ cuối mỗi cột kéo tới đáy. Có gì mới ở cột trái để dưới Gợi ý pull không bị trống */
+  .hml, .hmr { min-width: 0; display: flex; flex-direction: column; }
+  .stage { flex: none; }
+  body.v5 :is(#sec-soon, #sec-new) { margin: 20px 0 0; }
+  :is(#sec-soon, #sec-new):not(.shut) { flex: 1 0 auto; }
+  #sec-soon:not(.shut), #sec-soon:not(.shut) > #soon, #sec-soon:not(.shut) .soon { display: flex; flex-direction: column; }
+  #sec-soon:not(.shut) :is(#soon, .soon) { flex: 1; }
+  #sec-soon .soon .si { flex: 1 0 auto; max-height: 170px; }
   .stage { height: 640px; margin: 0; }
   .stage .v5dh { padding-top: 8px; }
   .stage .v5dh .dnum { font-size: 60px; }
@@ -2474,7 +2500,6 @@ body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink
   .v5next .nt { font-size: 17px; margin: 3px 0 6px; }
   .v5next .fv { font-size: 17px; gap: 7px; }
   .v5next .fv .grade { display: none; }
-  .hg3 { grid-template-columns: minmax(0, 1fr); margin: 20px 0 0; }
 }
 @media (max-width: 700px) {
   body.v5 .hero.v5hero { height: auto; }
@@ -2499,13 +2524,16 @@ body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink
 /* PC hẹp: cột phải còn khoảng 300px */
 @media (min-width: 1101px) and (max-width: 1339px) {
   .stage .v5chips { display: none; }
-  .hgl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hgl:is(.n4, .n5, .n6) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hgl.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hgl.n3 button { grid-template-columns: 72px minmax(0, 1fr); column-gap: 10px; }
+  .hgl.n3 b { font-size: 15px; }
   .stm img { height: 640px; }
   .stage { height: 560px; }
   #pullCard.v5next { grid-template-columns: 104px minmax(0, 1fr); }
-  .hg3 .soon .si { grid-template-columns: 54px minmax(0, 1fr); }
-  .hg3 .soon .th { display: none; }
-  body.v5 .hg3 .card { padding: 18px; }
+  #sec-soon .soon .si { grid-template-columns: 54px minmax(0, 1fr); }
+  #sec-soon .soon .th { display: none; }
+  body.v5 #sec-soon { padding: 18px; }
 }
 
 /* v17.0: khi có nền khuôn viên (18_khuon_vien.css, lớp .dem), Uma đứng trọn người trên sân */
