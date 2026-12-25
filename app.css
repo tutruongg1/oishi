@@ -2308,7 +2308,7 @@ body.v5 #timQ { flex: 1; min-width: 0; height: 40px; padding: 0; border: 0; outl
 .stm a > span { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; }
 .stm b { display: block; font-size: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stm small { font-size: 13px; color: var(--t2); }
-.stgo { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 12px 26px; border-radius: 99px; background: var(--pink); color: var(--au2); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.stgo { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 12px 26px; border: 0; border-radius: 99px; font-family: inherit; cursor: pointer; background: var(--pink); color: var(--au2); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .stage a:focus-visible, .hgl button:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; border-radius: 20px; }
 .hg2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px; position: relative; z-index: 2; }
 @media (max-width: 1180px) {
@@ -2538,6 +2538,7 @@ body.v5 .soon .tag.pl { background: rgba(255, 106, 169, 0.16); color: var(--pink
 
 /* v17.0: khi có nền khuôn viên (18_khuon_vien.css, lớp .dem), Uma đứng trọn người trên sân */
 .stage.dem:before { display: none; }
+.stage.dem .v5dc.ev { color: #fff; background: rgba(18, 14, 24, 0.72); }
 .stm { z-index: 2; }
 .stm .sh { display: none; }
 @media (min-width: 701px) {
@@ -6715,6 +6716,14 @@ body.cxopen { overflow: hidden; }
   font-size: 13px;
   font-weight: 700;
 }
+.alm-loh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 6px 0;
+  font-size: 13px;
+  font-weight: 700;
+}
 .alm-ft {
   display: flex;
   flex-wrap: wrap;
@@ -8497,7 +8506,9 @@ html[data-cn="ngay"] .stage.dem .sh { opacity: 0.42; transform: translateX(-50%)
 .cnmb svg, .cnmx svg { width: 22px; height: 22px; }
 .stage:not(.dem) .cnmb { display: none; }
 .stm.no .stgo { min-width: 132px; box-sizing: border-box; text-align: center; }
+.stm.no .stgo[data-ghi] { min-width: 152px; }
 .stm.no .stgo + .cnmb { top: auto; bottom: 25px; right: 142px; }
+.stm.no .stgo[data-ghi] + .cnmb { right: 162px; }
 @media (max-width: 700px) {
   .cnmb { top: 6px; }
   .stm.no .stgo + .cnmb { bottom: 14px; }

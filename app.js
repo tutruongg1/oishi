@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v17.4': 'LoH now appears everywhere CM does: its own scene in Journey, milestones when you reach a new tier, the Almanac, the back of Uma cards, On this day and search. While a LoH or CM is running, Home shows that event with the team you recorded. The score ladder now covers Platinum 1 to 4',
   'v17.3': 'The month bar on Banners is simpler: Collapse all now sits in the panel that opens when you tap the month',
   'v17.2': 'No more empty area under Pull advice on the PC Home: What\'s new moved to the left column and both columns end at the same height. Pull advice adapts its row to the number of banners, on phones too',
   'v17.1': 'Every page now opens in front of its own building: the racetrack for PvP, the dormitory for Collection, the gate for Banners and the two side halls for Plan and Journey. The camera flights are gone: pages open at once with a short fade',
@@ -3716,6 +3717,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v17.4', Ngày: 46381, Loại: 'Thêm', 'Nội dung': 'LoH có mặt ở mọi nơi như CM: một cảnh trong Journey, cột mốc khi lên bậc mới, Niên giám, mặt sau thẻ Uma, Ngày này năm ngoái và ô tìm. Trong lúc LoH hoặc CM diễn ra, Home hiện đúng kỳ đó với đội đã ghi. Thang điểm đủ Platinum 1 đến 4.' },
   { 'Phiên bản': 'v17.3', Ngày: 46381, Loại: 'Đổi', 'Nội dung': 'Thanh tháng ở Banners gọn hơn: nút thu gọn tất cả chuyển vào bảng hiện ra khi chạm tên tháng.' },
   { 'Phiên bản': 'v17.2', Ngày: 46381, Loại: 'Sửa', 'Nội dung': 'Home trên PC không còn khoảng đen dưới Gợi ý pull: Có gì mới chuyển sang cột trái, hai cột cao bằng nhau. Hàng Gợi ý pull tự chia theo số banner, cả trên điện thoại.' },
   { 'Phiên bản': 'v17.1', Ngày: 46381, Loại: 'Đổi', 'Nội dung': 'Mỗi trang có nền là công trình của mình: PvP là sân đua, Collection là ký túc xá, Banners là cổng, Plan và Journey là hai nhà bên. Bỏ cảnh bay: trang mở ngay, nền cũ mờ dần sang nền mới.' },
@@ -3849,6 +3851,10 @@ function otdPick(today) {
     var y = c.r ? same(cmDay(c)) : 0;
     if (y) L.push({ k: 'cm', y: y, c: c, p: c.g == 'A' ? (c.r == 1 ? 3 : 2) : 1 });
   });
+  lohRes().forEach(function (x) {
+    var y = same(x.d);
+    if (y) L.push({ k: 'loh', y: y, x: x, p: 1 });
+  });
   ((D && D.tblCotMoc) || []).forEach(function (r) {
     var y = r['Tiêu đề'] ? same(num(r['Ngày'])) : 0;
     if (y) L.push({ k: 'moc', y: y, t: String(r['Tiêu đề']), p: 0 });
@@ -3867,9 +3873,10 @@ function renderOtd() {
     what = o.k == 'cm'
       ? 'CM ' + c.id + (c.cup ? ' ' + c.cup : '') + ' · ' +
         cmRankT(c)
-      : o.t;
+      : o.k == 'loh' ? 'LoH ' + o.x.n + ' · ' + o.x.rank : o.t;
   el.dataset.cm = o.k == 'cm' ? c.id : '';
-  el.href = o.k == 'cm' ? '#/cm/hofDet' : '#/journey';
+  el.dataset.loh = o.k == 'loh' ? o.x.n : '';
+  el.href = o.k == 'cm' || o.k == 'loh' ? '#/cm/hofDet' : '#/journey';
   el.innerHTML = '<i></i><span>' + esc(when) + ' · ' + esc(what) + '</span>';
 }
 function whatsNew() {
@@ -4112,7 +4119,9 @@ function renderSoon() {
     L.push({
       d: Math.max(TODAY, s),
       cls: '',
-      th: '',
+      w: 1,
+      th: '<img src="' + lohImg(r['LoH']) + '" alt="" onerror="this.remove()">',
+      loh: r['LoH'],
       t: '<span class="tag loh">LoH</span>League of Heroes ' + r['LoH'],
       s: dm(s) + ' – ' + dm(e),
       c: '',
@@ -4128,7 +4137,7 @@ function renderSoon() {
           return (
             '<div class="si ' +
             x.cls +
-            '"' + (x.cm != null ? ' data-cm="' + x.cm + '"' : '') + '>' +
+            '"' + (x.cm != null ? ' data-cm="' + x.cm + '"' : x.loh != null ? ' data-loh="' + x.loh + '"' : '') + '>' +
             dayBox(x.d) +
             '<div class="th' +
             (x.w ? ' wide' : '') +
@@ -4148,12 +4157,19 @@ function renderSoon() {
     : '<p class="mut">' + X('Nothing in the next 30 days.', 'Không có gì trong 30 ngày tới.') + '</p>';
 }
 
+/* kỳ LoH đang diễn ra */
+function lohNow() {
+  return ((D && D.tblLoH) || []).filter(function (r) { var s = num(r['Bắt đầu (Global)']); return s != null && s <= TODAY && num(r['Kết thúc (Global)']) >= TODAY; })[0] || null;
+}
 /* 9.3: chip ngày sự kiện ở hàng chip dưới ngày (chỉ khi hôm nay mở banner đã định pull / ngày pull / một chặng CM bắt đầu) */
 function homeEvChip() {
   var p = (M.pulls || []).filter(function (x) { return x.s == TODAY || Math.floor(x.ntx) == TODAY; })[0];
   if (p) return '<a class="v5dc ev" href="#/banners/bn-' + p.s + '"><i class="spk5"></i>' + X('Pull day', 'Ngày pull') + '</a>';
   var c = (cmSched(M.nextCM) || []).filter(function (x) { return Math.floor(x[1] + 1e-9) == TODAY; })[0];
-  return c ? '<a class="v5dc ev" href="#/cm/cm"><i class="spk5"></i>CM · ' + esc(c[0]) + '</a>' : '';
+  if (c) return '<a class="v5dc ev" href="#/cm/cm"><i class="spk5"></i>CM · ' + esc(c[0]) + '</a>';
+  /* đang có LoH: hạng hiện tại, chưa đua lượt nào thì chỉ báo ngày mở */
+  var l = lohNow(), r = l && lohRank(nhPvpOf('LoH-' + l['LoH']) || {});
+  return l && (r || num(l['Bắt đầu (Global)']) == TODAY) ? '<a class="v5dc ev" href="#/cm/cm"><i class="spk5"></i>LoH ' + l['LoH'] + ' · ' + esc(r || X('Opens today', 'Mở hôm nay')) + '</a>' : '';
 }
 /* 9.3: chạm ô "30 ngày tới" ở Hero → tấm nhỏ chia thu nhập dự kiến theo nguồn (sổ carat, 30 ngày sau hôm nay) */
 var HOME_INC = [
@@ -4304,10 +4320,36 @@ function evNow() {
   [['CM', D.tblCM], ['LoH', D.tblLoH]].forEach(function (c) {
     (c[1] || []).forEach(function (r) {
       var s = num(r['Bắt đầu (Global)']), e = num(r['Kết thúc (Global)']), k = c[0] + '-' + r[c[0]], sc = c[0] == 'CM' ? cmSched(r) : null;
-      if (s != null && e != null && e >= TODAY - 3) L.push({ k: k, s: sc ? sc[0][1] : s + 5 / 24, e: e, r: (nhPvpOf(k) || {}).rank });
+      if (s != null && e != null && e >= TODAY - 3) L.push({ k: k, s: sc ? sc[0][1] : s + 5 / 24, e: e, r: lohRank(nhPvpOf(k) || {}) });
     });
   });
   return evPick(L, nowVN(), TODAY);
+}
+/* ---------- LoH: một chỗ cho mọi trang ---------- */
+/* hạng đã ghi; Bronze và Silver 1–3 không có trong bảng thưởng nên không lưu được thành hạng, suy từ điểm lượt cuối */
+function lohRank(w) {
+  var L = (w.lr || []).filter(function (r) { return r.s != null; });
+  return w.rank || (L.length ? gtLohRank(L[L.length - 1].s) : '');
+}
+function lohRow(n) {
+  return ((D && D.tblLoH) || []).filter(function (r) { return num(r['LoH']) == n; })[0] || null;
+}
+function lohImg(n) {
+  return UC + 'league_of_heroes/loh-' + ('0' + n).slice(-2) + '.png';
+}
+/* các kỳ LoH đã có kết quả, cũ trước. d = ngày của lượt cuối đã ghi, không có thì ngày cuối của kỳ */
+function lohRes() {
+  var S = typeof LOH_SAN != 'undefined' ? LOH_SAN : {};
+  return ((typeof D != 'undefined' && D && D.tblNhatKy) || []).map(function (r) {
+    if (r['Loại'] != 'LoH' || r['Kỳ'] == null) return null;
+    var st = nhPvpState(r), lr = ((st.web && st.web.lr) || []).filter(function (x) { return x.s != null; }), la = lr[lr.length - 1], n = num(r['Kỳ']);
+    st.rank = lohRank({ rank: st.rank, lr: lr });
+    if (!st.rank || /Không tham gia|None|Not entered/.test(st.rank)) return null;
+    var tm = nhTeamOf(st.k).slots, w = lohRow(n) || {}, e = num(r['Kết thúc (Global)']), cc = S[n];
+    if (!tm.length && st.me) tm = [[st.me, '']];
+    return { n: n, k: st.k, st: st, r: r, rank: st.rank, score: la ? la.s : null, team: tm, s: num(w['Bắt đầu (Global)']), e: e, d: la && la.d ? dn0(la.d) : e == null ? null : e - 1,
+      tr: cc ? cc.n + ' ' + cc.L + 'm' : '', m: (typeof nrNote == 'function' && nrNote('pvp', st.k)) || r['Ghi chú'] || '' };
+  }).filter(Boolean).sort(function (a, b) { return a.n - b.n; });
 }
 /* tên mục (menu PC, thanh mục, ô tìm: 30_muc.js) theo kỳ đang xem */
 function evLbl() {
@@ -4382,7 +4424,7 @@ function evLoh(S) {
     L.slice(-5).reverse().map(function (r) { return '<section><h3>' + (r.d ? dm(dn0(r.d)) : X('Run', 'Lượt')) + '<b>' + N(r.s) + '</b></h3></section>'; }).join('');
 }
 /* chưa đấu: đường đua và lối sang Sân & skill */
-/* ảnh bìa CM đã ghi đủ mùa, thời tiết, mặt đất; LoH không có ảnh bìa nên ghi thành chữ */
+/* ảnh bìa CM đã ghi đủ mùa, thời tiết, mặt đất; LoH để thời tiết, mặt đất ngẫu nhiên nên ghi phần cố định thành chữ */
 function evCourse(S, T) {
   var r = S.row, F = [r['Cự ly'], r['Hướng'] == 'Right' ? X('Right-handed', 'Chiều phải') : r['Hướng'] == 'Left' ? X('Left-handed', 'Chiều trái') : '', r['Mùa'], r['Thời tiết'], r['Mặt đất']];
   return '<a class="ecc" href="#/cm/sec-sk" data-hmc="' + (S.cm ? '' : 'L') + S.n + '">' + evLine(S) + (S.cm ? '' : '<span>' + F.filter(function (x) { return x && x != 'Random'; }).map(function (x) { return esc(V(x)); }).join(' · ') + '</span>') + '<b class="v6pill">' + (T.length || NH_SHARE ? X('Courses & skills', 'Sân & skill') : X('Pick a team', 'Chọn đội')) + '</b></a>';
@@ -4417,7 +4459,7 @@ function renderCM(gio) {
     b.dataset.ghi = S.k;
     b.innerHTML = v5svg('cm') + '<span>' + X('Record results', 'Ghi kết quả') + '</span>';
   }
-  var h = '<div class="ech">' + (S.cm ? '<img class="ecb" alt="" src="' + UC + 'champions_meetings/cm-' + S.n + '.png" onerror="this.remove()">' : '') +
+  var h = '<div class="ech">' + '<img class="ecb" alt="" src="' + (S.cm ? UC + 'champions_meetings/cm-' + S.n + '.png' : lohImg(S.n)) + '" onerror="this.remove()">' +
     '<div class="ecn"><h3>' + (S.cm ? 'CM ' + S.n + (S.cup ? ' · ' + esc(S.cup) : '') : 'League of Heroes ' + S.n) + '</h3><p>' + (S.cc ? esc(crsName(S.cc)) : '') + (S.sc ? '' : '<br>' + dm(Math.floor(v.x.s)) + ' – ' + dm(v.x.e)) + '</p></div>' +
     (S.cm && n ? '<div class="ecw"><b>' + w + '<small> / ' + n + '</small></b><span>' + Math.round((w / n) * 100) + '%</span></div>' : '') + (S.sc ? '<ol class="ecs"></ol>' : '') + '</div>' +
     '<div class="ecg">' + evStage(S, T) + '<div class="ecr">' + (!race ? evCourse(S, T) : S.cm ? evRounds(S, now) : evLoh(S)) + '</div></div>';
@@ -4545,18 +4587,16 @@ function hofModeBar() {
 /* LoH: mỗi kỳ 1 thẻ kính 3:4 theo năm. Lịch + sân từ LOH_SAN (data/cm_san.js), kết quả + đội hình từ Log (tblNhatKy Loại LoH) */
 function hofLohList() {
   var S = typeof LOH_SAN != 'undefined' ? LOH_SAN : {}, res = {};
-  ((typeof D != 'undefined' && D && D.tblNhatKy) || []).forEach(function (r) {
-    if (r['Loại'] != 'LoH' || typeof nhPvpState != 'function') return;
-    var st = nhPvpState(r);
-    if (st.rank && !/Không tham gia|None|Not entered/.test(st.rank)) res[String(r['Kỳ'])] = { st: st, r: r };
-  });
+  lohRes().forEach(function (x) { res[x.n] = x; });
   /* kỳ đã có kết quả + 2 kỳ sắp tới gần nhất (lịch xa hơn chỉ là dự đoán, không bày ra) */
   var up = 0, today = new Date().toISOString().slice(0, 10);
   return Object.keys(S).map(function (k) {
     return { n: k, cc: S[k], res: res[k] || null };
   }).sort(function (a, b) { return a.n - b.n; }).filter(function (x) {
     if (x.res) return true;
-    if ((x.cc.t || '9') < today) return false;
+    /* đang diễn ra vẫn hiện để ghi kết quả */
+    var w = lohRow(x.n), e = w && num(w['Kết thúc (Global)']);
+    if (e != null ? e < TODAY : (x.cc.t || '9') < today) return false;
     return ++up <= 2;
   });
 }
@@ -4588,16 +4628,16 @@ function renderHofLoh() {
   });
   order.sort(function (a, b) { return a < b ? -1 : 1; });
   var sel = L.filter(function (x) { return x.n == hofSelL; })[0], cc = sel.cc, st = sel.res && sel.res.st;
-  var tm = st && typeof nhTeamOf == 'function' ? nhTeamOf(st.k).slots : [];
+  var tm = st ? sel.res.team : [], w0 = lohRow(sel.n), s0 = w0 ? num(w0['Bắt đầu (Global)']) : null;
   var F = [
     [X('Racecourse', 'Trường đua'), cc.n + (cc.v ? ' (' + cc.v + ')' : '')],
     [X('Surface', 'Mặt sân'), cc.g == 'd' ? 'Dirt' : 'Turf'],
     [X('Distance', 'Cự ly'), N(cc.L) + 'm'],
     [X('Direction', 'Hướng chạy'), cc.d == 'r' ? X('Right-handed', 'Chiều phải') : X('Left-handed', 'Chiều trái')],
-    [X('Starts', 'Bắt đầu'), cc.t ? fdy(Date.parse(cc.t) / 864e5 + 25569) + (cc.p ? ' ≈' : '') : '—'],
+    [X('Starts', 'Bắt đầu'), s0 != null || cc.t ? fdy(s0 != null ? s0 : Date.parse(cc.t) / 864e5 + 25569) + (cc.p ? ' ≈' : '') : '—'],
   ];
   if (st) F.push([X('Result', 'Kết quả'), esc(st.rank) + (st.n ? ' · ' + X('Wins', 'Thắng') + ' ' + st.w + '/' + st.n : '')]);
-  var note = st ? (typeof nrNote == 'function' && nrNote('pvp', st.k)) || sel.res.r['Ghi chú'] || '' : '';
+  var note = st ? sel.res.m : '';
   $('hof').innerHTML = hofModeBar() + '<div class="cab">' + order.map(function (y) {
       return '<div class="shelf"><div class="yr">' + y + '</div><div class="row">' + yrs[y].map(hofLohTro).join('') + '</div><div class="ledge" aria-hidden="true"></div></div>';
     }).join('') + '</div><div id="hofDet" class="cabdet' + (st ? ' wide' : '') + '">' + (st ? '<article class="hc ph">' + phCanvas('loh', st.k, 'LoH ' + sel.n + ' · ' + st.rank) + '</article>' : '') + '<div class="lohd"><h3>League of Heroes ' + sel.n + '</h3>' +
@@ -4605,7 +4645,7 @@ function renderHofLoh() {
     (tm.length ? '<div class="lohtm">' + tm.map(function (t) { return '<span>' + esc(String(t[0]).replace(/\s*\[.*$/, '')) + (t[1] ? '<small>' + esc(t[1]) + '</small>' : '') + '</span>'; }).join('') + '</div>' : '') +
     (note ? '<p class="lohn">' + esc(note) + '</p>' : '') +
     '<div class="lohact">' + (st ? '<button type="button" class="v6pill" data-ox="loh" data-id="' + esc(st.k) + '">' + X('Save Oishi Extra report', 'Lưu báo cáo Oishi Extra') + '</button>' : '') +
-    (NH_SHARE || (cc.t || '9') > new Date().toISOString().slice(0, 10) ? '' : '<button type="button" class="v6pill" data-ghi="LoH-' + sel.n + '">' + X('Record results', 'Ghi kết quả') + '</button>') +
+    (NH_SHARE || (s0 != null ? s0 + 5 / 24 > nowVN() : (cc.t || '9') > new Date().toISOString().slice(0, 10)) ? '' : '<button type="button" class="v6pill" data-ghi="LoH-' + sel.n + '">' + X('Record results', 'Ghi kết quả') + '</button>') +
     '<button type="button" class="v6pill" data-skloh="' + sel.n + '">' + SK_MAPI + '<span>' + X('Skill map for this course', 'Bản đồ kích skill sân này') + '</span></button></div></div></div>';
   phPaint();
 }
@@ -4806,17 +4846,14 @@ function oxData(kind, id) {
     return d;
   }
   /* LoH: hạng + đội hình từ Log (Heroes Special Issue) */
-  var r = ((D && D.tblNhatKy) || []).filter(function (x) { return x['Loại'] == 'LoH' && nhPvpKey(x) == id; })[0];
-  if (!r) return null;
-  var s = nhPvpState(r);
-  if (!s.rank || /Không tham gia|None|Not entered/.test(s.rank)) return null;
-  var tm = nhTeamOf(s.k).slots, e = num(r['Kết thúc (Global)']), b = num(r['Bắt đầu (Global)']);
-  if (!tm.length && s.me) tm = [[s.me, '']];
+  var z = lohRes().filter(function (x) { return x.k == id; })[0];
+  if (!z) return null;
+  var r = z.r, s = z.st, tm = z.team, e = z.e, b = z.s;
   return {
     kind: 'loh', no: r['Kỳ'], tag: 'LoH ' + r['Kỳ'], file: 'LoH' + r['Kỳ'],
     date: b ? fd(b) + (e ? ' – ' + fdy(e) : '') : e ? fdy(e) : '',
-    cup: 'League of Heroes', med: '', title: String(s.rank), kick: 'Heroes Special Issue', course: '',
-    note: (typeof nrNote == 'function' && nrNote('pvp', s.k)) || r['Ghi chú'] || '',
+    cup: 'League of Heroes', med: '', title: s.rank + (z.score != null ? ' · ' + N(z.score) : ''), kick: 'Heroes Special Issue', course: '',
+    note: z.m,
     hero: s.me || tm[0] ? { id: idOf(s.me || tm[0][0]), n: cupNm(s.me || tm[0][0]), o: ofit(s.me || tm[0][0]) } : null,
     rows: tm.map(function (t, i) { return { rk: i + 1, n: cupNm(t[0]), s: sty(t[1]), t: '', me: false }; }),
     head: '出走', headT: X('Your team', 'Đội hình của bạn'),
@@ -10363,19 +10400,18 @@ function jItems() {
         'CM ' + ag.id + ' · ' + ag.cup + ' · ' + res(ag),
       ),
     );
-  (D.tblNhatKy || [])
-    .filter(function (r) {
-      return r['Loại'] == 'LoH' && r['Hạng đạt'] && !/Không tham gia|None/.test(r['Hạng đạt']);
-    })
-    .slice(0, 1)
-    .forEach(function (r) {
-      L.push({
-        d: num(r['Kết thúc (Global)']),
-        type: 'LoH',
-        t: X('First League of Heroes result', 'Kết quả LoH đầu tiên'),
-        s: String(r['Tên'] || '') + ' · ' + r['Hạng đạt'],
-      });
+  /* LoH: kỳ đầu tiên, rồi mỗi lần lên một bậc chưa từng đạt */
+  var LT = ['Bronze', 'Silver', 'Gold', 'Platinum'], lt = -1;
+  lohRes().forEach(function (x, i) {
+    var t = LT.indexOf(x.rank.split(' ')[0]), up = t > lt;
+    lt = Math.max(lt, t);
+    if (i && !up) return;
+    L.push({
+      d: x.d, type: 'LoH', loh: x.n, hl: t == 3,
+      t: i ? X('First time in ' + LT[t], 'Lần đầu lên ' + LT[t]) : X('First League of Heroes', 'LoH đầu tiên'),
+      s: ['LoH ' + x.n, x.tr, x.rank].filter(Boolean).join(' · '),
     });
+  });
   var seen = {};
   (D.tblChangelog || []).forEach(function (r) {
     var v = String(r['Phiên bản'] || ''),
@@ -10655,6 +10691,7 @@ function recapData(Y) {
       return c.g == 'A';
     }).length,
     tiers: tiers,
+    loh: lohRes().filter(function (x) { return x.d >= y0 && x.d < y1; }),
     won: won,
     top: top,
     topId: topId,
@@ -10691,7 +10728,8 @@ function rcText(d) {
     coll: X('Collection: ', 'Bộ sưu tập: ') + d.uo + ' Uma · ' + d.mlb + ' SSR MLB',
     sign: 'Oishi · ' + d.Y,
   };
-  T.led.push({
+  /* năm mới có LoH mà chưa có CM thì không ghi "0 mùa" */
+  if (d.C.length || !d.loh.length) T.led.push({
     k: 'Champions Meeting',
     v: d.C.length + '',
     u: X(d.C.length == 1 ? ' season' : ' seasons', ' mùa'),
@@ -10704,6 +10742,7 @@ function rcText(d) {
       u: '',
       s: d.reps ? X('Top 3 in ', 'Vào top 3: ') + d.pod + ' / ' + d.reps + ' replay' + X(d.reps == 1 ? '' : 's', '') : '',
     });
+  T.loh = d.loh.map(function (x) { return 'LoH ' + x.n + ' ' + x.rank; });
   /* chưa ghi được carat chi nào trong năm thì ẩn hẳn, không hiện 0 */
   if (d.led != null && d.spd > 0)
     T.led.push({
@@ -10850,6 +10889,7 @@ function recapHtml(d) {
       '</div><p>' +
       T.tally +
       '</p></div>';
+  if (T.loh.length) h += '<div class="alm-loh">' + T.loh.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
   h += '<div class="alm-ft"><span>' + T.coll + '</span><span>' + T.sign + '</span></div>';
   return '<div class="almanac' + (rcStyle() == 'paper' ? ' paper' : '') + '">' + h + '</div>';
 }
@@ -10982,6 +11022,10 @@ function recapSvg(d, font, bust) {
     });
     y += Math.ceil(d.C.length / per) * 108 + 34;
     s += tx(X0, y, T.tally, 22, 700, P.ink);
+  }
+  for (var li = 0; li < T.loh.length; li += 4) {
+    y += 36;
+    s += tx(X0, y, esc(T.loh.slice(li, li + 4).join(' · ')), 22, 700, P.ink);
   }
   var H = Math.max(1350, y + 90);
   s += '<rect x="' + X0 + '" y="' + (H - 80) + '" width="' + (W - 2 * X0) + '" height="1" fill="' + P.line + '"/>';
@@ -11193,7 +11237,7 @@ function renderJourney() {
         .map(function (x) {
           return (
             '<tr' +
-            (x.cm ? ' class="jcm" data-cm="' + x.cm + '"' : '') +
+            (x.cm || x.loh ? ' class="jcm" data-' + (x.cm ? 'cm="' + x.cm : 'loh="' + x.loh) + '"' : '') +
             '><td class="nw">' +
             (x.d != null ? fdy(x.d) : '—') +
             '</td><td>' +
@@ -11227,6 +11271,8 @@ function renderJourney() {
           'champions_meetings/cm-' +
           x.cm +
           '.png" onerror="this.parentNode.remove()"></div>'
+        : x.loh
+          ? '<div class="im cm"><img loading="lazy" alt="" src="' + lohImg(x.loh) + '" onerror="this.parentNode.remove()"></div>'
         : x.id
           ? '<div class="im">' + fr(x.id, cardImg(x.id)) + '</div>'
           : '';
@@ -11235,7 +11281,7 @@ function renderJourney() {
         '<div class="ji' +
         (x.hl ? ' hl' : '') +
         (x.you ? ' you' : '') +
-        (x.cm ? ' jcm" data-cm="' + x.cm : '') +
+        (x.cm ? ' jcm" data-cm="' + x.cm : x.loh ? ' jcm" data-loh="' + x.loh : '') +
         '" style="--jc:' +
         (JC[x.type] || '#8b93a1') +
         '"><i class="dot"></i><div class="bx">' +
@@ -13327,7 +13373,7 @@ function vtCmMed(cm) {
 }
 var VT_FLIP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>';
 /* 8.7: ký ức theo trang phục (card id) cho mặt sau thẻ Collection, 3 khối:
-   1) CM · LoH: cms = các kỳ CM vào chung kết (fo 0 = về nhất), loh = chỗ sẵn cho LoH (chưa có dữ liệu, rỗng thì ẩn)
+   1) CM · LoH: cms = các kỳ CM vào chung kết (fo 0 = về nhất), loh = các kỳ LoH có Uma trong đội (r = hạng, d = ngày)
    2) Kỷ lục: best = điểm Veteran cao nhất, scen = kịch bản của Veteran đó, cnt = số Veteran đã train
    3) Hồ sơ Uma: UMA_META (data/uma_meta.js, Action tạo) bday / uniq / gr */
 function vtMem() {
@@ -13342,6 +13388,12 @@ function vtMem() {
     }
   });
   Object.keys(cmh).forEach(get);
+  lohRes().forEach(function (x) {
+    x.team.forEach(function (t) {
+      var c = gtId(t[0]);
+      if (c) get(c).loh.push({ n: x.n, r: x.rank, d: x.d });
+    });
+  });
   return o;
 }
 var VT_GR = { spd: 'SPD', sta: 'STA', pow: 'POW', gut: 'GUT', wit: 'WIT' };
@@ -13361,11 +13413,11 @@ function vtBack(m, x) {
     (me.bday ? '<span class="vb-bd' + (vtBday(x.id) ? ' on' : '') + '">' + me.bday.slice(3) + '/' + me.bday.slice(0, 2) + '</span>' : '') + '</div>';
   if (m.cms.length || m.loh.length)
     h += '<div class="vb"><small>CM · LoH</small><span class="vt-cms">' +
-      m.cms.slice(-3).map(function (c) {
+      /* 3 kỳ gần nhất, CM và LoH chung một hàng */
+      m.cms.map(function (c) { return { c: c, d: cmDay({ id: c.cm }) || 0 }; }).concat(m.loh.map(function (l) { return { l: l, d: l.d || 0 }; })).sort(function (a, b) { return a.d - b.d; }).slice(-3).map(function (q) {
+        var c = q.c, l = q.l;
+        if (l) return '<span class="vt-cm loh' + (/^Platinum/.test(l.r) ? ' w' : '') + '" title="LoH ' + l.n + ' · ' + esc(l.r) + '">LoH <i>' + l.n + '</i></span>';
         return '<span class="vt-cm' + (c.fo === 0 ? ' w' : '') + '" title="CM ' + c.cm + (c.fo == null ? '' : ' · ' + ordn(c.fo + 1)) + '">' + vtCmMed(c.cm) + '<i>' + c.cm + '</i></span>';
-      }).join('') +
-      m.loh.slice(-Math.max(0, 3 - Math.min(3, m.cms.length))).map(function (l) {
-        return '<span class="vt-cm loh' + (l.r == 1 ? ' w' : '') + '">LoH <i>' + l.n + '</i></span>';
       }).join('') + '</span></div>';
   if (m.cnt)
     h += '<div class="vb"><small>' + X('Personal best', 'Kỷ lục cá nhân') + '</small><div class="vb-2">' +
@@ -13908,8 +13960,9 @@ $('recap').addEventListener('click', function (e) {
   if (e.target.closest('.rcsave')) recapSave();
 });
 $('otd').addEventListener('click', function () {
-  if (this.dataset.cm) {
-    hofSel = +this.dataset.cm;
+  if (this.dataset.cm || this.dataset.loh) {
+    hofMode = this.dataset.loh ? 'loh' : 'cm';
+    if (this.dataset.loh) hofSelL = this.dataset.loh; else hofSel = +this.dataset.cm;
     renderHof();
   }
 });
@@ -13917,6 +13970,7 @@ $('otd').addEventListener('click', function () {
 function cmanGo(e) {
   var tr = e.target.closest('tr[data-cm], .anr .go');
   if (!tr) return;
+  hofMode = 'cm';
   hofSel = +tr.dataset.cm;
   if (tr.dataset.t) RPLAY.go = { cm: hofSel, t: +tr.dataset.t };
   renderHof();
@@ -13979,7 +14033,8 @@ $('jOut').addEventListener('click', function (e) {
   if (jYear(e)) return;
   var x = e.target.closest('.jcm');
   if (!x) return;
-  hofSel = +x.dataset.cm;
+  hofMode = x.dataset.loh ? 'loh' : 'cm';
+  if (x.dataset.loh) hofSelL = x.dataset.loh; else hofSel = +x.dataset.cm;
   renderHof();
   location.hash = '#/cm/hofDet';
 });
@@ -14372,11 +14427,18 @@ function v5Now() {
     var LB = [X('registration', 'mở đăng ký'), 'Round 1', 'Round 2', X('finals reg. closes', 'đóng ĐK Finals'), 'Finals'];
     sc.forEach(function (x, i) { if (!st && x[1] > now) st = [LB[i], x[1]]; });
   }
+  /* LoH: lúc mở, hoặc khoảng ngày khi đang diễn ra; mốc nào tới trước thì hiện */
+  var lb = nc ? 'CM' + nc['CM'] : '', lh = ((D && D.tblLoH) || []).filter(function (r) { return num(r['Kết thúc (Global)']) + 5 / 24 > now; }).sort(function (a, b) { return a['Bắt đầu (Global)'] - b['Bắt đầu (Global)']; })[0], tx = '';
+  if (lh) {
+    var s = num(lh['Bắt đầu (Global)']), e = num(lh['Kết thúc (Global)']), on = s + 5 / 24 <= now, at = (on ? e : s) + 5 / 24;
+    if (!st || at < st[1]) { lb = 'LoH ' + lh['LoH']; st = [on ? '' : X('opens', 'mở'), at]; if (on) tx = dm(s) + ' – ' + dm(e); }
+  }
   if (!st) { el.hidden = true; return; }
+  el.dataset.k = lb.replace(/^(CM|LoH) ?/, '$1-');
   /* v7.6: mốc ngày giờ tĩnh, không đếm ngược */
   el.hidden = false;
-  el.innerHTML = '<i class="dotp"></i><span>CM' + esc(String(nc['CM'])) + ' · ' + st[0] + '</span><b>' +
-    (LANG == 'vi' ? dmhm(st[1]) : fd(Math.floor(st[1] + 1e-9)) + ', ' + hm(st[1]).replace(/^0/, '')) + '</b>';
+  el.innerHTML = '<i class="dotp"></i><span>' + esc(lb) + (st[0] ? ' · ' + st[0] : '') + '</span><b>' +
+    (tx ? tx : LANG == 'vi' ? dmhm(st[1]) : fd(Math.floor(st[1] + 1e-9)) + ', ' + hm(st[1]).replace(/^0/, '')) + '</b>';
 }
 
 /* ---------- Home ---------- */
@@ -14403,7 +14465,8 @@ function v5Hero() {
   var low = M.low;
   /* 7.9: ngày sự kiện (banner mở / ngày pull dự kiến / một chặng CM bắt đầu hôm nay) → viền kính thở ánh hồng */
   var ev = (M.pulls || []).some(function (p) { return p.s == TODAY || Math.floor(p.ntx) == TODAY; }) ||
-    (cmSched(M.nextCM) || []).some(function (x) { return Math.floor(x[1] + 1e-9) == TODAY; });
+    (cmSched(M.nextCM) || []).some(function (x) { return Math.floor(x[1] + 1e-9) == TODAY; }) ||
+    (D.tblLoH || []).some(function (r) { return num(r['Bắt đầu (Global)']) == TODAY; });
   $('hero').className = 'hero v5hero le' + (ev ? ' evday' : '') + (low && low.bal < 10000 ? ' lowb' : '');
   v5Depth();
   $('hero').innerHTML =
@@ -14696,11 +14759,6 @@ function v51PullFlush() {
 }
 
 /* ---------- CM: kỳ đang chạy, hạng, đếm vé (màn ghi kết quả ở 43_ghi_tran.js) ---------- */
-function v51CmNow() {
-  var L = (D.tblCM || []).filter(function (r) { return num(r['Kết thúc (Global)']) != null && num(r['Bắt đầu (Global)']) != null; })
-    .sort(function (a, b) { return a['Bắt đầu (Global)'] - b['Bắt đầu (Global)']; });
-  return L.filter(function (r) { return r['Kết thúc (Global)'] >= TODAY - 2; })[0] || L[L.length - 1] || null;
-}
 var V51_GRP = [
   ['A', ['Champion', 'Second', 'Third']],
   ['B', ['Group B 1st', 'Group B 2nd', 'Group B 3rd']],
@@ -14798,14 +14856,16 @@ function v51Hook() {
   [].forEach.call(document.querySelectorAll('#soon .si[data-cm]'), function (si) {
     v51Tap(si, function (el) { gtOpen('CM-' + el.getAttribute('data-cm')); });
   });
+  [].forEach.call(document.querySelectorAll('#soon .si[data-loh]'), function (si) {
+    v51Tap(si, function (el) { gtOpen('LoH-' + el.getAttribute('data-loh')); });
+  });
   var nw = $('v5Now');
   if (nw && !nw.dataset.v51t) {
     nw.dataset.v51t = 1;
     nw.addEventListener('click', function (e) {
-      var r = M.nextCM || v51CmNow();
-      if (!r) return;
+      if (!nw.dataset.k) return;
       e.preventDefault();
-      gtOpen('CM-' + r['CM']);
+      gtOpen(nw.dataset.k);
     });
   }
 }
@@ -15074,7 +15134,7 @@ document.addEventListener('keydown', function (e) {
     /* từng phần riêng: một phần lỗi thì các phần sau vẫn vẽ */
     [v5Shell, v5Date, renderStage, v5Hero, v5Next, renderHomeGy, v5Now, v5Active, v51Hook, v51Again, gtAgain, v66Motion].forEach(rTry);
   };
-  setInterval(function () { if (window.M && M.nextCM) v5Now(); }, 30000);
+  setInterval(function () { if (window.M) v5Now(); }, 30000);
 })();
 
 ;
@@ -16760,9 +16820,10 @@ function cdUma(D, id) {
   h += cdSec(X('From events', 'Từ event'), '<div class="cxsks">' + m.ev.map(function (s) { return cdSk(D, s, null, 'e'); }).join('') + '</div>');
   /* phần của bạn */
   var my = myIdx().u[id], mem = my && my.own && typeof vtMem == 'function' ? vtMem()[id] : null;
-  if (mem && (mem.cms.length || mem.cnt))
+  if (mem && (mem.cms.length || mem.loh.length || mem.cnt))
     h += cdSec(X('Yours', 'Của bạn'), '<div class="cxmy">' +
       (mem.cms.length ? '<span><small>' + X('CM finals', 'Chung kết CM') + '</small><b>' + mem.cms.map(function (c) { return 'CM ' + c.cm + (c.fo === 0 ? ' ★' : ''); }).join(' · ') + '</b></span>' : '') +
+      (mem.loh.length ? '<span><small>LoH</small><b>' + mem.loh.map(function (l) { return 'LoH ' + l.n + ' ' + esc(l.r); }).join(' · ') + '</b></span>' : '') +
       (mem.cnt ? '<span><small>' + X('Personal best', 'Kỷ lục') + '</small><b class="num">' + N(mem.best) + '</b></span><span><small>' + X('Trained', 'Đã train') + '</small><b class="num">' + mem.cnt + '</b></span>' : '') + '</div>');
   h += evtCard('u', id);
   return h;
@@ -17763,10 +17824,19 @@ function homeTeam(cup) {
   if (JSON.stringify(CB.mem) != old) try { localStorage.setItem('oishi-doi-mem', JSON.stringify(CB.mem)); } catch (e) {}
   return CB.mem[cup.id];
 }
+/* kỳ đứng ở sân khấu: đang diễn ra thì kỳ đó (như mục Sự kiện của PvP); CM đã ghi hạng Final là xong, sang kỳ sắp mở */
+function homeCup() {
+  var v = evNow(), k = v && v.on && !(v.x.r && /^CM/.test(v.x.k)) ? v.x.k : '', c = k && cbCups(99).filter(function (x) { return x.id == k.replace(/^CM-/, '').replace(/^LoH-/, 'L'); })[0];
+  return c ? { c: c, on: nowVN() >= num(c.row['Bắt đầu (Global)']) + 5 / 24 ? k : '' } : { c: cbDef(cbCups()), on: '' };
+}
+/* đang đấu thì là đội đã ghi ở màn kết quả; chưa ghi thì đội chọn ở Sân & skill */
+function homeRun(k) {
+  return k ? nhTeamOf(k).slots.map(function (t) { return { c: gtId(t[0]), y: Math.max(0, STY_N.indexOf(t[1])) }; }).filter(function (o) { return o.c; }).slice(0, 3) : [];
+}
 function renderStage() {
   var el = $('stage');
   if (!el || !M) return;
-  var cup = cbDef(cbCups()), h = $('stCup'), t = $('stTeam');
+  var hc = homeCup(), cup = hc.c, h = $('stCup'), t = $('stTeam');
   el.classList.toggle('none', !cup);
   cnDraw();
   if (!cup) {
@@ -17774,14 +17844,16 @@ function renderStage() {
     t.innerHTML = '';
     return;
   }
-  var r = cup.row, sc = cup.id[0] == 'L' ? null : cmSched(r), s = sc ? Math.floor(sc[0][1] + 1e-9) : num(r['Bắt đầu (Global)']), T = homeTeam(cup);
+  var r = cup.row, sc = cup.id[0] == 'L' ? null : cmSched(r), s = sc ? Math.floor(sc[0][1] + 1e-9) : num(r['Bắt đầu (Global)']), T = homeRun(hc.on);
+  if (!T.length) T = homeTeam(cup);
   h.innerHTML = '<b>' + esc(cup.n) + (r['Cup'] ? ' · ' + esc(r['Cup']) : '') + '</b><span>' + esc(crsName(cup.cc)) + '</span><span>' + dm(s) + ' – ' + dm(num(r['Kết thúc (Global)'])) + '</span>';
   /* hình thứ hai (.sh) là bóng đổ trên sân, chỉ hiện khi có nền khuôn viên */
   var im = function (id) { return ['sh', 'uma'].map(function (c) { return '<img class="' + c + '" src="' + V5_RENDER + id + '.png" alt="" onerror="this.remove()">'; }).join(''); };
   t.className = 'stm n' + (T.length || 'o');
+  var to = hc.on ? 'href="#/cm/cm"' : 'href="#/cm/sec-sk" data-hmc="' + cup.id + '"';
   t.innerHTML = T.length
-    ? T.map(function (o) { return '<a href="#/cm/sec-sk" data-hmc="' + cup.id + '">' + im(o.c) + '<span><b>' + esc(vtName(o.c).c) + '</b><small>' + STY_N[o.y] + '</small></span></a>'; }).join('')
-    : '<div>' + im(HM_AGNES) + '</div>' + (NH_SHARE ? '' : '<a class="stgo" href="#/cm/sec-sk" data-hmc="' + cup.id + '">' + X('Pick a team', 'Chọn đội') + '</a>');
+    ? T.map(function (o) { return '<a ' + to + '>' + im(o.c) + '<span><b>' + esc(vtName(o.c).c) + '</b><small>' + (STY_N[o.y] || '') + '</small></span></a>'; }).join('')
+    : '<div>' + im(HM_AGNES) + '</div>' + (NH_SHARE ? '' : hc.on ? '<button type="button" class="stgo" data-ghi="' + hc.on + '">' + X('Record results', 'Ghi kết quả') + '</button>' : '<a class="stgo" ' + to + '>' + X('Pick a team', 'Chọn đội') + '</a>');
   t.innerHTML += cnMapBtn();
 }
 /* PC: đường carat 12 tháng tới dưới số carat hôm nay */
@@ -19095,7 +19167,7 @@ function mucAll(open) {
 ;
 /* js/31_tim.js */
 /* ===== v13.0: Tìm chung (nút kính lúp ở góc phải, phím / hoặc Ctrl+K) =====
-   Một ô tìm cho cả app: mục trong app, Uma, Support, skill, banner sắp tới, kỳ CM.
+   Một ô tìm cho cả app: mục trong app, Uma, Support, skill, banner sắp tới, kỳ CM / LoH.
    Uma / Support mở trang chi tiết thẻ (22_cards.js), skill mở popup (21_skills.js), còn lại nhảy tới đúng chỗ.
    Dữ liệu thẻ và skill: data/tra_cuu.js (tải lười); chưa có thì vẫn tìm được mục, banner, CM và thẻ trong Collection.
    Chưa gõ gì thì hiện các mục vừa mở (localStorage oishi-tim). */
@@ -19150,6 +19222,10 @@ function timIndex() {
   ((M && M.CMS) || []).filter(function (c) { return c.r || c.m; }).forEach(function (c) {
     add('c', c.id, 'CM ' + c.id + ' · ' + (c.cup || ''), 'Hall of Fame', 'champions meeting cm' + c.id, { r: c.id / 1000 });
   });
+  if (M && M.dispId) hofLohList().forEach(function (x) {
+    var w = lohRow(x.n);
+    add('l', x.n, 'LoH ' + x.n + ' · ' + x.cc.n + ' ' + x.cc.L + 'm', x.res ? x.res.rank : w ? dm(num(w['Bắt đầu (Global)'])) + ' – ' + dm(num(w['Kết thúc (Global)'])) : '', 'league of heroes loh' + x.n, { r: x.n / 1000 });
+  });
   evtIndex().forEach(function (x) { add('e', x.i, x.n, x.w, '', { own: !!(x.c[0] && x.c[0].own), im: x.c[0] && x.c[0].id }); });
   TIM_IDX = { m: M, t: T, e: E, v: VETS, l: LANG, L: L };
   return L;
@@ -19169,17 +19245,17 @@ function timFind(q, L) {
   return Object.keys(G).map(function (g) {
     G[g].sort(function (a, b) { return b[0] - a[0] || (a[1].n < b[1].n ? -1 : 1); });
     return [g, G[g].map(function (y) { return y[1]; }), G[g][0][0]];
-  }).sort(function (a, b) { return Math.floor(b[2]) - Math.floor(a[2]) || 'pusbkce'.indexOf(a[0]) - 'pusbkce'.indexOf(b[0]); });
+  }).sort(function (a, b) { return Math.floor(b[2]) - Math.floor(a[2]) || 'pusbkcle'.indexOf(a[0]) - 'pusbkcle'.indexOf(b[0]); });
 }
 function timGrp(g) {
-  return { p: X('In Oishi', 'Trong Oishi'), u: 'Umamusume', s: 'Support', k: 'Skill', b: 'Banner', c: 'Champions Meeting', e: 'Event' }[g];
+  return { p: X('In Oishi', 'Trong Oishi'), u: 'Umamusume', s: 'Support', k: 'Skill', b: 'Banner', c: 'Champions Meeting', l: 'League of Heroes', e: 'Event' }[g];
 }
 function timRecent() {
   try { return JSON.parse(localStorage.getItem(TIM_KEY) || '[]') || []; } catch (e) { return []; }
 }
 function timRow(x, i) {
   var T = trc(), im = x.g == 'k' ? skIcon(T && T.sk[x.id]) : x.g == 'u' || x.g == 's' || (/[be]/.test(x.g) && x.im) ? '<img loading="lazy" alt="" src="' + cardSrc(+(x.im || x.id)) + '" onerror="this.remove()">'
-    : x.g == 'c' ? v5svg('cm') : x.g == 'e' ? v5svg('log') : v5svg(V5.ic[x.id.split('/')[0]] ? x.id.split('/')[0] : 'log');
+    : x.g == 'c' || x.g == 'l' ? v5svg('cm') : x.g == 'e' ? v5svg('log') : v5svg(V5.ic[x.id.split('/')[0]] ? x.id.split('/')[0] : 'log');
   return '<button type="button" role="option" id="tim' + i + '" class="tmr x-' + x.g + (x.own ? ' own' : '') + (i == TIM.hi ? ' on' : '') + '" aria-selected="' + (i == TIM.hi) + '" data-tim="' + i + '"><span class="tmi">' + im + '</span><span class="tmt"><b>' + esc(x.n) + '</b>' + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</span></button>';
 }
 function timDraw() {
@@ -19271,6 +19347,12 @@ function timGo(x) {
     hofMode = 'cm';
     hofTier = null;
     hofSel = +x.id;
+    renderHof();
+    to = '#/cm/hofDet';
+  }
+  if (x.g == 'l') {
+    hofMode = 'loh';
+    hofSelL = x.id;
     renderHof();
     to = '#/cm/hofDet';
   }
@@ -21357,8 +21439,8 @@ function gtWins(x) {
   x.forEach(function (R) { R.forEach(function (k) { k.forEach(function (c) { if (c) o[c] = (o[c] || 0) + 1; }); }); });
   return o;
 }
-/* mốc điểm LoH theo bản Nhật (game8.jp, 12/2026); Platinum 2 và 3 không có nguồn nên để người dùng chọn */
-var GT_LOH = [[4000, 'Silver 1'], [5500, 'Silver 2'], [7000, 'Silver 3'], [8500, 'Silver 4'], [10000, 'Gold 1'], [12500, 'Gold 2'], [15000, 'Gold 3'], [17500, 'Gold 4'], [20000, 'Platinum 1'], [30000, 'Platinum 4']];
+/* mốc điểm LoH theo bản Nhật (GameTora, altema.jp, 12/2026); Platinum 4+ không rõ mốc nên từ 30.000 để người dùng chọn */
+var GT_LOH = [[4000, 'Silver 1'], [5500, 'Silver 2'], [7000, 'Silver 3'], [8500, 'Silver 4'], [10000, 'Gold 1'], [12500, 'Gold 2'], [15000, 'Gold 3'], [17500, 'Gold 4'], [20000, 'Platinum 1'], [23000, 'Platinum 2'], [26000, 'Platinum 3'], [30000, 'Platinum 4']];
 function gtLohRank(s) {
   var r = s >= 0 && s != null ? 'Bronze' : '';
   GT_LOH.forEach(function (x) { if (s >= x[0]) r = x[1]; });
@@ -21557,7 +21639,7 @@ function gtLoh(S) {
   var i = GTM.run != null && S.lr[GTM.run] ? GTM.run : S.lr.length && S.lr[S.lr.length - 1].s == null ? S.lr.length - 1 : S.lr.length, run = S.lr[i] || { s: null, p: [] };
   var max = s > 20000 ? 30000 : 20000, T = S.team.filter(function (u) { return u.id; }), rk = S.rank || gtLohRank(s);
   var h = '<div class="gtl"><div class="a"><div class="gtls"><b>' + (s == null ? '0' : N(s)) + '</b>' +
-    (s >= 20000 ? '<select data-gtlr aria-label="' + X('Rank', 'Hạng') + '">' + ((D.rankList || {}).LoH || []).filter(function (x) { return /^Platinum/.test(x); }).sort().map(function (x) { return '<option' + (x == rk ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>' : '<span>' + esc(rk || 'Bronze') + '</span>') + '</div>';
+    (s >= 30000 ? '<select data-gtlr aria-label="' + X('Rank', 'Hạng') + '">' + ((D.rankList || {}).LoH || []).filter(function (x) { return /^Platinum 4/.test(x); }).sort().map(function (x) { return '<option' + (x == rk ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>' : '<span>' + esc(rk || 'Bronze') + '</span>') + '</div>';
   h += '<div class="gtld"><i><u style="width:' + Math.min(100, ((s || 0) / max) * 100) + '%"></u></i>' + [[4000, 'Silver'], [10000, 'Gold'], [20000, 'Platinum']].map(function (x) { return '<span' + (x[0] == max ? ' class="z"' : '') + ' style="left:' + (x[0] / max) * 100 + '%">' + x[1] + '</span>'; }).join('') + '</div></div><div class="b">';
   if (T.length) {
     h += '<div class="gth"><b>' + X('Placings', 'Thứ hạng') + '</b><span>' + X('Run ', 'Lượt ') + (i + 1) + '</span></div>' + S.team.map(function (u, q) {
@@ -21582,7 +21664,7 @@ function gtLoh(S) {
 function gtLohSum(S) {
   var done = S.lr.filter(function (r) { return r.s != null; }), last = done[done.length - 1], own = (D.rankList || {}).LoH || [], w = 0, n = 0, c = [0, 0, 0];
   var r = last ? gtLohRank(last.s) : '';
-  if (!(last && last.s >= 20000 && /^Platinum/.test(S.rank))) S.rank = own.indexOf(r) >= 0 ? r : '';
+  if (!(last && last.s >= 30000 && /^Platinum 4/.test(S.rank))) S.rank = own.indexOf(r) >= 0 ? r : '';
   S.lr.forEach(function (x) {
     for (var j = 0; j < 5; j++) {
       var v = [0, 1, 2].map(function (q) { return (x.p[q] || [])[j]; });
@@ -22876,7 +22958,7 @@ function jfHead(c, R, H) {
   if (H.d == c.id && me && /Agnes Digital/.test(me.name)) return X('First final', 'Final đầu tiên');
   return esc(cmRankT(c));
 }
-/* các năm có kết quả CM → các kỳ của năm đó */
+/* các năm có kết quả CM / LoH → các kỳ của năm đó, theo ngày đấu. Kỳ LoH: c.loh = số kỳ, c.id = 'L1', không có replay */
 function jfYears() {
   var o = {}, H = { p: 0 };
   M.CMS.filter(function (c) { return c.r && rcDay(c) != null; }).sort(function (a, b) { return a.id - b.id; }).forEach(function (c) {
@@ -22889,15 +22971,27 @@ function jfYears() {
     if (!H.d && cmOwn(c).some(function (u) { return /Agnes Digital/.test(u.n); })) H.d = c.id;
     (o[y] = o[y] || []).push({ c: c, R: R, h: jfHead(c, R, H), u: R ? jfMe(R).name : cupNmRc(nm), win: c.g == 'A' && c.r == 1 });
   });
+  lohRes().forEach(function (x) {
+    var y = x.d != null && dd(x.d).getUTCFullYear(), nm = function (n) { return cupNmRc(n); };
+    if (!y) return;
+    (o[y] = o[y] || []).push({ c: { id: 'L' + x.n, loh: x.n, d: x.d, tr: x.tr, m: x.m, cc: LOH_SAN[x.n] }, R: null, h: esc(x.rank), u: x.st.me ? nm(x.st.me) : x.team.map(function (t) { return nm(t[0]); }).join(' · '), win: false });
+  });
+  Object.keys(o).forEach(function (y) { o[y].sort(function (a, b) { return jfDay(a.c) - jfDay(b.c); }); });
   return o;
+}
+function jfDay(c) {
+  return c.loh ? c.d : cmDay(c);
+}
+function jfTag(c) {
+  return c.loh ? 'LoH ' + c.loh : 'CM ' + c.id;
 }
 /* cảnh của năm y: mở đầu (nền là nhà có cúp của khuôn viên, 53_khuon_vien.js), rồi từng kỳ. Màn hình nhỏ gộp các kỳ không có replay đứng liền nhau vào một cảnh (tối đa 4 kỳ) */
 function jfScenes(C) {
   var L = [{ k: 'open', bg: null }];
   C.forEach(function (x) {
     var z = L[L.length - 1];
-    if (!pcOn() && !x.R && z.k == 'g' && z.x.length < 4) return z.x.push(x);
-    L.push(x.R || pcOn() ? { k: 'cm', x: x, bg: x.R ? x : null } : { k: 'g', x: [x] });
+    if (!pcOn() && !x.R && !x.c.loh && z.k == 'g' && z.x.length < 4) return z.x.push(x);
+    L.push(x.R || x.c.loh || pcOn() ? { k: 'cm', x: x, bg: x.R ? x : null } : { k: 'g', x: [x] });
   });
   return L.map(function (s) { return s.k == 'g' && s.x.length == 1 ? { k: 'cm', x: s.x[0], bg: null } : s; });
 }
@@ -22912,19 +23006,19 @@ function jfLine(id, w, h, c) {
   return '<svg class="jfl" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true"><polyline points="' + z.join(' ') + '" fill="none" stroke="currentColor" stroke-width="' + s + '" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + e[0] + '" cy="' + e[1] + '" r="' + s * 2 + '" fill="#ff6aa9"/></svg>';
 }
 function jfSub(c) {
-  return esc(['CM ' + c.id, c.tr, dm(cmDay(c))].filter(Boolean).join(' · '));
+  return esc([jfTag(c), c.tr, dm(jfDay(c))].filter(Boolean).join(' · '));
 }
 function jfHtml(s, C) {
   if (s.k == 'open') {
-    var A = C.filter(function (x) { return x.c.g == 'A'; }).length, P = C.filter(function (x) { return x.win; }).length;
-    return '<div class="jfcp"><h3 class="big">' + X('Season ', 'Mùa giải ') + JF.y + '</h3><p class="mut">' + [C.length + ' CM', A ? A + ' A Finals' : '', P ? P + ' Platinum' : ''].filter(Boolean).join(' · ') +
+    var A = C.filter(function (x) { return x.c.g == 'A'; }).length, P = C.filter(function (x) { return x.win; }).length, H = C.filter(function (x) { return x.c.loh; }).length, K = C.length - H;
+    return '<div class="jfcp"><h3 class="big">' + X('Season ', 'Mùa giải ') + JF.y + '</h3><p class="mut">' + [K ? K + ' CM' : '', H ? H + ' LoH' : '', A ? A + ' A Finals' : '', P ? P + ' Platinum' : ''].filter(Boolean).join(' · ') +
       '</p><div class="jfb">' + (JF.y == 2026 && pmOk() ? '<button type="button" class="jfbt pm" data-pm="2026">' + FM_ICO + X('Season film', 'Phim mùa giải') + '</button>' : '') + '<a class="jfbt" href="#/journey/sec-rc">' + X('Almanac', 'Niên giám') + '</a><a class="jfbt sm" href="#/journey/sec-tl">' + X('List', 'Danh sách') + '</a></div></div>';
   }
   if (s.k == 'g')
     return '<div class="jfg">' + s.x.map(function (x) { return '<div>' + jfLine(x.c.id, 120, 74) + '<span><small>' + jfSub(x.c) + '</small><b>' + x.h + '</b></span></div>'; }).join('') +
       '</div><div class="jfcp"><h3>CM ' + s.x[0].c.id + '–' + s.x[s.x.length - 1].c.id + '</h3></div>';
   var x = s.x, md = x.win && CM_MED[cupKey(x.c.cup)];
-  return (x.R ? '' : '<div class="jfw">' + jfLine(x.c.id, 520, 300) + '</div>') + '<div class="jfcp"><small>' + jfSub(x.c) + '</small><h3>' + x.h + '</h3>' + (x.u ? '<p>' + esc(x.u) + '</p>' : '') +
+  return (x.R ? '' : '<div class="jfw">' + jfLine(x.c.id, 520, 300, x.c.cc) + '</div>') + '<div class="jfcp"><small>' + jfSub(x.c) + '</small><h3>' + x.h + '</h3>' + (x.u ? '<p>' + esc(x.u) + '</p>' : '') +
     (x.c.m ? '<q>' + esc(x.c.m) + '</q>' : '') + '<div class="jfb">' + (x.R ? '<button type="button" class="jfbt w" data-jfcm="' + x.c.id + '">' + JF_PLAY + X('Replay', 'Xem lại') + '</button>' : '') + (x.R && vsHas(x.c.id) ? '<button type="button" class="jfbt" data-vsan="' + x.c.id + '">' + X('Take the track', 'Vào sân') + '</button>' : '') + (x.R && pfOk(x.c.id) ? '<button type="button" class="jfbt" data-pf="' + x.c.id + '">' + FM_ICO + X('Film', 'Phim') + '</button>' : '') +
     (md ? '<img alt="Platinum" src="' + md + '">' : '') + '</div></div>';
 }
@@ -22940,7 +23034,7 @@ function renderCanh() {
     '<div class="jft">' + (ys.length > 1 ? '<div class="tabs">' + ys.map(function (y) { return '<button type="button" data-jfy="' + y + '"' + (y == JF.y ? ' class="on"' : '') + '>' + y + '</button>'; }).join('') + '</div>' : '') +
     '<a class="jfbt pc" href="#/journey/sec-tl">' + X('List', 'Danh sách') + '</a></div>' +
     (pc ? '<div class="jfd">' + L.map(function (s, i) {
-      return s.k == 'open' ? '' : '<button type="button" data-jfi="' + i + '" aria-label="CM ' + s.x.c.id + '"><span>' + jfLine(s.x.c.id, 44, 28) + '</span>' + s.x.c.id + '</button>';
+      return s.k == 'open' ? '' : '<button type="button" data-jfi="' + i + '" aria-label="' + jfTag(s.x.c) + '"><span>' + jfLine(s.x.c.id, 44, 28, s.x.c.cc) + '</span>' + (s.x.c.loh ? jfTag(s.x.c) : s.x.c.id) + '</button>';
     }).join('') + '</div>' : '<div class="jfn" aria-hidden="true">' + L.map(function () { return '<i></i>'; }).join('') + '</div>');
   if (el.__h == h) return jfSync(); /* dữ liệu mới về mà không đổi gì: giữ cảnh đang chạy */
   jfStop();
@@ -23160,6 +23254,7 @@ function jfPut(x) {
       return;
     }
     if (b.dataset.jfcm) {
+      hofMode = 'cm';
       hofSel = +b.dataset.jfcm;
       renderHof();
       location.hash = '#/cm/hofDet';
