@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v18.1.1': 'The phone tab bar is back to five tabs. Open Club from its row on Home, which also shows the club tier and rank',
   'v18.1': 'New Club page: club tier and rank, fans needed for the next tier, daily fans for the whole club and each member, and past months. Data comes from uma.moe with your own key, entered once per device. On the campus map, Club is the gymnasium',
   'v18.0': 'Collection has a Parent ranking: your Veterans ordered by how many target loop sparks a child should get from them per run, for each style, with a list you could drop. Pink spark labels for running style and distance were swapped and are now right, which also corrects the picks in Parents',
   'v17.5': 'On phones every long page now has the same bar as Banners: two arrows and the section name, tap the name to pick a section or collapse all. The small down arrow next to the name is gone',
@@ -3721,6 +3722,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v18.1.1', Ngày: 46381, Loại: 'Sửa', 'Nội dung': 'Thanh tab điện thoại trở lại 5 ô cho đỡ chật. Vào Club bằng dòng Club ở Home, có sẵn bậc và hạng.' },
   { 'Phiên bản': 'v18.1', Ngày: 46381, Loại: 'Thêm', 'Nội dung': 'Trang Club: bậc và hạng club, còn thiếu bao nhiêu fan để lên bậc, fan từng ngày của cả club và từng thành viên, xem lại tháng trước. Số lấy từ uma.moe bằng khóa của bạn (nhập một lần trên mỗi máy, không gửi đi đâu khác). Trên bản đồ khuôn viên, Club là nhà thể thao.' },
   { 'Phiên bản': 'v18.0', Ngày: 46381, Loại: 'Thêm', 'Nội dung': 'Collection có mục Phôi: xếp hạng Veteran theo số spark skill loop con dự kiến nhận mỗi lượt nuôi, theo từng style, kèm danh sách có thể bỏ. Sửa nhãn spark hồng bị tráo giữa chiến thuật và cự ly, nên gợi ý ở Parents theo cự ly hoặc chiến thuật nay mới đúng.' },
   { 'Phiên bản': 'v17.5', Ngày: 46381, Loại: 'Đổi', 'Nội dung': 'Thanh mục trên điện thoại dùng cùng kiểu với tháng ở Banners: hai mũi tên và tên mục, chạm tên để chọn mục hoặc thu gọn tất cả. Bỏ mũi tên xuống cạnh tên.' },
@@ -14381,7 +14383,7 @@ function v5Shell() {
   th.innerHTML =
     '<a class="v5now le" id="v5Now" href="#/cm/cm"></a>' +
     '<nav class="v5dock le" id="v5Dock">' +
-    ['banners', 'cm', 'plan', 'collection', 'journey', 'club'].filter(function (k) { return document.querySelector('.page[data-page="' + k + '"]'); }).map(function (k) { return '<a href="#/' + k + '" data-p="' + k + '">' + v5svg(k) + '<span>' + v5Lbl(k) + '</span></a>'; }).join('') +
+    ['banners', 'cm', 'plan', 'collection', 'journey'].map(function (k) { return '<a href="#/' + k + '" data-p="' + k + '">' + v5svg(k) + '<span>' + v5Lbl(k) + '</span></a>'; }).join('') +
     '</nav>';
   document.body.appendChild(th);
   /* chữ Oishi. ở góc trái là Home (thay ô Home cũ trong dock) */
@@ -24377,6 +24379,7 @@ cnDraw();
    Người dùng tự tạo khóa ở uma.moe/settings; khóa và Trainer ID chỉ nằm trong localStorage 'oishi-uma-moe' của từng máy,
    không vào nhap.json, summary.json hay repo (tên thành viên là của người khác, nên bản xem /xem/ cũng không có trang này).
    Lần tải gần nhất giữ ở localStorage 'oishi-club' để mở lại khi mất mạng; tự tải lại khi mở trang nếu đã quá CLB_AGE.
+   Dock điện thoại giữ 5 ô (6 ô bị chật): vào Club bằng dòng #homeClub ở Home, ô tìm hoặc bản đồ. PC có trong menu.
    PC: bảng thành viên bên trái, biểu đồ bên phải (chạm một người để xem riêng). Điện thoại: danh sách, chạm để mở tại chỗ. */
 'use strict';
 
@@ -24469,6 +24472,7 @@ async function clbLoad(ym, force) {
     else {
       CLB.now = { t: Date.now(), id: cf.id, d: d };
       CLB.edit = false;
+      renderClubHome();
       try { localStorage.setItem('oishi-club', JSON.stringify(CLB.now)); } catch (e) {}
     }
   } catch (e) {
@@ -24513,10 +24517,23 @@ function clbForm() {
     (CLB.now ? '<button type="button" class="btn" data-clb="cancel">' + X('Cancel', 'Thôi') + '</button>' : '') + '</div></form>' +
     '<small>' + X('The key stays on this device.', 'Khóa chỉ lưu trên máy này.') + '</small></section>';
 }
+/* số mới nhất của tháng đang chạy: fan, hạng, bậc */
+function clbCur(d) {
+  var c = d.circle, live = c.live_points > (c.monthly_point || 0);
+  return { p: live ? c.live_points : c.monthly_point, rank: (live && c.live_rank) || c.monthly_rank, r: c.club_rank || d.club_rank };
+}
+/* dòng ở Home: bậc và hạng; số tải đã quá 1 ngày thì chỉ còn tên club */
+function renderClubHome() {
+  var el = $('homeClub');
+  if (!el) return;
+  var n = CLB.now, q = n && Date.now() - n.t < 864e5 ? clbCur(n.d) : {};
+  el.hidden = false;
+  el.innerHTML = v5svg('club') + '<span>' + [n ? esc(n.d.circle.name) : 'Club', CLB_T[q.r - 1], q.rank ? '#' + N(q.rank) : ''].filter(Boolean).join(' · ') + '</span>';
+}
 function clbHead(C, d, cur, prev) {
-  var c = d.circle, live = c.live_points > (c.monthly_point || 0), r = c.club_rank || d.club_rank, st = [];
-  var rank = cur ? (live && c.live_rank) || c.monthly_rank : prev ? c.last_month_rank : null;
-  st.push([X('Fans this month', 'Fan trong tháng'), clbN(cur ? (live ? c.live_points : c.monthly_point || C.mon) : (prev && c.last_month_point) || C.mon)]);
+  var c = d.circle, q = clbCur(d), r = q.r, st = [];
+  var rank = cur ? q.rank : prev ? c.last_month_rank : null;
+  st.push([X('Fans this month', 'Fan trong tháng'), clbN(cur ? q.p || C.mon : (prev && c.last_month_point) || C.mon)]);
   if (rank) st.push([X('Rank', 'Hạng'), '#' + N(rank)]);
   /* khoảng cách tới bậc trên / dưới, kèm thay đổi so với hôm qua */
   var gap = function (l, v, y) {
@@ -24569,7 +24586,8 @@ function renderClub() {
   if (!pg) return;
   if (NH_SHARE) {
     pg.remove();
-    document.querySelector('#pnav a[href="#/club"]').remove(); /* dock dựng sau, chỉ lấy trang còn có (v5Shell) */
+    $('homeClub').remove();
+    document.querySelector('#pnav a[href="#/club"]').remove(); /* dock không có Club */
     return;
   }
   /* giữ con trỏ bàn phím ở đúng nút sau khi vẽ lại */
@@ -24587,6 +24605,7 @@ function renderClub() {
     CLB.old = {};
     CLB.ym = '';
     CLB.busy = 0;
+    renderClubHome();
     try { localStorage.setItem('oishi-uma-moe', JSON.stringify(CLB.cf)); if (!CLB.now) localStorage.removeItem('oishi-club'); } catch (x) {}
     clbLoad('', true);
   });
@@ -24632,6 +24651,7 @@ function renderClub() {
   renderAll = function () {
     _ra.apply(this, arguments);
     rTry(function () { renderClub(); });
+    rTry(function () { renderClubHome(); });
   };
   setTimeout(see);
 })();
@@ -24645,7 +24665,7 @@ function renderClub() {
 'use strict';
 
 var VE = {
-  home: ['renderPullCard', 'renderSoon', 'renderVsHome', 'renderOtd', 'whatsNew', 'v5Date', 'renderStage', 'v5Hero', 'v5Next', 'renderHomeGy'],
+  home: ['renderPullCard', 'renderSoon', 'renderClubHome', 'renderVsHome', 'renderOtd', 'whatsNew', 'v5Date', 'renderStage', 'v5Hero', 'v5Next', 'renderHomeGy'],
   banners: ['renderBanners'],
   cm: ['renderCM', 'renderSan', 'renderHof'],
   plan: ['renderScn', 'renderChecks', 'renderWeekly', 'renderFvr'],
