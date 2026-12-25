@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v18.2': 'The toolbar now holds only Search and Settings. Language, data reload and phone sync moved into Settings, and the sync button shows up only when it needs you. Many small fixes to alignment, wrapping and spacing on every page',
   'v18.1.1': 'The phone tab bar is back to five tabs. Open Club from its row on Home, which also shows the club tier and rank',
   'v18.1': 'New Club page: club tier and rank, fans needed for the next tier, daily fans for the whole club and each member, and past months. Data comes from uma.moe with your own key, entered once per device. On the campus map, Club is the gymnasium',
   'v18.0': 'Collection has a Parent ranking: your Veterans ordered by how many target loop sparks a child should get from them per run, for each style, with a list you could drop. Pink spark labels for running style and distance were swapped and are now right, which also corrects the picks in Parents',
@@ -3722,6 +3723,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v18.2', Ngày: 46382, Loại: 'Đổi', 'Nội dung': 'Thanh công cụ chỉ còn Tìm và Cài đặt. Ngôn ngữ, tải lại dữ liệu, đồng bộ điện thoại nằm trong Cài đặt; nút đồng bộ chỉ hiện khi cần bạn bấm. Chỉnh nhiều chi tiết nhỏ về canh hàng, xuống dòng và khoảng cách ở mọi trang.' },
   { 'Phiên bản': 'v18.1.1', Ngày: 46381, Loại: 'Sửa', 'Nội dung': 'Thanh tab điện thoại trở lại 5 ô cho đỡ chật. Vào Club bằng dòng Club ở Home, có sẵn bậc và hạng.' },
   { 'Phiên bản': 'v18.1', Ngày: 46381, Loại: 'Thêm', 'Nội dung': 'Trang Club: bậc và hạng club, còn thiếu bao nhiêu fan để lên bậc, fan từng ngày của cả club và từng thành viên, xem lại tháng trước. Số lấy từ uma.moe bằng khóa của bạn (nhập một lần trên mỗi máy, không gửi đi đâu khác). Trên bản đồ khuôn viên, Club là nhà thể thao.' },
   { 'Phiên bản': 'v18.0', Ngày: 46381, Loại: 'Thêm', 'Nội dung': 'Collection có mục Phôi: xếp hạng Veteran theo số spark skill loop con dự kiến nhận mỗi lượt nuôi, theo từng style, kèm danh sách có thể bỏ. Sửa nhãn spark hồng bị tráo giữa chiến thuật và cự ly, nên gợi ý ở Parents theo cự ly hoặc chiến thuật nay mới đúng.' },
@@ -3951,12 +3953,10 @@ function whatsNew() {
     '<div class="wn">' +
     vs
       .slice(0, 4)
-      .map(function (o, i) {
+      .map(function (o) {
         var head = (o.add[0] || o.fix[0] || {}).t || '';
         return (
-          '<details class="wv"' +
-          (i == 0 ? ' open' : '') +
-          '><summary><span class="vb">' +
+          '<details class="wv"><summary><span class="vb">' +
           esc(o.v) +
           '</span><span class="hd">' +
           esc(head) +
@@ -4116,7 +4116,7 @@ function renderSoon() {
       cls: '',
       w: 1,
       th: '<img src="' + UC + 'champions_meetings/cm-' + r['CM'] + '.png" alt="" onerror="this.remove()">',
-      t: '<span class="tag cm">CM</span>Champions Meeting ' + r['CM'] + ' · ' + esc(r['Cup'] || ''),
+      t: '<span class="tag cm">CM ' + r['CM'] + '</span>' + esc(r['Cup'] || 'Champions Meeting'),
       cm: r['CM'],
       s: dm(sc ? Math.floor(sc[0][1] + 1e-9) : s) + ' – ' + dm(e),
       c: '',
@@ -4132,7 +4132,7 @@ function renderSoon() {
       w: 1,
       th: '<img src="' + lohImg(r['LoH']) + '" alt="" onerror="this.remove()">',
       loh: r['LoH'],
-      t: '<span class="tag loh">LoH</span>League of Heroes ' + r['LoH'],
+      t: '<span class="tag loh">LoH ' + r['LoH'] + '</span>League of Heroes',
       s: dm(s) + ' – ' + dm(e),
       c: '',
     });
@@ -4581,7 +4581,7 @@ function hofTro(c, star) {
     (mid
       ? '<img class="tb" alt="" loading="lazy" src="' + V5_RENDER + mid + '.png" onerror="this.onerror=function(){this.remove()};this.className=\'tb fb\';this.src=\'' + cardSrc(mid) + '\'">'
       : '') +
-    (md ? '<img class="tm' + (mid ? '' : ' big') + '" alt="" src="' + md + '">' : '') +
+    (md ? '<img class="tm' + (mid ? '' : ' big') + '" alt="" src="' + md + '">' : mid ? '' : '<span class="tm0">' + v5svg('cm') + '</span>') +
     (RACES[c.id] ? '<i class="rpdot" title="' + X('Replay available', 'Có replay') + '">▶</i>' : '') +
     '</span><span class="tf"><b>' + esc(c.cup || 'CM ' + c.id) + (star ? ' ★' : '') + '</b><small>' + sub + '</small></span></button>'
   );
@@ -10038,7 +10038,7 @@ function renderColl() {
     }).length;
   $('svStats').innerHTML = [
     [X('Uma owned', 'Uma đã có'), uo, M.U.length],
-    [X('SSR supports owned', 'Support SSR đã có'), so, ssr.length],
+    [X('SSR owned', 'SSR đã có'), so, ssr.length],
     [X('Non-gacha SSR', 'SSR ngoài gacha'), exo, ex.length],
     ['SSR MLB', mlb, ssr.length],
     [
@@ -11161,7 +11161,7 @@ function renderJourney() {
         )
       : null;
   $('jStats').innerHTML = [
-    [X('Days on the journey', 'Ngày trên hành trình'), first ? N(TODAY - first) : '—'],
+    [X('Days', 'Số ngày'), first ? N(TODAY - first) : '—'],
     [X('CMs played', 'Số CM đã đá'), C.length],
     [
       'A Finals',
@@ -11600,8 +11600,16 @@ async function ghApi(cf, method, path, body) {
   }
   return r.json();
 }
+/* trạng thái đồng bộ bằng chữ ở Cài đặt */
+function syncTxt() {
+  var s = SYNC_st ? SYNC_st[0] : 'busy', i = (SYNC_st && SYNC_st[1]) || {}, t = i.at ? new Date(i.at) : null,
+    hm = t ? ' ' + ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2) : '';
+  return { ok: X('Synced', 'Đã đồng bộ') + hm, busy: X('Checking…', 'Đang kiểm tra…'), data: X('Data synced, code not yet', 'Đã đồng bộ dữ liệu, chưa đồng bộ code'),
+    ask: X('Not linked to GitHub', 'Chưa nối GitHub'), err: i.msg || X('Sync failed', 'Đồng bộ lỗi') }[s];
+}
 function syncChip(s, info) {
   SYNC_st = [s, info];
+  if (document.getElementById('nhPhone')) document.getElementById('nhPhone').textContent = syncTxt();
   var b = document.getElementById('btnPhone');
   if (!b) return;
   var t = info && info.at ? new Date(info.at) : null, hm = t ? ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2) : '';
@@ -12705,6 +12713,12 @@ function nhClick(e) {
   var act = a.dataset.nh;
   if (act == 'close') return nhOpen(false);
   if (act == 'tab') return nhSetTab(a.dataset.t);
+  if (act == 'lang') return a.dataset.l != LANG && $('btnLang').onclick();
+  if (act == 'phone') return exportPhone(e);
+  if (act == 'reload') {
+    a.disabled = true;
+    return Promise.resolve($('btnReload').onclick()).then(nhRender);
+  }
   if (act == 'qx') {
     NH_Q = '';
     var q = document.getElementById('nhQ');
@@ -13140,12 +13154,24 @@ function nhStApi() {
   };
 }
 /* v4.1: tab Settings = bộ dùng chung 16_settings.js (5 nhóm, công tắc, thanh tác động) */
+/* v18.2: ngôn ngữ, dữ liệu, đồng bộ điện thoại (trước là các nút trên thanh công cụ) */
+function nhAppBox() {
+  var row = function (t, s, c) { return '<div class="ost"><div class="ost-l"><b>' + t + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</div><div class="ost-c">' + c + '</div></div>'; },
+    bt = function (a, t) { return '<button type="button" class="ochip" data-nh="' + a + '">' + t + '</button>'; };
+  return '<div class="ogrp oapp">' +
+    row(X('Language', 'Ngôn ngữ'), '', '<div class="oseg" role="radiogroup" aria-label="' + X('Language', 'Ngôn ngữ') + '">' + [['en', 'English'], ['vi', 'Tiếng Việt']].map(function (l) {
+      return '<button type="button" role="radio" data-nh="lang" data-l="' + l[0] + '" aria-checked="' + (LANG == l[0]) + '" class="' + (LANG == l[0] ? 'on' : '') + '">' + l[1] + '</button>';
+    }).join('') + '</div>') +
+    row(X('Game data', 'Dữ liệu game'), esc($('fileTxt').textContent), bt('reload', X('Reload', 'Tải lại'))) +
+    (window.REMOTE ? '' : row(X('Phone app', 'App điện thoại'), '<span id="nhPhone">' + esc(syncTxt()) + '</span>', bt('phone', ghConf().token ? X('Sync', 'Đồng bộ') : X('Link GitHub', 'Nối GitHub')))) +
+    '</div>';
+}
 function nhSetSection() {
   var E = D && D.eng;
   if (!E || !E.nhSetting || typeof OST == 'undefined')
-    return '<section data-t="set"><h3>' + X('Settings', 'Cài đặt') + '</h3><p class="mut">' + X('Load data first.', 'Hãy nạp dữ liệu trước.') + '</p></section>';
+    return '<section data-t="set"><h3>' + X('Settings', 'Cài đặt') + '</h3>' + nhAppBox() + '<p class="mut">' + X('Load data first.', 'Hãy nạp dữ liệu trước.') + '</p></section>';
   /* chỉ tính thanh tác động khi tab đang mở (mỗi lần tính chạy bộ tính 2 lần) */
-  return '<section data-t="set"><h3>' + X('Settings', 'Cài đặt') + '</h3>' +
+  return '<section data-t="set"><h3>' + X('Settings', 'Cài đặt') + '</h3>' + nhAppBox() +
     (NH_TAB == 'set' ? OST.html(nhStApi().c) : '') + '</section>';
 }
 function nhMocType(t) {
@@ -13873,9 +13899,10 @@ $('btnLang').onclick = function () {
     localStorage.setItem('oishi3-lang', LANG);
   } catch (e) {}
   applyLang();
+  [].forEach.call(document.querySelectorAll('#v5Dock [data-p]'), function (a) { a.lastElementChild.textContent = v5Lbl(a.dataset.p); });
   if (M) {
-    renderAll();
     $('fileTxt').textContent = fileLabel(D);
+    renderAll();
   }
 };
 applyLang();
@@ -14395,18 +14422,18 @@ function v5Shell() {
     lg.onclick = function () { if (PAGE == 'home') window.scrollTo(0, 0); location.hash = '#/home'; };
     lg.onkeydown = function (e) { if (e.key == 'Enter') location.hash = '#/home'; };
   }
-  /* cụm công cụ góc phải: dữ liệu · tải lại · ngôn ngữ · điện thoại trong 1 khối kính */
+  /* cụm công cụ (v18.2): chỉ còn Tìm (31_tim.js) và Nhật ký & cài đặt. Ngôn ngữ, tải lại, đồng bộ điện thoại nằm trong Cài đặt (nhAppBox);
+     nút tải lại / điện thoại chỉ hiện khi cần bạn bấm (lớp nudge), bản xem không có Cài đặt nên giữ nút ngôn ngữ */
   var tools = document.createElement('div');
   tools.className = 'v5tools';
   var hd = document.querySelector('header');
-  ['fileChip', 'btnReload', 'btnLang', 'btnPhone'].forEach(function (id) { var e = $(id); if (e) tools.appendChild(e); });
+  ['fileChip', 'btnReload', 'btnPhone', 'btnLang'].forEach(function (id) { var e = $(id); if (e) tools.appendChild(e); });
   var full = document.createElement('button');
   full.className = 'btn v5gear';
   full.id = 'v5Full';
-  full.title = X('Log & settings', 'Nhật ký & cài đặt');
-  full.innerHTML = v5svg('log');
+  full.innerHTML = v5svg('log') + '<span data-en="Log &amp; settings" data-vi="Nhật ký &amp; cài đặt">' + X('Log &amp; settings', 'Nhật ký &amp; cài đặt') + '</span>';
   full.onclick = function () { v51Full(); };
-  tools.insertBefore(full, $('btnLang') || null);
+  tools.appendChild(full);
   hd.appendChild(tools);
   var rl = $('btnReload');
   if (rl) {
@@ -19226,7 +19253,7 @@ function timIndex() {
   if (!NH_SHARE) {
     add('p', '@bal', X('Log carats', 'Ghi số carat'), 'Log', 'log carat nhat ky so du balance');
     if (vsHas()) add('p', '@san', X('Take the track', 'Vào sân'), 'CM', 'vao san chay lai xem dua may rui rng rerun race oishi kinen');
-    add('p', '@set', X('Settings', 'Cài đặt'), 'Log', 'settings cai dat');
+    add('p', '@set', X('Settings', 'Cài đặt'), 'Log', 'settings cai dat language ngon ngu reload tai lai du lieu sync phone dong bo dien thoai');
   }
   /* thẻ: tra_cuu có đủ; chưa tải thì dùng danh mục của Collection */
   if (T) {
