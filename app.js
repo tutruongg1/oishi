@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v17.1': 'Every page now opens in front of its own building: the racetrack for PvP, the dormitory for Collection, the gate for Banners and the two side halls for Plan and Journey. The camera flights are gone: pages open at once with a short fade',
   'v17.0': 'Home is now a campus modelled on Tracen Academy. It follows the time of day and the tower clock shows your local time. Opening a page from Home flies the camera to its building, tap to skip. The map button next to your Uma shows the whole campus. The night course moved to the event section of PvP',
   'v16.8': 'Make video in replays and Take the track now saves the whole race, from the gate until everyone has finished, with no part cut out',
   'v16.7': 'New CM report in Hall of Fame: your ace stands inside the real course of that cup, every race is a glowing post (a loss is a hollow dot), and the bottom line shows all your CMs so far. Save report saves this same sheet as a 1080×1440 image and replaces the Night and Newsprint styles. LoH uses the same design',
@@ -3713,6 +3714,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v17.1', Ngày: 46381, Loại: 'Đổi', 'Nội dung': 'Mỗi trang có nền là công trình của mình: PvP là sân đua, Collection là ký túc xá, Banners là cổng, Plan và Journey là hai nhà bên. Bỏ cảnh bay: trang mở ngay, nền cũ mờ dần sang nền mới.' },
   { 'Phiên bản': 'v17.0', Ngày: 46381, Loại: 'Thêm', 'Nội dung': 'Home là khuôn viên theo Tracen Academy, đổi theo ngày, chiều, đêm, đồng hồ trên tháp chạy đúng giờ máy. Từ Home mở trang nào thì máy quay bay tới công trình của trang đó, chạm là bỏ qua. Nút bản đồ cạnh Uma mở toàn cảnh để chọn trang. Sân đua đêm chuyển sang mục Sự kiện của PvP.' },
   { 'Phiên bản': 'v16.8', Ngày: 46381, Loại: 'Sửa', 'Nội dung': 'Tạo video từ replay và Vào sân giờ lưu trọn trận, từ cổng xuất phát đến khi cả đoàn về đích, không còn cắt đoạn giữa.' },
   { 'Phiên bản': 'v16.7', Ngày: 46381, Loại: 'Thêm', 'Nội dung': 'Phiếu tổng kết CM ở Hall of Fame: ace đứng giữa vòng đua thật của kỳ đó, mỗi trận là một cọc sáng (thua là chấm rỗng), đáy phiếu là mọi kỳ CM từ đầu. Nút Lưu báo cáo lưu đúng phiếu này thành ảnh 1080×1440, thay hai kiểu Bản Đêm và Báo giấy. LoH dùng chung mẫu.' },
@@ -11443,9 +11445,9 @@ async function blobSha(text) {
    ask = đang có cú bấm chuột nên được xin lại quyền thư mục. */
 /* v10: data/tra_cuu.js, v13.4: data/su_kien.js, v13.7: data/hop.js đi kèm (tải lười trên app, sw.js giữ lại để mất mạng vẫn mở được). data/chibi/ và data/dang/ KHÔNG đưa lên: repo app là công khai, app lấy hình thẳng từ GameTora */
 var APP_ASSETS = [['app/manifest.webmanifest', 'manifest.webmanifest'], ['app/sw.js', 'sw.js'], ['app/icon-192.png', 'icon-192.png', 1], ['app/icon-512.png', 'icon-512.png', 1], ['data/tra_cuu.js', 'tra_cuu.js'], ['data/su_kien.js', 'su_kien.js'], ['data/hop.js', 'hop.js']];
-/* v17: ảnh khuôn viên, bản đồ và phim bay cỡ điện thoại (53_khuon_vien.js), tự dựng nên được đưa lên repo công khai. Phim cỡ PC chỉ dùng trên PC. Cột 4: thiếu file thì bỏ qua */
+/* v17: ảnh nền các trang và bản đồ (53_khuon_vien.js), tự dựng nên được đưa lên repo công khai. Cột 4: thiếu file thì bỏ qua */
 ['ngay', 'chieu', 'dem'].forEach(function (t) {
-  ['home_pc', 'home_dt', 'map_pc', 'map_dt'].map(function (n) { return n + '_' + t + '.webp'; }).concat(['banners', 'cm', 'plan', 'collection', 'journey'].map(function (n) { return n + '_dt_' + t + '.webm'; })).forEach(function (f) { APP_ASSETS.push(['data/canh/' + f, 'canh/' + f, 1, 1]); });
+  ['home', 'map', 'banners', 'cm', 'plan', 'collection', 'journey'].reduce(function (a, n) { return a.concat(n + '_pc_' + t + '.webp', n + '_dt_' + t + '.webp'); }, []).forEach(function (f) { APP_ASSETS.push(['data/canh/' + f, 'canh/' + f, 1, 1]); });
 });
 async function fsBin(dir, path) {
   var parts = path.split('/'), name = parts.pop();
@@ -14982,30 +14984,8 @@ function v51Toast(t) {
 })();
 
 /* ---------- 6.6 chuyển động: mở app mượt kiểu ColorOS (đếm số, hiện dần, Uma trồi lên, chuyển trang) ---------- */
-var V66 = { first: 1, vt: !!document.startViewTransition };
+var V66 = { first: 1, pg: PAGE };
 if (typeof counted != 'undefined') counted = true; /* tắt bộ đếm cũ của 11_app (nó đếm ô số đã bị thay) */
-/* đổi tab: chuyển cảnh kiểu Morph (View Transitions): nút tab đang chọn và tiêu đề trang trượt sang chỗ mới,
-   nội dung cũ lướt ra, nội dung mới lướt vào theo hướng của tab. Máy không hỗ trợ thì dùng hiệu ứng hiện dần thường. */
-var V66_TABS = ['home', 'banners', 'cm', 'plan', 'collection', 'journey'];
-document.addEventListener('click', function (e) {
-  if (!V66.vt || (typeof RM != 'undefined' && RM) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
-  var a = e.target.closest && e.target.closest('a[href^="#/"]');
-  if (!a) return;
-  var href = a.getAttribute('href');
-  if (!/^#\/\w+$/.test(href)) return;
-  var to = href.slice(2), from = typeof PAGE != 'undefined' ? PAGE : '';
-  if (to == from || !document.querySelector('.page[data-page="' + to + '"]')) return;
-  e.preventDefault();
-  if (cnNav(a, to, from)) return; /* bay qua khuôn viên (53_khuon_vien.js) */
-  var dir = V66_TABS.indexOf(to) >= V66_TABS.indexOf(from) ? 'f' : 'b';
-  document.documentElement.dataset.vt = dir;
-  var tr = document.startViewTransition(function () {
-    location.hash = href;
-    route();
-    V66.pg = to;
-  });
-  tr.finished.finally(function () { delete document.documentElement.dataset.vt; });
-}, true);
 function v66Motion() {
   if (typeof RM != 'undefined' && RM) return;
   var b = document.body;
@@ -15034,6 +15014,7 @@ function v66Motion() {
       revIO.observe(el);
     });
 }
+/* trang mới hiện lên nhẹ; 53_khuon_vien.js gọi ngay lúc đổi trang */
 function v66Page() {
   if (typeof RM != 'undefined' && RM) return;
   var pg = document.querySelector('.page:not([hidden])');
@@ -15043,7 +15024,6 @@ function v66Page() {
   void pg.offsetWidth;
   pg.classList.add('pin66');
 }
-window.addEventListener('hashchange', function () { setTimeout(v66Page, 0); });
 /* số carat chạy ngắn từ số cũ sang số mới sau khi lưu ở tấm nhập */
 function v66Count(from, to, ms) {
   if ((typeof RM != 'undefined' && RM) || from == null || !isFinite(from) || from == to) return;
@@ -22903,9 +22883,9 @@ function jfYears() {
   });
   return o;
 }
-/* cảnh của năm y: mở đầu, rồi từng kỳ. Màn hình nhỏ gộp các kỳ không có replay đứng liền nhau vào một cảnh (tối đa 4 kỳ) */
+/* cảnh của năm y: mở đầu (nền là nhà có cúp của khuôn viên, 53_khuon_vien.js), rồi từng kỳ. Màn hình nhỏ gộp các kỳ không có replay đứng liền nhau vào một cảnh (tối đa 4 kỳ) */
 function jfScenes(C) {
-  var L = [{ k: 'open', bg: C.filter(function (x) { return x.R; }).sort(function (a, b) { return jfGap(a.R) - jfGap(b.R); })[0] }];
+  var L = [{ k: 'open', bg: null }];
   C.forEach(function (x) {
     var z = L[L.length - 1];
     if (!pcOn() && !x.R && z.k == 'g' && z.x.length < 4) return z.x.push(x);
@@ -22913,12 +22893,6 @@ function jfScenes(C) {
   });
   return L.map(function (s) { return s.k == 'g' && s.x.length == 1 ? { k: 'cm', x: s.x[0], bg: null } : s; });
 }
-/* cách biệt giữa hai Uma về đầu */
-function jfGap(R) {
-  var H = R.horses.slice().sort(function (a, b) { return a.fo - b.fo; });
-  return H[1] ? H[1].t - H[0].t : 9;
-}
-
 /* ---------- vẽ khung ---------- */
 /* nét đường đua, xoay ngang, vừa khung w × h */
 function jfLine(id, w, h, c) {
@@ -22954,7 +22928,7 @@ function renderCanh() {
   if (!ys.length) { JF.L = []; return jfSync(); }
   if (ys.indexOf(JF.y) < 0) { JF.y = ys[ys.length - 1]; JF.i = 0; }
   var C = Y[JF.y], L = jfScenes(C), pc = pcOn();
-  var h = '<div class="jfs">' + L.map(function (s, i) { return '<article class="jfc' + (s.bg ? '' : ' nt') + '" data-jfi="' + i + '">' + (s.bg ? '<div class="jf3"></div>' : '') + '<i class="jfv"></i>' + jfHtml(s, C) + '</article>'; }).join('') + '</div>' +
+  var h = '<div class="jfs">' + L.map(function (s, i) { return '<article class="jfc' + (s.k == 'open' ? ' cn' : s.bg ? '' : ' nt') + '" data-jfi="' + i + '">' + (s.bg ? '<div class="jf3"></div>' : '') + '<i class="jfv"></i>' + jfHtml(s, C) + '</article>'; }).join('') + '</div>' +
     '<div class="jft">' + (ys.length > 1 ? '<div class="tabs">' + ys.map(function (y) { return '<button type="button" data-jfy="' + y + '"' + (y == JF.y ? ' class="on"' : '') + '>' + y + '</button>'; }).join('') + '</div>' : '') +
     '<a class="jfbt pc" href="#/journey/sec-tl">' + X('List', 'Danh sách') + '</a></div>' +
     (pc ? '<div class="jfd">' + L.map(function (s, i) {
@@ -23927,21 +23901,20 @@ document.addEventListener('click', function (e) {
 
 ;
 /* js/53_khuon_vien.js */
-/* ===== v17.0: Home là khuôn viên trường (mẫu Tracen Academy), bản đồ mở các trang, cảnh bay tới công trình =====
-   Ảnh và phim dựng sẵn bằng Blender ở data/canh/ (cách dựng lại: tools/canh/README.md), không có hình lấy từ game:
-   home_<pc|dt>_<giờ>.webp, map_<pc|dt>_<giờ>.webp, <trang>_<pc|dt>_<giờ>.webm; giờ = ngay / chieu / dem theo đồng hồ của máy.
-   Khung đầu của mỗi phim trùng khít ảnh Home, nên lúc bay không bị giật hình. Thiếu ảnh hoặc phim thì app chạy như trước. */
+/* ===== v17.0, v17.1: khuôn viên trường (mẫu Tracen Academy): nền của mọi trang và bản đồ mở các trang =====
+   Ảnh dựng sẵn bằng Blender ở data/canh/ (cách dựng lại: tools/canh/README.md), không có hình lấy từ game:
+   home_<pc|dt>_<giờ>.webp, map_…, <trang>_…; giờ = ngay / chieu / dem theo đồng hồ của máy. Thiếu ảnh thì app chạy như trước.
+   Chuyển trang: trang mở ngay, nền cũ mờ dần sang nền mới, nội dung hiện lên nhẹ (CN_MS). Không chặn thao tác. */
 'use strict';
 
-var CN_V = 1; /* dựng lại ảnh / phim thì tăng số này để điện thoại tải bản mới */
-var CN_DUR = 1; /* giây, dài bằng phim */
-var CN_GO = { banners: 1, cm: 1, plan: 1, collection: 1, journey: 1 };
+var CN_V = 2; /* dựng lại ảnh thì tăng số này để điện thoại tải bản mới */
+var CN_MS = 300; /* bằng thời gian của .page.pin66 trong 3_components.css */
 /* khung hình (px của cảnh), tâm mặt đồng hồ và cỡ kim, vị trí nhãn trên bản đồ (0–1), cỡ ảnh bản đồ */
 var CN_K = {
   pc: { w: 2100, h: 900, cl: [996.3, 198.5, 16, 13.6], pos: { cm: [0.605, 0.15], home: [0.5055, 0.268], collection: [0.12, 0.57], plan: [0.303, 0.585], journey: [0.709, 0.585], banners: [0.5085, 0.92] }, mw: 1764, mh: 1134 },
-  dt: { w: 375, h: 812, cl: [243.3, 113.8, 8.4, 7.2], pos: { cm: [0.5, 0.165], home: [0.5, 0.345], collection: [0.267, 0.671], plan: [0.2075, 0.518], journey: [0.7925, 0.518], banners: [0.5, 0.858] }, mw: 750, mh: 1624 },
+  dt: { w: 375, h: 812, cl: [233.5, 140.3, 6.93, 5.94], pos: { cm: [0.5, 0.165], home: [0.5, 0.345], collection: [0.267, 0.671], plan: [0.2075, 0.518], journey: [0.7925, 0.518], banners: [0.5, 0.858] }, mw: 750, mh: 1624 },
 };
-var CN = { k: '', v: {}, tm: 0, fly: null };
+var CN = { k: '', p: '', im: {}, tm: 0, w: 0 };
 
 function cnDev() {
   return window.matchMedia('(max-width: 700px)').matches ? 'dt' : 'pc';
@@ -23963,123 +23936,98 @@ function cnClock() {
   g.children[0].setAttribute('transform', 'rotate(' + ((d.getHours() % 12) * 30 + m / 2) + ')');
   g.children[1].setAttribute('transform', 'rotate(' + m * 6 + ')');
 }
-/* gọi mỗi khi vẽ Home: đổi ảnh khi sang buổi khác hoặc đổi cỡ màn hình */
+/* phóng cảnh cho phủ hết phần nhìn thấy ở trang trong. f = khung .cnf */
+function cnScale(f, W, H) {
+  var K = CN_K[cnDev()], s = f.offsetHeight / K.h;
+  return Math.max(W / (K.w * s), H / (K.h * s), 1);
+}
+function cnFit() {
+  var el = $('cnb'), f = el && el.querySelector('.cnl:last-child .cnf');
+  if (f) f.style.transform = CN.p == 'home' ? '' : 'scale(' + cnScale(f, el.clientWidth, innerHeight) + ')';
+}
+function cnImg(p) {
+  var n = p + '_' + CN.k, im = CN.im[n];
+  if (!im) {
+    im = CN.im[n] = new Image();
+    im.alt = '';
+    im.decoding = 'async';
+    im.src = cnSrc(n + '.webp');
+  }
+  return im;
+}
+/* đặt nền của trang đang mở; gọi khi đổi trang, vẽ Home, sang buổi khác hoặc đổi cỡ màn hình */
 function cnDraw() {
   var el = $('cnb');
   if (!el) return;
-  var dev = cnDev(), t = cnTod(new Date()), k = dev + '_' + t, K = CN_K[dev];
+  var dev = cnDev(), t = cnTod(new Date()), k = dev + '_' + t, p = PAGE;
   if (CN.k != k) {
     CN.k = k;
-    cnDrop();
-    var im = new Image();
-    im.alt = '';
-    im.decoding = 'async';
-    im.onload = function () {
-      if (CN.k != k) return;
-      el.dataset.t = document.documentElement.dataset.cn = t;
-      el.innerHTML = '<div class="cnf"><svg viewBox="0 0 ' + K.w + ' ' + K.h + '"><g transform="translate(' + K.cl[0] + ' ' + K.cl[1] + ') scale(' + K.cl[2] + ' ' + K.cl[3] + ')"><g id="cnHands"><path d="M-.07 .14L-.05-.52H.05L.07 .14Z"/><path d="M-.05 .16L-.03-.8H.03L.05 .16Z"/></g></g></svg></div>';
-      el.firstChild.prepend(im);
-      cnClock();
-      $('stage').classList.add('dem');
+    CN.p = '';
+    CN.im = {};
+    CN.w = 0;
+  }
+  if (CN.p != p) {
+    var im = cnImg(p), put = function () {
+      if (CN.k != k || PAGE != p || CN.p == p) return;
+      CN.p = p;
+      document.documentElement.dataset.cn = t;
+      cnPut(el, im, p, CN_K[dev]);
+      if (p == 'home') $('stage').classList.add('dem');
       cnWarm();
     };
-    im.onerror = function () { /* chưa có ảnh (lần đầu mở mà mất mạng): giữ nền sáng hồng, lần sau thử lại */
-      if (CN.k != k) return;
-      CN.k = '';
-      el.innerHTML = '';
-      $('stage').classList.remove('dem');
-    };
-    im.src = cnSrc('home_' + k + '.webp');
+    if (im.complete && im.naturalWidth) put();
+    else {
+      CN.p = '';
+      cnOut(el);
+      im.onload = put;
+      im.onerror = function () { /* chưa có ảnh (lần đầu mở mà mất mạng): giữ nền trơn, lần sau thử lại */
+        if (CN.k != k) return;
+        delete CN.im[p + '_' + k];
+        if (p == 'home') $('stage').classList.remove('dem');
+      };
+    }
   }
+  if (p != 'home') return clearTimeout(CN.tm);
   cnClock();
   clearTimeout(CN.tm);
-  if (PAGE != 'home') return;
   CN.tm = setTimeout(function () { if (PAGE == 'home' && document.visibilityState == 'visible') cnDraw(); }, 60050 - (Date.now() % 60000));
 }
-document.addEventListener('visibilitychange', function () { if (M && PAGE == 'home' && document.visibilityState == 'visible') cnDraw(); });
-window.addEventListener('hashchange', function () { setTimeout(function () { if (M && PAGE == 'home') { cnDraw(); cnWarm(); } }, 0); });
-window.matchMedia('(max-width: 700px)').addEventListener('change', function () { if (M) { cnDraw(); cnWarm(); } });
+/* nền cũ mờ dần rồi gỡ. Đang cuộn sâu thì nền cũ không còn trong màn hình: gỡ luôn */
+function cnOut(el) {
+  [].slice.call(el.children).forEach(function (x) {
+    if (RM || window.scrollY > 300) return x.remove();
+    if (x.dataset.x) return;
+    x.dataset.x = 1;
+    x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: CN_MS, easing: 'ease-out', fill: 'forwards' }).onfinish = function () { x.remove(); };
+  });
+}
+function cnPut(el, im, p, K) {
+  var l = document.createElement('div'), old = el.children.length;
+  l.className = 'cnl';
+  l.dataset.p = p;
+  l.innerHTML = '<div class="cnf">' + (p == 'home' ? '<svg viewBox="0 0 ' + K.w + ' ' + K.h + '"><g transform="translate(' + K.cl[0] + ' ' + K.cl[1] + ') scale(' + K.cl[2] + ' ' + K.cl[3] + ')"><g id="cnHands"><path d="M-.07 .14L-.05-.52H.05L.07 .14Z"/><path d="M-.05 .16L-.03-.8H.03L.05 .16Z"/></g></g></svg>' : '') + '</div>';
+  l.firstChild.prepend(im);
+  cnOut(el);
+  el.append(l);
+  cnClock();
+  cnFit();
+  if (!RM && old) l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: CN_MS, easing: 'ease-out' });
+}
+document.addEventListener('visibilitychange', function () { if (document.visibilityState == 'visible') cnDraw(); });
+window.addEventListener('resize', cnFit);
+window.matchMedia('(max-width: 700px)').addEventListener('change', cnDraw);
+/* route() đổi lớp pg-<trang> của body: đổi nền và cho nội dung hiện lên ngay trong cùng nhịp, đi bằng menu, bản đồ, liên kết hay Back đều như nhau */
+new MutationObserver(function () { if (PAGE != CN.p) cnDraw(); v66Page(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 function cnMapBtn() {
   return '<button type="button" class="cnmb" data-cnmap aria-haspopup="dialog" aria-label="' + X('Campus map', 'Bản đồ khuôn viên') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 4.5 3.5 6.8v12.7L9 17.2l6 2.3 5.5-2.3V4.5L15 6.8 9 4.5ZM9 4.5v12.7M15 6.8v12.7"/></svg></button>';
 }
 
-/* ---------- phim bay ---------- */
-/* tải sẵn khi Home đã yên. Bật giảm chuyển động hoặc tiết kiệm dữ liệu thì không tải */
-function cnDrop() {
-  Object.keys(CN.v).forEach(function (p) { var u = CN.v[p].src; if (/^blob:/.test(u)) URL.revokeObjectURL(u); });
-  CN.v = {};
-  CN.w = 0;
-}
+/* tải sẵn ảnh nền các trang và bản đồ khi trang đã yên, để lúc chuyển trang nền có ngay (app điện thoại: service worker giữ lại để mất mạng vẫn có) */
 function cnWarm() {
-  if (CN.w || RM || !CN.k || (APP_BUILD && cnDev() == 'pc') /* app công khai không có phim cỡ PC */ || PAGE != 'home' || (navigator.connection && navigator.connection.saveData)) return;
-  CN.w = setTimeout(async function () {
-    var k = CN.k;
-    if (!k || PAGE != 'home') return void (CN.w = 0);
-    for (var p of Object.keys(CN_GO)) {
-      var u = cnSrc(p + '_' + k + '.webm');
-      /* app điện thoại: lấy qua fetch để service worker giữ lại; PC mở file thẳng thì không fetch được */
-      if (/^http/.test(location.protocol)) {
-        try {
-          var r = await fetch(u);
-          if (!r.ok) continue;
-          u = URL.createObjectURL(await r.blob());
-        } catch (e) { if (CN.k == k) CN.w = 0; return; }
-      }
-      if (CN.k != k) return;
-      var v = document.createElement('video');
-      v.muted = v.playsInline = true;
-      v.preload = 'auto';
-      v.src = u;
-      CN.v[p] = v;
-    }
-    new Image().src = cnSrc('map_' + k + '.webp');
-  }, 2500);
-}
-/* bay tới trang `to`, chạy phim từ giây t0. go() mở trang thật ngay phía dưới phim. false = không bay được, cứ chuyển trang như thường */
-function cnFly(to, go, t0) {
-  var v = CN.v[to], dev = cnDev(), K = CN_K[dev];
-  if (RM || !v || v.readyState < 3 || CN.fly) return false;
-  var o = document.createElement('div'), b = document.createElement('div'), W, H, s, c, done = 0, F = {};
-  o.className = 'cnfly';
-  o.setAttribute('aria-hidden', 'true');
-  b.className = 'cnf';
-  b.append(v);
-  o.append(b);
-  document.body.append(o);
-  W = o.clientWidth; H = o.clientHeight; s = b.offsetHeight / K.h;
-  c = Math.max(W / (K.w * s), H / (K.h * s), 1);
-  if (t0) b.style.transform = 'scale(' + c + ')';
-  else if (c > 1.001) b.animate([{ transform: 'none' }, { transform: 'scale(' + c + ')' }], { duration: CN_DUR * 600, easing: 'ease-in-out', fill: 'forwards' });
-  v.currentTime = t0 || 0;
-  var p = v.play();
-  if (p) p.catch(function () {});
-  o.animate([{ opacity: 0 }, { opacity: 1 }], { duration: t0 ? 220 : 140, fill: 'both' });
-  var open = function () { if (done) return; done = 1; go(); window.scrollTo(0, 0); };
-  var end = function (ms) {
-    if (CN.fly != F) return;
-    CN.fly = null;
-    clearTimeout(F.a);
-    clearTimeout(F.b);
-    ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, skip, true); });
-    open();
-    var pg = document.querySelector('.page:not([hidden])');
-    if (pg) { pg.classList.remove('pin66'); void pg.offsetWidth; pg.classList.add('pin66'); }
-    o.style.pointerEvents = 'none';
-    o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards' }).onfinish = function () { v.pause(); o.remove(); };
-  };
-  var skip = function () { end(120); };
-  F.a = setTimeout(open, t0 ? 230 : 150);
-  F.b = setTimeout(function () { end(300); }, (CN_DUR - (t0 || 0)) * 1000 - 240);
-  CN.fly = F;
-  /* chạm, cuộn hoặc bấm phím bất kỳ: bỏ qua, vào trang luôn */
-  ['pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(function (ev) { window.addEventListener(ev, skip, { capture: true, passive: true }); });
-  return true;
-}
-/* 17_v5.js hỏi trước mỗi lần đổi tab. true = đã lo việc chuyển trang */
-function cnNav(a, to, from) {
-  var go = function () { V66.pg = to; location.hash = '#/' + to; route(); };
-  if (a.closest('#cnm')) return cnMapGo(to, from, go), true;
-  return from == 'home' && !!CN_GO[to] && window.scrollY < 160 && !!$('cnb').firstChild && cnFly(to, go);
+  if (CN.w || (navigator.connection && navigator.connection.saveData)) return;
+  CN.w = setTimeout(function () {
+    ['home', 'banners', 'cm', 'plan', 'collection', 'journey', 'map'].forEach(cnImg);
+  }, 1500);
 }
 
 /* ---------- bản đồ khuôn viên ---------- */
@@ -24106,14 +24054,12 @@ function cnMap() {
     document.body.append(w);
   }
   w.setAttribute('aria-label', X('Campus map', 'Bản đồ khuôn viên'));
-  w.innerHTML = '<div class="cnmi" style="--w:' + K.mw + ';--h:' + K.mh + '"><img alt="" src="' + cnSrc('map_' + dev + '_' + cnTod(new Date()) + '.webp') + '">' + Object.keys(N).map(function (p) {
-    return '<a href="#/' + p + '" style="left:' + K.pos[p][0] * 100 + '%;top:' + K.pos[p][1] * 100 + '%"' + (p == 'home' ? ' class="on"' : '') + '><span>' + v5svg(p) + '<span><b>' + N[p] + '</b>' + (I[p] ? '<small>' + esc(I[p]) + '</small>' : '') + '</span></span></a>';
+  w.innerHTML = '<div class="cnmi" style="--w:' + K.mw + ';--h:' + K.mh + '"><img alt="" src="' + cnImg('map').src + '">' + Object.keys(N).map(function (p) {
+    return '<a href="#/' + p + '" style="left:' + K.pos[p][0] * 100 + '%;top:' + K.pos[p][1] * 100 + '%"' + (p == PAGE ? ' class="on"' : '') + '><span>' + v5svg(p) + '<span><b>' + N[p] + '</b>' + (I[p] ? '<small>' + esc(I[p]) + '</small>' : '') + '</span></span></a>';
   }).join('') + '</div><button type="button" class="cnmx" data-cnx aria-label="' + X('Close', 'Đóng') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
-  w.classList.remove('go');
   w.hidden = false;
   cnPins();
   w.querySelector('.cnmx').focus({ preventScroll: true });
-  cnWarm();
 }
 /* màn hình dẹt cắt bớt mép trên / dưới của bản đồ: kéo nhãn vào trong */
 function cnPins() {
@@ -24126,20 +24072,19 @@ function cnPins() {
   });
 }
 window.addEventListener('resize', cnPins);
+/* đóng: mờ dần như lúc chuyển trang. Lớp thật ẩn ngay để không chặn thao tác, phần mờ đi là bản sao */
 function cnMapClose() {
   var w = $('cnm');
-  if (w) w.hidden = true;
-}
-/* phóng vào công trình rồi nối nửa sau của phim bay (từ trên không hạ xuống) */
-function cnMapGo(to, from, go) {
-  var w = $('cnm'), K = CN_K[cnDev()].pos[to], open = function () { go(); cnMapClose(); };
-  if (to == from) return cnMapClose();
-  if (RM || w.classList.contains('go')) return open();
-  var i = w.querySelector('.cnmi');
-  w.classList.add('go');
-  i.style.transformOrigin = K[0] * 100 + '% ' + K[1] * 100 + '%';
-  i.animate([{ scale: 1 }, { scale: 2.1 }], { duration: 420, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)', fill: 'forwards' });
-  setTimeout(function () { if (!cnFly(to, open, 0.55)) open(); }, 260);
+  if (!w || w.hidden) return;
+  if (!RM) {
+    var c = w.cloneNode(true);
+    c.removeAttribute('id');
+    c.inert = true;
+    c.style.pointerEvents = 'none';
+    document.body.append(c);
+    c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: CN_MS, easing: 'ease-out', fill: 'forwards' }).onfinish = function () { c.remove(); };
+  }
+  w.hidden = true;
 }
 document.addEventListener('click', function (e) {
   var t = e.target.closest && e.target.closest('[data-cnmap],[data-cnx],#cnm a');
@@ -24152,6 +24097,7 @@ document.addEventListener('keydown', function (e) {
   if (e.key == 'Escape' && lopTop() == 'cnm') cnMapClose();
 });
 window.addEventListener('hashchange', cnMapClose);
+cnDraw();
 
 ;
 /* js/36_ve.js */
