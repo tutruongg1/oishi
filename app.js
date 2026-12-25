@@ -359,6 +359,8 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v17.5': 'On phones every long page now has the same bar as Banners: two arrows and the section name, tap the name to pick a section or collapse all. The small down arrow next to the name is gone',
+  'v17.4.1': 'The LoH scene in Journey now works like CM: your three Umas run to the finish on the real 3D course of that event, instead of a course outline',
   'v17.4': 'LoH now appears everywhere CM does: its own scene in Journey, milestones when you reach a new tier, the Almanac, the back of Uma cards, On this day and search. While a LoH or CM is running, Home shows that event with the team you recorded. The score ladder now covers Platinum 1 to 4',
   'v17.3': 'The month bar on Banners is simpler: Collapse all now sits in the panel that opens when you tap the month',
   'v17.2': 'No more empty area under Pull advice on the PC Home: What\'s new moved to the left column and both columns end at the same height. Pull advice adapts its row to the number of banners, on phones too',
@@ -3717,6 +3719,8 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v17.5', Ngày: 46381, Loại: 'Đổi', 'Nội dung': 'Thanh mục trên điện thoại dùng cùng kiểu với tháng ở Banners: hai mũi tên và tên mục, chạm tên để chọn mục hoặc thu gọn tất cả. Bỏ mũi tên xuống cạnh tên.' },
+  { 'Phiên bản': 'v17.4.1', Ngày: 46381, Loại: 'Sửa', 'Nội dung': 'Cảnh LoH trong Journey giống CM: 3 Uma trong đội chạy về đích trên đúng sân 3D của kỳ đó, thay cho nét đường đua.' },
   { 'Phiên bản': 'v17.4', Ngày: 46381, Loại: 'Thêm', 'Nội dung': 'LoH có mặt ở mọi nơi như CM: một cảnh trong Journey, cột mốc khi lên bậc mới, Niên giám, mặt sau thẻ Uma, Ngày này năm ngoái và ô tìm. Trong lúc LoH hoặc CM diễn ra, Home hiện đúng kỳ đó với đội đã ghi. Thang điểm đủ Platinum 1 đến 4.' },
   { 'Phiên bản': 'v17.3', Ngày: 46381, Loại: 'Đổi', 'Nội dung': 'Thanh tháng ở Banners gọn hơn: nút thu gọn tất cả chuyển vào bảng hiện ra khi chạm tên tháng.' },
   { 'Phiên bản': 'v17.2', Ngày: 46381, Loại: 'Sửa', 'Nội dung': 'Home trên PC không còn khoảng đen dưới Gợi ý pull: Có gì mới chuyển sang cột trái, hai cột cao bằng nhau. Hàng Gợi ý pull tự chia theo số banner, cả trên điện thoại.' },
@@ -18922,9 +18926,9 @@ document.addEventListener('input', function (e) {
 ;
 /* js/30_muc.js */
 /* ===== v12.7: nhảy nhanh và thu gọn =====
-   Mỗi trang dài có 1 thanh mục (.muc) dính dưới header: chạm để tới mục, mục đang xem sáng lên, nút cuối thu gọn / mở tất cả.
+   Mỗi trang dài có 1 thanh mục (.muc) dính dưới header: ‹ mục đang xem ›, chạm tên mở bảng chọn mục, cuối bảng là thu gọn / mở tất cả (mucBar, v17.5). PC chỉ còn dãy năm của Journey (.mucs).
    Mỗi thẻ có id trong MUC thu gọn được bằng cách chạm tiêu đề; nhớ trên máy (localStorage oishi-muc).
-   Nhảy tới một mục đang đóng thì mở tạm, không đổi lựa chọn đã nhớ. Banners: mục = tháng (BN_M, bnShut ở 18_pages.js), thanh là ‹ tháng đang xem ›, chạm tháng mở bảng chọn tháng theo năm, cuối bảng là thu gọn / mở tất cả (mucMon). */
+   Nhảy tới một mục đang đóng thì mở tạm, không đổi lựa chọn đã nhớ. Banners: mục = tháng (BN_M, bnShut ở 18_pages.js), bảng chọn xếp tháng theo năm (mucMon). */
 var MUC = {
   /* [id, nhãn Anh, nhãn Việt, 'x' = đóng sẵn, '-' = không thu gọn (thẻ đã có khung gọn riêng)] */
   home: [['sec-soon'], ['sec-new']],
@@ -18999,32 +19003,44 @@ function mucAnyOpen(pg) {
   if (pg == 'banners') return BN_M.some(function (d) { return !bnShut[d]; });
   return mucFold(pg).some(function (m) { return !$(m[0]).classList.contains('shut'); });
 }
-/* v13.1: Banners có quá nhiều tháng để dàn một hàng */
-function mucMon(op, all) {
-  var Y = [], by = {}, ar = function (id, d, t) { return '<button type="button" class="mucn" data-mucn="' + id + '" title="' + t + '" aria-label="' + t + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>'; };
+/* thanh ‹ mục đang xem › và bảng chọn mở ra khi chạm tên; fold = nút thu gọn / mở tất cả ở cuối bảng */
+function mucBar(list, fold, sec) {
+  var ar = function (id, d, t) { return '<button type="button" class="mucn" data-mucn="' + id + '" title="' + t + '" aria-label="' + t + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>'; };
+  return '<div class="mucm' + (sec ? ' sec' : '') + '">' + ar(-1, 'M15 6l-6 6 6 6', X('Previous', 'Trước')) +
+    '<button type="button" class="muct" aria-haspopup="true" aria-expanded="false"><span></span></button>' +
+    ar(1, 'M9 6l6 6-6 6', X('Next', 'Sau')) + '</div><div class="mucp" hidden>' + list + fold + '</div>';
+}
+/* bảng chọn mục: mỗi mục một dòng, năm của Journey xếp lưới */
+function mucSec() {
+  var b = function (m) { return '<button type="button" data-muc="' + m[0] + '">' + esc(m[1]) + '</button>'; },
+    yr = MUC_L.filter(function (m) { return /^jy-/.test(m[0]); });
+  return '<div class="mucl">' + MUC_L.filter(function (m) { return yr.indexOf(m) < 0; }).map(b).join('') + '</div>' + (yr.length ? '<div class="mucy">' + yr.map(b).join('') + '</div>' : '');
+}
+/* v13.1: bảng chọn tháng của Banners, nhóm theo năm */
+function mucMon() {
+  var Y = [], by = {};
   BN_M.forEach(function (d) {
     var x = dd(Math.max(d, TODAY)), y = x.getUTCFullYear();
     if (!by[y]) { by[y] = {}; Y.push(y); }
     by[y][x.getUTCMonth()] = d;
   });
-  return '<div class="mucm">' + ar(-1, 'M15 6l-6 6 6 6', X('Previous month', 'Tháng trước')) +
-    '<button type="button" class="muct" aria-haspopup="true" aria-expanded="false"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
-    ar(1, 'M9 6l6 6-6 6', X('Next month', 'Tháng sau')) + '</div><div class="mucp" hidden>' + Y.map(function (y) {
-      return '<b>' + y + '</b><div>' + MONS.map(function (n, m) {
+  return Y.map(function (y) {
+    return '<b>' + y + '</b><div>' + MONS.map(function (n, m) {
         var r = m - (m % 4);
         if (![0, 1, 2, 3].some(function (i) { return by[y][r + i] != null; })) return ''; /* hàng 4 tháng không có banner nào thì bỏ */
         var d = by[y][m], t = X(n, 'Thg ' + (m + 1));
         return d == null ? '<button type="button" disabled>' + t + '</button>' : '<button type="button" data-muc="bm-' + d + '">' + t + '</button>';
       }).join('') + '</div>';
-    }).join('') + '<button type="button" class="mucf" data-muca="' + (op ? 0 : 1) + '">' + all + '</button></div>';
+    }).join('');
 }
 function mucPick(open) {
-  var p = document.querySelector('.mucp'), t = document.querySelector('.muct');
+  /* mỗi trang có một bảng: mở bảng của trang đang xem, đóng thì đóng bảng nào đang mở */
+  var p = document.querySelector(open ? '.page:not([hidden]) > .muc > .mucp' : '.mucp:not([hidden])'), t = p && p.parentElement.querySelector('.muct');
   if (!p || p.hidden == !open) return;
   p.hidden = !open;
   t.setAttribute('aria-expanded', open);
-  if (open) { /* đáy bảng dừng trên thanh điều hướng của điện thoại, không che nút cuối bảng */
-    var dk = document.querySelector('.v5dock'), y = dk && dk.getClientRects().length ? dk.getBoundingClientRect().top : innerHeight;
+  if (open) { /* đáy bảng dừng trên cụm Now Bar + thanh điều hướng của điện thoại, không che nút cuối bảng */
+    var dk = document.querySelector('.v5thumb'), y = dk && dk.getClientRects().length ? dk.getBoundingClientRect().top : innerHeight;
     p.style.maxHeight = Math.max(200, y - p.getBoundingClientRect().top - 12) + 'px';
   }
   var on = open && p.querySelector('.on');
@@ -19046,11 +19062,8 @@ function mucDraw() {
   n.hidden = MUC_L.length < 2;
   if (n.hidden) { MUC_L = []; return; }
   var op = mucAnyOpen(pg), all = op ? X('Collapse all', 'Thu gọn tất cả') : X('Expand all', 'Mở tất cả'),
-    h = (pg == 'banners' ? mucMon(op, all) : '<div class="mucs">' + MUC_L.map(function (m) { return '<button type="button" data-muc="' + m[0] + '">' + esc(m[1]) + '</button>'; }).join('') + '</div>') +
-      (pg != 'banners' && !pcOn() && mucFold(pg).length > 1
-        ? '<button type="button" class="muca" data-muca="' + (op ? 0 : 1) + '" title="' + all + '" aria-label="' + all + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
-          (op ? 'M7 4l5 5 5-5M7 20l5-5 5 5' : 'M7 9l5-5 5 5M7 15l5 5 5-5') + '"/></svg></button>'
-        : '');
+    fold = pg == 'banners' || mucFold(pg).length > 1 ? '<button type="button" class="mucf" data-muca="' + (op ? 0 : 1) + '">' + all + '</button>' : '',
+    h = pg == 'banners' ? mucBar(mucMon(), fold) : !pcOn() ? mucBar(mucSec(), fold, true) : '<div class="mucs">' + MUC_L.map(function (m) { return '<button type="button" data-muc="' + m[0] + '">' + esc(m[1]) + '</button>'; }).join('') + '</div>';
   if (n.__h != h) { n.innerHTML = h; n.__h = h; n.__on = null; }
   if (was) n.__on = null;
   mucSpy();
@@ -19154,7 +19167,7 @@ function mucAll(open) {
   document.addEventListener('keydown', function (e) {
     if (e.key != 'Escape' || !document.querySelector('.mucp:not([hidden])')) return;
     mucPick(false);
-    document.querySelector('.muct').focus({ preventScroll: true });
+    document.querySelector('.page:not([hidden]) > .muc .muct').focus({ preventScroll: true });
   });
   window.addEventListener('hashchange', function () { mucPick(false); });
   var _ra = renderAll;
@@ -22926,7 +22939,8 @@ PC_Q.addEventListener('change', function () {
 /* js/45_canh.js */
 /* ===== v15.2: Journey điện ảnh, mỗi kỳ CM một cảnh =====
    Mỗi cảnh chiếm trọn màn hình: đoạn về đích của Uma hạng cao nhất của bạn, dựng lại từ replay bằng sân 3D (20_race3d.js), chạy chậm rồi dừng.
-   Kỳ không có replay: nét đường đua thật (ov9Geo) với chấm hồng ở vạch đích.
+   LoH không có replay: 3 Uma trong đội chạy về đích trên đúng sân của kỳ đó, cùng góc máy với CM; không có đối thủ, không có thứ hạng.
+   Kỳ CM không có replay: nét đường đua thật (ov9Geo) với chấm hồng ở vạch đích.
    PC: dải cảnh ở đáy, phím mũi tên, con lăn. Dưới 1101px: vuốt lên. Dòng thời gian và Niên giám là 2 mục riêng (#/journey/sec-tl, #/journey/sec-rc).
    Cả app chỉ có một bộ dựng 3D (RP3.S): rời trang thì trả lại cho replay ở PvP. */
 'use strict';
@@ -22974,13 +22988,31 @@ function jfYears() {
   lohRes().forEach(function (x) {
     var y = x.d != null && dd(x.d).getUTCFullYear(), nm = function (n) { return cupNmRc(n); };
     if (!y) return;
-    (o[y] = o[y] || []).push({ c: { id: 'L' + x.n, loh: x.n, d: x.d, tr: x.tr, m: x.m, cc: LOH_SAN[x.n] }, R: null, h: esc(x.rank), u: x.st.me ? nm(x.st.me) : x.team.map(function (t) { return nm(t[0]); }).join(' · '), win: false });
+    (o[y] = o[y] || []).push({ c: { id: 'L' + x.n, loh: x.n, d: x.d, tr: x.tr, m: x.m, cc: LOH_SAN[x.n] }, tm: jfTeam(x), R: null, h: esc(x.rank), u: x.st.me ? nm(x.st.me) : x.team.map(function (t) { return nm(t[0]); }).join(' · '), win: false });
   });
   Object.keys(o).forEach(function (y) { o[y].sort(function (a, b) { return jfDay(a.c) - jfDay(b.c); }); });
   return o;
 }
+/* cảnh LoH: 3 Uma của đội chạy đều về đích trên đúng sân, ban ngày; Uma chính (thắng nhiều nhất) chạy trước. null = máy không có WebGL, chưa ghi đội
+   hoặc là kỳ CM thiếu replay, khi đó vẽ nét đường đua. R.doi = không phải trận thật, đừng đưa vào thống kê */
+function jfDoi(x) {
+  var n = x.c.loh, r = n && x.c.cc && rp3Ok() && lohRow(n);
+  if (!r || !x.tm.length) return null;
+  var R = sdRace({ id: 'L' + n, cc: x.c.cc, row: r }), V = 19, Z = [0, 3, 7.2], k, ds = function (t) { return R.horses.map(function (h) { return Math.max(0, V * t - Z[h.i]); }); };
+  R.dem = 0;
+  R.doi = 1;
+  R.horses = x.tm.map(function (q, i) { return { i: i, card: q[0], name: q[1], fo: i, t: (R.dist + Z[i]) / V, mine: 1, post: i == 1 ? 3 : 2, lsd: 0, sk: [] }; });
+  for (k = 0; k <= R.dist / V + 3; k++) R.fr.push([k, ds(k), [0, 0, 0], [0, 0, 0], [0, 0, 0]]);
+  return { c: x.c, R: R };
+}
 function jfDay(c) {
   return c.loh ? c.d : cmDay(c);
+}
+/* 3 Uma của kỳ LoH, con thắng nhiều nhất đứng đầu: [id thẻ, tên] */
+function jfTeam(x) {
+  var a = x.team.map(function (t) { return t[0]; }), i = a.indexOf(x.st.me);
+  if (i > 0) a.unshift(a.splice(i, 1)[0]);
+  return a.slice(0, 3).map(function (n) { return [gtId(n), cupNmRc(n)]; }).filter(function (q) { return q[0]; });
 }
 function jfTag(c) {
   return c.loh ? 'LoH ' + c.loh : 'CM ' + c.id;
@@ -22991,7 +23023,7 @@ function jfScenes(C) {
   C.forEach(function (x) {
     var z = L[L.length - 1];
     if (!pcOn() && !x.R && !x.c.loh && z.k == 'g' && z.x.length < 4) return z.x.push(x);
-    L.push(x.R || x.c.loh || pcOn() ? { k: 'cm', x: x, bg: x.R ? x : null } : { k: 'g', x: [x] });
+    L.push(x.R || x.c.loh || pcOn() ? { k: 'cm', x: x, bg: x.R ? x : jfDoi(x) } : { k: 'g', x: [x] });
   });
   return L.map(function (s) { return s.k == 'g' && s.x.length == 1 ? { k: 'cm', x: s.x[0], bg: null } : s; });
 }
@@ -23018,7 +23050,7 @@ function jfHtml(s, C) {
     return '<div class="jfg">' + s.x.map(function (x) { return '<div>' + jfLine(x.c.id, 120, 74) + '<span><small>' + jfSub(x.c) + '</small><b>' + x.h + '</b></span></div>'; }).join('') +
       '</div><div class="jfcp"><h3>CM ' + s.x[0].c.id + '–' + s.x[s.x.length - 1].c.id + '</h3></div>';
   var x = s.x, md = x.win && CM_MED[cupKey(x.c.cup)];
-  return (x.R ? '' : '<div class="jfw">' + jfLine(x.c.id, 520, 300, x.c.cc) + '</div>') + '<div class="jfcp"><small>' + jfSub(x.c) + '</small><h3>' + x.h + '</h3>' + (x.u ? '<p>' + esc(x.u) + '</p>' : '') +
+  return (s.bg ? '' : '<div class="jfw">' + jfLine(x.c.id, 520, 300, x.c.cc) + '</div>') + '<div class="jfcp"><small>' + jfSub(x.c) + '</small><h3>' + x.h + '</h3>' + (x.u ? '<p>' + esc(x.u) + '</p>' : '') +
     (x.c.m ? '<q>' + esc(x.c.m) + '</q>' : '') + '<div class="jfb">' + (x.R ? '<button type="button" class="jfbt w" data-jfcm="' + x.c.id + '">' + JF_PLAY + X('Replay', 'Xem lại') + '</button>' : '') + (x.R && vsHas(x.c.id) ? '<button type="button" class="jfbt" data-vsan="' + x.c.id + '">' + X('Take the track', 'Vào sân') + '</button>' : '') + (x.R && pfOk(x.c.id) ? '<button type="button" class="jfbt" data-pf="' + x.c.id + '">' + FM_ICO + X('Film', 'Phim') + '</button>' : '') +
     (md ? '<img alt="Platinum" src="' + md + '">' : '') + '</div></div>';
 }
@@ -23156,7 +23188,7 @@ function jfSpan(R, me) {
   var T = rpT1(R), tc = rpCross(R)[me.i], a = rp3TimeAt(R, me.i, R.dist - 26);
   if (tc == null) tc = R.fr[R.fr.length - 1][0];
   var v = 26 / Math.max(0.3, tc - (a == null ? tc - 1.3 : a));
-  return [Math.max(0, tc - 26 / v), Math.min(T, tc + (me.fo ? 1 : 8) / v)];
+  return [Math.max(0, tc - 26 / v), Math.min(T, tc + (me.fo || R.doi ? 1 : 8) / v)];
 }
 function jfFrame(S, u) {
   var Z = S.canh, R = S.R, t = Z.t0 + (Z.t1 - Z.t0) * u;
@@ -23171,7 +23203,8 @@ function jfFrame(S, u) {
 }
 function jfSet(S) {
   var me = jfMe(S.R), T = jfSpan(S.R, me), k = jfCam(S, me, T[0], T[1]);
-  S.canh = { me: me, t0: T[0], t1: T[1], sd: k[1], ea: k[2] };
+  /* màn hình dọc: đội LoH lùi máy ra cho cả 3 Uma lọt khung */
+  S.canh = { me: me, t0: T[0], t1: T[1], sd: k[1], ea: S.R.doi && S.ov.clientWidth < S.ov.clientHeight ? 18 : k[2] };
 }
 /* chạy chậm dần tới vạch đích rồi dừng hẳn (hết tốn máy); giảm chuyển động thì đứng yên ở khung cuối */
 function jfPlay(S) {
@@ -23191,6 +23224,7 @@ function jfPlay(S) {
 
 /* ---------- ảnh nhỏ ở dải cảnh (PC) ---------- */
 function jfKey(x) {
+  if (x.R.doi) return 'doi1_' + [x.R.dist, x.R.season, x.R.weather].concat(x.R.horses.map(function (h) { return h.card; })).join('_');
   return x.R.fr.length + '_' + jfMe(x.R).t.toFixed(3);
 }
 function jfTh(x) {
@@ -23238,7 +23272,7 @@ function jfShoot(x) {
   return true;
 }
 function jfPut(x) {
-  var b = document.querySelector('#sec-jf .jfd [aria-label="CM ' + x.c.id + '"] span'), d = jfTh(x);
+  var b = document.querySelector('#sec-jf .jfd [aria-label="' + jfTag(x.c) + '"] span'), d = jfTh(x);
   if (b && d) b.innerHTML = '<img alt="" src="' + d + '">';
 }
 

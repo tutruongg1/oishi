@@ -1767,16 +1767,14 @@ body.v5 .fold.shut > :not(h2) { height: 0; min-height: 0; margin-block: 0; paddi
 .muc button:hover { color: #fff; }
 .muc button:focus-visible { box-shadow: inset 0 0 0 2px var(--pink); }
 .muc button.on { color: var(--pink); background: rgba(255, 106, 169, 0.12); }
-.muc .muca { width: 44px; height: 44px; padding: 0; justify-content: center; border-left: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0 99px 99px 0; }
-.muca svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-/* Banners: ‹ tháng ›, bảng chọn tháng nhóm theo năm */
+/* ‹ mục đang xem ›, bảng chọn mục (Banners: tháng nhóm theo năm) */
 .mucm { display: flex; align-items: center; padding: 4px; }
 .muc .mucn { width: 40px; padding: 0; justify-content: center; }
 .muc button:disabled { opacity: 0.28; pointer-events: none; }
 .muc .muct { min-width: 118px; justify-content: center; gap: 6px; color: #fff; font-size: 14px; font-variant-numeric: tabular-nums; }
-:is(.mucn, .muct) svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.muct svg { width: 16px; height: 16px; color: var(--t2); }
-.muct[aria-expanded="true"] svg { transform: rotate(180deg); }
+.mucn svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.muc .muct[aria-expanded="true"] { background: rgba(255, 255, 255, 0.08); }
+.mucm.sec .muct { min-width: 168px; }
 .mucp {
   position: absolute; top: calc(100% + 8px); left: 0; box-sizing: border-box; width: min(340px, calc(100vw - 36px)); overflow-y: auto; overscroll-behavior: contain;
   padding: 14px; border-radius: 24px; background: rgb(24, 20, 28); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 16px 40px rgba(0, 0, 0, 0.5);
@@ -1786,6 +1784,9 @@ body.v5 .fold.shut > :not(h2) { height: 0; min-height: 0; margin-block: 0; paddi
 .mucp div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .mucp div + b { margin-top: 14px; }
 .mucp button { padding: 0; justify-content: center; }
+.mucp .mucl { grid-template-columns: 1fr; }
+.mucp .mucl button { height: 44px; padding: 0 14px; justify-content: flex-start; font-size: 14px; }
+.mucp .mucy { margin-top: 8px; }
 .muc .mucf { position: sticky; bottom: -14px; width: calc(100% + 28px); height: 48px; margin: 12px -14px -14px; border-radius: 0 0 24px 24px; background: rgb(24, 20, 28); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); color: var(--t1, #fff); }
 /* v14: PC rộng: thanh mục nằm cùng hàng với tiêu đề trang, bên phải */
 @media (min-width: 1101px) {
