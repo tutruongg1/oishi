@@ -8593,6 +8593,101 @@ html[data-cn="chieu"] .cnmi > img { filter: brightness(1.4); }
   #cnm:not([hidden]) { animation: stp12 0.3s ease-out both; }
 }
 
+/* css/19_club.css */
+/* ===== v18.1: trang Club (js/55_club.js) ===== */
+#club { font-variant-numeric: tabular-nums; }
+#club button { font-family: var(--f5); }
+#club h3 { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; margin: 0 0 14px; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+#club dl { display: grid; margin: 0; }
+#club dt { font-size: 13px; color: var(--t2); }
+#club dd { margin: 2px 0 0; font-weight: 600; }
+#club dd em { margin-left: 8px; font-size: 13px; font-weight: 400; font-style: normal; color: var(--t2); }
+#club .card + .card, #club .card + .clbw { margin-top: 14px; }
+
+/* tên club, bậc, tháng */
+.clbt { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+#club .clbt h2 { flex: 1; min-width: 0; margin: 0; padding: 0; cursor: default; font-size: 22px; font-weight: 600; overflow-wrap: anywhere; }
+.clbr { flex: none; display: grid; place-items: center; min-width: 48px; height: 48px; padding: 0 8px; box-sizing: border-box; border-radius: 16px; background: var(--auL); color: var(--pink); font-size: 22px; font-weight: 600; }
+.clbm { flex: none; display: flex; align-items: center; }
+.clbm b { min-width: 72px; text-align: center; font-size: 14px; font-weight: 500; }
+.clbm button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.07); color: #fff; font-size: 20px; cursor: pointer; }
+.clbm button:disabled { color: var(--t3); background: none; cursor: default; }
+#club .clbh dl { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 16px; }
+#club .clbh dd { font-size: 20px; }
+
+/* cột theo ngày */
+.clbc p { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 10px; font-size: 13px; color: var(--t2); }
+.clbc p b { font-size: 17px; font-weight: 600; color: #fff; }
+.clbg { display: flex; height: 132px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.clbg i { flex: 1 1 0; display: flex; align-items: flex-end; padding: 0 1px; }
+.clbg s { flex: 1; border-radius: 3px 3px 0 0; background: rgba(255, 106, 169, 0.42); }
+.clbg .on s { background: var(--pink); }
+.clbx { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--t3); }
+#club .clbc + dl { grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 18px; }
+#club .clbc + dl dd { font-size: 17px; }
+
+/* PC: bảng + khung bên phải */
+.clbw { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; align-items: start; }
+#club .clbw .card { margin: 0; }
+#club .clbw aside { position: sticky; top: 20px; }
+.clbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+#club .clbl :is(th, td) { height: 42px; padding: 0 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); text-align: right; white-space: nowrap; }
+#club .clbl :is(th, td):nth-child(1) { width: 34px; padding-left: 0; color: var(--t3); }
+#club .clbl :is(th, td):nth-child(2) { max-width: 220px; overflow: hidden; text-align: left; text-overflow: ellipsis; }
+#club .clbl :is(th, td):nth-child(3) { width: 150px; }
+#club .clbl tbody tr:last-child td { border-bottom: 0; }
+#club .clbl button { all: unset; cursor: pointer; }
+#club .clbl button:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
+.clbl th { font-size: 13px; }
+.clbl th small { margin-left: 4px; color: var(--t3); }
+.clbl [aria-sort="descending"] { color: #fff; }
+.clbl td { color: var(--t2); }
+.clbl td:nth-child(2), .clbl .k { color: #fff; }
+.clbl .k { font-weight: 600; }
+.clbl tbody tr { cursor: pointer; }
+.clbl tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
+.clbl tbody tr.on { background: rgba(255, 255, 255, 0.08); }
+.clbl .me td:nth-child(2) { color: var(--pink); font-weight: 600; }
+.clbs { display: block; width: 130px; height: 20px; margin-left: auto; fill: rgba(255, 255, 255, 0.3); }
+.clbl .me .clbs { fill: var(--pink); }
+
+@media (max-width: 1339px) {
+  .clbw { grid-template-columns: minmax(0, 1fr) 300px; }
+  #club .clbl :is(th, td):nth-child(3) { display: none; }
+}
+
+/* điện thoại: danh sách */
+@media (max-width: 700px) {
+  .clbt { flex-wrap: wrap; }
+  .clbm { flex: 1 0 100%; justify-content: space-between; }
+}
+.clbu { margin: 0; padding: 0; list-style: none; }
+.clbu li + li { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.clbu li > button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; cursor: pointer; }
+.clbu li > button:focus-visible { outline: 2px solid var(--pink); outline-offset: -2px; border-radius: 8px; }
+.clbu button i { flex: none; width: 22px; font-size: 13px; font-style: normal; color: var(--t3); text-align: right; }
+.clbu button span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.clbu button b { font-size: 15px; font-weight: 600; }
+.clbu .me button span { color: var(--pink); font-weight: 600; }
+.clbu li > div { padding: 6px 0 20px; }
+
+/* nguồn, đổi khóa */
+.clbq { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 12px 4px 0; font-size: 13px; color: var(--warn); }
+.clbq button { min-height: 40px; padding: 0 8px; border: 0; background: none; color: var(--t2); font-size: 13px; cursor: pointer; }
+.clbz { color: var(--t2); }
+
+/* kết nối lần đầu */
+.clbf { max-width: 560px; }
+.clbf ol { margin: 0 0 18px; padding-left: 20px; font-size: 15px; line-height: 1.7; }
+.clbf a { color: var(--pink); }
+.clbf form { display: grid; gap: 14px; }
+.clbf label { display: grid; gap: 6px; font-size: 13px; color: var(--t2); }
+.clbf input { box-sizing: border-box; width: 100%; height: 46px; padding: 0 14px; border: 0; background: rgba(255, 255, 255, 0.08); color: #fff; font: 16px var(--f5); }
+.clbf input:focus { outline: 0; box-shadow: inset 0 0 0 1.5px var(--pink); }
+.clba { display: flex; gap: 8px; }
+.clbe { margin: 0; font-size: 14px; color: var(--warn); }
+.clbf small { display: block; margin-top: 14px; font-size: 13px; color: var(--t2); }
+
 /* css/14_v5.css */
 /* Oishi: chỗ cho các ghi đè cuối cùng (nạp sau mọi file). Giao diện ColorOS đã nằm trong file từng trang. */
 @media (prefers-reduced-motion: no-preference) {
