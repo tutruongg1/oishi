@@ -7869,6 +7869,50 @@ body.v5 #nh .nhtabs button small { min-width: 18px; padding: 0 5px; }
   .prv > div { flex: 1; }
   .prg { margin-left: -62px; }
 }
+/* ===== v18.0: Xếp hạng phôi (54_phoi.js) ===== */
+.foib { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 32px 45px minmax(0, 1.6fr) minmax(0, 1.4fr) repeat(4, 72px) 56px; gap: 16px; align-items: center; width: 100%; padding: 10px 8px; cursor: pointer; }
+.foib:focus-visible { outline: 2px solid var(--pink); outline-offset: -2px; border-radius: 12px; }
+.foir + .foir { border-top: 1px solid var(--ln); }
+.foin { color: var(--t3); font-size: 14px; text-align: center; }
+.foib > .frm { width: 45px; height: 60px; border-radius: 10px; overflow: hidden; }
+.foib .frm img, .foip .frm img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.foii { min-width: 0; }
+.foii b, .foii small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.foii b { font-size: 15px; font-weight: 600; }
+.foii .lk { width: 13px; height: 13px; margin-left: 6px; vertical-align: -1px; color: var(--t3); }
+.foii small, .foiv small { font-size: 12px; color: var(--t3); }
+.foiv { text-align: right; font-variant-numeric: tabular-nums; }
+.foiv b, .foiv small { display: block; }
+.foiv b { font-size: 15px; font-weight: 600; }
+.fois { text-align: right; font-size: 22px; font-weight: 600; }
+.fois.t1 { color: var(--pink); }
+.foix { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; padding: 6px 8px 18px 56px; }
+.foik { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; align-content: start; }
+.foik > span { display: flex; align-items: center; gap: 8px; min-width: 0; opacity: 0.5; }
+.foik > span.on { opacity: 1; }
+.foik img { flex: 0 0 24px; width: 24px; height: 24px; }
+.foik b { flex: 1; min-width: 0; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.foid { display: flex; gap: 4px; }
+.foid s { width: 26px; height: 20px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); font-size: 11px; line-height: 20px; text-align: center; text-decoration: none; font-style: normal; }
+.foid s.on { background: rgba(255, 106, 169, 0.22); }
+.foik em { flex: 0 0 34px; font-size: 13px; font-style: normal; text-align: right; }
+.foip .prg b { font-size: 13px; font-weight: 600; }
+.foip .prg { margin-left: 0; }
+.foip .prg:first-child { margin-top: 0; }
+@media (max-width: 1100px) {
+  .foib { grid-template-columns: 20px 45px minmax(0, 1fr) auto 44px; gap: 2px 8px; padding: 12px 0; }
+  .foib > .foin, .foib > .frm, .foib > .fois { grid-row: 1 / 3; }
+  .foib > .foii { grid-column: 3; grid-row: 1; }
+  .foib > .prs { grid-column: 3; grid-row: 2; display: flex; gap: 8px; }
+  .foib > .c1 { grid-column: 4; grid-row: 1 / 3; }
+  .foib > .c2, .foib > .c3, .foib > .c4 { display: none; }
+  .foix { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 4px 0 18px 34px; }
+}
+@media (max-width: 720px) {
+  .foit { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 6px; }
+  body.v5 .foit button { padding-inline: 0; white-space: nowrap; }
+  .foik { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* css/13_stage.css */
 /* Sân khấu kiểu winning live (ảnh 3D toàn thân, chân chạm sàn): Veterans top 3 */

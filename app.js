@@ -359,6 +359,7 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v18.0': 'Collection has a Parent ranking: your Veterans ordered by how many target loop sparks a child should get from them per run, for each style, with a list you could drop. Pink spark labels for running style and distance were swapped and are now right, which also corrects the picks in Parents',
   'v17.5': 'On phones every long page now has the same bar as Banners: two arrows and the section name, tap the name to pick a section or collapse all. The small down arrow next to the name is gone',
   'v17.4.1': 'The LoH scene in Journey now works like CM: your three Umas run to the finish on the real 3D course of that event, instead of a course outline',
   'v17.4': 'LoH now appears everywhere CM does: its own scene in Journey, milestones when you reach a new tier, the Almanac, the back of Uma cards, On this day and search. While a LoH or CM is running, Home shows that event with the team you recorded. The score ladder now covers Platinum 1 to 4',
@@ -3719,6 +3720,7 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v18.0', Ngày: 46381, Loại: 'Thêm', 'Nội dung': 'Collection có mục Phôi: xếp hạng Veteran theo số spark skill loop con dự kiến nhận mỗi lượt nuôi, theo từng style, kèm danh sách có thể bỏ. Sửa nhãn spark hồng bị tráo giữa chiến thuật và cự ly, nên gợi ý ở Parents theo cự ly hoặc chiến thuật nay mới đúng.' },
   { 'Phiên bản': 'v17.5', Ngày: 46381, Loại: 'Đổi', 'Nội dung': 'Thanh mục trên điện thoại dùng cùng kiểu với tháng ở Banners: hai mũi tên và tên mục, chạm tên để chọn mục hoặc thu gọn tất cả. Bỏ mũi tên xuống cạnh tên.' },
   { 'Phiên bản': 'v17.4.1', Ngày: 46381, Loại: 'Sửa', 'Nội dung': 'Cảnh LoH trong Journey giống CM: 3 Uma trong đội chạy về đích trên đúng sân 3D của kỳ đó, thay cho nét đường đua.' },
   { 'Phiên bản': 'v17.4', Ngày: 46381, Loại: 'Thêm', 'Nội dung': 'LoH có mặt ở mọi nơi như CM: một cảnh trong Journey, cột mốc khi lên bậc mới, Niên giám, mặt sau thẻ Uma, Ngày này năm ngoái và ô tìm. Trong lúc LoH hoặc CM diễn ra, Home hiện đúng kỳ đó với đội đã ghi. Thang điểm đủ Platinum 1 đến 4.' },
@@ -13324,7 +13326,7 @@ var VETS = null;
 var VT_LK = '<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor"/></svg>';
 var vtState = { sc: 'all', lock: 0, q: '', all: 0 };
 var VT_BLUE = { 1: 'Speed', 2: 'Stamina', 3: 'Power', 4: 'Guts', 5: 'Wit' };
-var VT_PINK = { 11: 'Turf', 12: 'Dirt', 21: 'Sprint', 22: 'Mile', 23: 'Medium', 24: 'Long', 31: 'Front', 32: 'Pace', 33: 'Late', 34: 'End' };
+var VT_PINK = { 11: 'Turf', 12: 'Dirt', 21: 'Front', 22: 'Pace', 23: 'Late', 24: 'End', 31: 'Sprint', 32: 'Mile', 33: 'Medium', 34: 'Long' }; /* đối chiếu với UmaLadder trên 5 Veteran thật, 25/12/2026 */
 /* spark: <1000 xanh (chỉ số), 1000-9999 hồng (sân/cự ly/chiến thuật), 8 chữ số = spark riêng (xanh lá), còn lại = trắng */
 function vtSparks(fs) {
   var o = { blue: [], pink: [], green: [], white: 0, whiteStars: 0 };
@@ -13522,7 +13524,7 @@ function renderVetStage(L) {
 }
 var VT_COLL = null;
 function renderVets() {
-  if (typeof renderPar == 'function' && (document.activeElement || {}).id != 'vtQ') rTry(renderPar); /* v13.7: 35_parent.js dùng chung VETS */
+  if (typeof renderPar == 'function' && (document.activeElement || {}).id != 'vtQ') { rTry(renderPar); if (typeof renderPhoi == 'function') rTry(renderPhoi); } /* v13.7: 35_parent.js dùng chung VETS */
   var box = $('vtBox');
   if (!box) return;
   /* Veterans đổi (Companion mới, app điện thoại tải vets.json): vẽ lại mặt sau thẻ Collection */
@@ -18748,7 +18750,8 @@ function prVet(v) {
   o.sh = o.gp.map(function (p) { return prShare(o.g, p.g); });
   return o;
 }
-var PR_AP = [11, 12, 21, 22, 23, 24, 31, 32, 33, 34], PR_R = { pink: [0.01, 0.03, 0.05], sk: [0.03, 0.06, 0.09] };
+/* thứ tự như tra cứu: Turf, Dirt, Sprint … Long, Front … End */
+var PR_AP = [11, 12, 31, 32, 33, 34, 21, 22, 23, 24], PR_R = { pink: [0.01, 0.03, 0.05], sk: [0.03, 0.06, 0.09] };
 function prRate(k, st, aff) {
   return Math.min(1, PR_R[k][Math.min(3, st) - 1] * (1 + aff / 100));
 }
@@ -18946,7 +18949,7 @@ var MUC = {
     ['sec-mon', 'Monthly', 'Theo tháng'],
     ['sec-led', 'Ledger', 'Sổ carat', '-'],
   ],
-  collection: [['sec-alb', 'Album', 'Album'], ['vtBox', 'Veterans', 'Veterans'], ['sec-par', 'Parents', 'Parents']],
+  collection: [['sec-alb', 'Album', 'Album'], ['vtBox', 'Veterans', 'Veterans'], ['sec-phoi', 'Parent ranking', 'Phôi'], ['sec-par', 'Parents', 'Parents']],
   journey: [['sec-rc', 'Year in review', 'Nhìn lại năm'], ['sec-tl', 'Timeline', 'Dòng thời gian']],
 };
 [1, 2].forEach(function (i) { Object.defineProperty(MUC.cm[0], i, { get: function () { return evLbl()[i - 1]; } }); }); /* 05_cm.js */
@@ -20735,6 +20738,133 @@ function renderLoop() {
     balChart();
     jumpTo('bal');
   });
+})();
+
+;
+/* js/54_phoi.js */
+/* ===== v18.0: Xếp hạng phôi (Collection › Phôi) =====
+   Điểm = số spark skill loop con dự kiến nhận từ phía phôi này trong một lượt nuôi: cộng xác suất từng skill, skill bắt buộc tính đủ, skill nên có tính một nửa (data/loop.js).
+   Sao xanh, sao hồng, G1 chỉ hiển thị, không tính vào điểm. "Có thể bỏ" chỉ là gợi ý (phDrop); Oishi không tự xoá gì.
+   Dùng chung prVet / prSpk (35_parent.js), lpId (39_loop.js), vtParentCount (14_veterans.js). */
+'use strict';
+
+var PH_KEY = 'oishi-phoi', PH = { y: 0, d: 0, all: 0, o: 0, src: null, L: null };
+try { Object.assign(PH, { y: +(JSON.parse(localStorage.getItem(PH_KEY) || '{}') || {}).y || 0 }); } catch (e) {}
+/* hệ số tỉ lệ kích theo độ hợp: chính phôi, Parent của nó. Độ hợp thật tuỳ con sắp nuôi nên dùng một mức chung để so các phôi với nhau */
+var PH_AFF = [3.2, 1.63];
+
+/* sao của spark nhóm g ở [phôi, Parent 1, Parent 2], 0 = không có */
+function phHas(n, g) {
+  return [n].concat(n.gp).map(function (x) { return x.g3[g] || 0; });
+}
+/* xác suất con có spark đó: kế thừa được skill ở ít nhất 1 trong 2 lần kích, rồi ra spark trắng 20%, mỗi Uma mang sẵn nhân thêm 1,1 */
+function phChance(h) {
+  var no = 1, n = 0;
+  h.forEach(function (st, i) {
+    if (!st) return;
+    n++;
+    no *= Math.pow(1 - Math.min(1, PR_R.sk[Math.min(3, st) - 1] * PH_AFF[i ? 1 : 0]), 2);
+  });
+  return n ? (1 - no) * 0.2 * Math.pow(1.1, n) : 0;
+}
+function phScore(n, S) {
+  return S.reduce(function (s, k) { return s + phChance(phHas(n, k.g)) * (k.key ? 1 : 0.5); }, 0);
+}
+function phSet(y) {
+  var T = LOOP[y];
+  return T.can.concat(T.tot).map(function (n, i) { var id = lpId(n); return id && { id: id, g: cbGrp(id), key: i < T.can.length ? 1 : 0 }; }).filter(Boolean);
+}
+/* có thể bỏ: chưa khoá, không có spark xanh hay hồng 3 sao, chưa từng làm Parent, không thuộc 20 Veteran điểm game cao nhất và nằm nửa dưới ở cả 4 style */
+function phDrop(L) {
+  var top = {};
+  L.slice().sort(function (a, b) { return b.v.rank_score - a.v.rank_score; }).slice(0, 20).forEach(function (r) { top[r.v.id] = 1; });
+  L.forEach(function (r) {
+    r.drop = !r.v.locked && !r.use && r.n.bs < 3 && r.n.ps < 3 && !top[r.v.id] && [1, 2, 3, 4].every(function (y) { return r.r[y] > L.length / 2; });
+  });
+}
+function phCalc(V) {
+  var K = hop().k, U = vtParentCount(V), S = {}, L;
+  [1, 2, 3, 4].forEach(function (y) { S[y] = phSet(y); });
+  L = V.map(function (v) {
+    var n = prVet(v), r = { v: v, n: n, use: U[v.id] || 0, s: {}, r: {} };
+    [n].concat(n.gp).forEach(function (x) { x.g3 = {}; x.sk.forEach(function (s) { if (K[s[0]]) { var g = cbGrp(K[s[0]]); x.g3[g] = Math.max(x.g3[g] || 0, s[1]); } }); });
+    [1, 2, 3, 4].forEach(function (y) { r.s[y] = phScore(n, S[y]); });
+    r.y = [1, 2, 3, 4].reduce(function (a, b) { return r.s[b] > r.s[a] ? b : a; });
+    r.s[0] = r.s[r.y];
+    return r;
+  });
+  [0, 1, 2, 3, 4].forEach(function (y) {
+    L.slice().sort(function (a, b) { return b.s[y] - a.s[y]; }).forEach(function (r, i) { r.r[y] = i + 1; });
+  });
+  phDrop(L);
+  L.S = S;
+  return L;
+}
+
+/* ---------- hiển thị ---------- */
+function phDots(h) {
+  return '<i class="foid">' + h.map(function (x) { return '<s' + (x ? ' class="on"' : '') + '>' + (x ? x + '★' : '') + '</s>'; }).join('') + '</i>';
+}
+function phRow(r, L) {
+  var y = PH.y || r.y, S = L.S[y], nm = vtName(r.v.card_id), can = S.filter(function (k) { return k.key; }), open = PH.o == r.v.id;
+  var has = can.filter(function (k) { return phHas(r.n, k.g)[0]; }).length;
+  return '<div class="foir' + (open ? ' open' : '') + '"><button type="button" class="foib" data-pho="' + r.v.id + '" aria-expanded="' + open + '">' +
+    '<span class="foin num">' + r.r[PH.y] + '</span>' + vtImg(r.v.card_id) +
+    '<span class="foii"><b>' + esc(nm.c) + (r.v.locked ? VT_LK : '') + '</b><small>' + (PH.y ? esc(nm.o) : RS_SHORT[y]) + '</small></span>' +
+    '<span class="prs">' + prSpk(r.n) + '</span>' +
+    '<span class="foiv c1"><b>' + has + '/' + can.length + '</b><small>Loop</small></span>' +
+    '<span class="foiv c2"><b>' + r.n.sk.length + '</b><small>' + X('White', 'Trắng') + '</small></span>' +
+    '<span class="foiv c3"><b>' + Object.keys(r.n.g).length + '</b><small>G1</small></span>' +
+    '<span class="foiv c4"><b>' + (r.use || '–') + '</b><small>' + X('Used', 'Đã dùng') + '</small></span>' +
+    '<span class="fois num' + (r.r[PH.y] == 1 ? ' t1' : '') + '">' + r.s[PH.y].toFixed(2) + '</span></button>' +
+    (open ? '<div class="foix"><div class="foik">' + S.map(function (k) {
+      var h = phHas(r.n, k.g), s = trc().sk[k.id];
+      return '<span class="' + (h[0] || h[1] || h[2] ? 'on' : '') + '">' + skIcon(s) + '<b>' + esc(s.n) + '</b>' + phDots(h) + '<em class="num">' + (phChance(h) ? prPct(phChance(h)) : '–') + '</em></span>';
+    }).join('') + '</div><div class="foip">' + r.n.gp.map(function (g) { return '<span class="prg">' + vtImg(g.card) + '<span><b>' + esc(vtName(g.card).c) + '</b><span class="prs">' + prSpk(g) + '</span></span></span>'; }).join('') + '</div></div>' : '') + '</div>';
+}
+function renderPhoi() {
+  var el = $('phoi'), box = $('sec-phoi');
+  if (!el) return;
+  box.hidden = !(VETS && VETS.length > 1 && VETS[0].lineage);
+  if (box.hidden || !el.dataset.on) return;
+  if (!trc() || !hop()) {
+    Promise.all([trcLoad(), hopLoad()]).then(function (a) {
+      if (a[0] && a[1]) renderPhoi();
+      else el.innerHTML = '<p class="mut">' + X('Could not load the data. Try again when online.', 'Chưa tải được dữ liệu. Thử lại khi có mạng.') + '</p>';
+    });
+    return;
+  }
+  if (PH.src !== VETS) { PH.L = phCalc(VETS); PH.src = VETS; }
+  var L = PH.L, D = L.filter(function (r) { return r.drop; }), F = (PH.d ? D : L).slice().sort(function (a, b) { return a.r[PH.y] - b.r[PH.y]; }), top = pcOn() ? 20 : 10,
+    tab = function (k, v, t) { return '<button type="button" data-ph' + k + '="' + v + '"' + (PH[k] == v ? ' class="on"' : '') + '>' + t + '</button>'; };
+  el.innerHTML = '<div class="tabs foit">' + tab('y', 0, X('Best', 'Hợp nhất')) + [1, 2, 3, 4].map(function (y) { return tab('y', y, RS_SHORT[y]); }).join('') + '</div>' +
+    '<div class="tabs">' + tab('d', 0, X('All', 'Tất cả') + ' <small>' + L.length + '</small>') + tab('d', 1, X('Could drop', 'Có thể bỏ') + ' <small>' + D.length + '</small>') + '</div>' +
+    (F.length ? '<div class="foil">' + (PH.all ? F : F.slice(0, top)).map(function (r) { return phRow(r, L); }).join('') + '</div>' : '<p class="mut">' + X('Nothing to drop.', 'Không có phôi nào nên bỏ.') + '</p>') +
+    (!PH.all && F.length > top ? '<button type="button" class="btn vt-more" data-phall="1">' + X('Show all ', 'Xem tất cả ') + F.length + '</button>' : '');
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest && e.target.closest('[data-phy],[data-phd],[data-pho],[data-phall]');
+  if (!t) return;
+  var d = t.dataset, y = window.scrollY;
+  if (d.phy != null) { PH.y = +d.phy; PH.all = 0; }
+  if (d.phd != null) { PH.d = +d.phd; PH.all = 0; }
+  if (d.pho) PH.o = PH.o == d.pho ? 0 : +d.pho;
+  if (d.phall) PH.all = 1;
+  try { localStorage.setItem(PH_KEY, JSON.stringify({ y: PH.y })); } catch (x) {}
+  renderPhoi();
+  window.scrollTo(0, y);
+});
+/* chỉ tính khi mục vào gần màn hình */
+(function () {
+  var el = $('phoi');
+  if (!el || !window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function (L) {
+    if (!L.some(function (x) { return x.isIntersecting; })) return;
+    io.disconnect();
+    el.dataset.on = 1;
+    renderPhoi();
+  }, { rootMargin: '600px' });
+  io.observe(el);
 })();
 
 ;
@@ -22832,7 +22962,7 @@ var PC_Q = window.matchMedia('(min-width: 1101px)');
 var PC_SEC = {
   cm: [['sec-cm'], ['sec-sk'], ['sec-doi'], ['sec-hof'], ['sec-an']],
   plan: [['sec-bal', ['sec-scn'], ['Pull plan', 'Kế hoạch pull']], ['sec-loop'], ['sec-mon'], ['sec-led']],
-  collection: [['sec-alb', ['svStats', 'compBar']], ['vtBox'], ['sec-par']],
+  collection: [['sec-alb', ['svStats', 'compBar']], ['vtBox'], ['sec-phoi'], ['sec-par']],
   journey: [['sec-jf', [], ['Season', 'Mùa giải']], ['sec-tl', ['jStats']], ['sec-rc']],
 };
 var PC = { s: {} }; /* trang → mục đang chọn; không có thì mục đầu */
@@ -24271,7 +24401,7 @@ Object.keys(VE).forEach(function (pg) {
 function veHas(pg, id) {
   if (VE_1[pg]) return !$(id).hidden;
   if (id == 'sec-doi') return typeof RS != 'undefined' && Object.keys(RS.t).length > 0;
-  return !/^(vtBox|sec-par|sec-loop)$/.test(id) || !!(VETS && VETS.length);
+  return !/^(vtBox|sec-phoi|sec-par|sec-loop)$/.test(id) || !!(VETS && VETS.length);
 }
 /* vẽ phần đang chờ của trang vừa mở; trả về true nếu có vẽ */
 function veFlush() {
