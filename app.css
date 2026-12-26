@@ -5344,6 +5344,27 @@ body.v5 #mpBox .tabs button:not(.on) { background: none; box-shadow: none; }
   .lpg .lpg-s > div + div { margin-top: 0; }
 }
 
+/* ===== v18.4: trang Pull trên điện thoại (56_pull_dt.js) ===== */
+@media (min-width: 701px) {
+  .pdt, .pdb, .pdl, .pdy { display: none; }
+}
+@media (max-width: 700px) {
+  .phead:has(.pdt) h1:not(.pdt), .pdx, .pdoff, #khPl, .page[data-page="plan"] > .muc, [data-page="banners"] .kh-f { display: none; }
+  body.v5 .page[data-page="banners"] > #sec-bal { margin: 0 0 14px; overflow: visible; }
+  [data-page="banners"] .kh-s { margin: 4px 0 16px; gap: 10px 40px; }
+  .pdl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 20px; }
+  .pdl a {
+    display: flex; align-items: center; height: 48px; padding: 0 16px; border-radius: 99px; font: 500 15px var(--f5); color: #fff; text-decoration: none;
+    background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .pdl a::after { content: '›'; margin-left: auto; font-size: 20px; color: var(--t2); }
+  .pdb { display: inline-block; padding: 6px 12px 6px 0; font: 500 15px var(--f5); color: rgba(255, 255, 255, 0.8); text-decoration: none; }
+  .pdb.new7::after { display: none; }
+  #bnTabs b { margin-left: 6px; font-weight: 600; }
+  .v6m { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .v6m em { font-size: 20px; font-style: normal; letter-spacing: 0; color: var(--t2); font-variant-numeric: tabular-nums; }
+}
+
 /* css/9_collection.css */
 /* Trang Collection. */
 .cstat .k {
@@ -5991,7 +6012,8 @@ body.v5 #mpBox .tabs button:not(.on) { background: none; box-shadow: none; }
 }
 .cxs.on .cxp { transform: translate(-50%, -50%); opacity: 1; }
 .cxgrab { display: none; }
-.cxh { display: flex; align-items: center; gap: 16px; margin-bottom: 6px; }
+.cxh { display: flex; align-items: center; gap: 16px; }
+.cxh > .v51x { align-self: flex-start; }
 .cxart { flex: none; width: 84px; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; position: relative; background: radial-gradient(circle at 50% 70%, rgba(255, 106, 169, 0.22), rgba(255, 255, 255, 0.03) 70%); }
 .cxart img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .cxart.u img:not(.fb) { width: 160%; height: auto; left: -30%; bottom: auto; top: 2%; object-fit: initial; }
@@ -6017,7 +6039,7 @@ body.v5 #mpBox .tabs button:not(.on) { background: none; box-shadow: none; }
 .cxsks { display: flex; flex-wrap: wrap; gap: 7px; }
 .cxsks .cxsk { flex: 0 1 auto; }
 .cxsk { margin-bottom: 7px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
-.cxsks .cxsk { margin: 0; }
+.cxsks .cxsk, .cxsec > .cxsk:last-child { margin: 0; }
 .cxsk.rg { --rc: var(--gold); }
 .cxsk.ru { --rc: var(--pink); }
 .cxsk.re { --rc: rgba(255, 255, 255, 0.55); }
@@ -6054,7 +6076,7 @@ body.v5 #mpBox .tabs button:not(.on) { background: none; box-shadow: none; }
 .cxlb { display: flex; align-items: center; gap: 6px; margin-top: 16px; }
 .cxlb button { all: unset; cursor: pointer; position: relative; padding: 7px 12px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--t2); background: rgba(255, 255, 255, 0.06); }
 .cxlb button.on { color: #16121a; background: #fff; }
-.cxlb button i { position: absolute; top: 3px; right: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--pink); }
+.cxlb button i { display: inline-block; margin-left: 4px; vertical-align: middle; width: 5px; height: 5px; border-radius: 50%; background: var(--pink); }
 .cxlb small { margin-left: auto; font-size: 12px; color: var(--t3); }
 .cxef { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .cxef span { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); min-width: 0; }
@@ -6098,8 +6120,16 @@ body.cxopen { overflow: hidden; }
   .cxart { width: 68px; }
   .cxn > b { font-size: 17px; }
   .cxapt { grid-template-columns: minmax(0, 1fr); }
+  /* tên hiệu ứng nằm trên, số nằm dưới: 2 cột không đủ chỗ cho tên dài */
   .cxef { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cxevo { grid-template-columns: minmax(0, 1fr); }
+  .cxef span { display: block; }
+  .cxef small { display: block; }
+  /* skill gốc và bản Evo dính thành một cặp */
+  .cxevo { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .cxevo + .cxevo { margin-top: 8px; }
+  .cxevo > .cxsk { margin: 0; }
+  .cxevo > .cxsk:first-child { border-radius: 12px 12px 4px 4px; }
+  .cxevo > .cxsk:last-child { border-radius: 4px 4px 12px 12px; }
   .cxevo > i { display: none; }
   .cxlb button { padding: 7px 10px; }
 }
@@ -6164,7 +6194,7 @@ body.cxopen { overflow: hidden; }
 }
 
 /* v10.3: chi tiết thẻ: ngày banner (bấm sang trang Banners) */
-.cxbn { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
+.cxbn { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .cxbn a { display: inline-flex; align-items: baseline; gap: 6px; font-size: 13px; font-weight: 600; color: var(--tx); text-decoration: none; padding: 6px 12px; border-radius: 99px; background: rgba(255, 255, 255, 0.06); }
 .cxbn a.on { color: var(--pink); background: var(--auL); }
 .cxbn small { font-size: 12px; font-weight: 400; color: var(--t2); }
@@ -6197,6 +6227,10 @@ body.cxopen { overflow: hidden; }
 .evsk .kli { width: 20px; height: 20px; border-radius: 6px; }
 .evsk b { font-weight: 600; }
 .evsk:hover span { text-decoration: underline; }
+@media (max-width: 700px) {
+  .evsk { position: relative; }
+  .evsk:after { content: ""; position: absolute; inset: -8px -4px; }
+}
 
 /* css/10_journey.css */
 /* Trang Journey và poster tổng kết năm. */
@@ -7912,6 +7946,30 @@ body.v5 #nh .nhtabs button small { min-width: 18px; padding: 0 5px; }
 .foip .prg b { font-size: 13px; font-weight: 600; }
 .foip .prg { margin-left: 0; }
 .foip .prg:first-child { margin-top: 0; }
+.foih { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; margin: 16px 0 8px; }
+.foih h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.foi2s { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); }
+.foi2s button { all: unset; box-sizing: border-box; width: 44px; height: 40px; text-align: center; font-size: 20px; line-height: 36px; color: var(--t2); cursor: pointer; }
+.foi2s button:disabled { opacity: 0.25; cursor: default; }
+.foi2s button:focus-visible { outline: 2px solid var(--pink); outline-offset: -2px; border-radius: 14px; }
+.foi2 { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }
+.foi2c { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.foi2c > div { min-width: 0; }
+.foi2c .frm { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; }
+.foi2c .frm img, .foiq .frm img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.foi2 .foik b { white-space: normal; line-height: 1.2; }
+.foi2c > div > b, .foi2c small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.foi2c > div > b { margin-top: 10px; font-size: 15px; font-weight: 600; }
+.foi2c small { margin-bottom: 4px; font-size: 12px; color: var(--t3); }
+.foi2 summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 8px; font-size: 14px; cursor: pointer; }
+.foi2 .foid s { width: 22px; }
+.foi2 .foid + .foid { margin-left: 4px; }
+.foiq button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 56px 36px minmax(0, 1fr) 36px minmax(0, 1fr) 56px; gap: 12px; align-items: center; width: 100%; padding: 8px; cursor: pointer; }
+.foiq button + button { border-top: 1px solid var(--ln); }
+.foiq button:focus-visible { outline: 2px solid var(--pink); outline-offset: -2px; border-radius: 12px; }
+.foiq small { font-size: 13px; color: var(--t2); }
+.foiq .frm { width: 36px; height: 48px; border-radius: 9px; overflow: hidden; }
+.foiq b { min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1100px) {
   .foib { grid-template-columns: 20px 45px minmax(0, 1fr) auto 44px; gap: 2px 8px; padding: 12px 0; }
   .foib > .foin, .foib > .frm, .foib > .fois { grid-row: 1 / 3; }
@@ -7922,6 +7980,15 @@ body.v5 #nh .nhtabs button small { min-width: 18px; padding: 0 5px; }
   .foix { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 4px 0 18px 34px; }
 }
 @media (max-width: 720px) {
+  .foi2 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .foi2 .foid { gap: 2px; }
+  .foi2 .foid s { width: 20px; font-size: 10px; }
+  .foi2 .foik > span { gap: 6px; }
+  .foi2 .foik b { font-size: 12px; }
+  .foiq button { grid-template-columns: 40px 30px minmax(0, 1fr) 30px minmax(0, 1fr) 40px; gap: 7px; padding: 8px 0; }
+  .foiq .frm { width: 30px; height: 40px; }
+  .foiq b { font-size: 12px; white-space: normal; line-height: 1.25; }
+  .foiq .fois { font-size: 17px; }
   .foit { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 6px; }
   body.v5 .foit button { padding-inline: 0; white-space: nowrap; }
   .foik { grid-template-columns: minmax(0, 1fr); }
@@ -8619,12 +8686,6 @@ html[data-cn="chieu"] .cnmi > img { filter: brightness(1.4); }
 #club dd { margin: 2px 0 0; font-weight: 600; }
 #club dd em { margin-left: 8px; font-size: 13px; font-weight: 400; font-style: normal; color: var(--t2); }
 #club .card + .card, #club .card + .clbw { margin-top: 14px; }
-
-/* lối vào ở Home trên điện thoại (dock giữ 5 ô); PC đã có menu */
-#homeClub .v5i { flex: none; width: 18px; height: 18px; color: var(--pink); }
-/* đứng ngay trên thẻ carat để thấy mà không phải cuộn */
-@media (max-width: 700px) { #homeClub { order: -1; position: relative; z-index: 3; margin: 0 0 12px; color: #fff; background: rgba(14, 11, 20, 0.8); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); } }
-@media (min-width: 701px) { #homeClub { display: none; } }
 
 /* tên club, bậc, tháng */
 .clbt { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }

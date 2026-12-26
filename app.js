@@ -359,6 +359,10 @@ var RT_EN = {
 /* Tiêu đề ngắn tiếng Anh cho "What's new in Oishi" (trang Home). Khoá = Phiên bản trong sheet Changelog.
    Thêm phiên bản mới thì thêm một dòng ở đây; thiếu dòng thì Home ghi "Data file update". */
 var WN_EN = {
+  'v18.5': 'Oishi app for Windows and Android (trial): its own window, Oishi and Saved races folders connected by itself on PC, opens offline on the phone. Move your settings to the app in Settings.',
+  'v18.4': 'On the phone, Banners and Plan are now one Pull page: the carat line on top, one banner list by month with the balance at the end of each month, and your planned pulls one tap away. Pull advice and the carat ledger open from two buttons. Club has its own tab. The PC keeps both pages',
+  'v18.3.1': 'Uma and Support details: full effect names on the phone, each skill paired with its Evo version, more even spacing',
+  'v18.3': 'Parent ranking now shows a loop pair for each style: the two best parents to use together, and the chance of each skill spark from both. Step either side through the ranking to try pairs such as 1–3 or 2–3. The ranking stays below',
   'v18.2': 'The toolbar now holds only Search and Settings. Language, data reload and phone sync moved into Settings, and the sync button shows up only when it needs you. Many small fixes to alignment, wrapping and spacing on every page',
   'v18.1.1': 'The phone tab bar is back to five tabs. Open Club from its row on Home, which also shows the club tier and rank',
   'v18.1': 'New Club page: club tier and rank, fans needed for the next tier, daily fans for the whole club and each member, and past months. Data comes from uma.moe with your own key, entered once per device. On the campus map, Club is the gymnasium',
@@ -2735,27 +2739,7 @@ function until(s, e) {
     '</span>'
   );
 }
-/* ===== Companion pass: confidence labels, status strip, stale warning, what's new ===== */
-function conf(k, why) {
-  var L = k == 'o' ? X('Official', 'Chính thức') : k == 'e' ? X('Estimated', 'Dự kiến') : '?';
-  var t =
-    why ||
-    (k == 'o'
-      ? X('Dates announced by the game (from the API)', 'Ngày do game công bố (lấy từ API)')
-      : k == 'e'
-        ? X('Not announced yet; dates estimated from the JP schedule', 'Chưa công bố; ngày ước tính theo lịch JP')
-        : X('No date data', 'Thiếu dữ liệu ngày'));
-  return (
-    '<span class="cf cf-' +
-    k +
-    '" title="' +
-    esc(t) +
-    '" tabindex="0">' +
-    (k == 'o' ? '<i>✓</i>' : k == 'e' ? '<i>≈</i>' : '') +
-    L +
-    '</span>'
-  );
-}
+/* ===== Companion pass: status strip, stale warning, what's new ===== */
 /* tên tháng ngắn cho ô ngày */
 function mon3(x) {
   return LANG == 'vi' ? 'Th' + (x.getUTCMonth() + 1) : MONS[x.getUTCMonth()];
@@ -3723,6 +3707,10 @@ var OST = (function () {
 
 /* Phiên bản từ v4.0 trở đi ghi ở đây (không còn sheet Changelog) */
 var CL_WEB = [
+  { 'Phiên bản': 'v18.5', Ngày: 46382, Loại: 'Thêm', 'Nội dung': 'App Oishi cho Windows và Android (bản thử): cửa sổ riêng, tự nối thư mục Oishi và Saved races trên PC, mất mạng vẫn mở được trên điện thoại. Chuyển cài đặt sang app ở Cài đặt.' },
+  { 'Phiên bản': 'v18.4', Ngày: 46382, Loại: 'Đổi', 'Nội dung': 'Điện thoại: Banners và Kế hoạch gộp thành một trang Pull, có đường carat ở đầu, một danh sách banner theo tháng kèm số dư cuối tháng, chạm Đã định để xem riêng kế hoạch. Gợi ý pull và Sổ carat mở từ hai nút. Club có ô riêng trên thanh tab. PC giữ hai trang như cũ.' },
+  { 'Phiên bản': 'v18.3.1', Ngày: 46382, Loại: 'Sửa', 'Nội dung': 'Trang chi tiết Uma và Support: tên hiệu ứng hiện đủ trên điện thoại, skill và bản Evo ghép thành cặp, khoảng cách đều hơn.' },
+  { 'Phiên bản': 'v18.3', Ngày: 46382, Loại: 'Thêm', 'Nội dung': 'Phôi có cặp loop cho từng style: hai phôi tốt nhất khi dùng chung làm Parents và tỉ lệ ra từng spark skill của cả cặp. Đổi từng con theo hạng để thử cặp 1–3, 2–3; bảng xếp hạng vẫn ở dưới.' },
   { 'Phiên bản': 'v18.2', Ngày: 46382, Loại: 'Đổi', 'Nội dung': 'Thanh công cụ chỉ còn Tìm và Cài đặt. Ngôn ngữ, tải lại dữ liệu, đồng bộ điện thoại nằm trong Cài đặt; nút đồng bộ chỉ hiện khi cần bạn bấm. Chỉnh nhiều chi tiết nhỏ về canh hàng, xuống dòng và khoảng cách ở mọi trang.' },
   { 'Phiên bản': 'v18.1.1', Ngày: 46381, Loại: 'Sửa', 'Nội dung': 'Thanh tab điện thoại trở lại 5 ô cho đỡ chật. Vào Club bằng dòng Club ở Home, có sẵn bậc và hạng.' },
   { 'Phiên bản': 'v18.1', Ngày: 46381, Loại: 'Thêm', 'Nội dung': 'Trang Club: bậc và hạng club, còn thiếu bao nhiêu fan để lên bậc, fan từng ngày của cả club và từng thành viên, xem lại tháng trước. Số lấy từ uma.moe bằng khóa của bạn (nhập một lần trên mỗi máy, không gửi đi đâu khác). Trên bản đồ khuôn viên, Club là nhà thể thao.' },
@@ -4206,7 +4194,7 @@ function homeInc() {
           return '<div class="r"><span>' + x[0] + '</span><i><b style="width:' + Math.max(2, Math.round((x[1] / tot) * 100)) + '%"></b></i><em>' + N(Math.round(x[1])) + '</em></div>';
         }).join('') + '</div>'
       : '<p class="mut">' + X('No income in the ledger yet.', 'Sổ carat chưa có khoản thu.') + '</p>') +
-    '<a class="inc5a" href="#/plan/bal">' + X('Open Plan', 'Mở Plan') + '</a>'
+    '<a class="inc5a" href="#/plan/bal">' + (v51Mob() ? X('Open Pull', 'Mở Pull') : X('Open Plan', 'Mở Plan')) + '</a>'
   );
 }
 
@@ -4249,12 +4237,6 @@ function autoGmap() {
 var bnF = 'all',
   bnMore = false;
 var UC = 'https://umacalculatorimages.nyc3.cdn.digitaloceanspaces.com/';
-function cardTy(id) {
-  var x = M.SP.filter(function (y) {
-    return y.id == id;
-  })[0];
-  return x || null;
-}
 function evList(d0, d1) {
   return (D.tblEvent || [])
     .map(function (r) {
@@ -8641,7 +8623,7 @@ function muLung(o) {
 /* ---------- góc máy ---------- */
 /* chỉ bản PC có bản sao chibi để vẽ hình sau lưng */
 function muOk() {
-  return !document.querySelector('script[src*="app.js?v="]');
+  return !(REMOTE && REMOTE.app) && !document.querySelector('script[src*="app.js?v="]');
 }
 /* mắt của Uma i: cao ngang mặt, nhún và lắc theo đúng nhịp bước chân của hình chibi, nhìn theo đường chạy, nước rút thì góc nhìn mở rộng.
    o.nhin = quay đầu bao nhiêu độ (âm = trái), o.f = góc nhìn. Trả [mắt, điểm nhìn, 'mat', góc nhìn, Uma, hướng lên] cho rp3Draw */
@@ -9317,12 +9299,14 @@ function khBal(v) {
   return v == null ? '—' : '<span class="' + (v < 0 ? 'bad' : '') + '">' + N(Math.round(v)) + '</span>';
 }
 function khRow(it) {
-  var b = it.b, c = (it.est ? '≈ ' : '') + '−' + N(it.cost), t = it.on ? X('Take out to compare', 'Bỏ ra để thử') : X('Add to compare', 'Thêm vào để thử');
+  var b = it.b, c = (it.est ? '≈ ' : '') + '−' + N(it.cost), sv = !!window.PD && pdOn(), /* điện thoại: + / ✓ ghi luôn vào kế hoạch */
+    t = sv ? (it.on ? X('Planned · tap to skip', 'Đã định · bấm để bỏ') : X('Add to plan', 'Thêm vào kế hoạch')) : it.on ? X('Take out to compare', 'Bỏ ra để thử') : X('Add to compare', 'Thêm vào để thử');
+  if (it.pl && !it.cost) c = b.free ? N(b.free) + X(' free pulls', ' lượt miễn phí') : '';
   return '<div class="kh-r' + (it.on ? '' : ' off') + '"><button type="button" class="kh-m" data-khs="' + esc(b.k) + '" aria-haspopup="dialog">' +
     '<span class="kh-d">' + dm(it.d) + '</span><span class="kh-t">' + v6Tg(b).map(function (x) { return khImg(b, x); }).join('') + '</span>' +
-    '<span class="kh-n"><b>' + khName(b) + (it.pl && trc() && (gyOf(b) || {}).drop ? ' <span class="tag">' + X('Better dropped', 'Nên bỏ') + '</span>' : '') + '</b><small>' + (it.pl ? c + (it.on ? '<i> → ' + khBal(it.after) + '</i>' : '') : khWhy(b) || c) + '</small>' + (it.pl ? '' : '<small>' + khShortT(it) + '</small>') + '</span>' +
+    '<span class="kh-n"><b>' + khName(b) + (it.pl && trc() && (gyOf(b) || {}).drop ? ' <span class="tag">' + X('Better dropped', 'Nên bỏ') + '</span>' : '') + '</b><small>' + (it.pl ? c + (it.on && it.after != null ? '<i> → ' + khBal(it.after) + '</i>' : '') : khWhy(b) || c) + '</small>' + (it.pl ? '' : '<small>' + khShortT(it) + '</small>') + '</span>' +
     (it.on ? '<span class="kh-a">' + khBal(it.after) + '</span>' : '') + '</button>' +
-    '<button type="button" class="kh-c' + (it.on ? ' on' : '') + '" data-kht="' + esc(b.k) + '" aria-pressed="' + it.on + '" title="' + t + '" aria-label="' + t + ': ' + khName(b) + '">' + (it.on ? '✓' : '+') + '</button></div>';
+    '<button type="button" class="kh-c' + (it.on ? ' on' : '') + '" ' + (sv ? 'data-bnp' : 'data-kht') + '="' + esc(b.k) + '" aria-pressed="' + it.on + '" title="' + t + '" aria-label="' + t + ': ' + khName(b) + '">' + (it.on ? '✓' : '+') + '</button></div>';
 }
 /* khung danh sách: hiện n dòng đầu, nút cuối mở hết */
 function khList(key, L, n) {
@@ -9370,20 +9354,23 @@ function renderKhHero(P) {
         '<button type="button" class="kh-b" data-khreset="1">' + X('Undo', 'Bỏ thử') + '</button></div>' : '') + '</div>';
   el.innerHTML = h;
 }
-function renderScn() {
-  var el = $('scn');
-  if (!el) return;
+function khClean() {
   /* banner đã lưu vào kế hoạch, đã bỏ hoặc đã hết thì không còn là kịch bản thử */
   Object.keys(SCN.off).forEach(function (k) { if (!M.pulls.some(function (p) { return scnKey(p) == k; })) delete SCN.off[k]; });
   Object.keys(SCN.add).forEach(function (k) { if (!M.B.some(function (b) { return !b.pull && b.e >= TODAY && scnKey(b) == k; })) delete SCN.add[k]; });
+}
+function renderScn() {
+  var el = $('scn');
+  if (!el) return;
+  khClean();
   var P = khPlanned(), G = khGood().map(khItem), mob = typeof v51Mob == 'function' && v51Mob();
   renderKhHero(P);
   $('khPl').innerHTML = '<h2><span>' + X('Planned', 'Đã định') + '<b class="kh-ct">' + P.length + '</b></span></h2>' +
     (P.length ? khList('pl', P, 4) : '<p class="mut">' + X('No banners planned.', 'Chưa có banner nào trong kế hoạch.') + '</p>');
-  var all = KH.tab == 'all', L = G;
+  var all = KH.tab == 'all' && !mob, L = G; /* điện thoại: mọi banner đã có ở trang Pull */
   if (all) L = P.concat(M.B.filter(function (b) { return !b.pull && b.e >= TODAY && b.s <= TODAY + KH_D; }).map(khItem)).filter(function (x) { return scnHit(x.b); }).sort(function (a, b) { return a.d - b.d; });
   el.innerHTML = '<div class="v5tabs" role="group"><button type="button" data-t="gy" class="' + (all ? '' : 'on') + '" aria-pressed="' + !all + '">' + X('Worth considering', 'Đáng cân nhắc') + (G.length ? '<b>' + G.length + '</b>' : '') + '</button>' +
-    '<button type="button" data-t="all" class="' + (all ? 'on' : '') + '" aria-pressed="' + all + '">' + X('All banners', 'Mọi banner') + '</button>' +
+    (mob ? '' : '<button type="button" data-t="all" class="' + (all ? 'on' : '') + '" aria-pressed="' + all + '">' + X('All banners', 'Mọi banner') + '</button>') +
     (all ? '<label class="v5q"><input id="scnQ" type="search" enterkeyhint="search" autocomplete="off" value="' + esc(SCN_Q) + '" placeholder="' + X('Search banners', 'Tìm banner') + '" aria-label="' + X('Search banners', 'Tìm banner') + '">' +
       '<button type="button" class="v5qx" aria-label="' + X('Clear', 'Xoá') + '"' + (SCN_Q ? '' : ' hidden') + '>×</button></label>' : '') + '</div>' +
     (L.length ? khList(all ? 'all' : 'gy', L, mob && !all ? 3 : 4)
@@ -9417,8 +9404,9 @@ function khSave() {
   SCN = { off: {}, add: {} };
   L.forEach(function (x) { nhSetPull(x[0], x[1], x[1] == 'Pull' ? khPay(x[0]) : null); });
 }
-(function () {
-  var pg = document.querySelector('.page[data-page="plan"]');
+/* trang Banners cũng dùng: trên điện thoại đường carat và danh sách Đã định nằm ở đó */
+['plan', 'banners'].forEach(function (n) {
+  var pg = document.querySelector('.page[data-page="' + n + '"]');
   if (!pg) return;
   pg.addEventListener('click', function (e) {
     var t = function (a) { var x = e.target.closest('[' + a + ']'); return x && pg.contains(x) ? x : null; }, x;
@@ -9426,8 +9414,13 @@ function khSave() {
     if ((x = t('data-kham'))) { KH.all[x.dataset.kham] = !KH.all[x.dataset.kham]; return renderScn(); }
     if ((x = e.target.closest('.v5tabs [data-t]'))) { KH.tab = x.dataset.t; return renderScn(); }
     if (e.target.closest('.v5qx')) return khQ('', 0);
+    if ((x = t('data-bnp'))) {
+      var b = khFind(x.getAttribute('data-bnp')), on = b && nhIsPull(b);
+      return b && nhSetPull(b, on ? 'Không' : 'Pull', on ? null : khPay(b));
+    }
     var foc = null;
-    if ((x = t('data-khf'))) { KH.k = x.getAttribute('data-khf'); foc = '[data-khf="' + CSS.escape(KH.k) + '"]'; }
+    if ((x = t('data-khf')) && n == 'banners') return v51Open('pull', x, x.getAttribute('data-khf'));
+    if (x) { KH.k = x.getAttribute('data-khf'); foc = '[data-khf="' + CSS.escape(KH.k) + '"]'; }
     else if ((x = t('data-kht'))) {
       foc = '#' + (x.closest('[id]').id) + ' [data-kht="' + CSS.escape(x.getAttribute('data-kht')) + '"]';
       khToggle(x.getAttribute('data-kht'));
@@ -9435,6 +9428,7 @@ function khSave() {
     else if (t('data-khreset')) SCN = { off: {}, add: {} };
     else return;
     renderScn();
+    if (n == 'banners') return renderBanners();
     balChart();
     var f = foc && pg.querySelector(foc);
     if (f) f.focus({ preventScroll: true });
@@ -9442,7 +9436,7 @@ function khSave() {
   pg.addEventListener('input', function (e) {
     if (e.target.id == 'scnQ') khQ(e.target.value, e.target.selectionStart);
   });
-})();
+});
 /* đẩy các ảnh trên đường carat ra khỏi nhau: x mong muốn → x không chồng, nằm trong 0..W */
 function khDodge(xs, w, gap, W) {
   var x = xs.slice(), n = x.length, i, k;
@@ -9459,6 +9453,7 @@ function khDodge(xs, w, gap, W) {
 var BAL_TW = { prev: null, raf: 0 };
 function balChart() {
   var R = khRows(), box = $('balChart');
+  if (box.closest('.page[hidden]')) return; /* chưa đo được bề rộng; mở trang sẽ vẽ */
   if (R.length < 2) {
     box.innerHTML =
       '<div class="s">' + X('Not enough ledger rows to draw the chart.', 'Sổ carat chưa đủ dòng để vẽ.') + '</div>';
@@ -13122,7 +13117,6 @@ function nhMocSection() {
 /* ===== v4.0: tab Settings — Cài đặt + Hằng số sửa ngay trên web (thay hai sheet Cài đặt, Hằng số) =====
    Lưu vào nhap.json danh sách cfg: { k: "S:CMRank" | "C:DailyLogin", v, at } (chỉ số và lựa chọn, không chữ tự do).
    Log thắng giá trị trong Excel / bản nền; "Dùng giá trị Excel" = xoá (del: 1). Ngày lưu dạng số seri như Excel. */
-var NH_DATEK = ['CycleStart', 'TrainingPassStart'];
 function nhCfgOf(k) {
   return (NH.cfg || []).filter(function (x) { return x.k == k; })[0] || null;
 }
@@ -13164,6 +13158,7 @@ function nhAppBox() {
     }).join('') + '</div>') +
     row(X('Game data', 'Dữ liệu game'), esc($('fileTxt').textContent), bt('reload', X('Reload', 'Tải lại'))) +
     (window.REMOTE ? '' : row(X('Phone app', 'App điện thoại'), '<span id="nhPhone">' + esc(syncTxt()) + '</span>', bt('phone', ghConf().token ? X('Sync', 'Đồng bộ') : X('Link GitHub', 'Nối GitHub')))) +
+    voRow(row) +
     '</div>';
 }
 function nhSetSection() {
@@ -13626,7 +13621,6 @@ document.addEventListener('input', function (e) {
    File này phải nạp CUỐI CÙNG vì nó gọi hàm của mọi file khác. */
 'use strict';
 
-var lastMod = 0;
 /* Chạy bằng du_lieu JSON (xem cuối file) */
 var JS = { on: false, ms: {}, xlMs: 0 };
 var JS_FILES = { api: 'calculator-data.json', gtc: 'gametora_character-cards.json', gts: 'gametora_support-cards.json', comp: 'companion_account.json', nen: 'oishi_nen.json', st: 'tai_du_lieu.json' };
@@ -13638,9 +13632,7 @@ function renderAll() {
   countUp(document.querySelector('.hero .v'), M.today.bal);
   if (PAGE == 'plan') rTry(balChart);
 }
-var STALE_DAYS = 7,
-  CK_KNOWN = ['Uma trong banner không có ở sheet Uma', 'Thẻ trong banner thiếu ID'],
-  CK_BASE = 2;
+var CK_KNOWN = ['Uma trong banner không có ở sheet Uma', 'Thẻ trong banner thiếu ID'];
 /* Mục Kiểm tra đã biết (bỏ qua khi cảnh báo). v3: cột Known; file cũ: so theo tên */
 function KNOWN_CK(c) {
   return c[5] === true || CK_KNOWN.indexOf(String(c[0])) >= 0;
@@ -13764,8 +13756,9 @@ function countUp(el, to) {
 }
 var PAGE = 'home';
 function route(ev) {
-  var h = (location.hash || '').replace(/^#\/?/, '').split('/'),
-    p = h[0] || 'home';
+  var h = (location.hash || '').replace(/^#\/?/, '').split('/');
+  if (window.PD) h = pdRoute(h); /* điện thoại: Banners và Plan là một trang Pull (56_pull_dt.js) */
+  var p = h[0] || 'home';
   if (!document.querySelector('.page[data-page="' + p + '"]')) p = 'home';
   var ch = p != PAGE;
   PAGE = p;
@@ -13779,9 +13772,11 @@ function route(ev) {
   /* PC: mỗi mục một màn hình (37_pc.js). Lần route() lúc nạp file thì 36_ve.js và 37_pc.js chưa chạy: hỏi biến của chúng,
      không hỏi typeof hàm, vì trong app.js gộp của điện thoại hàm của file sau đã có sẵn còn biến thì chưa */
   if ((ch || ev) && window.PC) pcRoute(p, h[1]);
+  if (window.PD) pdDraw();
   if (window.JF) jfSync(); /* cảnh ở Journey: bật / tắt trước khi nhảy tới mục (45_canh.js) */
   var vua = !!window.VE_Q && veFlush(); /* trang chưa vẽ hoặc có dữ liệu mới (36_ve.js) */
   if (M && p == 'plan') balChart();
+  if (window.PD) rTry(p == 'plan' ? pdLoad : renderPullDt);
   reveal();
   /* PvP hiện khung bằng setTimeout sau khi vẽ: nhảy sau đó */
   if (h[1] && M && vua) setTimeout(function () { if (PAGE == p) jumpTo(h[1]); });
@@ -13798,6 +13793,7 @@ function settle(go) {
 }
 /* Cuộn tới đúng phần (#/plan/bal → #sec-bal, #/banners/bn-<ngày> → thẻ banner) và nháy viền một chút */
 function jumpTo(k) {
+  if (window.PD && pdJump(k)) return;
   if (/^bm-/.test(k) && bnShut[k.slice(3)]) {
     delete bnShut[k.slice(3)];
     renderBanners();
@@ -14101,6 +14097,7 @@ window.addEventListener('resize', function () {
   clearTimeout(rzT);
   rzT = setTimeout(function () {
     if (M && PAGE == 'plan') balChart();
+    if (window.PD) renderPullDt();
   }, 200);
 });
 setInterval(function () {
@@ -14410,7 +14407,8 @@ function v5Shell() {
   th.innerHTML =
     '<a class="v5now le" id="v5Now" href="#/cm/cm"></a>' +
     '<nav class="v5dock le" id="v5Dock">' +
-    ['banners', 'cm', 'plan', 'collection', 'journey'].map(function (k) { return '<a href="#/' + k + '" data-p="' + k + '">' + v5svg(k) + '<span>' + v5Lbl(k) + '</span></a>'; }).join('') +
+    /* Banners và Plan chung ô Pull, trên điện thoại là một trang (56_pull_dt.js); bản xem không có Club */
+    ['banners', 'cm', 'collection', 'club', 'journey'].filter(function (k) { return k != 'club' || !NH_SHARE; }).map(function (k) { return '<a href="#/' + k + '" data-p="' + k + '">' + v5svg(k) + '<span>' + (k == 'banners' ? 'Pull' : v5Lbl(k)) + '</span></a>'; }).join('') +
     '</nav>';
   document.body.appendChild(th);
   /* chữ Oishi. ở góc trái là Home (thay ô Home cũ trong dock) */
@@ -14450,7 +14448,9 @@ function v5Lbl(k) {
 function v5Active() {
   var pg = (location.hash.replace('#/', '').split('/')[0]) || 'home';
   [].forEach.call(document.querySelectorAll('#v5Dock [data-p]'), function (a) {
-    a.classList.toggle('on', a.getAttribute('data-p') == pg);
+    var k = a.getAttribute('data-p');
+    if (k == 'banners' && pg == 'plan') k = pg;
+    a.classList.toggle('on', k == pg);
   });
   var lg = document.querySelector('header .logo');
   if (lg) lg.classList.toggle('on', pg == 'home');
@@ -14555,7 +14555,7 @@ function v5Art(c, t) {
   return '<span class="glow5"></span><img class="rend" src="' + V5_RENDER + c.id + '.png" alt="" onerror="this.remove()">';
 }
 function v5Next() {
-  var p = M.next, el = $('pullCard'), go = '<a class="nm" href="#/plan">' + X('Plan', 'Kế hoạch') + ' ›</a>';
+  var p = M.next, el = $('pullCard'), go = '<a class="nm" href="#/plan">' + (v51Mob() ? 'Pull' : X('Plan', 'Kế hoạch')) + ' ›</a>';
   el.className = 'v5next le';
   el.removeAttribute('style');
   if (!p) {
@@ -15248,8 +15248,9 @@ document.addEventListener('keydown', function (e) {
 /* ---------- Banners ---------- */
 var BN_M = [], bnShut = {}; /* v12.7: ngày đầu của từng tháng; tháng đang thu gọn (30_muc.js) */
 function v6Banners() {
-  var el = $('bcols');
+  var el = $('bcols'), dt = !!window.PD && pdOn(), bal = dt ? pdBal() : null; /* điện thoại: trang Pull (56_pull_dt.js) */
   if (!el) return;
+  if (dt && bnF == 'pull') return pdPlan(el, bal);
   var L = M.B.filter(function (b) {
     var p = nhIsPull(b);
     return b.e >= TODAY && (bnF != 'pull' || p) && (bnF != 'free' || b.free > 0);
@@ -15266,7 +15267,7 @@ function v6Banners() {
     var m = monthLabel(Math.max(d, TODAY));
     if (m != lastM) {
       shut = !!bnShut[d];
-      h += '<h3 class="v6m" id="bm-' + d + '"><button type="button" data-bm="' + d + '" aria-expanded="' + !shut + '">' + m + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>';
+      h += '<h3 class="v6m" id="bm-' + d + '"><button type="button" data-bm="' + d + '" aria-expanded="' + !shut + '">' + m + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' + (dt ? pdEnd(bal, d) : '') + '</h3>';
       lastM = m;
     }
     if (shut) return;
@@ -15308,6 +15309,7 @@ function v6Banners() {
 (function () {
   window.renderBanners = function () {
     try { v6Banners(); } catch (e) { console.error('v6', e); }
+    if (window.PD) rTry(renderPullDt);
     try { v51Hook(); } catch (e) {}
   };
 })();
@@ -15378,6 +15380,9 @@ window.addEventListener('hashchange', function () { try { v7New(); } catch (e) {
    Thử trên máy: http://localhost:.../Oishi_Dashboard.html?remote=duong/den/summary.json */
 var REMOTE = (function () {
   var m = document.querySelector('meta[name="oishi-app"]');
+  /* app Android (app/android): dashboard nằm sẵn trong máy, chỉ dữ liệu lấy từ trang trên GitHub */
+  var goc = document.querySelector('meta[name="oishi-goc"]');
+  if (m && m.content == 'remote' && goc) return { src: goc.content + 'summary.json', base: goc.content, app: true };
   if (m && m.content == 'remote') return { src: 'summary.json', base: '' };
   /* v6.2: bản xem cho bạn bè ở thư mục xem/ của cùng trang: dùng chung dữ liệu của app, chỉ đọc */
   if (m && m.content == 'share') return { src: '../summary.json', base: '../', share: true };
@@ -15413,6 +15418,19 @@ function remoteShow(pub) {
 }
 /* replay CM + Veterans: file riêng, tải sau khi trang đã hiện */
 var REMOTE_X = {};
+/* app Android: file ở trang khác nên service worker không giữ, tự giữ bản mới nhất để mở được khi mất mạng */
+async function remoteFile(u) {
+  var c = REMOTE.app ? await caches.open('oishi-dulieu') : null, r = c && (await c.match(u));
+  if (!r) {
+    r = await fetch(u);
+    if (!r.ok) return null;
+    if (c) {
+      for (var k of await c.keys()) if (k.url.split('?')[0] == u.split('?')[0]) await c.delete(k);
+      await c.put(u, r.clone());
+    }
+  }
+  return r.json();
+}
 async function remoteExtras(pub) {
   var xh = (pub && pub.xh) || {}, ch = 0;
   for (var n of ['races.json', 'vets.json', 'skreal.json', 'vetskill.json']) {
@@ -15420,9 +15438,8 @@ async function remoteExtras(pub) {
     if (!xh[n] || REMOTE_X[n] === xh[n]) continue;
     try {
       /* ?v=<dấu>: service worker giữ bản này, lần sau mở không tải lại */
-      var r = await fetch(REMOTE.base + n + '?v=' + xh[n]);
-      if (!r.ok) continue;
-      var j = await r.json();
+      var j = await remoteFile(REMOTE.base + n + '?v=' + xh[n]);
+      if (!j) continue;
       if (n == 'races.json') RACES = j || {};
       else if (n == 'skreal.json') rsIn(j);
       else if (n == 'vetskill.json') vskIn(j);
@@ -16770,7 +16787,7 @@ function cdHead(k, id, m) {
   if (k == 'u') tag.push(my && my.own ? (my.sao ? my.sao + '★' : X('Owned', 'Đã có')) : X('Not owned', 'Chưa có'));
   else {
     tag.push(my && my.r ? my.r : m ? ['', 'R', 'SR', 'SSR'][m.r] : '');
-    tag.push(my && my.own ? (my.lb == 4 ? 'MLB' : 'LB ' + (my.lb || 0)) : X('Not owned', 'Chưa có'));
+    tag.push(my && my.own ? (my.lb == 4 ? 'MLB' : 'LB' + (my.lb || 0)) : X('Not owned', 'Chưa có'));
   }
   /* Uma: fl = tên các event cho Fast Learner NGOÀI event chung mọi Uma đều có (+5 mọi chỉ số, +30 SP, +2 mood) */
   if (m && m.fl && k == 'u') tag.push('<b class="fl" title="' + esc(X('A 2nd event that can give Fast Learner: ', 'Event thứ 2 có thể cho Fast Learner: ') + [].concat(m.fl).filter(Boolean).join(', ')) + '">' + X('2nd Fast Learner', 'Fast Learner thứ 2') + '</b>');
@@ -17922,7 +17939,7 @@ function renderHomeGy() {
   if (!gyReady()) return gyWarm(function () { renderStage(); renderHomeGy(); });
   var L = homeGyList();
   el.hidden = !L.length;
-  el.innerHTML = '<div class="v5h2"><span>' + X('Pull advice', 'Gợi ý pull') + '</span><a href="#/plan/scn">' + X('Plan', 'Kế hoạch') + ' ›</a></div><div class="hgl n' + L.length + '">' + L.map(function (b) {
+  el.innerHTML = '<div class="v5h2"><span>' + X('Pull advice', 'Gợi ý pull') + '</span><a href="#/plan/scn">' + (v51Mob() ? X('More', 'Xem thêm') : X('Plan', 'Kế hoạch')) + ' ›</a></div><div class="hgl n' + L.length + '">' + L.map(function (b) {
     var c = v6Tg(b)[0];
     return '<button type="button" data-hgy="' + esc(b.k) + '" aria-haspopup="dialog"><span class="hga">' + v5Art(c, b.t) + '</span><b>' + esc(v6Name(b, [c])) + '</b><span class="hgm"><small>' + dm(b.s) + '</small>' + gyTag(b) + '</span></button>';
   }).join('') + '</div>';
@@ -18508,10 +18525,6 @@ function aceGap(v, top) {
   var d = Math.round((top - v) * 10) / 10;
   return d ? [aceN(Math.abs(d)), d > 0 ? X('lengths behind', 'thân sau') : X('lengths ahead', 'thân trước')] : [X('Fastest', 'Nhanh nhất'), ''];
 }
-function aceGapT(v, top) {
-  var g = aceGap(v, top);
-  return g[1] ? X(g.join(' '), 'Sau ' + g[0] + ' thân') : g[0]; /* thẻ đội: không ai nhanh hơn top */
-}
 /* lợi từ Aptitude cự ly A → S ở kỳ C (Uma chuẩn) */
 function aceS(C, y) {
   return aceLen(aceBase(C, y).t - aceRun(aceCtx(C).G, y, Object.assign({}, ACE_REF, { di: 8 }), []).t);
@@ -18603,6 +18616,7 @@ function evtTok(tok, o) {
   if (t == 'ny') { t = (o && o.ny) || ''; if (!t) return { h: X('Main stat ', 'Chỉ số chính ') + v }; }
   if (t == 'da') { t = ((o && o.da) || [])[+v]; if (!t) return { h: X('A stat set by the Uma +10', 'Chỉ số tuỳ Uma +10') }; v = t == 'pt' ? '+20' : '+10'; }
   var tail = r ? ' <i>' + X('chance', 'có thể') + '</i>' : '', neg = /^-/.test(v) ? 'neg' : '';
+  v = v.replace(/(^|\/)-/g, '$1−'); /* dấu trừ thật, cùng kiểu với phần So với thẻ của bạn */
   if (t == 'di') return { br: 1, h: d ? esc(d) + '%' : X('or', 'hoặc') };
   if (t == 'di_s') return { br: 1, h: X('or', 'hoặc') };
   if (t == 'nl') return { br: 1, h: '' };
@@ -20780,7 +20794,7 @@ function renderLoop() {
    Dùng chung prVet / prSpk (35_parent.js), lpId (39_loop.js), vtParentCount (14_veterans.js). */
 'use strict';
 
-var PH_KEY = 'oishi-phoi', PH = { y: 0, d: 0, all: 0, o: 0, src: null, L: null };
+var PH_KEY = 'oishi-phoi', PH = { y: 0, d: 0, all: 0, o: 0, c: {}, src: null, L: null }; /* c: cặp tự chọn theo style, [id, id]; mở lại app thì về cặp tốt nhất */
 try { Object.assign(PH, { y: +(JSON.parse(localStorage.getItem(PH_KEY) || '{}') || {}).y || 0 }); } catch (e) {}
 /* hệ số tỉ lệ kích theo độ hợp: chính phôi, Parent của nó. Độ hợp thật tuỳ con sắp nuôi nên dùng một mức chung để so các phôi với nhau */
 var PH_AFF = [3.2, 1.63];
@@ -20790,17 +20804,39 @@ function phHas(n, g) {
   return [n].concat(n.gp).map(function (x) { return x.g3[g] || 0; });
 }
 /* xác suất con có spark đó: kế thừa được skill ở ít nhất 1 trong 2 lần kích, rồi ra spark trắng 20%, mỗi Uma mang sẵn nhân thêm 1,1 */
-function phChance(h) {
+function phChance(h) { /* h: 3 số sao của một phôi, hoặc 6 số của cả cặp */
   var no = 1, n = 0;
   h.forEach(function (st, i) {
     if (!st) return;
     n++;
-    no *= Math.pow(1 - Math.min(1, PR_R.sk[Math.min(3, st) - 1] * PH_AFF[i ? 1 : 0]), 2);
+    no *= Math.pow(1 - Math.min(1, PR_R.sk[Math.min(3, st) - 1] * PH_AFF[i % 3 ? 1 : 0]), 2);
   });
   return n ? (1 - no) * 0.2 * Math.pow(1.1, n) : 0;
 }
 function phScore(n, S) {
   return S.reduce(function (s, k) { return s + phChance(phHas(n, k.g)) * (k.key ? 1 : 0.5); }, 0);
+}
+/* cặp loop tốt nhất của style y: con nhận nhiều spark mục tiêu nhất từ cả hai phía; hai phôi phải khác nhân vật (luật của game) */
+function phPair(L, y, S) {
+  var B = null, G = L.map(function (r) { return S.map(function (k) { return phHas(r.n, k.g); }); }), i, j;
+  for (i = 0; i < L.length; i++)
+    for (j = i + 1; j < L.length; j++) {
+      if (L[i].n.ch == L[j].n.ch) continue;
+      var v = S.reduce(function (s, k, m) { return s + phChance(G[i][m].concat(G[j][m])) * (k.key ? 1 : 0.5); }, 0);
+      if (!B || v > B.v) B = { v: v, a: L[i], b: L[j] };
+    }
+  if (B && B.b.r[y] < B.a.r[y]) B = { v: B.v, a: B.b, b: B.a };
+  return B;
+}
+/* cặp đang xem ở style y: cặp tự chọn nếu có, không thì cặp tốt nhất */
+function phNow(L, y) {
+  var c = PH.c[y], S = L.S[y], a = c && L.find(function (r) { return r.v.id == c[0]; }), b = c && L.find(function (r) { return r.v.id == c[1]; });
+  if (!a || !b) return L.P[y];
+  return { a: a, b: b, v: S.reduce(function (s, k) { return s + phChance(phHas(a.n, k.g).concat(phHas(b.n, k.g))) * (k.key ? 1 : 0.5); }, 0) };
+}
+/* con kế tiếp theo hạng (d = 1 xuống, -1 lên) cho một ô của cặp, bỏ qua các con trùng nhân vật với ô kia */
+function phNext(L, y, cur, other, d) {
+  return L.filter(function (r) { return r.n.ch != other.n.ch && (r.r[y] - cur.r[y]) * d > 0; }).sort(function (a, b) { return (a.r[y] - b.r[y]) * d; })[0];
 }
 function phSet(y) {
   var T = LOOP[y];
@@ -20830,12 +20866,33 @@ function phCalc(V) {
   });
   phDrop(L);
   L.S = S;
+  L.P = {};
+  [1, 2, 3, 4].forEach(function (y) {
+    var p = (L.P[y] = phPair(L, y, S[y]));
+    if (p) p.a.drop = p.b.drop = false;
+  });
   return L;
 }
 
 /* ---------- hiển thị ---------- */
 function phDots(h) {
   return '<i class="foid">' + h.map(function (x) { return '<s' + (x ? ' class="on"' : '') + '>' + (x ? x + '★' : '') + '</s>'; }).join('') + '</i>';
+}
+/* cặp loop: ở "Hợp nhất" là 4 dòng, mỗi style một cặp; ở một style là 2 thẻ lớn và skill của cả cặp */
+function phDuo(L) {
+  var y = PH.y, p = y && phNow(L, y);
+  if (!y) return '<div class="foiq">' + [1, 2, 3, 4].map(function (s) {
+    var q = L.P[s];
+    return q ? '<button type="button" data-phy="' + s + '"><small>' + RS_SHORT[s] + '</small>' + [q.a, q.b].map(function (r) { return vtImg(r.v.card_id) + '<b>' + esc(vtName(r.v.card_id).c) + '</b>'; }).join('') + '<span class="fois num">' + q.v.toFixed(2) + '</span></button>' : '';
+  }).join('') + '</div>';
+  if (!p) return '';
+  return '<div class="foi2"><div class="foi2c">' + [p.a, p.b].map(function (r, i) {
+    var st = function (d, t, a) { return '<button type="button" data-phc="' + i + '" data-d="' + d + '" aria-label="' + t + '"' + (phNext(L, y, r, i ? p.a : p.b, d) ? '' : ' disabled') + '>' + a + '</button>'; };
+    return '<div><div class="foi2s">' + st(-1, X('Higher rank', 'Hạng trên'), '‹') + '<b class="num">' + r.r[y] + '</b>' + st(1, X('Lower rank', 'Hạng dưới'), '›') + '</div>' + vtImg(r.v.card_id) + '<b>' + esc(vtName(r.v.card_id).c) + '</b><small class="num">' + N(r.v.rank_score) + '</small><span class="prs">' + prSpk(r.n) + '</span></div>';
+  }).join('') + '</div><details' + (pcOn() || PH.p ? ' open' : '') + '><summary><b>' + X('Skill sparks', 'Spark skill') + '</b><span class="fois num t1">' + p.v.toFixed(2) + '</span></summary><div class="foik">' + L.S[y].map(function (k) {
+    var a = phHas(p.a.n, k.g), b = phHas(p.b.n, k.g), c = phChance(a.concat(b)), s = trc().sk[k.id];
+    return '<span class="' + (c ? 'on' : '') + '">' + skIcon(s) + '<b>' + esc(s.n.replace(/ ○$/, '')) + '</b>' + phDots(a) + phDots(b) + '<em class="num">' + (c ? prPct(c) : '–') + '</em></span>';
+  }).join('') + '</div></details></div>';
 }
 function phRow(r, L) {
   var y = PH.y || r.y, S = L.S[y], nm = vtName(r.v.card_id), can = S.filter(function (k) { return k.key; }), open = PH.o == r.v.id;
@@ -20869,23 +20926,34 @@ function renderPhoi() {
   if (PH.src !== VETS) { PH.L = phCalc(VETS); PH.src = VETS; }
   var L = PH.L, D = L.filter(function (r) { return r.drop; }), F = (PH.d ? D : L).slice().sort(function (a, b) { return a.r[PH.y] - b.r[PH.y]; }), top = pcOn() ? 20 : 10,
     tab = function (k, v, t) { return '<button type="button" data-ph' + k + '="' + v + '"' + (PH[k] == v ? ' class="on"' : '') + '>' + t + '</button>'; };
+  var P = PH.y && L.P[PH.y], W = PH.y && phNow(L, PH.y), best = !W || [W.a, W.b].every(function (r) { return r == P.a || r == P.b; });
   el.innerHTML = '<div class="tabs foit">' + tab('y', 0, X('Best', 'Hợp nhất')) + [1, 2, 3, 4].map(function (y) { return tab('y', y, RS_SHORT[y]); }).join('') + '</div>' +
+    '<div class="foih"><h3>' + X('Loop pair', 'Cặp loop') + '</h3>' + (best ? '' : '<button type="button" class="btn" data-phbest="1">' + X('Best pair', 'Cặp tốt nhất') + '</button>') + '</div>' + phDuo(L) + '<div class="foih"><h3>' + X('Ranking', 'Xếp hạng') + '</h3></div>' +
     '<div class="tabs">' + tab('d', 0, X('All', 'Tất cả') + ' <small>' + L.length + '</small>') + tab('d', 1, X('Could drop', 'Có thể bỏ') + ' <small>' + D.length + '</small>') + '</div>' +
     (F.length ? '<div class="foil">' + (PH.all ? F : F.slice(0, top)).map(function (r) { return phRow(r, L); }).join('') + '</div>' : '<p class="mut">' + X('Nothing to drop.', 'Không có phôi nào nên bỏ.') + '</p>') +
     (!PH.all && F.length > top ? '<button type="button" class="btn vt-more" data-phall="1">' + X('Show all ', 'Xem tất cả ') + F.length + '</button>' : '');
 }
 document.addEventListener('click', function (e) {
-  var t = e.target.closest && e.target.closest('[data-phy],[data-phd],[data-pho],[data-phall]');
+  var t = e.target.closest && e.target.closest('[data-phy],[data-phd],[data-pho],[data-phall],[data-phc],[data-phbest]');
   if (!t) return;
   var d = t.dataset, y = window.scrollY;
   if (d.phy != null) { PH.y = +d.phy; PH.all = 0; }
   if (d.phd != null) { PH.d = +d.phd; PH.all = 0; }
   if (d.pho) PH.o = PH.o == d.pho ? 0 : +d.pho;
   if (d.phall) PH.all = 1;
+  if (d.phbest) delete PH.c[PH.y];
+  if (d.phc) {
+    var w = phNow(PH.L, PH.y), s = [w.a, w.b], i = +d.phc, x = phNext(PH.L, PH.y, s[i], s[1 - i], +d.d);
+    if (x) { s[i] = x; PH.c[PH.y] = [s[0].v.id, s[1].v.id]; }
+  }
   try { localStorage.setItem(PH_KEY, JSON.stringify({ y: PH.y })); } catch (x) {}
   renderPhoi();
   window.scrollTo(0, y);
+  if (d.phc) { var f = document.querySelector('[data-phc="' + d.phc + '"][data-d="' + d.d + '"]'); if (f) f.focus({ preventScroll: true }); }
 });
+document.addEventListener('toggle', function (e) {
+  if (e.target.matches && e.target.matches('.foi2 details') && !pcOn()) PH.p = e.target.open ? 1 : 0;
+}, true);
 /* chỉ tính khi mục vào gần màn hình */
 (function () {
   var el = $('phoi');
@@ -22416,7 +22484,7 @@ function pmDraw(F, T) {
 /* ---------- mở phim ---------- */
 /* hình chibi chỉ có bản sao trên PC, app điện thoại không dựng được phim này */
 function pmOk() {
-  return !document.querySelector('script[src*="app.js?v="]') && 'VideoEncoder' in window && rp3Ok() && [12, 16, 20, 22].every(function (id) { return RACES[id] && ov9Geo(RACES[id]); });
+  return !(REMOTE && REMOTE.app) && !document.querySelector('script[src*="app.js?v="]') && 'VideoEncoder' in window && rp3Ok() && [12, 16, 20, 22].every(function (id) { return RACES[id] && ov9Geo(RACES[id]); });
 }
 /* nạp trước mọi hình: chibi của các trận, huy hiệu, phông chữ */
 async function pmReady(F) {
@@ -22961,7 +23029,7 @@ async function pfSound(L) {
 
 /* ---------- mở phim ---------- */
 function pfOk(id) {
-  return !document.querySelector('script[src*="app.js?v="]') && 'VideoEncoder' in window && rp3Ok() && pfHas(id);
+  return !(REMOTE && REMOTE.app) && !document.querySelector('script[src*="app.js?v="]') && 'VideoEncoder' in window && rp3Ok() && pfHas(id);
 }
 async function pfOpen(id) {
   if (FM || !pfOk(id)) return;
@@ -24343,6 +24411,7 @@ function cnInfo() {
 function cnMap() {
   var w = $('cnm'), dev = cnDev(), K = CN_K[dev], N = { home: 'Home', banners: 'Banners', cm: 'PvP', plan: X('Plan', 'Kế hoạch'), collection: X('Collection', 'Sưu tập'), journey: X('Journey', 'Hành trình'), club: 'Club' }, I = {};
   try { I = cnInfo(); } catch (e) { console.error('cnInfo', e); }
+  if (pdOn()) { N.banners = 'Pull'; delete N.plan; } /* điện thoại: một trang Pull (56_pull_dt.js) */
   if (NH_SHARE) delete N.club; /* bản xem không có trang Club (55_club.js) */
   if (!w) {
     w = document.createElement('div');
@@ -24406,7 +24475,6 @@ cnDraw();
    Người dùng tự tạo khóa ở uma.moe/settings; khóa và Trainer ID chỉ nằm trong localStorage 'oishi-uma-moe' của từng máy,
    không vào nhap.json, summary.json hay repo (tên thành viên là của người khác, nên bản xem /xem/ cũng không có trang này).
    Lần tải gần nhất giữ ở localStorage 'oishi-club' để mở lại khi mất mạng; tự tải lại khi mở trang nếu đã quá CLB_AGE.
-   Dock điện thoại giữ 5 ô (6 ô bị chật): vào Club bằng dòng #homeClub ở Home, ô tìm hoặc bản đồ. PC có trong menu.
    PC: bảng thành viên bên trái, biểu đồ bên phải (chạm một người để xem riêng). Điện thoại: danh sách, chạm để mở tại chỗ. */
 'use strict';
 
@@ -24499,7 +24567,6 @@ async function clbLoad(ym, force) {
     else {
       CLB.now = { t: Date.now(), id: cf.id, d: d };
       CLB.edit = false;
-      renderClubHome();
       try { localStorage.setItem('oishi-club', JSON.stringify(CLB.now)); } catch (e) {}
     }
   } catch (e) {
@@ -24544,23 +24611,10 @@ function clbForm() {
     (CLB.now ? '<button type="button" class="btn" data-clb="cancel">' + X('Cancel', 'Thôi') + '</button>' : '') + '</div></form>' +
     '<small>' + X('The key stays on this device.', 'Khóa chỉ lưu trên máy này.') + '</small></section>';
 }
-/* số mới nhất của tháng đang chạy: fan, hạng, bậc */
-function clbCur(d) {
-  var c = d.circle, live = c.live_points > (c.monthly_point || 0);
-  return { p: live ? c.live_points : c.monthly_point, rank: (live && c.live_rank) || c.monthly_rank, r: c.club_rank || d.club_rank };
-}
-/* dòng ở Home: bậc và hạng; số tải đã quá 1 ngày thì chỉ còn tên club */
-function renderClubHome() {
-  var el = $('homeClub');
-  if (!el) return;
-  var n = CLB.now, q = n && Date.now() - n.t < 864e5 ? clbCur(n.d) : {};
-  el.hidden = false;
-  el.innerHTML = v5svg('club') + '<span>' + [n ? esc(n.d.circle.name) : 'Club', CLB_T[q.r - 1], q.rank ? '#' + N(q.rank) : ''].filter(Boolean).join(' · ') + '</span>';
-}
 function clbHead(C, d, cur, prev) {
-  var c = d.circle, q = clbCur(d), r = q.r, st = [];
-  var rank = cur ? q.rank : prev ? c.last_month_rank : null;
-  st.push([X('Fans this month', 'Fan trong tháng'), clbN(cur ? q.p || C.mon : (prev && c.last_month_point) || C.mon)]);
+  var c = d.circle, live = c.live_points > (c.monthly_point || 0), r = c.club_rank || d.club_rank, st = [];
+  var rank = cur ? (live && c.live_rank) || c.monthly_rank : prev ? c.last_month_rank : null;
+  st.push([X('Fans this month', 'Fan trong tháng'), clbN(cur ? (live ? c.live_points : c.monthly_point || C.mon) : (prev && c.last_month_point) || C.mon)]);
   if (rank) st.push([X('Rank', 'Hạng'), '#' + N(rank)]);
   /* khoảng cách tới bậc trên / dưới, kèm thay đổi so với hôm qua */
   var gap = function (l, v, y) {
@@ -24613,8 +24667,7 @@ function renderClub() {
   if (!pg) return;
   if (NH_SHARE) {
     pg.remove();
-    $('homeClub').remove();
-    document.querySelector('#pnav a[href="#/club"]').remove(); /* dock không có Club */
+    document.querySelector('#pnav a[href="#/club"]').remove(); /* dock cũng bỏ ô này (v5Shell) */
     return;
   }
   /* giữ con trỏ bàn phím ở đúng nút sau khi vẽ lại */
@@ -24632,7 +24685,6 @@ function renderClub() {
     CLB.old = {};
     CLB.ym = '';
     CLB.busy = 0;
-    renderClubHome();
     try { localStorage.setItem('oishi-uma-moe', JSON.stringify(CLB.cf)); if (!CLB.now) localStorage.removeItem('oishi-club'); } catch (x) {}
     clbLoad('', true);
   });
@@ -24678,10 +24730,95 @@ function renderClub() {
   renderAll = function () {
     _ra.apply(this, arguments);
     rTry(function () { renderClub(); });
-    rTry(function () { renderClubHome(); });
   };
   setTimeout(see);
 })();
+
+;
+/* js/57_vo_app.js */
+/* App Oishi đã đóng gói (thư mục app/): Windows mở dashboard này trong cửa sổ riêng (WebView2), Android mang sẵn toàn bộ dashboard trong app.
+   Ở đây chỉ có phần trang web phải biết về vỏ app: VO_APP ('pc' | 'dt' | ''), lưu file và rung trên Android,
+   và chuyển cài đặt (token, ngôn ngữ, lựa chọn đã nhớ) từ Oishi trên trình duyệt sang app một lần. Dữ liệu vẫn đi qua GitHub như mọi máy. */
+'use strict';
+var VO_APP = window.OishiVo ? 'dt' : window.chrome && window.chrome.webview ? 'pc' : '';
+/* bộ nhớ đệm tự tạo lại được: không chuyển */
+var VO_BO = ['oishi3-cache', 'oishi-pub', 'oishi-races', 'oishi-canh', 'oishi-san-dem', 'oishi-skcov', 'oishi-skn', 'oishi-spt', 'oishi-gtb', 'oishi-cb', 'oishi-club', 'oishi-sync', 'oishi-final'];
+var VO_GOI = 'app.oishi'; /* mã gói Android */
+
+function voB64(b) {
+  var s = '';
+  for (var i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function voGom() {
+  var o = {};
+  for (var i = 0; i < localStorage.length; i++) {
+    var k = localStorage.key(i);
+    if (/^oishi/.test(k) && VO_BO.indexOf(k) < 0) o[k] = localStorage.getItem(k);
+  }
+  return o;
+}
+/* trình duyệt nào chuyển được: Chrome trên PC (đã nối thư mục Oishi) và Chrome Android */
+function voCo() {
+  if (VO_APP || NH_SHARE) return '';
+  if (/Android/.test(navigator.userAgent)) return 'dt';
+  return !window.REMOTE && /Windows/.test(navigator.userAgent) && FSA ? 'pc' : '';
+}
+async function voChuyen() {
+  var tx = new TextEncoder().encode(JSON.stringify(voGom()));
+  try {
+    if (voCo() == 'dt') {
+      var gz = new Uint8Array(await new Response(new Blob([tx]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+      location.href = 'intent://chuyen#Intent;scheme=oishi;package=' + VO_GOI + ';S.d=' + voB64(gz) + ';end';
+      return;
+    }
+    /* PC: file trong du_lieu được mã hoá, khoá chỉ nằm trong link mở app; app đọc xong là xoá file */
+    var dir = await nrDir(1);
+    if (!dir) return;
+    var iv = crypto.getRandomValues(new Uint8Array(12)), kh = crypto.getRandomValues(new Uint8Array(32)),
+      key = await crypto.subtle.importKey('raw', kh, 'AES-GCM', false, ['encrypt']),
+      en = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, tx)),
+      w = await (await (await dir.getDirectoryHandle('du_lieu')).getFileHandle('chuyen_app.bin', { create: true })).createWritable();
+    await w.write(new Blob([iv, en]));
+    await w.close();
+    location.href = 'oishi://chuyen/' + voB64(kh);
+  } catch (e) {
+    v51Toast(X('Could not move the settings: ', 'Không chuyển được cài đặt: ') + e.message);
+  }
+}
+/* dòng trong tab Cài đặt (nhAppBox, 12_nhap.js) */
+function voRow(row) {
+  return voCo() ? row(X('Oishi app', 'App Oishi'), '', '<button type="button" class="ochip" data-vo="1">' + X('Move settings', 'Chuyển cài đặt') + '</button>') : '';
+}
+document.addEventListener('click', function (e) {
+  if (e.target.closest && e.target.closest('[data-vo]')) voChuyen();
+});
+
+/* ---------- Android ---------- */
+/* WebView không tự tải được file blob: đưa từng khúc cho app ghi vào thư mục Download */
+async function voLuu(a) {
+  var b = await (await fetch(a.href)).blob(), id = OishiVo.luuMo(a.download, b.type || 'application/octet-stream'), n = 3 << 18;
+  if (!id) return v51Toast(X('Could not save the file.', 'Không lưu được file.'));
+  for (var i = 0; i < b.size; i += n) {
+    var u = new Uint8Array(await b.slice(i, i + n).arrayBuffer()), s = '';
+    for (var j = 0; j < u.length; j += 0x8000) s += String.fromCharCode.apply(null, u.subarray(j, j + 0x8000));
+    if (!OishiVo.luuGhi(id, btoa(s))) return v51Toast(X('Could not save the file.', 'Không lưu được file.'));
+  }
+  v51Toast(OishiVo.luuXong(id) ? X('Saved to Download', 'Đã lưu vào Download') : X('Could not save the file.', 'Không lưu được file.'));
+}
+if (VO_APP == 'dt') {
+  (function () {
+    var bam = HTMLAnchorElement.prototype.click;
+    HTMLAnchorElement.prototype.click = function () {
+      if (this.download && /^blob:/.test(this.href)) return void voLuu(this).catch(function () { v51Toast(X('Could not save the file.', 'Không lưu được file.')); });
+      return bam.call(this);
+    };
+  })();
+  /* rung nhẹ khi chạm, theo cài đặt rung của máy */
+  document.addEventListener('click', function (e) {
+    if (e.isTrusted && e.target.closest && e.target.closest('button, a, [role="button"], [role="radio"], summary')) OishiVo.rung();
+  }, true);
+}
 
 ;
 /* js/36_ve.js */
@@ -24692,7 +24829,7 @@ function renderClub() {
 'use strict';
 
 var VE = {
-  home: ['renderPullCard', 'renderSoon', 'renderClubHome', 'renderVsHome', 'renderOtd', 'whatsNew', 'v5Date', 'renderStage', 'v5Hero', 'v5Next', 'renderHomeGy'],
+  home: ['renderPullCard', 'renderSoon', 'renderVsHome', 'renderOtd', 'whatsNew', 'v5Date', 'renderStage', 'v5Hero', 'v5Next', 'renderHomeGy'],
   banners: ['renderBanners'],
   cm: ['renderCM', 'renderSan', 'renderHof'],
   plan: ['renderScn', 'renderChecks', 'renderWeekly', 'renderFvr'],
@@ -24734,5 +24871,128 @@ function veFlush() {
   [v51Hook, v66Motion].forEach(rTry);
   return true;
 }
+
+;
+/* js/56_pull_dt.js */
+/* ===== v18.4: trang Pull trên điện thoại (tới 700px) =====
+   Banners và Plan gộp làm một: đường carat (#sec-bal, mượn của trang Plan) ở đầu trang Banners, dưới là một danh sách banner theo tháng.
+   Các phần còn lại của Plan thành hai màn con mở từ nút: Gợi ý pull (#/plan/scn) và Sổ carat (#/plan/led). #/plan và #/plan/bal về thẳng trang Pull.
+   + / ✓ trên điện thoại ghi luôn vào kế hoạch; kịch bản thử chỉ còn từ nút Thử kế hoạch này (39_loop.js).
+   PC và máy tính bảng giữ hai trang. Dữ liệu và hàm vẽ dùng chung (07_plan.js, 18_pages.js). */
+'use strict';
+
+var PD_SUB = { goi: ['sec-scn', 'sec-loop'], so: ['sec-mon', 'sec-led'] };
+var PD = { sub: 'goi' }; /* màn con đang mở của trang Plan */
+
+function pdOn() {
+  return PH_Q.matches;
+}
+/* màn con chứa mục k (scn, sec-loop, kt…); không có thì '' (k thuộc trang Pull) */
+function pdOf(k) {
+  var el = k && ($('sec-' + k) || $(k));
+  return Object.keys(PD_SUB).filter(function (s) { return PD_SUB[s].some(function (id) { return $(id).contains(el); }); })[0] || '';
+}
+/* route() hỏi trước khi đổi trang: các phần địa chỉ → các phần địa chỉ dùng thật */
+function pdRoute(h) {
+  if (!pdOn() || h[0] != 'plan') return h;
+  var s = pdOf(h[1]);
+  if (s) { PD.sub = s; return h; }
+  history.replaceState(null, '', '#/banners');
+  return ['banners'];
+}
+/* jumpTo() trên điện thoại; true = đã tới nơi */
+function pdJump(k) {
+  if (!pdOn()) return false;
+  if (/^(sec-)?bal$/.test(k)) {
+    if (PAGE != 'banners') location.hash = '#/banners';
+    window.scrollTo(0, 0);
+    return true;
+  }
+  var s = pdOf(k);
+  if (!s) return false;
+  PD.sub = s;
+  pdDraw();
+  if (!/^(sec-)?(scn|mon|led)$/.test(k)) return false;
+  window.scrollTo(0, 0);
+  return true;
+}
+/* đưa đường carat và thanh tháng về đúng chỗ theo bề rộng, chỉ hiện màn con đang mở */
+function pdDraw() {
+  var on = pdOn(), bn = document.querySelector('.page[data-page="banners"]'), l = bn.querySelector('.pdl'), m = bn.querySelector(':scope > .muc'), b = $('sec-bal');
+  if (on && b.nextElementSibling != l) {
+    l.before(b);
+    l.after(m);
+  } else if (!on && bn.contains(b)) {
+    $('sec-scn').before(b);
+    bn.querySelector('.phead').after(m);
+  }
+  Object.keys(PD_SUB).forEach(function (s) {
+    PD_SUB[s].forEach(function (id) { $(id).classList.toggle('pdoff', on && s != PD.sub); });
+  });
+  $('pdT').textContent = PD.sub == 'so' ? X('Carat ledger', 'Sổ carat') : X('Pull advice', 'Gợi ý pull');
+}
+/* phần đầu trang Pull; gọi mỗi lần danh sách banner vẽ lại và khi quay về trang */
+function renderPullDt() {
+  if (!M || !pdOn() || PAGE != 'banners') return;
+  khClean();
+  renderKhHero(khPlanned());
+  balChart();
+  $('pdCt').textContent = pdPlanned().length || '';
+  pdLoad();
+}
+/* dữ liệu tra cứu cho gợi ý, nhãn Nên bỏ */
+function pdLoad() {
+  if (!M || !pdOn() || PD.w || trc() || !/^(banners|plan)$/.test(PAGE)) return;
+  PD.w = 1;
+  trcLoad().then(function (d) {
+    if (d) gyWarm(function () { renderScn(); if (bnF == 'pull') renderBanners(); });
+    else PD.w = 0;
+  });
+}
+/* số dư cuối từng tháng: { năm × 12 + tháng: số dư } */
+function pdBal() {
+  var o = {};
+  khClean();
+  khMonths(khRows()).forEach(function (m) { o[m.k] = m.bal; });
+  return o;
+}
+function pdEnd(bal, d) {
+  var x = dd(Math.max(d, TODAY)), v = bal[x.getUTCFullYear() * 12 + x.getUTCMonth()];
+  return v == null ? '' : '<em title="' + X('Balance at the end of the month', 'Số dư cuối tháng') + '">' + khBal(v) + '</em>';
+}
+/* mọi banner đã định còn mở hoặc sắp mở, theo ngày trừ carat; banner chỉ dùng lượt miễn phí thì chưa có giá */
+function pdPlanned() {
+  return M.B.filter(function (b) { return b.e >= TODAY && nhIsPull(b); }).map(function (b) {
+    var it = khItem(b);
+    return it.pl ? it : { b: b, k: it.k, pl: true, on: true, est: false, d: it.d, cost: 0, before: null, after: null };
+  }).sort(function (a, b) { return a.d - b.d; });
+}
+/* mục Đã định: một dòng mỗi banner, nhóm theo tháng */
+function pdPlan(el, bal) {
+  var h = '', m = '';
+  BN_M = [];
+  pdPlanned().forEach(function (it) {
+    var n = monthLabel(it.d);
+    if (n != m) {
+      h += (m ? '</div>' : '') + '<h3 class="v6m" id="bm-' + it.d + '"><span>' + n + '</span>' + pdEnd(bal, it.d) + '</h3><div class="kh-l">';
+      BN_M.push(it.d);
+      m = n;
+    }
+    h += khRow(it);
+  });
+  el.innerHTML = h ? h + '</div>' : '<p class="mut">' + X('No banners planned.', 'Chưa có banner nào trong kế hoạch.') + '</p>';
+}
+
+(function () {
+  if (!$('pdT')) return;
+  pdDraw();
+  if (pdOn() && PAGE == 'plan') route();
+  PH_Q.addEventListener('change', function () {
+    pdDraw();
+    if (!M) return;
+    if (pdOn() && PAGE == 'plan') route();
+    renderAll();
+  });
+})();
 
 ;
